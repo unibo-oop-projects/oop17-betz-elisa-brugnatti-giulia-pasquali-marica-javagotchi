@@ -17,7 +17,6 @@ public class Main {
 		MenuManager menuManager= new MenuManagerImpl(controller, model);
 		Menu menu= new StartMenu(menuManager);
 		menu.show();
-		
 		System.out.println("Starting Tamagotchi application..."); 
 	}
 
