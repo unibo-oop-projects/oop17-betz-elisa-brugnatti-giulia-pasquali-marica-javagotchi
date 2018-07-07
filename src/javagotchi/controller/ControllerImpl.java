@@ -7,8 +7,8 @@ import javagotchi.model.Javagotchi;
 import javagotchi.model.JavagotchiImpl;
 import javagotchi.model.information.Avatar;
 import javagotchi.model.information.Gender;
-import javagotchi.view.MenuManager;
 import javagotchi.view.View;
+import javagotchi.view.menu.MenuManager;
 
 public class ControllerImpl implements Controller{
 	private static final ControllerImpl SINGLETON = new ControllerImpl();

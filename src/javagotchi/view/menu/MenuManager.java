@@ -1,4 +1,4 @@
-package javagotchi.view;
+package javagotchi.view.menu;
 
 public interface MenuManager {
 	void showStartMenu();	//mostra il bottone di start

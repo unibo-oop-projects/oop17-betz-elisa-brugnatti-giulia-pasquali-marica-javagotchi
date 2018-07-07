@@ -1,4 +1,4 @@
-package javagotchi.view;
+package javagotchi.view.menu;
 
 import java.awt.Dimension;
 import java.awt.GridBagConstraints;

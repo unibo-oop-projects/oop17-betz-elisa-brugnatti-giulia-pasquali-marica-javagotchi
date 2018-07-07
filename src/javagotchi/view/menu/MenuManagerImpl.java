@@ -1,4 +1,4 @@
-package javagotchi.view;
+package javagotchi.view.menu;
 
 import javagotchi.controller.Controller;
 import javagotchi.model.Javagotchi;

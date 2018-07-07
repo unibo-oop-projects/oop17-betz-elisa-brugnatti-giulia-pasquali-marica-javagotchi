@@ -4,10 +4,10 @@ import javagotchi.controller.Controller;
 import javagotchi.controller.ControllerImpl;
 import javagotchi.model.Javagotchi;
 import javagotchi.model.JavagotchiImpl;
-import javagotchi.view.Menu;
-import javagotchi.view.MenuManager;
-import javagotchi.view.MenuManagerImpl;
-import javagotchi.view.StartMenu;
+import javagotchi.view.menu.Menu;
+import javagotchi.view.menu.MenuManager;
+import javagotchi.view.menu.MenuManagerImpl;
+import javagotchi.view.menu.StartMenu;
 
 public class Application {
 

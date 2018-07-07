@@ -1,4 +1,4 @@
-package javagotchi.view;
+package javagotchi.view.menu;
 
 import java.awt.BorderLayout;
 import java.awt.Dimension;

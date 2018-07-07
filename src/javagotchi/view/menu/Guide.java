@@ -1,4 +1,4 @@
-package javagotchi.view;
+package javagotchi.view.menu;
 
 public class Guide implements Menu{
 	
