@@ -1,5 +1,9 @@
 package javagotchi.model.needs;
-
+/**
+ * Class that defines the hunger need
+ * @author elisabetz
+ *
+ */
 public class Hunger extends AbstractNeed {
     
     @Override

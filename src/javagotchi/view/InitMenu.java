@@ -21,8 +21,9 @@ import javax.swing.border.TitledBorder;
 
 import javagotchi.controller.Controller;
 import javagotchi.controller.InfoManager;
-import javagotchi.model.Avatar;
-import javagotchi.model.Gender;
+import javagotchi.model.information.Avatar;
+import javagotchi.model.information.Gender;
+
 
 
 public class InitMenu implements Menu {

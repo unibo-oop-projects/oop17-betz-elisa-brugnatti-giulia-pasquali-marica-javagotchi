@@ -1,13 +1,16 @@
 package javagotchi.model;
 
-
 import javagotchi.model.information.Avatar;
 import javagotchi.model.information.Gender;
 import javagotchi.model.information.Information;
 import javagotchi.model.information.InformationImpl;
 import javagotchi.model.needs.*;
 
-
+/**
+ * Class that implements the Javagotchi interface. 
+ * It includes and manages information and needs of a pet. 
+ *
+ */
 public class JavagotchiImpl implements Javagotchi {
     
     private Information information;
@@ -18,8 +21,7 @@ public class JavagotchiImpl implements Javagotchi {
     private Health health;
     private Hunger hunger;
    
-	
-	
+
     public JavagotchiImpl() {
         information = new InformationImpl();
     }

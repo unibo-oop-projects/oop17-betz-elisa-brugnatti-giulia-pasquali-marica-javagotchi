@@ -5,6 +5,8 @@ import javagotchi.model.information.Gender;
 import javagotchi.model.information.Information;
 
 public interface Javagotchi {
+    
 	public void setInfo (String name, Gender gender, Avatar avatar);
+	
 	public Information getInfo();
 }
