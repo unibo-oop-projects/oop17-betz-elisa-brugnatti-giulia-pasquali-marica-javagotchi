@@ -1,4 +1,4 @@
-package javagotchi.model;
+package javagotchi.model.information;
 
 import java.util.Iterator;
 import java.util.List;

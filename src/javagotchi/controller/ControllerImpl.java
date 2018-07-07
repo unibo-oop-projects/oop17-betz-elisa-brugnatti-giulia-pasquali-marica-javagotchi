@@ -2,10 +2,11 @@ package javagotchi.controller;
 
 import java.util.Collection;
 
-import javagotchi.model.Avatar;
-import javagotchi.model.Gender;
+
 import javagotchi.model.Javagotchi;
 import javagotchi.model.JavagotchiImpl;
+import javagotchi.model.information.Avatar;
+import javagotchi.model.information.Gender;
 import javagotchi.view.MenuManager;
 import javagotchi.view.View;
 
@@ -52,7 +53,7 @@ public class ControllerImpl implements Controller{
 		if(this.checkName(name)) {
 			model= new JavagotchiImpl();
 			model.setInfo(name, gender, avatar);
-			infoManager= new InfoManagerImpl(model.getInfo());
+			infoManager = new InfoManagerImpl(model.getInfo());
 			infoManager.writeOnFile();
 			return true;
 		}else {

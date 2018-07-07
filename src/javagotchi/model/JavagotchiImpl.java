@@ -1,33 +1,42 @@
 package javagotchi.model;
 
-import java.util.ArrayList;
-import java.util.Collection;
-import java.util.List;
 
-import Model.NeedImpl;
+import javagotchi.model.information.Avatar;
+import javagotchi.model.information.Gender;
+import javagotchi.model.information.Information;
+import javagotchi.model.information.InformationImpl;
+import javagotchi.model.needs.*;
 
 
 public class JavagotchiImpl implements Javagotchi {
-    private Information info;
-	//private NeedImpl needs = NeedImpl.getInstance();
-	private NeedImpl needs;
+    
+    private Information information;
+    private Cleanliness cleanliness;
+    private Discipline discipline;
+    private Energy energy;
+    private Happiness happiness;
+    private Health health;
+    private Hunger hunger;
+   
 	
 	
-	public JavagotchiImpl() {
-		info= new InformationImpl();
-		needs= new NeedImpl();
+    public JavagotchiImpl() {
+        information = new InformationImpl();
+    }
+	
+    public void setInfo (String name, Gender gender, Avatar avatar) {
+	this.information.setName(name);
+	this.information.setGender(gender);
+	this.information.setAvatar(avatar);
+	System.out.println("JAVAGOTCHIIMPL saved"+  
+	                    "\n\tNAME : " + this.information.getName() +
+			    "\n\tGENDER : " + this.information.getGender() +
+			    "\n\tAVATAR : " + this.information.getAvatar());
 	}
 	
-	public void setInfo (String name, Gender gender, Avatar avatar) {
-		this.info.setName(name);
-		this.info.setGender(gender);
-		this.info.setAvatar(avatar);
-		System.out.println("JAVAGOTCHIIMPL saved \n\t"+  "NAME : " + this.info.getName() +
-												"\n\tGENDER : " + this.info.getGender()
-												+"\n\tAVATAR : " + this.info.getAvatar());
-	}
-	
-	public Information getInfo() {
-		return info;
-	}
+    public Information getInfo() {
+	return information;
+    }
+
+ 
 }

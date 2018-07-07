@@ -1,4 +1,4 @@
-package javagotchi.model;
+package javagotchi.model.needs;
 
 public abstract class AbstractNeed {
     
@@ -8,25 +8,25 @@ public abstract class AbstractNeed {
     
     private int level;
 
-    public int getLevel() {
+    public final int getLevel() {
         return level;
     }
 
-    public void incLevel() {
+    protected final void incLevel() {
         this.level++;
     }
     
-    public void decLevel() {
+    protected final void decLevel() {
         this.level--;
     }
     
-    public boolean checklevel() {
+    protected final boolean checklevel() {
        return (this.level > DEATH_LEVEL ) && (this.level < MAX_LEVEL); 
     }
     
-    public abstract void NeedRaise(); 
+    public abstract void Raise(); 
     
-    public abstract void NeedReduction();
+    public abstract void Reduction();
     
     
 }

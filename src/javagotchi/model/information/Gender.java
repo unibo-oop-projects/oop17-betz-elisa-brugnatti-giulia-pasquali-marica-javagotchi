@@ -1,4 +1,4 @@
-package javagotchi.model;
+package javagotchi.model.information;
 
 public enum Gender {
 	FEMALE,

@@ -1,9 +1,10 @@
 package javagotchi.model;
 
-import java.util.ArrayList;
-import java.util.List;
+import javagotchi.model.information.Avatar;
+import javagotchi.model.information.Gender;
+import javagotchi.model.information.Information;
 
 public interface Javagotchi {
-	void setInfo (String name, Gender gender, Avatar avatar);
+	public void setInfo (String name, Gender gender, Avatar avatar);
 	public Information getInfo();
 }
