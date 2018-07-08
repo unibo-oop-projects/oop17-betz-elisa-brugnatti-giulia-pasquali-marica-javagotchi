@@ -24,10 +24,6 @@ import javagotchi.controller.Controller;
 import javagotchi.controller.InfoManager;
 import javagotchi.model.information.Information;
 
-
-
-
-
 //DA SISTEMARE
 
 public class InfoMenu implements Menu {
@@ -95,7 +91,7 @@ public class InfoMenu implements Menu {
         constraints.gridy++; //row3
         infoPanel1.add(genderFieldLabel1, constraints);
         //////////////////////////////////////////////
-        
+
         exitButton.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(final ActionEvent e) {
