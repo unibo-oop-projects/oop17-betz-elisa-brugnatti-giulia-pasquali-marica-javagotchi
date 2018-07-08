@@ -22,13 +22,6 @@ public class MainMenu implements Menu {
     private final Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();
     private Optional<JFrame> frame;
 
-
-    /**
-     * Constructor for the Start Menu.
-     * Initializes the frame 
-     * @param m
-     *          reference to Main Menu to be able to navigate through the other menus
-     */
     public MainMenu(final MenuManager menuManager) {
         System.out.println("Creating MainMenu..."); // log for testing
         this.frame = Optional.of(new JFrame("Menu"));
@@ -44,15 +37,14 @@ public class MainMenu implements Menu {
          * final JButton statisticsButton= new JButton("Statistics");
          */
 
-       /* selectionButton.addActionListener(new ActionListener() {
+       selectionButton.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(final ActionEvent e) {
-            	
-                System.out.println("Selcting avatar...");
-                System.exit(0);
+            	MainMenu.this.frame.get().setVisible(false);
+            	System.out.println("Selcting avatar...");
+                menuManager.showSavedAvatarMenu();
             }
         });
-*/
         exitButton.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(final ActionEvent e) {
@@ -60,7 +52,7 @@ public class MainMenu implements Menu {
                 System.exit(0);
             }
         });
-        
+
         infoButton.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(final ActionEvent e) {
@@ -68,12 +60,12 @@ public class MainMenu implements Menu {
                 menuManager.showInfoMenu();
             }
         });
-        
+
         panel.setLayout(new GridBagLayout());
         panel.setBorder(new TitledBorder("Game Menu")); 
         final GridBagConstraints constraints = new GridBagConstraints(); 
         constraints.gridy = 0; // row 1
-        constraints.insets = new Insets(4, 4, 4,4);
+        constraints.insets = new Insets(4, 4, 4, 4);
         constraints.fill = GridBagConstraints.HORIZONTAL; 
         panel.add(selectionButton, constraints); 
         constraints.gridy++; // row 2

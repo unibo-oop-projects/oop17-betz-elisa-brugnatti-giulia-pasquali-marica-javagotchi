@@ -7,11 +7,7 @@ public interface Controller {
 	/*
 	 * avvia/ferma il timer
 	 * */
-    
-	boolean setUserAvatarChoices(String name, Avatar avatar, Gender gender);
-	
+	void setUserAvatarChoices(String name, Avatar avatar, Gender gender);
 	InfoManager getInfoManager();
-	
 	Controller getController();
-	
 }

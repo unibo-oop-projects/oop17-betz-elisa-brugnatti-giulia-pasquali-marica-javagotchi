@@ -1,31 +1,33 @@
 package javagotchi.controller;
 
+import java.util.ArrayList;
 import java.util.Collection;
-
+import java.util.List;
 
 import javagotchi.model.Javagotchi;
 import javagotchi.model.JavagotchiImpl;
 import javagotchi.model.information.Avatar;
 import javagotchi.model.information.Gender;
+import javagotchi.model.information.Information;
 import javagotchi.view.View;
 import javagotchi.view.menu.MenuManager;
+
 
 public class ControllerImpl implements Controller{
 	private static final ControllerImpl SINGLETON = new ControllerImpl();
 	private static final int MAXLENGHTNAME = 15;
 	private Javagotchi model;
 	private InfoManager infoManager;
-	/*private Avatar avatar;
-	private Gender gender;
-	private String name;*/
 	private MenuManager menuManager;
 	private Collection<View> views;
-
+	private List<Information> listInformation;
 	
 	public ControllerImpl() {
 		//this.views = Collections.synchronizedCollection(new LinkedList<>());
+		this.listInformation = new ArrayList<>();
+		infoManager = new InfoManagerImpl();
 	}
-	    
+
     public MenuManager getMenuManager() {
         for (View view: this.views) {
             this.menuManager = view.getMenu();
@@ -35,37 +37,32 @@ public class ControllerImpl implements Controller{
         }
         return this.menuManager;
     }
-    
+
     public void registerView(final View v) {
         views.add(v);
      }
-    
+
     boolean checkName(String name){
-    	if(!name.isEmpty() || name.length()>MAXLENGHTNAME) {
+    	if(!name.isEmpty() || name.length()<MAXLENGHTNAME) {
     		return true;
-		}else {
+		} else {
 			return false;
 		}
     }
-    
+
     @Override
-	public boolean setUserAvatarChoices(String name, Avatar avatar, Gender gender) {
+	public void setUserAvatarChoices(String name, Avatar avatar, Gender gender) {
 		if(this.checkName(name)) {
-			model= new JavagotchiImpl();
+			model = new JavagotchiImpl();
 			model.setInfo(name, gender, avatar);
-			infoManager = new InfoManagerImpl(model.getInfo());
-			infoManager.writeOnFile();
-			return true;
-		}else {
-			return false;
+			Information information = model.getInfo();
+			infoManager.writeOnFile(information);
 		}
 	}
-    
-	
+
 	@Override
 	public Controller getController() {
-		// TODO Auto-generated method stub
-		return null;
+		return this;
 	}
 
 	@Override

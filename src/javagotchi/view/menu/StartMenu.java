@@ -54,11 +54,11 @@ public StartMenu(MenuManager menuManager) {
         //cnst.weightx=1;
         //cnst.weighty=1; 
         constraints.ipadx = 50;	//dimensione del bottone (asse x)
-        //cnst.ipady = 50;	//dimensione del bottone (asse y)
+        //cnst.ipady = 50;		//dimensione del bottone (asse y)
         constraints.insets = new Insets(3, 3, 3, 3);
         //cnst.anchor = GridBagConstraints.CENTER;
         //cnst.fill = GridBagConstraints.NONE; 
-        
+
         panel.add(startButton, constraints); 
         constraints.gridy++; // riga 2
         /*cnst.insets.top = 0;
