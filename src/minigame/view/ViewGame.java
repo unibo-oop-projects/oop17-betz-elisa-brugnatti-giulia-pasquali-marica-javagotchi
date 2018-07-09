@@ -1,8 +1,10 @@
 package minigame.view;
 
 import java.awt.BorderLayout;
+import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.GridLayout;
+import java.util.List;
 import java.util.Map;
 
 import javax.swing.JButton;
@@ -36,15 +38,16 @@ public final class ViewGame extends FrameDefault {
     private final int heightPanelGame = (int) (this.getHeight() * RATE_HEIGHT_GAME);
 
     private static final Controller CONTROLLER = ControllerMiniGame.getInstance();
-    private static final int ROW = CONTROLLER.getModel().getRow();
-    private static final int COL = CONTROLLER.getModel().getCol();
+    private final int row = CONTROLLER.getModel().getRow();
+    private final int col = CONTROLLER.getModel().getCol();
 
+    private static final String START = "START!";
     private static final String TEXT_START_TIME = "Time: ";
     private static JLabel timeLabel = new JLabel(TEXT_START_TIME + CONTROLLER.getTimeStart());
     private static JLabel scoreLabel = new JLabel("Score: 0");
 
 
-    private static final JPanel PANELGAME = new JPanel(new GridLayout(ROW, COL));
+    private final JPanel panelGame = new JPanel(new GridLayout(row, col));
 
     /**
      * 
@@ -71,66 +74,87 @@ public final class ViewGame extends FrameDefault {
         this.getContentPane().add(panelNorth, BorderLayout.NORTH);
 
         // Panello Game
-        PANELGAME.setSize(new Dimension(this.getWidth(), heightPanelGame));
+        panelGame.setSize(new Dimension(this.getWidth(), heightPanelGame));
 
-        setWorldGame(PANELGAME);
-
-        this.getContentPane().add(PANELGAME);
-
+        setWorldGame();
         setEvents(pause);
+        this.getContentPane().add(panelGame);
 
+    }
+
+    private void setWorldGame() {
+        for (int i = 0; i < row; i++) {
+            for (int j = 0; j < col; j++) {
+                final GameButton button = new GameButton(i, j);
+                button.setBackground(Color.WHITE);
+
+                // testare con JUnit
+                CONTROLLER.addCoord(button, button.getCoord());
+
+                panelGame.add(button);
+            }
+            if (i != row - 1) {
+                final JButton button = CONTROLLER.getModel()
+                                                 .getGameButton(Pair.of(i, Utility.generateRandom(col, false).intValue()));
+                button.setBackground(Utility.generateRandomColor());
+                if (CONTROLLER.getModel().isValStart(CONTROLLER.getModel().getCoord().get(button).left)) {
+                    button.setText(START);
+                }
+            }
+        }
     }
 
     private void setEvents(final JButton pause) {
         pause.addActionListener(e -> {
-            Controller.log("Click Pause");
             CONTROLLER.setGameState(GameState.PAUSE);
             CONTROLLER.createViewPause().display();
             CONTROLLER.getTime().stopTimer();
         });
 
         CONTROLLER.getModel().getCoord().keySet().forEach(b -> b.addActionListener(e -> {
-            JButton but = ((JButton) e.getSource());
+            final JButton but = ((JButton) e.getSource());
             Controller.log("Button: " + CONTROLLER.getModel().getCoord().get(but) + " -> Color: "
                     + but.getBackground().toString());
+
+            if (CONTROLLER.getModel().getCoord().get(but).left == CONTROLLER.getModel().getInitialRow()) {
+
+                if (but.getText() == START) {
+                    CONTROLLER.getTime().start();
+                }
+
+                if (but.getBackground().equals(Color.WHITE)) {
+                    CONTROLLER.getTime().stopTimer();
+                    CONTROLLER.createViewGameOver();
+                }
+                CONTROLLER.getModel().moveDown();
+                this.panelGame.removeAll();
+                repaint(CONTROLLER.getModel().getListGameButton(0));
+                for (int i = 0; i < CONTROLLER.getModel().getRow(); i++) {
+                    for (int j = 0; j < CONTROLLER.getModel().getCol(); j++) {
+                        final JButton bt = CONTROLLER.getModel().getGameButton(Pair.of(i, j));
+                        this.panelGame.add(bt);
+                        if (bt.getText() == START) {
+                            bt.setText("");
+                        }
+                    }
+                }
+
+                // disabilita l'ultima riga
+                CONTROLLER.getModel().getCoord().entrySet().forEach(entry -> {
+                    final int rowC = CONTROLLER.getModel().getInitialRow() + 1;
+                    if (!entry.getKey().getBackground().equals(Color.WHITE) && entry.getValue().left == rowC) {
+                        CONTROLLER.getModel().getListGameButton(rowC).forEach(i -> i.setEnabled(false));
+                    }
+                });
+                this.getContentPane().add(this.panelGame);
+            }
         }));
     }
 
-    private void setWorldGame(final JPanel south) {
-        for (int i = 0; i < ROW; i++) {
-            for (int j = 0; j < COL; j++) {
-                final GameButton button = new GameButton(i, j);
-                // testare con JUnit
-                CONTROLLER.addCoord(button, button.getCoord());
-                south.add(button);
-            }
-            if (i != ROW - 1) {
-                repaintGameButton(i);
-            }
-        }
-    }
-
-    private void repaintGameButton(final int row) {
-        final int rand = Utility.generateRandom(ROW, false).intValue();
-
-        for (final Map.Entry<GameButton, Pair<Integer, Integer>> entry : CONTROLLER.getModel().getCoord().entrySet()) {
-
-            if (entry.getValue() == CONTROLLER.getModel().getCoord().values().stream()
-                    .filter(coord -> coord.right == rand).filter(coord -> coord.left == row).findFirst().get()) {
-                entry.getKey().setBackground(Utility.generateRandomColor());
-                setButtonStart(entry.getValue().left == ROW - 2, entry.getKey());
-            }
-        }
-    }
-
-    private void setButtonStart(final boolean condizion, final JButton start) {
-        if (condizion) {
-            final String str = "START!";
-            start.setText(str);
-            start.addActionListener(e -> {
-                CONTROLLER.getTime().start();
-            });
-        }
+    private void repaint(final List<GameButton> list) {
+        list.forEach(b -> b.setBackground(Color.WHITE));
+        list.get(Utility.generateRandom(col, false).intValue()).setBackground(Utility.generateRandomColor());
+        list.forEach(b -> b.setEnabled(true));
     }
 
     /**
