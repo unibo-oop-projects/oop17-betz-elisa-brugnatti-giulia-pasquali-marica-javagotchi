@@ -17,6 +17,7 @@ public class Discipline extends AbstractNeed {
         this.setLevel(INIT);
     }
 
+
     @Override
     public void incLevel() {
         this.setLevel(getLevel()+INC);

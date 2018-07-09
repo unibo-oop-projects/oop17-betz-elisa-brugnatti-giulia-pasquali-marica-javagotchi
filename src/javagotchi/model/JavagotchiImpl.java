@@ -13,17 +13,23 @@ import javagotchi.model.needs.*;
  */
 public class JavagotchiImpl implements Javagotchi {
     
-    private Information information;
-    private Cleanliness cleanliness;
-    private Discipline discipline;
-    private Energy energy;
-    private Happiness happiness;
-    private Health health;
-    private Hunger hunger;
+    private final Information information;
+    private final Cleanliness cleanliness;
+    private final Discipline discipline;
+    private final Energy energy;
+    private final Happiness happiness;
+    private final Health health;
+    private final Hunger hunger;
    
 
     public JavagotchiImpl() {
         information = new InformationImpl();
+        cleanliness = new Cleanliness();
+        discipline = new Discipline();
+        energy = new Energy();
+        happiness = new Happiness();
+        health = new Health();
+        hunger = new Hunger();
     }
 	
     public void setInfo (String name, Gender gender, Avatar avatar) {
