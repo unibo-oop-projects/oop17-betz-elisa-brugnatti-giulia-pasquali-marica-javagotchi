@@ -1,7 +1,9 @@
 package minigame.model;
 
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
+import java.util.stream.Collectors;
 
 import org.apache.commons.lang3.Pair;
 
@@ -25,14 +27,18 @@ public class ModelImpl implements Model {
 
     private Map<GameButton, Pair<Integer, Integer>> coord = new HashMap<>();
 
+
     @Override
     public final Map<GameButton, Pair<Integer, Integer>> getCoord() {
         return this.coord;
     }
 
+    /**
+     * 
+     */
     @Override
-    public void up() {
-
+    public int getInitialRow() {
+        return row - 2;
     }
 
     /**
@@ -42,6 +48,7 @@ public class ModelImpl implements Model {
     public int getRow() {
         return row;
     }
+
     /**
      * 
      */
@@ -50,7 +57,58 @@ public class ModelImpl implements Model {
         return col;
     }
 
+    /**
+     * 
+     */
     @Override
     public void moveDown() {
+        this.coord.entrySet().forEach(e -> {
+            int riga = this.coord.get(e.getKey()).left; 
+            riga++;
+            Pair<Integer, Integer> p = Pair.of(riga >= row ? 0 : riga, e.getValue().right);
+            this.coord.compute(e.getKey(), (k, v) -> p);
+        });
+    }
+
+    /**
+     * 
+     */
+    @Override
+    public final int sizeCoordRow() {
+        return this.coord.values().size() / col;
+    }
+
+    /**
+     * 
+     */
+    @Override
+    public final int sizeCoordCol() {
+        return this.coord.values().size() / row;
+    }
+
+    /**
+     * 
+     */
+    @Override
+    public final GameButton getGameButton(final Pair<Integer, Integer> coord) {
+        return this.coord.entrySet().stream().filter(e -> e.getValue().equals(coord)).map(Map.Entry::getKey).findFirst().get();
+    }
+
+    /**
+     * 
+     */
+    @Override
+    public final List<GameButton> getListGameButton(final int row) {
+        return this.coord.entrySet().stream()
+                                    .filter(e -> e.getValue().left == row)
+                                    .map(Map.Entry::getKey).collect(Collectors.toList());
+    }
+
+    /**
+     * 
+     */
+    @Override
+    public boolean isValStart(final int rowStart) {
+        return rowStart == this.getInitialRow();
     }
 }
