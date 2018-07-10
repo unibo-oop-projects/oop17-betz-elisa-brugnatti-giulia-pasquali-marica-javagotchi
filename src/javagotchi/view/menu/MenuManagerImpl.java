@@ -17,7 +17,8 @@ public class MenuManagerImpl implements MenuManager{
 		this.model =model;
         this.startMenu = new StartMenu(this);
         this.mainMenu = new MainMenu(this);
-        this.info = new InfoMenu(this, controller);
+        
+        // this.info = new InfoMenu(this, controller);
     }
 	
 	@Override
@@ -27,6 +28,7 @@ public class MenuManagerImpl implements MenuManager{
 
 	@Override
 	public void showInfoMenu() {
+		this.info = new InfoMenu(controller);
 		this.info.show();
 	}
 

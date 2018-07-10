@@ -1,5 +1,5 @@
 package javagotchi.view.menu;
-
+/*
 import java.awt.BorderLayout;
 import java.awt.Dimension;
 import java.awt.GridBagConstraints;
@@ -137,6 +137,74 @@ public class InfoMenu implements Menu {
     		this.frame.get().setVisible(true);
             System.out.println("Showing Info...");
             return;
+        }
+    }
+}
+*/
+
+import java.awt.BorderLayout;
+import java.awt.Dimension;
+import java.awt.GridLayout;
+import java.awt.Toolkit;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Optional;
+import javax.swing.JFrame;
+import javax.swing.JPanel;
+import javax.swing.JScrollPane;
+import javax.swing.JTable;
+import javax.swing.WindowConstants;
+import javax.swing.border.TitledBorder;
+
+import javagotchi.controller.Controller;
+import javagotchi.controller.InfoManager;
+import javagotchi.controller.InfoManagerImpl;
+import javagotchi.model.information.Avatar;
+import javagotchi.model.information.Information;
+
+public class InfoMenu implements Menu {
+
+    private static final double MENU_PERC_WIDTH = 0.35;
+    private static final double MENU_PERC_HEIGHT = 0.5;
+    private static final int TABLES_NUM = 1;
+
+    private final Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();
+    private Optional<JFrame> frame;
+    private InfoManager infoManager;
+
+    public InfoMenu(final Controller controller) {
+    	JPanel mainPanel = new JPanel();
+        this.infoManager = controller.getInfoManager();
+        List<Information> infoList = new ArrayList<>();
+        infoList = infoManager.getListInfo();
+        System.out.println("Creating InfoMenu..."); 
+        this.frame = Optional.of(new JFrame("Tamagotchi - Information"));
+        this.frame.get().setSize((int) (screenSize.getWidth() * MENU_PERC_WIDTH), (int) (screenSize.getHeight() * MENU_PERC_HEIGHT));
+        this.frame.get().setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        List<InfoTableLine> lines = new ArrayList<>();
+        
+        infoList.forEach(e -> {
+        	lines.add(new InfoTableLine(e.getName(), e.getAvatar().toString(), e.getGender().toString(), e.getAge()));
+        });
+
+        InfoTableModel tableModel = new InfoTableModel(lines, controller);
+        JTable valuesTable = new JTable(tableModel);
+
+        JScrollPane scrc1 = new JScrollPane(valuesTable);
+        scrc1.setBorder(new TitledBorder("Tamagotchi - Information")); 
+        mainPanel.add(scrc1);
+
+        this.frame.get().getContentPane().add(mainPanel, BorderLayout.CENTER);
+        this.frame.get().setResizable(true);
+        this.frame.get().setLocationRelativeTo(null);
+        this.frame.get().setDefaultCloseOperation(WindowConstants.HIDE_ON_CLOSE);
+    }
+
+    @Override
+    public void show() {
+        if (this.frame.isPresent()) {
+            this.frame.get().setVisible(true);
+            System.out.println("Showing StatsMenu...");
         }
     }
 }
