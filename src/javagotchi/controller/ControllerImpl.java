@@ -12,7 +12,6 @@ import javagotchi.model.information.Information;
 import javagotchi.view.View;
 import javagotchi.view.menu.MenuManager;
 
-
 public class ControllerImpl implements Controller{
 	private static final ControllerImpl SINGLETON = new ControllerImpl();
 	private static final int MAXLENGHTNAME = 15;
@@ -43,7 +42,7 @@ public class ControllerImpl implements Controller{
      }
 
     boolean checkName(String name){
-    	if(!name.isEmpty() || name.length()<MAXLENGHTNAME) {
+    	if(!name.equals(null) || name.length()<MAXLENGHTNAME) {
     		return true;
 		} else {
 			return false;
@@ -55,8 +54,8 @@ public class ControllerImpl implements Controller{
 		if(this.checkName(name)) {
 			model = new JavagotchiImpl();
 			model.setInfo(name, gender, avatar);
-			Information information = model.getInfo();
-			infoManager.writeOnFile(information);
+			infoManager.writeOnFile(model);
+		}else {
 		}
 	}
 
@@ -69,5 +68,4 @@ public class ControllerImpl implements Controller{
 	public InfoManager getInfoManager() {
 		return this.infoManager;
 	}
-	
 }

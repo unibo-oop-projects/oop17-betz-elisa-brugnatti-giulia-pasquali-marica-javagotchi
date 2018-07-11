@@ -22,7 +22,7 @@ public class InfoTableModel extends AbstractTableModel{
 
     @Override
     public int getRowCount() {
-        return controller.getInfoManager().getListInfo().size();
+        return controller.getInfoManager().getListJavagotchi().size();
     }
 
     @Override
@@ -34,7 +34,6 @@ public class InfoTableModel extends AbstractTableModel{
     public Object getValueAt(final int rowIndex, final int columnIndex) {
 
         InfoTableLine s = this.values.get(rowIndex);
-
         switch (columnIndex) {
         case 0:
             return s.getName();

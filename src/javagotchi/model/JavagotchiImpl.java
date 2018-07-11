@@ -1,5 +1,7 @@
 package javagotchi.model;
 
+import java.io.Serializable;
+
 import javagotchi.model.information.Avatar;
 import javagotchi.model.information.Gender;
 import javagotchi.model.information.Information;
@@ -11,7 +13,7 @@ import javagotchi.model.needs.*;
  * It includes and manages information and needs of a pet. 
  *
  */
-public class JavagotchiImpl implements Javagotchi {
+public class JavagotchiImpl implements Javagotchi, Serializable{
     
     private Information information;
     private Cleanliness cleanliness;

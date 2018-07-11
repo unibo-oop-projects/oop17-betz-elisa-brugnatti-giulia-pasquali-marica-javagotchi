@@ -2,11 +2,12 @@ package javagotchi.controller;
 
 import java.util.List;
 
+import javagotchi.model.Javagotchi;
 import javagotchi.model.information.Information;
 
 
 public interface InfoManager {	
-	public void writeOnFile(Information info);
-	public List<Information> getListInfo() ;
+	public void writeOnFile(Javagotchi javagotchi);
+	public List<Javagotchi> getListJavagotchi() ;
 	public List<String> getListUnavatarAvailable();
 }
