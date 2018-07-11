@@ -1,12 +1,14 @@
 package javagotchi.model.needs;
 
+import java.io.Serializable;
+
 /**
  * This abstract class models a template for the several needs the animal could have. 
  * 
  * @author elisabetz
  *
  */
-public abstract class AbstractNeed {
+public abstract class AbstractNeed implements Serializable {
    
     final protected static int MAX_LEVEL = 100;
     final private static int MIN_LEVEL = 40;

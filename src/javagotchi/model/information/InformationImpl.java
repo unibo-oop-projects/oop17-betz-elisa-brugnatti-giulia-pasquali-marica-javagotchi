@@ -6,11 +6,14 @@ import java.util.Iterator;
 import java.util.List;
 
 public class InformationImpl implements Information, Serializable{
-    private String name; 
+ 
+
+	private static final long serialVersionUID = 6317661835084379622L;
+	private String name; 
     private int age;
     private Gender gender;
     private Avatar avatar;
-    
+
     public String getName() {
         return name;
     }
@@ -35,20 +38,7 @@ public class InformationImpl implements Information, Serializable{
         this.avatar = avatar;
     }
 	
-	public List<String> toStringAvatarValues() {
-		List<String> l = new ArrayList<>();
-		l.add(name);
-		l.add(avatar.toString());
-		l.add(gender.toString());
-		return l;
-	}
-
-	public Iterator<String> iterator(){
-		List<String>l = new ArrayList<>(this.toStringAvatarValues());
-		return l.iterator();
-	}
-	
-	public int getAge() {
+	public Integer getAge() {
         return age;
     }
 

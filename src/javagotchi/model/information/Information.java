@@ -1,9 +1,5 @@
 package javagotchi.model.information;
 
-import java.util.Iterator;
-import java.util.List;
-
-
 public interface Information {
 
     String getName(); 
@@ -11,18 +7,15 @@ public interface Information {
     Avatar getAvatar();
 
     Gender getGender();
-
-    void setName (String name);
-
-    void setGender (Gender gender);
     
-    void setAvatar (Avatar avatar);
+    Integer getAge();
     
-    public List<String> toStringAvatarValues();
+    void setName(String name); 
 
-    public Iterator<String> iterator();
-
-    int getAge();
+    void setAvatar(Avatar avatar);
     
-    void setAge(int age);
+    void setGender(Gender gender);
+    
+    void setAge (int age);
+
 }

@@ -1,5 +1,7 @@
 package javagotchi.model.needs;
 
+import java.io.Serializable;
+
 /**
  * Class that defines the cleanliness of the animal
  * 

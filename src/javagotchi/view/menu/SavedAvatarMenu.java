@@ -23,6 +23,7 @@ import javax.swing.JTextField;
 import javax.swing.border.TitledBorder;
 
 import javagotchi.controller.Controller;
+import javagotchi.model.Javagotchi;
 import javagotchi.model.information.Information;
 
 public class SavedAvatarMenu implements Menu {
@@ -32,7 +33,7 @@ public class SavedAvatarMenu implements Menu {
     private Optional<JFrame> initFrame;
     private Controller controller;
     private List<JButton> buttons;
-    private List<Information> listInformation;
+    private List<Javagotchi> listInformation;
     public SavedAvatarMenu(final MenuManager menuManager, final Controller controller) {
     	//infoManager= controller.getInfoManager();
     	buttons = IntStream.range(0, 3).mapToObj(i -> new JButton(" ")).peek(jb -> jb.setEnabled(false)).collect(Collectors.toList());
@@ -111,11 +112,11 @@ public class SavedAvatarMenu implements Menu {
 
     private void getInfoFile() {
     	listInformation = new ArrayList<>();
-    	listInformation = this.controller.getInfoManager().getListInfo();
+    	listInformation = this.controller.getInfoManager().getListJavagotchi();
     	listInformation.forEach(e-> {
     		buttons.get(listInformation.indexOf(e)).setEnabled(true);
-			buttons.get(listInformation.indexOf(e)).setText(listInformation.get(listInformation.indexOf(e)).getName().toUpperCase());
-			System.out.println("\t\tindice" + listInformation.indexOf(e) + "\n\t\tlista: " + listInformation.get(listInformation.indexOf(e)).getName().toUpperCase());
+			buttons.get(listInformation.indexOf(e)).setText(listInformation.get(listInformation.indexOf(e)).getInfo().getName().toUpperCase());
+			System.out.println("\t\tindice" + listInformation.indexOf(e) + "\n\t\tlista: " + listInformation.get(listInformation.indexOf(e)).getInfo().getName().toUpperCase());
     	});
     }
 }

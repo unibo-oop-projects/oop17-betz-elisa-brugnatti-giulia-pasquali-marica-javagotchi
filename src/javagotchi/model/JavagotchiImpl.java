@@ -1,5 +1,7 @@
 package javagotchi.model;
 
+import java.io.Serializable;
+
 import javagotchi.model.information.Avatar;
 import javagotchi.model.information.Gender;
 import javagotchi.model.information.Information;
@@ -11,7 +13,7 @@ import javagotchi.model.needs.*;
  * It includes and manages information and needs of a pet. 
  *
  */
-public class JavagotchiImpl implements Javagotchi {
+public class JavagotchiImpl implements Javagotchi, Serializable{
     
     private final Information information;
     private final Cleanliness cleanliness;
@@ -20,7 +22,6 @@ public class JavagotchiImpl implements Javagotchi {
     private final Happiness happiness;
     private final Health health;
     private final Hunger hunger;
-   
 
     public JavagotchiImpl() {
         information = new InformationImpl();
@@ -31,7 +32,7 @@ public class JavagotchiImpl implements Javagotchi {
         health = new Health();
         hunger = new Hunger();
     }
-	
+    
     public void setInfo (String name, Gender gender, Avatar avatar) {
 	this.information.setName(name);
 	this.information.setGender(gender);
@@ -44,7 +45,5 @@ public class JavagotchiImpl implements Javagotchi {
 	
     public Information getInfo() {
 	return information;
-    }
-
- 
+    } 
 }
