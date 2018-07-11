@@ -38,11 +38,7 @@ public class InformationImpl implements Information, Serializable{
         this.avatar = avatar;
     }
 	
-<<<<<<< HEAD
 	public Integer getAge() {
-=======
-	public int getAge() {
->>>>>>> refs/heads/feature_menu
         return age;
     }
 

@@ -15,13 +15,8 @@ import java.util.List;
 import javagotchi.model.Javagotchi;
 
 public class InfoManagerImpl implements InfoManager{
-<<<<<<< HEAD
 	private static final String JAVAGOTCHI_FILE = System.getProperty("user.home") + System.getProperty("file.separator") + "infoTamagotchi.dat";	//file che puï¿½ contenere qulasiasi tipo di dato, non ne si conosce il contenuto finchï¿½ non li si apre
 	private List<String> avatarUnavailable;		// ma sta lista andrÃ  qua o nel model?
-=======
-	private static final String JAVAGOTCHI_FILE = System.getProperty("user.home") + System.getProperty("file.separator") + "infoTamagotchi.dat";	//file che pu� contenere qulasiasi tipo di dato, non ne si conosce il contenuto finch� non li si apre
-	private List<String> avatarUnavailable;		// ma sta lista andrà qua o nel model?
->>>>>>> refs/heads/feature_menu
 	private List<Javagotchi> listJavagotchi;
 
     public InfoManagerImpl() {
@@ -61,7 +56,6 @@ public class InfoManagerImpl implements InfoManager{
             e2.printStackTrace();
         }
     }
-<<<<<<< HEAD
 
   //per scrivere tutte le info su un tamagotchi (etÃ , info, stato dei bisogni)
   	public void writeOnFile(Javagotchi javagotchi) {
@@ -70,16 +64,6 @@ public class InfoManagerImpl implements InfoManager{
   		try (ObjectOutputStream objectOutputStream = new ObjectOutputStream(new BufferedOutputStream(new FileOutputStream(JAVAGOTCHI_FILE)))) {
   			listJavagotchi.forEach(e -> {
   			this.avatarUnavailable.add(e.getInfo().getAvatar().toString());	//ha senso gestire questa lista cosÃ¬ e ricrearla ogni volta? 
-=======
-    
-  //per scrivere tutte le info su un tamagotchi (età, info, stato dei bisogni)
-  	public void writeOnFile(Javagotchi javagotchi) {
-  		this.listJavagotchi.add(javagotchi);
-  		avatarUnavailable = new ArrayList<>();
-  		try (ObjectOutputStream objectOutputStream = new ObjectOutputStream(new BufferedOutputStream(new FileOutputStream(JAVAGOTCHI_FILE)))) {
-  			listJavagotchi.forEach(e -> {
-  			this.avatarUnavailable.add(e.getInfo().getAvatar().toString());	//ha senso gestire questa lista così e ricrearla ogni volta? 
->>>>>>> refs/heads/feature_menu
   			System.out.println("Added to avatarUnavailable list  " + e.getInfo().getAvatar().toString());
   			System.out.println("list user setting  " + listJavagotchi.get(this.listJavagotchi.indexOf(e)).getInfo().getAvatar());
   			try {
