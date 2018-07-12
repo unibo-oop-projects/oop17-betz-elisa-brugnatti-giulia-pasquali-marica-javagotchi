@@ -17,96 +17,102 @@ import minigame.view.component.GameButton;
  */
 public interface Controller {
 
-    /**
-     * 
-     * @return Game's score
-     */
-    int getscore();
+	/**
+	 * 
+	 * @param button
+	 * @param coord
+	 */
+	void addCoord(GameButton button, Pair<Integer, Integer> coord);
 
-    /**
-     * 
-     * @param button 
-     * @param coord 
-     */
-    void addCoord(GameButton button, Pair<Integer, Integer> coord);
+	/**
+	 * 
+	 * @return model
+	 */
+	Model getModel();
 
-    /**
-     * 
-     * @return model
-     */
-    Model getModel();
+	/**
+	 * 
+	 * @return Minitutorial
+	 */
+	MiniTutorial createMiniTutorial();
 
-    /**
-     * 
-     * @return Minitutorial
-     */
-    MiniTutorial createMiniTutorial();
+	/**
+	 * 
+	 * @return View Game
+	 */
+	ViewGame createViewGame();
 
-    /**
-     * 
-     * @return View Game
-     */
-    ViewGame createViewGame();
+	/**
+	 * 
+	 * @return View GameOver
+	 */
+	GameOver createViewGameOver();
 
-    /**
-     * 
-     * @return View GameOver
-     */
-    GameOver createViewGameOver();
+	/**
+	 * 
+	 * @return View Pause
+	 */
+	ViewPause createViewPause();
 
-    /**
-     * 
-     * @return View Pause
-     */
-    ViewPause createViewPause();
+	/**
+	 * 
+	 * @param gamestate
+	 *            actual state of game
+	 */
+	void setGameState(GameState gamestate);
 
-    /**
-     * 
-     * @param gamestate
-     *            actual state of game
-     */
-    void setGameState(GameState gamestate);
+	/**
+	 * 
+	 * @return state of game
+	 */
+	GameState getGameState();
 
-    /**
-     * 
-     * @return state of game
-     */
-    GameState getGameState();
+	/**
+	 * 
+	 * @param seconds
+	 *            time
+	 */
+	void setTimeLabel(int seconds);
 
-    /**
-     * 
-     * @param seconds
-     *            time
-     */
-    void setTimeLabel(int seconds);
+	/**
+	 * 
+	 * @return time
+	 */
+	Time getTime();
 
-    /**
-     * 
-     * @return time
-     */
-    Time getTime();
+	/**
+	 * 
+	 * @param time
+	 */
+	void setTime(Time time);
 
-    /**
-     * 
-     * @param time 
-     */
-    void setTime(Time time);
+	/**
+	 * 
+	 * @return time start
+	 */
+	int getTimeStart();
 
-    /**
-     * 
-     * @return time start
-     */
-    int getTimeStart();
+	/**
+	 * 
+	 * @return score
+	 */
+	int getScore();
 
-    /**
-     * 
-     * Debugging.
-     * 
-     * @param string
-     *            msg
-     */
-    static void log(final String string) {
-        System.out.println(string);
-    }
+	/**
+	 * 
+	 * @param score
+	 */
+	void setScore();
+
+	/**
+	 * 
+	 * Debugging.
+	 * 
+	 * @param string
+	 *            msg
+	 */
+	static void log(final String string) {
+		System.out.println(string);
+	}
 
 }
