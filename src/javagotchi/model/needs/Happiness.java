@@ -6,22 +6,26 @@ package javagotchi.model.needs;
  */
 public class Happiness extends AbstractNeed {
     
+    final private static int INC = 20;
+    final private static int DEC = 15;
+    final private static int INIT = 80;
+    
     /**
-     * Method to raise the happiness after playing the videogame and when the actions Feed and Clean are performed.
+     * Constructor; it sets the initial value of the level
      */
-    @Override
-    public void Raise() {
-        // TODO Auto-generated method stub
-        
+    public Happiness() {
+        this.setLevel(INIT);
     }
 
-    /** 
-     * Method to drop the happiness when the action Scold is performed. 
-     */
+
     @Override
-    public void Reduction() {
-        // TODO Auto-generated method stub
-        
+    public void incLevel() {
+        this.setLevel(getLevel()+INC);
+    }
+
+    @Override
+    public void decLevel() {
+       this.setLevel(getLevel()-DEC);     
     }
 
 }

@@ -38,7 +38,7 @@ public class InformationImpl implements Information, Serializable{
         this.avatar = avatar;
     }
 	
-	public int getAge() {
+	public Integer getAge() {
         return age;
     }
 

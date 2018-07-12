@@ -6,21 +6,24 @@ package javagotchi.model.needs;
  */
 public class Health extends AbstractNeed {
 
+    final private static int INC = 25;
+    final private static int DEC = 8;
+    
     /**
-     * Method to raise the health when the action Cure is performed. 
+     * Constructor; it sets the initial value of the level
      */
-    @Override
-    public void Raise() {
-        // TODO Auto-generated method stub
-        
+    public Health() {
+        this.setLevel(MAX_LEVEL);
     }
 
-    /**
-     * Method to drop the health when the Cleanliness drops and at time intervals
-     */
+
     @Override
-    public void Reduction() {
-        // TODO Auto-generated method stub
-        
+    public void incLevel() {
+        this.setLevel(getLevel()+INC);
+    }
+
+    @Override
+    public void decLevel() {
+       this.setLevel(getLevel()-DEC);     
     }
 }

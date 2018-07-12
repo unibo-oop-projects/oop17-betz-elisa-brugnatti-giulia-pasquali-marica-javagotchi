@@ -6,22 +6,26 @@ package javagotchi.model.needs;
  */
 public class Discipline extends AbstractNeed {
     
+    final private static int INC = 20;
+    final private static int DEC = 7;
+    final private static int INIT = 60;
+    
     /**
-     * Method to raise the discipline when the action Scold is performed. 
+     * Constructor; it sets the initial value of the level
      */
-    @Override
-    public void Raise() {
-        // TODO Auto-generated method stub
-        
+    public Discipline() {
+        this.setLevel(INIT);
     }
 
-    /**
-     * Method to drop the discipline after playing the minigame.
-     */
+
     @Override
-    public void Reduction() {
-        // TODO Auto-generated method stub
-        
+    public void incLevel() {
+        this.setLevel(getLevel()+INC);
+    }
+
+    @Override
+    public void decLevel() {
+       this.setLevel(getLevel()-DEC);     
     }
 
 } 

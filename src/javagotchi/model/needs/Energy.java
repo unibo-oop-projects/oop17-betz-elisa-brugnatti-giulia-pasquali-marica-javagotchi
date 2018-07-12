@@ -6,22 +6,24 @@ package javagotchi.model.needs;
  */
 public class Energy extends AbstractNeed {
 
+    final private static int INC = 30;
+    final private static int DEC = 20;
+    
     /**
-     * Method to raise the energy when the action Sleep is performed. 
+     * Constructor; it sets the initial value of the level
      */
-    @Override
-    public void Raise() {
-        // TODO Auto-generated method stub
-        
+    public Energy() {
+        this.setLevel(MAX_LEVEL);
     }
 
-    /**
-     * Method to drop the energy after playing the minigame.
-     */
     @Override
-    public void Reduction() {
-        // TODO Auto-generated method stub
-        
+    public void incLevel() {
+        this.setLevel(getLevel()+INC);
+    }
+
+    @Override
+    public void decLevel() {
+       this.setLevel(getLevel()-DEC);     
     }
     
 }

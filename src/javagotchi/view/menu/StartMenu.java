@@ -14,6 +14,8 @@ import javax.swing.JFrame;
 import javax.swing.JPanel;
 import javax.swing.border.TitledBorder;
 
+import javagotchi.controller.Controller;
+
 
 public class StartMenu implements Menu{
     private static final double MENU_PERC_WIDTH = 0.30;
@@ -21,7 +23,7 @@ public class StartMenu implements Menu{
     private final Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();
     private Optional<JFrame> frame;
 
-public StartMenu(MenuManager menuManager) {
+public StartMenu(Controller controller) {
         System.out.println("Creating StartMenu..."); 
         this.frame = Optional.of(new JFrame("Tamagotchi"));
         this.frame.get().setSize((int) (screenSize.getWidth() * MENU_PERC_WIDTH), (int) (screenSize.getHeight() * MENU_PERC_HEIGHT));
@@ -34,7 +36,7 @@ public StartMenu(MenuManager menuManager) {
             @Override
             public void actionPerformed(final ActionEvent e) {
                 StartMenu.this.frame.get().setVisible(false);
-                menuManager.showInitMenu();
+                controller.getMenuManager().showInitMenu();
             }
         });
 

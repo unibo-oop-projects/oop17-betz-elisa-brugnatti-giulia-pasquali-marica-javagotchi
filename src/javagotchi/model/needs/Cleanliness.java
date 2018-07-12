@@ -1,30 +1,32 @@
 package javagotchi.model.needs;
 
+import java.io.Serializable;
+
 /**
  * Class that defines the cleanliness of the animal
  * 
  * @author elisabetz
  */
 public class Cleanliness extends AbstractNeed {
-    //LE CONSEGUENZE TRA I BISOGNI VANNO PROVOCATE ALL'INTERNO DI OGNI RAISE E REDUCTION
-
+ 
+    final private static int INC = 30;
+    final private static int DEC = 5;
     
     /**
-     * Method to raise cleanliness when the action Clean is performed.
+     * Constructor; it sets the initial value of the level
      */
-    @Override
-    public void Raise() {
-        // TODO Auto-generated method stub
-        
+    public Cleanliness() {
+        this.setLevel(MAX_LEVEL);
     }
 
-    /**
-     * Method to drop the cleanliness with the passing of time and after playing the minigame
-     */
     @Override
-    public void Reduction() {
-        // TODO Auto-generated method stub
-        
+    public void incLevel() {
+        this.setLevel(getLevel()+INC);
+    }
+
+    @Override
+    public void decLevel() {
+       this.setLevel(getLevel()-DEC);     
     }
 
 }
