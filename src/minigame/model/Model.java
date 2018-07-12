@@ -31,9 +31,10 @@ public interface Model {
 	int sizeCoordCol();
 
 	/**
-	 *
+	 *@param coord 
+	 *@return gamebutton
 	 */
-	GameButton getGameButton(final Pair<Integer, Integer> coord);
+	GameButton getGameButton(Pair<Integer, Integer> coord);
 
 	/**
 	 * Movement of the game.
@@ -70,6 +71,16 @@ public interface Model {
 	 * @param row
 	 * @return
 	 */
-	boolean isValStart(final int row);
+	boolean isValStart(int row);
 
+	/**
+	 * 
+	 * @return
+	 */
+	int getScore();
+
+	/**
+	 * 
+	 */
+	void setScore();
 }
