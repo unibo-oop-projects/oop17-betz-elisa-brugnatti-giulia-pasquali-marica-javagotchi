@@ -56,11 +56,6 @@ public class InfoManagerImpl implements InfoManager{
             e2.printStackTrace();
         }
     }
-
-<<<<<<< HEAD
-=======
-  //per scrivere tutte le info su un tamagotchi (etÃ , info, stato dei bisogni)
->>>>>>> refs/heads/master
   	public void writeOnFile(Javagotchi javagotchi) {
   		this.listJavagotchi.add(javagotchi);
   		try (ObjectOutputStream objectOutputStream = new ObjectOutputStream(new BufferedOutputStream(new FileOutputStream(JAVAGOTCHI_FILE)))) {
