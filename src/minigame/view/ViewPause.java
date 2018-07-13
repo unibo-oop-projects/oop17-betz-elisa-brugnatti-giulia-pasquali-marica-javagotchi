@@ -73,6 +73,7 @@ public final class ViewPause extends FrameDefault {
         this.dispose();
     }
 
+<<<<<<< HEAD
     private void setEvent(final JButton reset, final JButton play, final JButton sound, final JButton music) {
 
         reset.addActionListener(e -> {
@@ -89,6 +90,26 @@ public final class ViewPause extends FrameDefault {
         });
 
         sound.addActionListener(e -> {
+=======
+	private void setEvent(final JButton reset, final JButton play, final JButton sound, final JButton music) {
+
+		reset.addActionListener(e -> {
+			Controller.log("Click Reset");
+			this.dispose();
+			CONTROLLER.closeGame();
+			CONTROLLER.createViewGame().display();
+		});
+
+		play.addActionListener(e -> {
+			Controller.log("Click Play");
+			Controller.log("Game State: " + CONTROLLER.getGameState());
+
+			if (CONTROLLER.isGameStart()) {
+				CONTROLLER.getTime().restart(CONTROLLER.getTime().getSeconds()).start();
+			}
+			this.dispose();
+		});
+>>>>>>> minigame
 
         });
 

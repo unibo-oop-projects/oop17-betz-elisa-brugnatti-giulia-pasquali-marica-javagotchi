@@ -20,11 +20,14 @@ public interface Model {
     Map<GameButton, Pair<Integer, Integer>> getCoord();
 
     /**
+<<<<<<< HEAD
      * 
      */
     void up();
 
     /**
+=======
+>>>>>>> minigame
      * Movement of the game.
      */
     void moveDown();
@@ -40,5 +43,55 @@ public interface Model {
      * @return col
      */
     int getCol();
+<<<<<<< HEAD
+=======
+    
+	/**
+	 *
+	 */
+	int sizeCoordRow();
+
+	/**
+	*
+	*/
+	int sizeCoordCol();
+
+	/**
+	 *@param coord 
+	 *@return gamebutton
+	 */
+	GameButton getGameButton(Pair<Integer, Integer> coord);
+
+	/**
+	 * 
+	 * @param row
+	 * @return GameButton
+	 */
+	List<GameButton> getListGameButton(int row);
+
+	/**
+	 * 
+	 * @return row
+	 */
+	int getInitialRow();
+
+	/**
+	 * 
+	 * @param row
+	 * @return
+	 */
+	boolean isValStart(int row);
+
+	/**
+	 * 
+	 * @return
+	 */
+	int getScore();
+
+	/**
+	 * 
+	 */
+	void setScore();
+>>>>>>> minigame
 
 }
