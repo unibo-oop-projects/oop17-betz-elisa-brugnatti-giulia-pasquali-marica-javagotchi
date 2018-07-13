@@ -4,11 +4,8 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
-
 import org.apache.commons.lang3.Pair;
 
-import minigame.controller.Controller;
-import minigame.controller.ControllerMiniGame;
 import minigame.view.component.GameButton;
 
 /**
@@ -27,16 +24,23 @@ public class ModelImpl implements Model {
 	 */
 	private final int col = 4;
 
+	private static final int INC = 5;
 
 	private Map<GameButton, Pair<Integer, Integer>> coord = new HashMap<>();
-	private static final int INC = 5;
-	private int score = 0;
-
-	@Override
-	public final Map<GameButton, Pair<Integer, Integer>> getCoord() {
-		return this.coord;
+	private int score;
+	
+	/**
+	 * 
+	 * @param scoreStart
+	 */
+	public ModelImpl(final int scoreStart) {
+		score = scoreStart;
 	}
 
+    @Override
+    public final Map<GameButton, Pair<Integer, Integer>> getCoord() {
+        return this.coord;
+    }
 	/**
 	 * 
 	 */
@@ -129,13 +133,7 @@ public class ModelImpl implements Model {
 	 */
 	@Override
 	public void setScore() {
-
-		if (ControllerMiniGame.getInstance().getGameState().equals(GameState.RESET)) {
-			this.score = 0;
-		} else {
-			this.score += INC;
-		}
-
+		this.score += INC;
 	}
 
 }

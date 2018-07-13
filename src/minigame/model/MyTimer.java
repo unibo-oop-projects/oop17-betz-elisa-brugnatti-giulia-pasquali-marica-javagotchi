@@ -65,11 +65,12 @@ public class MyTimer implements Time {
     /**
      * @param sec
      *            seconds from which to start again
+     * @return Time
      */
-    public void restart(final int sec) {
+    public Time restart(final int sec) {
         final Time timer = new MyTimer(sec);
         controller.setTime(timer);
-        timer.start();
+        return timer;
     }
 
     /**

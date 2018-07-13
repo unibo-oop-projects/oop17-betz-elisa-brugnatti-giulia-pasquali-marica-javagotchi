@@ -5,6 +5,7 @@ import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.GridLayout;
 import java.util.List;
+
 import javax.swing.JButton;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
@@ -40,10 +41,8 @@ public final class ViewGame extends FrameDefault {
 	private final int col = CONTROLLER.getModel().getCol();
 
 	private static final String START = "START!";
-	private static final String TEXT_START_TIME = "Time: ";
-	private static final String TEXT_START_SCORE = "Score: ";
-	private JLabel timeLabel = new JLabel(TEXT_START_TIME + CONTROLLER.getTimeStart());
-	private JLabel scoreLabel = new JLabel(TEXT_START_SCORE + CONTROLLER.getScore());
+	private JLabel timeLabel = new JLabel(CONTROLLER.getTimelab());
+	private JLabel scoreLabel = new JLabel(CONTROLLER.getScorelab());
 
 	private final JPanel panelGame = new JPanel(new GridLayout(row, col));
 
@@ -97,13 +96,16 @@ public final class ViewGame extends FrameDefault {
 				}
 			}
 		}
+		Controller.log(CONTROLLER.toString());
 	}
 
 	private void setEvents(final JButton pause) {
 		pause.addActionListener(e -> {
-			CONTROLLER.setGameState(GameState.PAUSE);
+			Controller.log("Click Pause");
 			CONTROLLER.createViewPause().display();
-			CONTROLLER.getTime().stopTimer();
+			if (CONTROLLER.getGameState().equals(GameState.STARTED)) {
+				CONTROLLER.getTime().stopTimer();
+			}
 		});
 
 		CONTROLLER.getModel().getCoord().keySet().forEach(b -> b.addActionListener(e -> {
@@ -113,21 +115,25 @@ public final class ViewGame extends FrameDefault {
 
 			if (CONTROLLER.getModel().getCoord().get(but).left == CONTROLLER.getModel().getInitialRow()) {
 				if (but.getText() == START) {
+					CONTROLLER.setGameState(GameState.STARTED);
+					Controller.log("Game State: " + CONTROLLER.getGameState());
 					CONTROLLER.getTime().start();
 				}
 				if (but.getBackground().equals(Color.WHITE)) {
+					CONTROLLER.setGameState(GameState.FINISHED);
+					Controller.log("Game State: " + CONTROLLER.getGameState());
 					CONTROLLER.getTime().stopTimer();
 					CONTROLLER.createViewGameOver();
 				}
 
 				CONTROLLER.setScore();
-				this.scoreLabel.setText(TEXT_START_SCORE + CONTROLLER.getScore());
+				this.setScoreLabel(CONTROLLER.getScorelab());
 
 				CONTROLLER.getModel().moveDown();
 				this.panelGame.removeAll();
 				repaint(CONTROLLER.getModel().getListGameButton(0));
-				for (int i = 0; i < CONTROLLER.getModel().getRow(); i++) {
-					for (int j = 0; j < CONTROLLER.getModel().getCol(); j++) {
+				for (int i = 0; i < row; i++) {
+					for (int j = 0; j < col; j++) {
 						final JButton bt = CONTROLLER.getModel().getGameButton(Pair.of(i, j));
 						this.panelGame.add(bt);
 						if (bt.getText() == START) {
@@ -170,4 +176,17 @@ public final class ViewGame extends FrameDefault {
 		return scoreLabel;
 	}
 
+	/**
+	 * @param text
+	 */
+	public void setTimeLabel(final String text) {
+		timeLabel.setText(text);
+	}
+
+	/**
+	 * @param text
+	 */
+	public void setScoreLabel(final String text) {
+		scoreLabel.setText(text);
+	}
 }

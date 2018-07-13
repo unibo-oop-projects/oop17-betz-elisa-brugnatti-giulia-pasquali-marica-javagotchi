@@ -44,6 +44,17 @@ public interface Controller {
 
 	/**
 	 * 
+	 * @return actual Game
+	 */
+	ViewGame getGame();
+
+	/**
+	 * 
+	 */
+	void closeGame();
+
+	/**
+	 * 
 	 * @return View GameOver
 	 */
 	GameOver createViewGameOver();
@@ -106,6 +117,30 @@ public interface Controller {
 
 	/**
 	 * 
+	 * @return initial score
+	 */
+	int getScoreStart();
+
+	/**
+	 * 
+	 * @return if game is started
+	 */
+	boolean isGameStart();
+
+	/**
+	 * 
+	 * @return timelab
+	 */
+	String getTimelab();
+
+	/**
+	 * 
+	 * @return scorelab
+	 */
+	String getScorelab();
+
+	/**
+	 * 
 	 * Debugging.
 	 * 
 	 * @param string
@@ -114,5 +149,4 @@ public interface Controller {
 	static void log(final String string) {
 		System.out.println(string);
 	}
-
 }
