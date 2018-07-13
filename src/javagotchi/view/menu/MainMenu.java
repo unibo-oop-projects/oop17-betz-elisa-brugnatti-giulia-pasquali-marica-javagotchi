@@ -14,15 +14,17 @@ import javax.swing.JFrame;
 import javax.swing.JPanel;
 import javax.swing.border.TitledBorder;
 
+import javagotchi.controller.Controller;
+
 
 public class MainMenu implements Menu {
 
-    private static final double MENU_PERC_WIDTH = 0.50;
-    private static final double MENU_PERC_HEIGHT = 0.50;
+    private static final double MENU_PERC_WIDTH = 0.30;
+    private static final double MENU_PERC_HEIGHT = 0.30;
     private final Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();
     private Optional<JFrame> frame;
 
-    public MainMenu(final MenuManager menuManager) {
+    public MainMenu(final Controller controller) {
         System.out.println("Creating MainMenu..."); // log for testing
         this.frame = Optional.of(new JFrame("Menu"));
         this.frame.get().setSize((int) (screenSize.getWidth() * MENU_PERC_WIDTH), (int) (screenSize.getHeight() * MENU_PERC_HEIGHT));
@@ -42,7 +44,7 @@ public class MainMenu implements Menu {
             public void actionPerformed(final ActionEvent e) {
             	MainMenu.this.frame.get().setVisible(false);
             	System.out.println("Selcting avatar...");
-                menuManager.showSavedAvatarMenu();
+                controller.getMenuManager().showSavedAvatarMenu();
             }
         });
         exitButton.addActionListener(new ActionListener() {
@@ -57,7 +59,7 @@ public class MainMenu implements Menu {
             @Override
             public void actionPerformed(final ActionEvent e) {
             	MainMenu.this.frame.get().setVisible(false);
-                menuManager.showInfoMenu();
+                controller.getMenuManager().showInfoMenu();
             }
         });
 

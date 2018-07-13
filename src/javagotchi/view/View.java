@@ -6,5 +6,5 @@ import javagotchi.view.menu.MenuManager;
 
 public interface View {
 	MenuManager getMenu();
-	void setMenu(MenuListener menu);
+	void setMenu(MenuManager menu);
 }

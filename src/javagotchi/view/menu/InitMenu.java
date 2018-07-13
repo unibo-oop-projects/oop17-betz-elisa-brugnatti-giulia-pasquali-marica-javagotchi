@@ -1,7 +1,6 @@
 package javagotchi.view.menu;
 
 import java.awt.BorderLayout;
-import java.awt.Component;
 import java.awt.Dimension;
 import java.awt.GridBagConstraints;
 import java.awt.GridBagLayout;
@@ -27,7 +26,6 @@ import javagotchi.controller.Controller;
 import javagotchi.model.information.Avatar;
 import javagotchi.model.information.Gender;
 
-
 public class InitMenu implements Menu {
     private static final double NEWGAME_PERC_WIDTH = 0.3;
     private static final double NEWGAME_PERC_HEIGHT = 0.3;
@@ -40,8 +38,9 @@ public class InitMenu implements Menu {
     private List<String> listAvatarUnavailable;
     private List<JRadioButton> buttons;
     private JTextField textField;
-    private Boolean flag= false;
-    public InitMenu(final MenuManager menuManager, final Controller controller) {
+    private Boolean flag = false;
+    
+    public InitMenu(final Controller controller) {
     	System.out.println("Creating Init menu...");
     	this.controller = controller;
         this.initFrame = Optional.of(new JFrame("Tamagotchi  -  InitSetting"));
@@ -69,7 +68,6 @@ public class InitMenu implements Menu {
         	this.listAvatarUnavailable.forEach(e -> {
         		if (e.equals(jb.getText())) {
         			jb.setEnabled(false);
-        			//System.out.println("button name " + jb.getText() + " list " + e);
         		}
         	});
 
@@ -78,7 +76,7 @@ public class InitMenu implements Menu {
     			jb.doClick();
     			if (jb.getText().equals(Avatar.PANDA.toString())) {
     				this.selectedAvatar = Avatar.PANDA;
-        		} else if(jb.getText().equals(Avatar.WOLF.toString())) {
+        		} else if (jb.getText().equals(Avatar.WOLF.toString())) {
         			this.selectedAvatar = Avatar.WOLF;
         		} else {
         			this.selectedAvatar = Avatar.FOX;
@@ -139,9 +137,9 @@ public class InitMenu implements Menu {
 
         	//avatar
         ActionListener ac = e -> {
-        	final JRadioButton j=(JRadioButton) e.getSource();
-        	if(j.isSelected()){
-        		if(j.getText().equals(Avatar.PANDA.toString())) {
+        	final JRadioButton j= (JRadioButton) e.getSource();
+        	if (j.isSelected()) {
+        		if (j.getText().equals(Avatar.PANDA.toString())) {
 		        	InitMenu.this.selectedAvatar = Avatar.PANDA;
         		}else if(j.getText().equals(Avatar.WOLF.toString())) {
 		        		InitMenu.this.selectedAvatar = Avatar.WOLF;
@@ -163,12 +161,12 @@ public class InitMenu implements Menu {
         });
 
         saveButton.addActionListener(new ActionListener() {
-        	public void actionPerformed(ActionEvent e){
+        	public void actionPerformed(final ActionEvent e){
                name = textField.getText();
                InitMenu.this.initFrame.get().setVisible(false);
-               System.out.println("STO PASSANDO: " + InitMenu.this.selectedAvatar);
+               //System.out.println("STO PASSANDO: " + InitMenu.this.selectedAvatar);
                InitMenu.this.controller.setUserAvatarChoices(InitMenu.this.name, InitMenu.this.selectedAvatar, InitMenu.this.selectedGender);
-               menuManager.showMainMenu();
+               controller.getMenuManager().showMainMenu();
             }
          });
 

@@ -26,7 +26,12 @@ public class InfoManagerImpl implements InfoManager{
         try (ObjectInputStream objectInputStream = new ObjectInputStream(new BufferedInputStream(new FileInputStream(JAVAGOTCHI_FILE)))) {
             this.listJavagotchi.forEach(e -> {
 				try {
-					listJavagotchi.add((Javagotchi) objectInputStream.readObject());
+					this.listJavagotchi.add((Javagotchi) objectInputStream.readObject());
+
+					this.listJavagotchi.forEach(l -> {
+						System.out.println("read" + l.getInfo().getName().toUpperCase());
+						this.avatarUnavailable.add(l.getInfo().getAvatar().toString());
+					});
 				} catch (IOException | ClassNotFoundException e1) {
 					e1.printStackTrace();
 				}
@@ -38,13 +43,8 @@ public class InfoManagerImpl implements InfoManager{
             this.writeNewStatsFile();
             System.out.println("[JavagotchiManager] information file created.");
 		} catch (IOException e2) {
-			// TODO Auto-generated catch block
 			e2.printStackTrace();
 		} 
-    }
-
-    public List<String> getListUnavatarAvailable(){
-    	return this.avatarUnavailable;
     }
 
     private void writeNewStatsFile() {
@@ -57,10 +57,12 @@ public class InfoManagerImpl implements InfoManager{
         }
     }
 
+<<<<<<< HEAD
+=======
   //per scrivere tutte le info su un tamagotchi (etÃ , info, stato dei bisogni)
+>>>>>>> refs/heads/master
   	public void writeOnFile(Javagotchi javagotchi) {
   		this.listJavagotchi.add(javagotchi);
-  		avatarUnavailable = new ArrayList<>();
   		try (ObjectOutputStream objectOutputStream = new ObjectOutputStream(new BufferedOutputStream(new FileOutputStream(JAVAGOTCHI_FILE)))) {
   			listJavagotchi.forEach(e -> {
   			this.avatarUnavailable.add(e.getInfo().getAvatar().toString());	//ha senso gestire questa lista cosÃ¬ e ricrearla ogni volta? 
@@ -73,6 +75,7 @@ public class InfoManagerImpl implements InfoManager{
   			}
   		});
   		objectOutputStream.close();
+
   		System.out.println("[JavagotchiManager] Writing Info object to " + JAVAGOTCHI_FILE);
   		} catch (IOException e1) {
   			e1.printStackTrace();
@@ -82,4 +85,8 @@ public class InfoManagerImpl implements InfoManager{
   	public List<Javagotchi> getListJavagotchi() {
   		return listJavagotchi;
   	}
+  	
+  	 public List<String> getListUnavatarAvailable(){
+     	return this.avatarUnavailable;
+     }
   }

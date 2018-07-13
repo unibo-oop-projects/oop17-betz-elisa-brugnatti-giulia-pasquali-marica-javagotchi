@@ -1,6 +1,5 @@
 package minigame.model;
 
-import java.util.List;
 import java.util.Map;
 
 import org.apache.commons.lang3.Pair;
@@ -14,73 +13,32 @@ import minigame.view.component.GameButton;
  */
 public interface Model {
 
-	/**
-	 * 
-	 * @return map
-	 */
-	Map<GameButton, Pair<Integer, Integer>> getCoord();
+    /**
+     * 
+     * @return  map 
+     */
+    Map<GameButton, Pair<Integer, Integer>> getCoord();
 
-	/**
-	 *
-	 */
-	int sizeCoordRow();
+    /**
+     * 
+     */
+    void up();
 
-	/**
-	*
-	*/
-	int sizeCoordCol();
+    /**
+     * Movement of the game.
+     */
+    void moveDown();
 
-	/**
-	 *@param coord 
-	 *@return gamebutton
-	 */
-	GameButton getGameButton(Pair<Integer, Integer> coord);
+    /**
+     * 
+     * @return row
+     */
+    int getRow();
 
-	/**
-	 * Movement of the game.
-	 */
-	void moveDown();
+    /**
+     * 
+     * @return col
+     */
+    int getCol();
 
-	/**
-	 * 
-	 * @return row
-	 */
-	int getRow();
-
-	/**
-	 * 
-	 * @return col
-	 */
-	int getCol();
-
-	/**
-	 * 
-	 * @param row
-	 * @return GameButton
-	 */
-	List<GameButton> getListGameButton(int row);
-
-	/**
-	 * 
-	 * @return row
-	 */
-	int getInitialRow();
-
-	/**
-	 * 
-	 * @param row
-	 * @return
-	 */
-	boolean isValStart(int row);
-
-	/**
-	 * 
-	 * @return
-	 */
-	int getScore();
-
-	/**
-	 * 
-	 */
-	void setScore();
 }

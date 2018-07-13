@@ -12,7 +12,6 @@ import minigame.view.ViewGame;
 import minigame.view.ViewPause;
 import minigame.view.DialogWindows.GameOver;
 import minigame.view.DialogWindows.MiniTutorial;
-import minigame.view.component.FrameDefault;
 import minigame.view.component.GameButton;
 
 /**
@@ -30,150 +29,139 @@ public final class ControllerMiniGame implements Controller {
 
     private ViewGame actualGame = null;
 
-	private static class LazyController {
-		private static final ControllerMiniGame CONTROLLER = new ControllerMiniGame();
-	}
+    private static class LazyController {
+        private static final ControllerMiniGame CONTROLLER = new ControllerMiniGame();
+    }
 
-	private ControllerMiniGame() {
-	}
+    private ControllerMiniGame() {
+    }
 
-	/**
-	 * 
-	 * @return Controller instance
-	 */
-	public static ControllerMiniGame getInstance() {
-		return LazyController.CONTROLLER;
-	}
+    /**
+     * 
+     * @return Controller instance
+     */
+    public static ControllerMiniGame getInstance() {
+        return LazyController.CONTROLLER;
+    }
 
-	/**
-	 * 
-	 * @param button
-	 *            game
-	 * @param coord
-	 *            coordinate of game button
-	 */
-	public void addCoord(final GameButton button, final Pair<Integer, Integer> coord) {
-		model.getCoord().put(button, coord);
-	}
+    /**
+     * 
+     * @param button
+     *            game
+     * @param coord
+     *            coordinate of game button
+     */
+    public void addCoord(final GameButton button, final Pair<Integer, Integer> coord) {
+        model.getCoord().put(button, coord);
+    }
 
-	/**
-	 * 
-	 * @return model
-	 */
-	public Model getModel() {
-		return this.model;
-	}
+    /**
+     * 
+     * @return model
+     */
+    public Model getModel() {
+        return this.model;
+    }
 
-	/**
-	 * 
-	 * @return View Start
-	 */
-	public MiniTutorial createMiniTutorial() {
-		return FactoryView.createMiniTutorial();
-	}
+    /**
+     * 
+     * @return View Start
+     */
+    public MiniTutorial createMiniTutorial() {
+        return  FactoryView.createMiniTutorial();
+    }
 
-	/**
-	 * 
-	 * @return View Game
-	 */
-	public ViewGame createViewGame() {
-		if (isNotInUse(actualGame)) {
-			actualGame = FactoryView.createViewGame();
-		}
-		return actualGame;
-	}
+    /**
+     * 
+     * @return View Game
+     */
+    public ViewGame createViewGame() {
+        if (isNotInUse(actualGame)) {
+            actualGame = FactoryView.createViewGame();
+        }
+        return actualGame;
+    }
 
-	private boolean isNotInUse(final ViewGame game) {
-		return game == null;
-	}
+    private boolean isNotInUse(final ViewGame game) {
+        return game == null;
+    }
 
-	/**
-	 * 
-	 * @return actualGame
-	 */
-	public ViewGame getGame() {
-		return actualGame;
-	}
+    /**
+     * 
+     * @return actualGame
+     */
+    public ViewGame getGame() {
+        return actualGame;
+    }
 
-	/**
-	 * @return View GameOver
-	 */
-	public GameOver createViewGameOver() {
-		return FactoryView.createViewGameOver();
-	}
+    /**
+     * @return View GameOver
+     */
+    public GameOver createViewGameOver() {
+        return FactoryView.createViewGameOver();
+    }
 
-	/**
-	 * 
-	 * @return View Pause
-	 */
-	public ViewPause createViewPause() {
-		return FactoryView.createViewPause();
-	}
+    /**
+     * 
+     * @return View Pause
+     */
+    public ViewPause createViewPause() {
+        return  FactoryView.createViewPause();
+    }
 
-	/**
-	 * 
-	 * @param gamestate
-	 *            actual state of game
-	 */
-	public void setGameState(final GameState gamestate) {
-		gameState = gamestate;
-	}
+    /**
+     * 
+     * @param gamestate
+     *            actual state of game
+     */
+    public void setGameState(final GameState gamestate) {
+        gameState = gamestate;
+    }
 
-	/**
-	 * 
-	 * @return state of game
-	 */
-	public GameState getGameState() {
-		return this.gameState;
-	}
+    /**
+     * 
+     * @return state of game
+     */
+    public GameState getGameState() {
+        return this.gameState;
+    }
 
-	/**
-	 * 
-	 * @param seconds
-	 *            time
-	 */
-	public void setTimeLabel(final int seconds) {
-		this.getGame().getTimeLabel().setText(TIMELAB + seconds);
-	}
+    @Override
+    public int getscore() {
+        // TODO Auto-generated method stub
+        return 0;
+    }
 
-	/**
-	 * 
-	 * @return time
-	 */
-	public Time getTime() {
-		return time;
-	}
+    /**
+     * 
+     * @param seconds
+     *            time
+     */
+    public void setTimeLabel(final int seconds) {
+        ViewGame.getTimeLabel().setText(TIMELAB + seconds);
+    }
 
-	/**
-	 * 
-	 * @param time
-	 */
-	public void setTime(final Time time) {
-		ControllerMiniGame.time = time;
-	}
+    /**
+     * 
+     * @return time 
+     */
+    public Time getTime() {
+        return time;
+    }
 
-	/**
-	 * 
-	 * @return time start
-	 */
-	public int getTimeStart() {
-		return TIME_START;
-	}
+    /**
+     * 
+     * @param time 
+     */
+    public void setTime(final Time time) {
+        ControllerMiniGame.time = time;
+    }
 
-	/**
-	 *
-	 */
-	@Override
-	public void setScore() {
-		this.getModel().setScore();
-	}
-
-	/**
-	 * 
-	 */
-	@Override
-	public int getScore() {
-		return this.getModel().getScore();
-	}
-
+    /**
+     * 
+     * @return time start
+     */
+    public int getTimeStart() {
+        return TIME_START;
+    }
 }

@@ -2,6 +2,8 @@ package javagotchi.controller;
 
 import java.util.ArrayList;
 import java.util.Collection;
+import java.util.Collections;
+import java.util.LinkedList;
 import java.util.List;
 
 import javagotchi.model.Javagotchi;
@@ -11,6 +13,8 @@ import javagotchi.model.information.Gender;
 import javagotchi.model.information.Information;
 import javagotchi.view.View;
 import javagotchi.view.menu.MenuManager;
+import javagotchi.view.menu.MenuManagerImpl;
+import javagotchi.view.menu.ViewImpl;
 
 public class ControllerImpl implements Controller{
 	private static final ControllerImpl SINGLETON = new ControllerImpl();
@@ -22,13 +26,13 @@ public class ControllerImpl implements Controller{
 	private List<Information> listInformation;
 	
 	public ControllerImpl() {
-		//this.views = Collections.synchronizedCollection(new LinkedList<>());
+		this.views = Collections.synchronizedCollection(new LinkedList<>());	//se Eli non la usa sta cosa della collezione di View è inutile
 		this.listInformation = new ArrayList<>();
 		infoManager = new InfoManagerImpl();
 	}
 
     public MenuManager getMenuManager() {
-        for (View view: this.views) {
+       for (View view: this.views) {
             this.menuManager = view.getMenu();
             if (this.menuManager != null) {
                 break;
@@ -36,10 +40,6 @@ public class ControllerImpl implements Controller{
         }
         return this.menuManager;
     }
-
-    public void registerView(final View v) {
-        views.add(v);
-     }
 
     boolean checkName(String name){
     	if(!name.equals(null) || name.length()<MAXLENGHTNAME) {
@@ -59,13 +59,17 @@ public class ControllerImpl implements Controller{
 		}
 	}
 
-	@Override
-	public Controller getController() {
-		return this;
-	}
+    public static ControllerImpl getControllerImpl() {
+        return SINGLETON;
+    }
 
 	@Override
 	public InfoManager getInfoManager() {
 		return this.infoManager;
 	}
+	
+    @Override
+    public void registerView(final View v) {
+       views.add(v);
+    }
 }

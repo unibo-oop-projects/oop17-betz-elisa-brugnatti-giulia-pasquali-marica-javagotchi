@@ -34,8 +34,8 @@ public class SavedAvatarMenu implements Menu {
     private Controller controller;
     private List<JButton> buttons;
     private List<Javagotchi> listInformation;
-    public SavedAvatarMenu(final MenuManager menuManager, final Controller controller) {
-    	//infoManager= controller.getInfoManager();
+    
+    public SavedAvatarMenu(final Controller controller) {
     	buttons = IntStream.range(0, 3).mapToObj(i -> new JButton(" ")).peek(jb -> jb.setEnabled(false)).collect(Collectors.toList());
         this.controller = controller;
         System.out.println("Creating SavedAvatarMenu...");
@@ -75,7 +75,8 @@ public class SavedAvatarMenu implements Menu {
 
         backButton.addActionListener(e -> {
         	SavedAvatarMenu.this.initFrame.get().setVisible(false); 
-            //SavedAvatarMenu.this.controller.getMenuManager().showMenu();
+            SavedAvatarMenu.this.controller.
+            getMenuManager().showMainMenu();
         });
 
         exitButton.addActionListener(new ActionListener() {
@@ -91,7 +92,7 @@ public class SavedAvatarMenu implements Menu {
             public void actionPerformed(final ActionEvent e) {
         		SavedAvatarMenu.this.initFrame.get().setVisible(false);
             	System.out.println("Selcting NEW avatar...");
-                menuManager.showInitMenu();
+                controller.getMenuManager().showInitMenu();
             }
         });
 

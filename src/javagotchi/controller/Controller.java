@@ -2,6 +2,8 @@ package javagotchi.controller;
 
 import javagotchi.model.information.Avatar;
 import javagotchi.model.information.Gender;
+import javagotchi.view.View;
+import javagotchi.view.menu.MenuManager;
 
 public interface Controller {
 	/*
@@ -9,5 +11,6 @@ public interface Controller {
 	 * */
 	void setUserAvatarChoices(String name, Avatar avatar, Gender gender);
 	InfoManager getInfoManager();
-	Controller getController();
+	MenuManager getMenuManager();
+	void registerView(View v);
 }
