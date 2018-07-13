@@ -12,6 +12,7 @@ import javagotchi.view.menu.StartMenu;
 import javagotchi.view.menu.ViewImpl;
 
 public class Application {
+<<<<<<< HEAD
 	
 	public static void main(String[] args) {
 		Controller controller = ControllerImpl.getControllerImpl();
@@ -20,4 +21,16 @@ public class Application {
 		view.getMenu().showStartMenu();
 		System.out.println("Starting Tamagotchi application..."); 
 	}
+=======
+
+        public static void main(String[] args) {
+                Javagotchi model = new JavagotchiImpl();
+                Controller controller = new ControllerImpl();
+                MenuManager menuManager = new MenuManagerImpl(controller, model);
+                Menu menu = new StartMenu(menuManager);
+                menu.show();
+                System.out.println("Starting Tamagotchi application..."); 
+        }
+
+>>>>>>> refs/heads/master
 }
