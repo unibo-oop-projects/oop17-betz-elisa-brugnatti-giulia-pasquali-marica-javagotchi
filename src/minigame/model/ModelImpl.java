@@ -1,12 +1,10 @@
 package minigame.model;
 
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
-<<<<<<< HEAD
-
-=======
 import java.util.stream.Collectors;
->>>>>>> minigame
+
 import org.apache.commons.lang3.Pair;
 
 import minigame.view.component.GameButton;
@@ -17,19 +15,7 @@ import minigame.view.component.GameButton;
  *
  */
 public class ModelImpl implements Model {
-<<<<<<< HEAD
-    /**
-     * 
-     */
-    private final int row = 5;
 
-    /**
-     * 
-     */
-    private final int col = 4;
-
-    private Map<GameButton, Pair<Integer, Integer>> coord = new HashMap<>();
-=======
 	/**
 	 * 
 	 */
@@ -52,38 +38,12 @@ public class ModelImpl implements Model {
 	public ModelImpl(final int scoreStart) {
 		score = scoreStart;
 	}
->>>>>>> minigame
 
     @Override
     public final Map<GameButton, Pair<Integer, Integer>> getCoord() {
         return this.coord;
     }
-<<<<<<< HEAD
 
-    @Override
-    public void up() {
-
-    }
-
-    /**
-     * 
-     */
-    @Override
-    public int getRow() {
-        return row;
-    }
-    /**
-     * 
-     */
-    @Override
-    public int getCol() {
-        return col;
-    }
-
-    @Override
-    public void moveDown() {
-    }
-=======
 	/**
 	 * 
 	 */
@@ -179,5 +139,4 @@ public class ModelImpl implements Model {
 		this.score += INC;
 	}
 
->>>>>>> minigame
 }

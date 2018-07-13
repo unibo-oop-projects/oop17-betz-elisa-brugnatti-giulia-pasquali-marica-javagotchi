@@ -29,7 +29,7 @@ public class GameOver extends OptionPane {
      * @param frame frame to close if press BACK
      */
     public GameOver(final JFrame frame) {
-        super(frame, GAMESCORE + ControllerMiniGame.getInstance().getscore(), GAMEOVER, JOptionPane.INFORMATION_MESSAGE);
+        super(frame, GAMESCORE + ControllerMiniGame.getInstance().getScore(), GAMEOVER, JOptionPane.INFORMATION_MESSAGE);
     }
 
     @Override
