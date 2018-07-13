@@ -16,7 +16,9 @@ import java.util.stream.IntStream;
 
 import javax.swing.ButtonGroup;
 import javax.swing.JButton;
+import javax.swing.JDialog;
 import javax.swing.JFrame;
+import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JRadioButton;
 import javax.swing.JTextField;
@@ -31,9 +33,13 @@ public class SavedAvatarMenu implements Menu {
     private static final double NEWGAME_PERC_HEIGHT = 0.3;
     private final Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();
     private Optional<JFrame> initFrame;
+    JFrame frame;
     private Controller controller;
     private List<JButton> buttons;
     private List<Javagotchi> listInformation;
+
+	 //private JOptionPane option;
+	 //private JDialog dialog;
     
     public SavedAvatarMenu(final Controller controller) {
     	buttons = IntStream.range(0, 3).mapToObj(i -> new JButton(" ")).peek(jb -> jb.setEnabled(false)).collect(Collectors.toList());
@@ -48,7 +54,6 @@ public class SavedAvatarMenu implements Menu {
 
         final JButton playButton = new JButton("PLAY");
         final JButton backButton = new JButton("BACK");
-        final JButton exitButton = new JButton("EXIT");
         final JButton newAvatarButton = new JButton("NEW AVATAR");
 
         mainPanel.setBorder(new TitledBorder("Saved Avatar")); 
@@ -65,7 +70,6 @@ public class SavedAvatarMenu implements Menu {
         settingPanel.add(playButton);
         settingPanel.add(newAvatarButton);
         settingPanel.add(backButton);
-        settingPanel.add(exitButton);
 
         mainPanel.add(settingPanel, BorderLayout.SOUTH);
 
@@ -74,18 +78,14 @@ public class SavedAvatarMenu implements Menu {
         }));
 
         backButton.addActionListener(e -> {
+        	//option = new JOptionPane("Partita terminata, iniziare una nuova partita?", JOptionPane.QUESTION_MESSAGE, JOptionPane.YES_NO_OPTION);
+    		//dialog = option.createDialog(this.frame, "Game Over - Il vincitore e' il giocatore: " );
+    		
         	SavedAvatarMenu.this.initFrame.get().setVisible(false); 
             SavedAvatarMenu.this.controller.
             getMenuManager().showMainMenu();
         });
 
-        exitButton.addActionListener(new ActionListener() {
-        	@Override
-            public void actionPerformed(final ActionEvent e) {
-                System.out.println("Exiting application...");
-                System.exit(0);
-            }
-        });
 
         newAvatarButton.addActionListener(new ActionListener() {
         	@Override

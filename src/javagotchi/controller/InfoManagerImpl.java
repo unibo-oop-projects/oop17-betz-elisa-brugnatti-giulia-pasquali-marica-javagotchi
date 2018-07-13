@@ -56,6 +56,7 @@ public class InfoManagerImpl implements InfoManager{
             e2.printStackTrace();
         }
     }
+    
   	public void writeOnFile(Javagotchi javagotchi) {
   		this.listJavagotchi.add(javagotchi);
   		try (ObjectOutputStream objectOutputStream = new ObjectOutputStream(new BufferedOutputStream(new FileOutputStream(JAVAGOTCHI_FILE)))) {

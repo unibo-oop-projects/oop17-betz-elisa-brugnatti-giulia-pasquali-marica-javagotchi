@@ -85,7 +85,7 @@ public class InitMenu implements Menu {
         });
 
         final JButton saveButton = new JButton("SAVE");
-        final JButton exitButton = new JButton("EXIT");
+        //final JButton exitButton = new JButton("EXIT");
 
         final JRadioButton maleButton = new JRadioButton("Male");
         maleButton.setName(Gender.MALE.toString());
@@ -123,7 +123,6 @@ public class InitMenu implements Menu {
 
         JPanel settingPanel = new JPanel();
         settingPanel.add(saveButton);
-        settingPanel.add(exitButton);
         mainPanel.add(settingPanel, BorderLayout.SOUTH);
 
         maleButton.doClick();
@@ -151,15 +150,7 @@ public class InitMenu implements Menu {
 
         buttons.forEach(jb -> jb.addActionListener(ac));
 
-        	//control button
-        exitButton.addActionListener(new ActionListener() {
-            @Override
-            public void actionPerformed(final ActionEvent e) {
-                System.out.println("Exiting application...");
-                System.exit(0);
-            }
-        });
-
+        	//save button
         saveButton.addActionListener(new ActionListener() {
         	public void actionPerformed(final ActionEvent e){
                name = textField.getText();
