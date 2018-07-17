@@ -18,24 +18,25 @@ public class InfoManagerImpl implements InfoManager{
 	private static final String JAVAGOTCHI_FILE = System.getProperty("user.home") + System.getProperty("file.separator") + "infoTamagotchi.dat";	//file che puï¿½ contenere qulasiasi tipo di dato, non ne si conosce il contenuto finchï¿½ non li si apre
 	private List<String> avatarUnavailable;		// ma sta lista andrÃ  qua o nel model?
 	private List<Javagotchi> listJavagotchi;
-
+	int count=0;
     public InfoManagerImpl() {
         System.out.println("[StatsManager] Looking at stats file " + JAVAGOTCHI_FILE);
         this.avatarUnavailable = new ArrayList<>();
         this.listJavagotchi = new ArrayList<>();
         try (ObjectInputStream objectInputStream = new ObjectInputStream(new BufferedInputStream(new FileInputStream(JAVAGOTCHI_FILE)))) {
-            this.listJavagotchi.forEach(e -> {
+        	while(count<1){
 				try {
 					this.listJavagotchi.add((Javagotchi) objectInputStream.readObject());
-
 					this.listJavagotchi.forEach(l -> {
 						System.out.println("read" + l.getInfo().getName().toUpperCase());
 						this.avatarUnavailable.add(l.getInfo().getAvatar().toString());
+						System.out.println(" lettura avatar unvailable");
 					});
 				} catch (IOException | ClassNotFoundException e1) {
 					e1.printStackTrace();
 				}
-			});
+				count++;
+        	}
             System.out.println("[JavagotchiManager] information file found.");
 
         } catch (FileNotFoundException e2) {
@@ -57,7 +58,7 @@ public class InfoManagerImpl implements InfoManager{
         }
     }
     
-  	public void writeOnFile(Javagotchi javagotchi) {
+    public void writeOnFile(Javagotchi javagotchi) {
   		this.listJavagotchi.add(javagotchi);
   		try (ObjectOutputStream objectOutputStream = new ObjectOutputStream(new BufferedOutputStream(new FileOutputStream(JAVAGOTCHI_FILE)))) {
   			listJavagotchi.forEach(e -> {
@@ -81,7 +82,7 @@ public class InfoManagerImpl implements InfoManager{
   	public List<Javagotchi> getListJavagotchi() {
   		return listJavagotchi;
   	}
-  	
+
   	 public List<String> getListUnavatarAvailable(){
      	return this.avatarUnavailable;
      }

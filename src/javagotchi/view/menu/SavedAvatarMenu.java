@@ -38,9 +38,6 @@ public class SavedAvatarMenu implements Menu {
     private List<JButton> buttons;
     private List<Javagotchi> listInformation;
 
-	 //private JOptionPane option;
-	 //private JDialog dialog;
-    
     public SavedAvatarMenu(final Controller controller) {
     	buttons = IntStream.range(0, 3).mapToObj(i -> new JButton(" ")).peek(jb -> jb.setEnabled(false)).collect(Collectors.toList());
         this.controller = controller;
