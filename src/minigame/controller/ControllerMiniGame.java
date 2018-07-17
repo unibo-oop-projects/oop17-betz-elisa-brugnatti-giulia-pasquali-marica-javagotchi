@@ -48,27 +48,6 @@ public final class ControllerMiniGame implements Controller {
 
 	/**
 	 * 
-	 * @param button
-	 *            game
-	 * @param coord
-	 *            coordinate of game button
-	 */
-	@Override
-	public void addCoord(final GameButton button, final Pair<Integer, Integer> coord) {
-		model.getCoord().put(button, coord);
-	}
-
-	/**
-	 * 
-	 * @return model
-	 */
-	@Override
-	public Model getModel() {
-		return model;
-	}
-
-	/**
-	 * 
 	 * @return View Start
 	 */
 	@Override
@@ -132,6 +111,38 @@ public final class ControllerMiniGame implements Controller {
 
 	/**
 	 * 
+	 * @return model
+	 */
+	@Override
+	public Model getModel() {
+		return model;
+	}
+	
+
+	@Override
+	public int getRow() {
+		return model.getRow();
+	}
+
+	@Override
+	public int getCol() {
+		return model.getCol();
+	}
+
+	/**
+	 * 
+	 * @param button
+	 *            game
+	 * @param coord
+	 *            coordinate of game button
+	 */
+	@Override
+	public void addCoord(final GameButton button, final Pair<Integer, Integer> coord) {
+		model.getCoord().put(button, coord);
+	}
+
+	/**
+	 * 
 	 * @param gamestate
 	 *            actual state of game
 	 */
@@ -151,21 +162,34 @@ public final class ControllerMiniGame implements Controller {
 
 	/**
 	 * 
-	 * @param seconds
-	 *            time
 	 */
 	@Override
-	public void setTimeLabel(final int seconds) {
-		this.getGame().getTimeLabel().setText(TIMELAB + seconds);
+	public void setTimeLabel() {
+		this.actualGame.setTimeLabel(this.getTimelab());
 	}
 
 	/**
 	 * 
-	 * @return time
 	 */
 	@Override
-	public Time getTime() {
-		return time;
+	public void stopTimer() {
+		time.stopTimer();
+	}
+
+	/**
+	 * 
+	 */
+	@Override
+	public void startTimer() {
+		time.start();
+	}
+
+	/**
+	 * 
+	 */
+	@Override
+	public void restartTimer() {
+		time.restart(time.getSeconds()).start();
 	}
 
 	/**
@@ -185,7 +209,7 @@ public final class ControllerMiniGame implements Controller {
 	public int getTimeStart() {
 		return TIME_START;
 	}
-	
+
 	/**
 	 * 
 	 */
@@ -210,13 +234,26 @@ public final class ControllerMiniGame implements Controller {
 		return this.getModel().getScore();
 	}
 
+	/**
+	 * 
+	 */
+	@Override
+	public void restartTimerIfGameisStart() {
+		if (this.isGameStart()) {
+			this.restartTimer();
+		}
+	}
+
+	private boolean isGameStart() {
+		return this.gameState.equals(GameState.STARTED);
+	}
 
 	/**
 	 * 
 	 */
 	@Override
 	public String getTimelab() {
-		return TIMELAB + this.getTime().getSeconds();
+		return TIMELAB + time.getSeconds();
 	}
 
 	/**
@@ -224,20 +261,16 @@ public final class ControllerMiniGame implements Controller {
 	 */
 	@Override
 	public String getScorelab() {
-		return SCORELAB + this.getScore();
+		return SCORELAB + model.getScore();
 	}
 
 	/**
 	 * 
 	 */
 	@Override
-	public boolean isGameStart() {
-		return this.gameState.equals(GameState.STARTED);
+	public String toString() {
+		return "GameState: " + this.gameState + ", Time: " + time.getSeconds() + ", Score : "
+				+ ControllerMiniGame.model.getScore();
 	}
 
-	
-	@Override 
-	public String toString() {
-		return "GameState: " + this.gameState + ", Time: " + this.getTime().getSeconds() + ", Score : " + ControllerMiniGame.model.getScore(); 
-	}
 }

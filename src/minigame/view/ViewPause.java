@@ -81,10 +81,7 @@ public final class ViewPause extends FrameDefault {
 		play.addActionListener(e -> {
 			Controller.log("Click Play");
 			Controller.log("Game State: " + CONTROLLER.getGameState());
-
-			if (CONTROLLER.isGameStart()) {
-				CONTROLLER.getTime().restart(CONTROLLER.getTime().getSeconds()).start();
-			}
+			CONTROLLER.restartTimerIfGameisStart();
 			this.dispose();
 		});
 

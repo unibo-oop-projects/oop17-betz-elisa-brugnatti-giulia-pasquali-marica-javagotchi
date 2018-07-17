@@ -37,8 +37,8 @@ public final class ViewGame extends FrameDefault {
 	private final int heightPanelGame = (int) (this.getHeight() * RATE_HEIGHT_GAME);
 
 	private static final Controller CONTROLLER = ControllerMiniGame.getInstance();
-	private final int row = CONTROLLER.getModel().getRow();
-	private final int col = CONTROLLER.getModel().getCol();
+	private final int row = CONTROLLER.getRow();
+	private final int col = CONTROLLER.getCol();
 
 	private static final String START = "START!";
 	private JLabel timeLabel = new JLabel(CONTROLLER.getTimelab());
@@ -104,7 +104,7 @@ public final class ViewGame extends FrameDefault {
 			Controller.log("Click Pause");
 			CONTROLLER.createViewPause().display();
 			if (CONTROLLER.getGameState().equals(GameState.STARTED)) {
-				CONTROLLER.getTime().stopTimer();
+				CONTROLLER.stopTimer();
 			}
 		});
 
@@ -117,12 +117,12 @@ public final class ViewGame extends FrameDefault {
 				if (but.getText() == START) {
 					CONTROLLER.setGameState(GameState.STARTED);
 					Controller.log("Game State: " + CONTROLLER.getGameState());
-					CONTROLLER.getTime().start();
+					CONTROLLER.startTimer();
 				}
 				if (but.getBackground().equals(Color.WHITE)) {
 					CONTROLLER.setGameState(GameState.FINISHED);
 					Controller.log("Game State: " + CONTROLLER.getGameState());
-					CONTROLLER.getTime().stopTimer();
+					CONTROLLER.stopTimer();
 					CONTROLLER.createViewGameOver();
 				}
 
@@ -156,24 +156,9 @@ public final class ViewGame extends FrameDefault {
 
 	private void repaint(final List<GameButton> list) {
 		list.forEach(b -> b.setBackground(Color.WHITE));
-		list.get(Utility.generateRandom(col, false).intValue()).setBackground(Utility.generateRandomColor());
+		list.get(Utility.generateRandom(col, false).intValue())
+			.setBackground(Utility.generateRandomColor());
 		list.forEach(b -> b.setEnabled(true));
-	}
-
-	/**
-	 * 
-	 * @return label time
-	 */
-	public JLabel getTimeLabel() {
-		return timeLabel;
-	}
-
-	/**
-	 * 
-	 * @return label time
-	 */
-	public JLabel getScoreLabel() {
-		return scoreLabel;
 	}
 
 	/**
