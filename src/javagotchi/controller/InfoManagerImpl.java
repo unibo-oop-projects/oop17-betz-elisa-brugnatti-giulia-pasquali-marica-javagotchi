@@ -2,6 +2,7 @@ package javagotchi.controller;
 
 import java.io.BufferedInputStream;
 import java.io.BufferedOutputStream;
+import java.io.EOFException;
 import java.io.File;
 import java.io.FileInputStream;
 import java.io.FileNotFoundException;
@@ -18,34 +19,34 @@ public class InfoManagerImpl implements InfoManager{
 	private static final String JAVAGOTCHI_FILE = System.getProperty("user.home") + System.getProperty("file.separator") + "infoTamagotchi.dat";	//file che puï¿½ contenere qulasiasi tipo di dato, non ne si conosce il contenuto finchï¿½ non li si apre
 	private List<String> avatarUnavailable;		// ma sta lista andrÃ  qua o nel model?
 	private List<Javagotchi> listJavagotchi;
-	int count=0;
-    public InfoManagerImpl() {
+	Object o= null;
+    public InfoManagerImpl(){
         System.out.println("[StatsManager] Looking at stats file " + JAVAGOTCHI_FILE);
         this.avatarUnavailable = new ArrayList<>();
         this.listJavagotchi = new ArrayList<>();
         try (ObjectInputStream objectInputStream = new ObjectInputStream(new BufferedInputStream(new FileInputStream(JAVAGOTCHI_FILE)))) {
-        	while(count<1){
-				try {
-					this.listJavagotchi.add((Javagotchi) objectInputStream.readObject());
-					this.listJavagotchi.forEach(l -> {
-						System.out.println("read" + l.getInfo().getName().toUpperCase());
-						this.avatarUnavailable.add(l.getInfo().getAvatar().toString());
-						System.out.println(" lettura avatar unvailable");
-					});
-				} catch (IOException | ClassNotFoundException e1) {
-					e1.printStackTrace();
-				}
-				count++;
-        	}
-            System.out.println("[JavagotchiManager] information file found.");
-
+        	 System.out.println("[JavagotchiManager] information file found.");
+        	while((o=objectInputStream.readObject())!=null){
+				//this.listJavagotchi.add((Javagotchi) objectInputStream.readObject());
+        		this.listJavagotchi.add((Javagotchi) o);
+				o=null;        	
+			}
+        	this.listJavagotchi.forEach(l -> {
+				System.out.println("read " + l.getInfo().getName().toUpperCase());
+				this.avatarUnavailable.add(l.getInfo().getAvatar().toString());
+			});
         } catch (FileNotFoundException e2) {
         	System.out.println("[JavagotchiManager] information file not found. Trying to create a new one...");
             this.writeNewStatsFile();
             System.out.println("[JavagotchiManager] information file created.");
-		} catch (IOException e2) {
+		} catch (ClassNotFoundException e2) {
 			e2.printStackTrace();
-		} 
+		} catch (EOFException eof) {
+
+		} catch (IOException e) {
+			e.printStackTrace();
+		}
+
     }
 
     private void writeNewStatsFile() {
@@ -57,7 +58,7 @@ public class InfoManagerImpl implements InfoManager{
             e2.printStackTrace();
         }
     }
-    
+
     public void writeOnFile(Javagotchi javagotchi) {
   		this.listJavagotchi.add(javagotchi);
   		try (ObjectOutputStream objectOutputStream = new ObjectOutputStream(new BufferedOutputStream(new FileOutputStream(JAVAGOTCHI_FILE)))) {
