@@ -20,7 +20,7 @@ public class InfoManagerImpl implements InfoManager{
 	private List<String> avatarUnavailable;		// ma sta lista andrÃ  qua o nel model?
 	private List<Javagotchi> listJavagotchi;
 	Object o= null;
-    
+
     public InfoManagerImpl(){
         System.out.println("[StatsManager] Looking at stats file " + JAVAGOTCHI_FILE);
         this.avatarUnavailable = new ArrayList<>();
@@ -37,7 +37,7 @@ public class InfoManagerImpl implements InfoManager{
 			});
         } catch (FileNotFoundException e2) {
         	System.out.println("[JavagotchiManager] information file not found. Trying to create a new one...");
-            this.writeNewStatsFile();
+            this.writeNewInfoFile();
             System.out.println("[JavagotchiManager] information file created.");
 		} catch (ClassNotFoundException e2) {
 			e2.printStackTrace();
@@ -49,10 +49,12 @@ public class InfoManagerImpl implements InfoManager{
 
     }
 
-    private void writeNewStatsFile() {
+    public void writeNewInfoFile() {
         try {
             File f = new File(JAVAGOTCHI_FILE);
             f.createNewFile();
+            this.avatarUnavailable = new ArrayList<>();
+            this.listJavagotchi = new ArrayList<>();
             System.out.println("[JavagotchiManager] Created new Information file in " + JAVAGOTCHI_FILE);
         } catch (IOException e2) {
             e2.printStackTrace();

@@ -10,4 +10,5 @@ public interface InfoManager {
 	public void writeOnFile(Javagotchi javagotchi);
 	public List<Javagotchi> getListJavagotchi() ;
 	public List<String> getListUnavatarAvailable();
+	public void writeNewInfoFile();
 }

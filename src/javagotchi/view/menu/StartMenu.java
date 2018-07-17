@@ -30,7 +30,7 @@ public StartMenu(Controller controller) {
         this.frame.get().setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         final JPanel panel = new JPanel();
 
-        final JButton startButton = new JButton("START");
+        final JButton startButton = new JButton("NEW GAME ");
         final JButton exitButton = new JButton("EXIT");
         final JButton resume = new JButton("RESEUME");
 
@@ -39,6 +39,7 @@ public StartMenu(Controller controller) {
             public void actionPerformed(final ActionEvent e) {
                 StartMenu.this.frame.get().setVisible(false);
                 controller.getMenuManager().showInitMenu();
+                controller.getInfoManager().writeNewInfoFile();
             }
         });
 
@@ -63,18 +64,18 @@ public StartMenu(Controller controller) {
         panel.setBorder(new TitledBorder("TAMAGOTCHI STARTING MENU")); 
         final GridBagConstraints constraints = new GridBagConstraints(); 
         constraints.gridy = 0; // riga 
-        constraints.ipadx = 50;	//dimensione del bottone (asse x)
+        //constraints.ipadx = 20;	//dimensione del bottone (asse x)
         constraints.insets = new Insets(3, 3, 3, 3);
         panel.add(startButton, constraints); 
         
         constraints.gridy++; // riga 2
-        constraints.ipadx = 30;
+        constraints.ipadx = 10;
         constraints.ipady = 0;
         constraints.fill = GridBagConstraints.NONE;
         panel.add(resume, constraints);
         
         constraints.gridy++; // riga 3
-        constraints.ipadx = 60;
+        constraints.ipadx = 40;
         constraints.ipady = 0;
         constraints.fill = GridBagConstraints.NONE;
         panel.add(exitButton, constraints);

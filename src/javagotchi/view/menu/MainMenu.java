@@ -34,7 +34,8 @@ public class MainMenu implements Menu {
         final JButton infoButton = new JButton("Info");
         final JButton guideButton = new JButton("Guide");
         final JButton exitButton = new JButton("Exit");
-        /*final JButton freePetButton = new JButton("free Tamagotchi");
+        final JButton freePetButton = new JButton("Free Tamagotchi");
+        /*
          * final JButton changeSettingsAvatarButton = new JButton("change Avatar Settings");
          * final JButton statisticsButton= new JButton("Statistics");
          */
@@ -75,6 +76,8 @@ public class MainMenu implements Menu {
         constraints.gridy++; // row 3
         panel.add(guideButton, constraints);
         constraints.gridy++; // row 4
+        panel.add(freePetButton, constraints);
+        constraints.gridy++; // row 5
         panel.add(exitButton, constraints);
 
         this.frame.get().setResizable(false);

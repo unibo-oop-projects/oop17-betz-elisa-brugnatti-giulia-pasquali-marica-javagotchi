@@ -155,7 +155,6 @@ public class InitMenu implements Menu {
         	public void actionPerformed(final ActionEvent e){
                name = textField.getText();
                InitMenu.this.initFrame.get().setVisible(false);
-               //System.out.println("STO PASSANDO: " + InitMenu.this.selectedAvatar);
                InitMenu.this.controller.setUserAvatarChoices(InitMenu.this.name, InitMenu.this.selectedAvatar, InitMenu.this.selectedGender);
                controller.getMenuManager().showMainMenu();
             }
