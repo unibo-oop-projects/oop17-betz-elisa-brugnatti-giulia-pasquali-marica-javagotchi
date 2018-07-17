@@ -20,16 +20,16 @@ public class InfoManagerImpl implements InfoManager{
 	private List<String> avatarUnavailable;		// ma sta lista andrÃ  qua o nel model?
 	private List<Javagotchi> listJavagotchi;
 	Object o= null;
+    
     public InfoManagerImpl(){
         System.out.println("[StatsManager] Looking at stats file " + JAVAGOTCHI_FILE);
         this.avatarUnavailable = new ArrayList<>();
         this.listJavagotchi = new ArrayList<>();
         try (ObjectInputStream objectInputStream = new ObjectInputStream(new BufferedInputStream(new FileInputStream(JAVAGOTCHI_FILE)))) {
         	 System.out.println("[JavagotchiManager] information file found.");
-        	while((o=objectInputStream.readObject())!=null){
-				//this.listJavagotchi.add((Javagotchi) objectInputStream.readObject());
-        		this.listJavagotchi.add((Javagotchi) o);
-				o=null;        	
+        	while ((o = objectInputStream.readObject()) != null){
+				this.listJavagotchi.add((Javagotchi) o);
+        		o = null;
 			}
         	this.listJavagotchi.forEach(l -> {
 				System.out.println("read " + l.getInfo().getName().toUpperCase());
@@ -59,7 +59,7 @@ public class InfoManagerImpl implements InfoManager{
         }
     }
 
-    public void writeOnFile(Javagotchi javagotchi) {
+    public final void writeOnFile(final Javagotchi javagotchi) {
   		this.listJavagotchi.add(javagotchi);
   		try (ObjectOutputStream objectOutputStream = new ObjectOutputStream(new BufferedOutputStream(new FileOutputStream(JAVAGOTCHI_FILE)))) {
   			listJavagotchi.forEach(e -> {
@@ -80,11 +80,11 @@ public class InfoManagerImpl implements InfoManager{
   		}
   	}
 
-  	public List<Javagotchi> getListJavagotchi() {
+  	public final List<Javagotchi> getListJavagotchi() {
   		return listJavagotchi;
   	}
 
-  	 public List<String> getListUnavatarAvailable(){
+  	 public final List<String> getListUnavatarAvailable(){
      	return this.avatarUnavailable;
      }
   }
