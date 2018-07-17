@@ -19,19 +19,6 @@ public interface Controller {
 
 	/**
 	 * 
-	 * @param button
-	 * @param coord
-	 */
-	void addCoord(GameButton button, Pair<Integer, Integer> coord);
-
-	/**
-	 * 
-	 * @return model
-	 */
-	Model getModel();
-
-	/**
-	 * 
 	 * @return Minitutorial
 	 */
 	MiniTutorial createMiniTutorial();
@@ -67,6 +54,31 @@ public interface Controller {
 
 	/**
 	 * 
+	 * @return model
+	 */
+	Model getModel();
+	
+	/**
+	 * 
+	 * @return row 
+	 */
+	int getRow();
+	
+	/**
+	 * 
+	 * @return col 
+	 */
+	int getCol();
+	
+	/**
+	 * 
+	 * @param button
+	 * @param coord
+	 */
+	void addCoord(GameButton button, Pair<Integer, Integer> coord);
+	
+	/**
+	 * 
 	 * @param gamestate
 	 *            actual state of game
 	 */
@@ -80,16 +92,23 @@ public interface Controller {
 
 	/**
 	 * 
-	 * @param seconds
-	 *            time
 	 */
-	void setTimeLabel(int seconds);
+	void setTimeLabel();
+	
+	/**
+	 * 
+	 */
+	void startTimer();
 
 	/**
 	 * 
-	 * @return time
 	 */
-	Time getTime();
+	void stopTimer();
+
+	/**
+	 * 
+	 */
+	void restartTimer();
 
 	/**
 	 * 
@@ -123,9 +142,8 @@ public interface Controller {
 
 	/**
 	 * 
-	 * @return if game is started
 	 */
-	boolean isGameStart();
+	void restartTimerIfGameisStart();
 
 	/**
 	 * 
@@ -138,7 +156,7 @@ public interface Controller {
 	 * @return scorelab
 	 */
 	String getScorelab();
-
+	
 	/**
 	 * 
 	 * Debugging.
