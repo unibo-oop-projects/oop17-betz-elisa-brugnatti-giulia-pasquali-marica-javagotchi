@@ -30,7 +30,7 @@ public class InitMenu implements Menu {
     private static final double NEWGAME_PERC_WIDTH = 0.3;
     private static final double NEWGAME_PERC_HEIGHT = 0.3;
     private final Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();
-    private Optional<JFrame> initFrame;
+    private Optional<JFrame> frame;
     private Gender selectedGender;
     private Avatar selectedAvatar;
     private String name;
@@ -39,13 +39,13 @@ public class InitMenu implements Menu {
     private List<JRadioButton> buttons;
     private JTextField textField;
     private Boolean flag = false;
-    
+
     public InitMenu(final Controller controller) {
     	System.out.println("Creating Init menu...");
     	this.controller = controller;
-        this.initFrame = Optional.of(new JFrame("Tamagotchi  -  InitSetting"));
-        this.initFrame.get().setSize((int) (screenSize.getWidth() * NEWGAME_PERC_WIDTH), (int) (screenSize.getHeight() * NEWGAME_PERC_HEIGHT));
-        this.initFrame.get().setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        this.frame = Optional.of(new JFrame("Tamagotchi  -  InitSetting"));
+        this.frame.get().setSize((int) (screenSize.getWidth() * NEWGAME_PERC_WIDTH), (int) (screenSize.getHeight() * NEWGAME_PERC_HEIGHT));
+        this.frame.get().setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         final JPanel mainPanel = new JPanel();
         final JPanel genderPanel = new JPanel();	//female, male
         final JPanel avatarPanel = new JPanel();	//wolf, fox, panda
@@ -134,7 +134,7 @@ public class InitMenu implements Menu {
         maleButton.addActionListener(e -> InitMenu.this.selectedGender = Gender.MALE);
         femaleButton.addActionListener(e -> InitMenu.this.selectedGender = Gender.FEMALE);
 
-        	//avatar
+        //avatar
         ActionListener ac = e -> {
         	final JRadioButton j= (JRadioButton) e.getSource();
         	if (j.isSelected()) {
@@ -154,20 +154,20 @@ public class InitMenu implements Menu {
         saveButton.addActionListener(new ActionListener() {
         	public void actionPerformed(final ActionEvent e){
                name = textField.getText();
-               InitMenu.this.initFrame.get().setVisible(false);
+               InitMenu.this.frame.get().setVisible(false);
                InitMenu.this.controller.setUserAvatarChoices(InitMenu.this.name, InitMenu.this.selectedAvatar, InitMenu.this.selectedGender);
                controller.getMenuManager().showMainMenu();
             }
          });
 
-        this.initFrame.get().getContentPane().add(mainPanel);
-        this.initFrame.get().setLocationRelativeTo(null);
+        this.frame.get().getContentPane().add(mainPanel);
+        this.frame.get().setLocationRelativeTo(null);
     }
 
     @Override
     public void show() {
-        if (this.initFrame.isPresent()) {
-            this.initFrame.get().setVisible(true);
+        if (this.frame.isPresent()) {
+            this.frame.get().setVisible(true);
             System.out.println("Showing New Game menu...");
             return;
         }

@@ -32,7 +32,7 @@ public StartMenu(Controller controller) {
 
         final JButton startButton = new JButton("NEW GAME ");
         final JButton exitButton = new JButton("EXIT");
-        final JButton resume = new JButton("RESEUME");
+        final JButton resume = new JButton("RESUME");
 
         startButton.addActionListener(new ActionListener() {
             @Override
@@ -50,16 +50,17 @@ public StartMenu(Controller controller) {
                 System.exit(0);
             }
         });
-        
+
         resume.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(final ActionEvent e) {
                 System.out.println("riprendi partita...");
                 StartMenu.this.frame.get().setVisible(false);
+                controller.getInfoManager().resumeFile();
                 controller.getMenuManager().showSavedAvatarMenu();
             }
         });
-    
+
         panel.setLayout(new GridBagLayout());
         panel.setBorder(new TitledBorder("TAMAGOTCHI STARTING MENU")); 
         final GridBagConstraints constraints = new GridBagConstraints(); 
@@ -67,7 +68,7 @@ public StartMenu(Controller controller) {
         //constraints.ipadx = 20;	//dimensione del bottone (asse x)
         constraints.insets = new Insets(3, 3, 3, 3);
         panel.add(startButton, constraints); 
-        
+
         constraints.gridy++; // riga 2
         constraints.ipadx = 10;
         constraints.ipady = 0;

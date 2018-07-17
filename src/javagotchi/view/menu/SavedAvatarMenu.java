@@ -29,11 +29,10 @@ import javagotchi.model.Javagotchi;
 import javagotchi.model.information.Information;
 
 public class SavedAvatarMenu implements Menu {
-	private static final double NEWGAME_PERC_WIDTH = 0.3;
-    private static final double NEWGAME_PERC_HEIGHT = 0.3;
+	private static final double PERC_WIDTH = 0.3;
+    private static final double PERC_HEIGHT = 0.3;
     private final Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();
-    private Optional<JFrame> initFrame;
-    JFrame frame;
+    private Optional<JFrame> frame;
     private Controller controller;
     private List<JButton> buttons;
     private List<Javagotchi> listInformation;
@@ -42,9 +41,9 @@ public class SavedAvatarMenu implements Menu {
     	buttons = IntStream.range(0, 3).mapToObj(i -> new JButton(" ")).peek(jb -> jb.setEnabled(false)).collect(Collectors.toList());
         this.controller = controller;
         System.out.println("Creating SavedAvatarMenu...");
-        this.initFrame = Optional.of(new JFrame("Tamagotchi  -  Saved Avatar"));
-        this.initFrame.get().setSize((int) (screenSize.getWidth() * NEWGAME_PERC_WIDTH),(int) (screenSize.getHeight() * NEWGAME_PERC_HEIGHT));
-        this.initFrame.get().setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        this.frame = Optional.of(new JFrame("Tamagotchi  -  Saved Avatar"));
+        this.frame.get().setSize((int) (screenSize.getWidth() * PERC_WIDTH),(int) (screenSize.getHeight() * PERC_HEIGHT));
+        this.frame.get().setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 
         final JPanel mainPanel = new JPanel();
         final JPanel avatarPanel = new JPanel();	//wolf, fox, panda
@@ -78,7 +77,7 @@ public class SavedAvatarMenu implements Menu {
         	//option = new JOptionPane("Partita terminata, iniziare una nuova partita?", JOptionPane.QUESTION_MESSAGE, JOptionPane.YES_NO_OPTION);
     		//dialog = option.createDialog(this.frame, "Game Over - Il vincitore e' il giocatore: " );
     		
-        	SavedAvatarMenu.this.initFrame.get().setVisible(false); 
+        	SavedAvatarMenu.this.frame.get().setVisible(false); 
             SavedAvatarMenu.this.controller.
             getMenuManager().showMainMenu();
         });
@@ -87,22 +86,22 @@ public class SavedAvatarMenu implements Menu {
         newAvatarButton.addActionListener(new ActionListener() {
         	@Override
             public void actionPerformed(final ActionEvent e) {
-        		SavedAvatarMenu.this.initFrame.get().setVisible(false);
+        		SavedAvatarMenu.this.frame.get().setVisible(false);
             	System.out.println("Selcting NEW avatar...");
                 controller.getMenuManager().showInitMenu();
             }
         });
 
-        this.initFrame.get().setResizable(false);
-        this.initFrame.get().getContentPane().add(mainPanel);
-        this.initFrame.get().setLocationRelativeTo(null);
+        this.frame.get().setResizable(false);
+        this.frame.get().getContentPane().add(mainPanel);
+        this.frame.get().setLocationRelativeTo(null);
     }
 
     @Override
     public void show() {
-        if (this.initFrame.isPresent()) {
+        if (this.frame.isPresent()) {
         	this.getInfoFile();
-            this.initFrame.get().setVisible(true);
+            this.frame.get().setVisible(true);
             System.out.println("Showing SavedAvatar menu...");
             return;
         }

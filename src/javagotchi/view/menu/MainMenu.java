@@ -48,6 +48,7 @@ public class MainMenu implements Menu {
                 controller.getMenuManager().showSavedAvatarMenu();
             }
         });
+       
         exitButton.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(final ActionEvent e) {
@@ -63,7 +64,15 @@ public class MainMenu implements Menu {
                 controller.getMenuManager().showInfoMenu();
             }
         });
-
+        
+        freePetButton.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(final ActionEvent e) {
+            	MainMenu.this.frame.get().setVisible(false);
+            	System.out.println("Free avatar...");
+                controller.getMenuManager().showFreePetMenu();
+            }
+        });
         panel.setLayout(new GridBagLayout());
         panel.setBorder(new TitledBorder("Game Menu")); 
         final GridBagConstraints constraints = new GridBagConstraints(); 

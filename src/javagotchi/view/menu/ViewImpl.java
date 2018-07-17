@@ -19,7 +19,6 @@ public class ViewImpl implements View {
 	 private static final double WIDTH_PERC = 0.5;
 	 private static final double HEIGHT_PERC = 0.8;
 	 private MenuManager menu;
-	 
 	 private Javagotchi model = new JavagotchiImpl();
 
 	 public ViewImpl(final Controller controller) {

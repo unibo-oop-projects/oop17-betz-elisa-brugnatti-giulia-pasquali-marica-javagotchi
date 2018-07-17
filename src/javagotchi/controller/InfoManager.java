@@ -11,4 +11,6 @@ public interface InfoManager {
 	public List<Javagotchi> getListJavagotchi() ;
 	public List<String> getListUnavatarAvailable();
 	public void writeNewInfoFile();
+	public void deleteAvatar(List<String> list);
+	public void resumeFile();
 }
