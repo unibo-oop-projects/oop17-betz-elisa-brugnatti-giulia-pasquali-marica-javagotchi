@@ -1,17 +1,16 @@
 package javagotchi.model.needs;
 /**
- * Class that defines the discipline of the animal
+ * Class that defines the discipline of the animal.
  * 
  * @author elisabetz
  */
 public class Discipline extends AbstractNeed {
-    
-    final private static int INC = 20;
-    final private static int DEC = 7;
-    final private static int INIT = 60;
-    
+	private static final int INC = 20;
+	private static final int DEC = 7;
+	private static final int INIT = 60;
+
     /**
-     * Constructor; it sets the initial value of the level
+     * Constructor; it sets the initial value of the level.
      */
     public Discipline() {
         this.setLevel(INIT);
@@ -20,12 +19,12 @@ public class Discipline extends AbstractNeed {
 
     @Override
     public void incLevel() {
-        this.setLevel(getLevel()+INC);
+        this.setLevel(getLevel() + INC);
     }
 
     @Override
     public void decLevel() {
-       this.setLevel(getLevel()-DEC);     
+       this.setLevel(getLevel() - DEC);
     }
 
 } 

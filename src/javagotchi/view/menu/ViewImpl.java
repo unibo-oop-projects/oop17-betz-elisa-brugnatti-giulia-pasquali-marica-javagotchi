@@ -19,7 +19,7 @@ public class ViewImpl implements View {
 	 private static final double HEIGHT_PERC = 0.8;
 	 private MenuManager menu;
 	 private JFrame frame;
-	 private Javagotchi model= new JavagotchiImpl();
+	 private Javagotchi model = new JavagotchiImpl();
 	 public ViewImpl(final Controller ctrl) {
 	        this.controller = ctrl;
 	        this.setMenu((new MenuManagerImpl(ctrl, model)));
@@ -30,7 +30,7 @@ public class ViewImpl implements View {
 	}
 
 	@Override
-	public void setMenu(MenuManager menu) {
+	public void setMenu(final MenuManager menu) {
 		this.menu = menu;
 	}
 }

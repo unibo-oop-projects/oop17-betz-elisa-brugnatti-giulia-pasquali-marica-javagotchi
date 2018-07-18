@@ -16,6 +16,6 @@ public interface Information {
     
     void setGender(Gender gender);
     
-    void setAge (int age);
+    void setAge(int age);
 
 }

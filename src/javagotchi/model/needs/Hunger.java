@@ -1,31 +1,30 @@
 package javagotchi.model.needs;
 /**
- * Class that defines the hunger need
+ * Class that defines the hunger need.
  * @author elisabetz
  *
  */
 public class Hunger extends AbstractNeed {
-    
-    final private static int INC = 20;
-    final private static int DEC = 10;
-    final private static int INIT = 70;
-    
+	private static final int INC = 20;
+	private static final int DEC = 10;
+	private static final int INIT = 70;
+
     /**
-     * Constructor; it sets the initial value of the level
+     * Constructor; it sets the initial value of the level.
      */
     public Hunger() {
         this.setLevel(INIT);
     }
 
-    
+
     @Override
     public void incLevel() {
-        this.setLevel(getLevel()+INC);
+        this.setLevel(getLevel() + INC);
     }
 
     @Override
     public void decLevel() {
-       this.setLevel(getLevel()-DEC);     
+       this.setLevel(getLevel() - DEC);
     }
-    
+
 }

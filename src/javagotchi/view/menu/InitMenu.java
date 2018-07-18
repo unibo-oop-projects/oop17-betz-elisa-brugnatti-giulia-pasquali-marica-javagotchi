@@ -53,7 +53,7 @@ public class InitMenu implements Menu {
         final List<String> avatarNameList = new ArrayList<>();
         avatarNameList.add(Avatar.FOX.toString());
         avatarNameList.add(Avatar.PANDA.toString());
-        avatarNameList.add(Avatar.WOLF.toString());
+        avatarNameList.add(Avatar.CAT.toString());
 
         textField = new JTextField(40);
         listAvatarUnavailable = new ArrayList<>();
@@ -72,12 +72,12 @@ public class InitMenu implements Menu {
         	});
 
         	if (jb.isEnabled() && !flag) {
-    			flag=true;
+    			flag = true;
     			jb.doClick();
     			if (jb.getText().equals(Avatar.PANDA.toString())) {
     				this.selectedAvatar = Avatar.PANDA;
-        		} else if (jb.getText().equals(Avatar.WOLF.toString())) {
-        			this.selectedAvatar = Avatar.WOLF;
+        		} else if (jb.getText().equals(Avatar.CAT.toString())) {
+        			this.selectedAvatar = Avatar.CAT;
         		} else {
         			this.selectedAvatar = Avatar.FOX;
         		}
@@ -137,13 +137,13 @@ public class InitMenu implements Menu {
 
         	//avatar
         ActionListener ac = e -> {
-        	final JRadioButton j= (JRadioButton) e.getSource();
+        	final JRadioButton j = (JRadioButton) e.getSource();
         	if (j.isSelected()) {
         		if (j.getText().equals(Avatar.PANDA.toString())) {
 		        	InitMenu.this.selectedAvatar = Avatar.PANDA;
-        		}else if(j.getText().equals(Avatar.WOLF.toString())) {
-		        		InitMenu.this.selectedAvatar = Avatar.WOLF;
-        		}else {
+        		} else if (j.getText().equals(Avatar.CAT.toString())) {
+		        		InitMenu.this.selectedAvatar = Avatar.CAT;
+        		} else {
 		        		InitMenu.this.selectedAvatar = Avatar.FOX;
         		}
         	}
@@ -161,7 +161,7 @@ public class InitMenu implements Menu {
         });
 
         saveButton.addActionListener(new ActionListener() {
-        	public void actionPerformed(final ActionEvent e){
+        	public void actionPerformed(final ActionEvent e) {
                name = textField.getText();
                InitMenu.this.initFrame.get().setVisible(false);
                //System.out.println("STO PASSANDO: " + InitMenu.this.selectedAvatar);

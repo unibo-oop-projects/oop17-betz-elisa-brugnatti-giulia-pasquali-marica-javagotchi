@@ -43,7 +43,7 @@ public class Test {
     @org.junit.Test
     public void testTimeThread() {
         int oneSecond = 1000;
-        int secondStart = 5 ;
+        int secondStart = 5;
         int secondEnd = 0;
 
         final Time time1 = new MyTimer(secondStart);

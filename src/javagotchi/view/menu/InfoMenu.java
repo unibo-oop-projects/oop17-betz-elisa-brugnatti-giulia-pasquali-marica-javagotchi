@@ -28,7 +28,7 @@ import javagotchi.model.information.Information;
 public class InfoMenu implements Menu {
 
     private static final double MENU_PERC_WIDTH = 0.32;
-    private static final double MENU_PERC_HEIGHT =0.30;
+    private static final double MENU_PERC_HEIGHT = 0.30;
     private static final int TABLES_NUM = 1;
 
     private final Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();
@@ -37,7 +37,7 @@ public class InfoMenu implements Menu {
      private Controller controller;
      
     public InfoMenu(final Controller controller) {
-    	this.controller= controller;
+    	this.controller = controller;
     	JPanel mainPanel = new JPanel();
     	JPanel controlPanel = new JPanel();
         this.infoManager = controller.getInfoManager();

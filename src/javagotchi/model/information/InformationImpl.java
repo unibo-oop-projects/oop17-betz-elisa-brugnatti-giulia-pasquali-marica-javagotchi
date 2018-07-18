@@ -5,7 +5,7 @@ import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
 
-public class InformationImpl implements Information, Serializable{
+public class InformationImpl implements Information, Serializable {
  
 
 	private static final long serialVersionUID = 6317661835084379622L;

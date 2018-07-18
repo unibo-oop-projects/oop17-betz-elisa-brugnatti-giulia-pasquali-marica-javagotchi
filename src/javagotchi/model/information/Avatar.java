@@ -1,7 +1,7 @@
 package javagotchi.model.information;
 
 public enum Avatar {
-	WOLF,
+	CAT,
 	FOX,
 	PANDA
 }

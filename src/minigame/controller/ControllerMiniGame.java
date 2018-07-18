@@ -273,10 +273,5 @@ public final class ControllerMiniGame implements Controller {
 		return "GameState: " + this.gameState + ", Time: " + time.getSeconds() + ", Score : "
 				+ ControllerMiniGame.model.getScore();
 	}
-<<<<<<< HEAD
+	
 }
-
-=======
-
-}
->>>>>>> minigame

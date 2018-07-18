@@ -14,7 +14,7 @@ import java.util.List;
 
 import javagotchi.model.Javagotchi;
 
-public class InfoManagerImpl implements InfoManager{
+public class InfoManagerImpl implements InfoManager {
 	private static final String JAVAGOTCHI_FILE = System.getProperty("user.home") + System.getProperty("file.separator") + "infoTamagotchi.dat";	//file che puï¿½ contenere qulasiasi tipo di dato, non ne si conosce il contenuto finchï¿½ non li si apre
 	private List<String> avatarUnavailable;		// ma sta lista andrÃ  qua o nel model?
 	private List<Javagotchi> listJavagotchi;
@@ -81,7 +81,7 @@ public class InfoManagerImpl implements InfoManager{
   		return listJavagotchi;
   	}
   	
-  	 public List<String> getListUnavatarAvailable(){
+  	 public List<String> getListUnavatarAvailable() {
      	return this.avatarUnavailable;
      }
   }

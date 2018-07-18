@@ -3,7 +3,7 @@ package javagotchi.view.menu;
 import javagotchi.controller.Controller;
 import javagotchi.model.Javagotchi;
 
-public class MenuManagerImpl implements MenuManager{
+public class MenuManagerImpl implements MenuManager {
 	private final Controller controller;
 	private final Javagotchi model;
 	private StartMenu startMenu;
@@ -14,7 +14,7 @@ public class MenuManagerImpl implements MenuManager{
 	
 	public MenuManagerImpl(final Controller controller, final Javagotchi model) {
 		this.controller = controller;
-		this.model =model;
+		this.model = model;
         this.startMenu = new StartMenu(this.controller);
         this.mainMenu = new MainMenu(this.controller);
 	}

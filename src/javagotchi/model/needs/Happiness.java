@@ -1,17 +1,16 @@
 package javagotchi.model.needs;
 /**
- * Class that defines the happiness of the animal
+ * Class that defines the happiness of the animal.
  * 
  * @author elisabetz
  */
 public class Happiness extends AbstractNeed {
-    
-    final private static int INC = 20;
-    final private static int DEC = 15;
-    final private static int INIT = 80;
-    
+	private static final int INC = 20;
+	private static final int DEC = 15;
+	private static final int INIT = 80;
+	
     /**
-     * Constructor; it sets the initial value of the level
+     * Constructor; it sets the initial value of the level.
      */
     public Happiness() {
         this.setLevel(INIT);
@@ -20,12 +19,12 @@ public class Happiness extends AbstractNeed {
 
     @Override
     public void incLevel() {
-        this.setLevel(getLevel()+INC);
+        this.setLevel(getLevel() + INC);
     }
 
     @Override
     public void decLevel() {
-       this.setLevel(getLevel()-DEC);     
+       this.setLevel(getLevel() - DEC);
     }
 
 }
