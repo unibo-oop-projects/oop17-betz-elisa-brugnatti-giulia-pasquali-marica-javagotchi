@@ -9,5 +9,5 @@ public enum GameState {
     /**
      * 
      */
-    NULL, STARTED, FINISHED, PAUSE, RESET;
+    NULL, STARTED, FINISHED, PAUSE;
 }

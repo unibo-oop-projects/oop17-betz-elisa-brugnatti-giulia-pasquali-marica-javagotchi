@@ -69,20 +69,18 @@ public final class ViewPause extends FrameDefault {
 
 	}
 
-	private void setEvent(final JButton reset, final JButton play, final JButton sound, final JButton music) {
+	private void setEvent(final JButton reset, final JButton resume, final JButton sound, final JButton music) {
 
 		reset.addActionListener(e -> {
-			Controller.log("Click Reset");
+			Controller.log("Click Reset ...");
 			this.dispose();
-			CONTROLLER.closeGame();
-			CONTROLLER.createViewGame().display();
+			CONTROLLER.reset();
 		});
 
-		play.addActionListener(e -> {
-			Controller.log("Click Play");
-			Controller.log("Game State: " + CONTROLLER.getGameState());
-			CONTROLLER.restartTimerIfGameisStart();
+		resume.addActionListener(e -> {
+			Controller.log("Click Resume ...");
 			this.dispose();
+			CONTROLLER.resumeGame();
 		});
 
 		music.addActionListener(e -> {

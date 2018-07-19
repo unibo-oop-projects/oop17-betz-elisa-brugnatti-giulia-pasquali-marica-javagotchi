@@ -14,10 +14,18 @@ public class MyTimer implements Time {
 	/**
 	 * 
 	 */
-	private final ControllerMiniGame controller = ControllerMiniGame.getInstance();
+	private static final int TIME_START = 5;
+	private static final Controller CONTROLLER = ControllerMiniGame.getInstance();
 	private static int seconds;
 
-	private Timer timer;
+	private Timer timer = new Timer();;
+
+	/**
+	 * 
+	 */
+	public MyTimer() {
+		seconds = TIME_START;
+	}
 
 	/**
 	 * 
@@ -25,27 +33,29 @@ public class MyTimer implements Time {
 	 *            seconds start
 	 */
 	public MyTimer(final int secondsStart) {
-		seconds = secondsStart;
-		timer = new Timer();
+		seconds = secondsStart;	
 	}
-
+	
 	private TimerTask timeTask = new TimerTask() {
 		@Override
 		public void run() {
 			if (!isStop()) {
 				seconds--;
-				Controller.log("" + seconds);
+				Controller.log("Sec: " + seconds);
 
 				javax.swing.SwingUtilities.invokeLater(() -> {
-					controller.setTimeLabel();
+					CONTROLLER.setTimeLabel();
 				});
 
 			} else {
-				stopTimer();
-				controller.createViewGameOver();
+				CONTROLLER.endGame();
 			}
 		};
 	};
+	
+	private boolean isStop() {
+		return seconds <= 0;
+	}
 
 	/**
 	 * 
@@ -72,7 +82,7 @@ public class MyTimer implements Time {
 	 */
 	public Time restart(final int sec) {
 		final Time timer = new MyTimer(sec);
-		controller.setTime(timer);
+		CONTROLLER.setTime(timer);
 		return timer;
 	}
 
@@ -84,8 +94,29 @@ public class MyTimer implements Time {
 		return seconds;
 	}
 
-	private boolean isStop() {
-		return seconds <= 0;
+	/**
+	 * 
+	 * @return time start
+	 */
+	@Override
+	public int getTimeStart() {
+		return TIME_START;
+	}
+
+	/**
+	 * 
+	 */
+	@Override
+	public boolean isTimeGame() {
+		return seconds < TIME_START && seconds > 0;
+	}
+	
+	/**
+	 * 
+	 */
+	@Override
+	public boolean isTimeStart() {
+		return seconds == TIME_START;
 	}
 
 }
