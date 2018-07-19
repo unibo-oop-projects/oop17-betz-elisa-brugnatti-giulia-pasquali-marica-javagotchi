@@ -17,18 +17,19 @@ import javagotchi.view.menu.MenuManagerImpl;
 import javagotchi.view.menu.ViewImpl;
 
 public class ControllerImpl implements Controller {
-	private static final ControllerImpl SINGLETON = new ControllerImpl();
-	private static final int MAXLENGHTNAME = 15;
-	private Javagotchi model;
-	private InfoManager infoManager;
-	private MenuManager menuManager;
-	private Collection<View> views;
-	private List<Information> listInformation;
-	
-	public ControllerImpl() {
-		this.views = Collections.synchronizedCollection(new LinkedList<>());	//se Eli non la usa sta cosa della collezione di View è inutile
-		this.listInformation = new ArrayList<>();
-		infoManager = new InfoManagerImpl();
+
+    private static final ControllerImpl SINGLETON = new ControllerImpl();
+    private static final int MAXLENGHTNAME = 15;
+    private Javagotchi model;
+    private InfoManager infoManager;
+    private MenuManager menuManager;
+    private Collection<View> views;
+    private List<Information> listInformation;
+
+    public ControllerImpl() {
+    	this.views = Collections.synchronizedCollection(new LinkedList<>());	//se Eli non la usa sta cosa della collezione di View è inutile
+    	this.listInformation = new ArrayList<>();
+    	infoManager = new InfoManagerImpl();
 	}
 
     public MenuManager getMenuManager() {

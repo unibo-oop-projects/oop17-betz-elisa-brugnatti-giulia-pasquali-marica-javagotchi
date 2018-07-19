@@ -41,8 +41,8 @@ public class InfoManagerImpl implements InfoManager {
 			}
        	//REINIZIALIZZO LA LISTA DEGLI AVATAR NON DISPONIBILI
        	this.listJavagotchi.forEach(l -> {
-				System.out.println("read " + l.getInfo().getName().toUpperCase());
-				this.avatarUnavailable.add(l.getInfo().getAvatar().toString());
+				System.out.println("read " + l.getInformation().getName().toUpperCase());
+				this.avatarUnavailable.add(l.getInformation().getAvatar().toString());
 			});
        } catch (FileNotFoundException e2) {
        	System.out.println("[JavagotchiManager] information file not found. Trying to create a new one...");
@@ -87,14 +87,14 @@ public class InfoManagerImpl implements InfoManager {
     //AGGIUNTA DI UN AVATAR ALLA LISTA (NON AL FILE)
     public final void addAvatarToList(final Javagotchi javagotchi) {
     	this.listJavagotchi.add(javagotchi);
-    	this.avatarUnavailable.add(javagotchi.getInfo().getAvatar().toString());
+    	this.avatarUnavailable.add(javagotchi.getInformation().getAvatar().toString());
     	this.writeOnFile(listJavagotchi); 										//SOLO FINCHè ELI NON METTE IL PULSANTE DI SALVATAGGIO
     }
     
     //ELIMINAZIONE DI UN AVATAR DALLA LISTA (NON DAL FILE)
     public void deleteAvatar(String element) {
     	this.listJavagotchi.forEach(l->{
-    		if(l.getInfo().getName().equalsIgnoreCase(element)) {
+    		if(l.getInformation().getName().equalsIgnoreCase(element)) {
     			index= this.listJavagotchi.indexOf(l);
     		}
     	});
@@ -119,7 +119,7 @@ public class InfoManagerImpl implements InfoManager {
      	//COSì FUNZIONA
      	list.forEach(i->{
      		listJavagotchi.forEach(e-> {
-     			if (e.getInfo().getName().equalsIgnoreCase(i)) {
+     			if (e.getInformation().getName().equalsIgnoreCase(i)) {
      				System.out.println("UGUALI" + listJavagotchi.indexOf(e) + list.indexOf(i));
  	    			listInt.add(this.listJavagotchi.indexOf(e));
  	    		}
@@ -130,7 +130,7 @@ public class InfoManagerImpl implements InfoManager {
      	listInt.forEach (e->{
      		int index= listInt.indexOf(e);
      		System.out.println("inizio rimozione");
-     		System.out.println("indice e " + e + this.listJavagotchi.get(e).getInfo().getName());
+     		System.out.println("indice e " + e + this.listJavagotchi.get(e).getInformation().getName());
      		this.listJavagotchi.remove(index);
      	});
      	
@@ -143,7 +143,7 @@ public class InfoManagerImpl implements InfoManager {
  		try (ObjectOutputStream objectOutputStream = new ObjectOutputStream(new BufferedOutputStream(new FileOutputStream(JAVAGOTCHI_FILE)))) {
  			this.avatarUnavailable = new ArrayList<>();
    			listJavagotchi.forEach(e -> {
-   			this.avatarUnavailable.add(e.getInfo().getAvatar().toString());
+   			this.avatarUnavailable.add(e.getInformation().getAvatar().toString());
    			try {
    				objectOutputStream.writeObject(listJavagotchi.get(this.listJavagotchi.indexOf(e)));
    			} catch (IOException e1) {

@@ -25,7 +25,7 @@ import javagotchi.model.information.Avatar;
 
 public class FreePetMenu implements Menu {
     private static final double PERC_WIDTH = 0.32;
-    private static final double PERC_HEIGHT =0.30;
+    private static final double PERC_HEIGHT = 0.30;
 
     private final Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();
     private Optional<JFrame> frame;
@@ -67,7 +67,7 @@ public class FreePetMenu implements Menu {
         	buttons.forEach(j ->{
         		if (j.isSelected()) {
             		int index= this.buttons.indexOf(j);
-            		avatarToDelete=this.listInformation.get(index).getInfo().getName();
+            		avatarToDelete=this.listInformation.get(index).getInformation().getName();
                	}
         	});
         	FreePetMenu.this.frame.get().setVisible(false); 
@@ -92,7 +92,7 @@ public class FreePetMenu implements Menu {
     	
     	listInformation.forEach (e-> {
     		buttons.get(listInformation.indexOf(e)).setEnabled(true);
-			buttons.get(listInformation.indexOf(e)).setText(listInformation.get(listInformation.indexOf(e)).getInfo().getName().toUpperCase());
+			buttons.get(listInformation.indexOf(e)).setText(listInformation.get(listInformation.indexOf(e)).getInformation().getName().toUpperCase());
     	});
     }
 

@@ -23,7 +23,36 @@ public class JavagotchiImpl implements Javagotchi, Serializable {
     private final Health health;
     private final Hunger hunger;
 
-    public JavagotchiImpl() {
+
+    public Information getInformation() {
+		return information;
+	}
+
+	public Cleanliness getCleanliness() {
+		return cleanliness;
+	}
+
+	public Discipline getDiscipline() {
+		return discipline;
+	}
+
+	public Energy getEnergy() {
+		return energy;
+	}
+
+	public Happiness getHappiness() {
+		return happiness;
+	}
+
+	public Health getHealth() {
+		return health;
+	}
+
+	public Hunger getHunger() {
+		return hunger;
+	}
+
+	public JavagotchiImpl() {
         information = new InformationImpl();
         cleanliness = new Cleanliness();
         discipline = new Discipline();
@@ -42,8 +71,5 @@ public class JavagotchiImpl implements Javagotchi, Serializable {
 	                    + "\n\tGENDER : " + this.information.getGender() 
 	                    + "\n\tAVATAR : " + this.information.getAvatar());
 	}
-	
-    public Information getInfo() {
-	return information;
-    } 
+
 }
