@@ -54,7 +54,7 @@ public class ControllerImpl implements Controller{
 		if(this.checkName(name)) {
 			model = new JavagotchiImpl();
 			model.setInfo(name, gender, avatar);
-			infoManager.writeOnFile(model);
+			infoManager.addAvatarToList(model);
 		}else {
 		}
 	}

@@ -152,7 +152,7 @@ public class InitMenu implements Menu {
 
         	//save button
         saveButton.addActionListener(new ActionListener() {
-        	public void actionPerformed(final ActionEvent e){
+        	public void actionPerformed(final ActionEvent e) {
                name = textField.getText();
                InitMenu.this.frame.get().setVisible(false);
                InitMenu.this.controller.setUserAvatarChoices(InitMenu.this.name, InitMenu.this.selectedAvatar, InitMenu.this.selectedGender);

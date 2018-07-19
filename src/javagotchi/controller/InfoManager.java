@@ -7,10 +7,11 @@ import javagotchi.model.information.Information;
 
 
 public interface InfoManager {	
-	public void writeOnFile(Javagotchi javagotchi);
+	public void writeOnFile(List <Javagotchi> javagotchi);
+	public void addAvatarToList(final Javagotchi javagotchi);
 	public List<Javagotchi> getListJavagotchi() ;
 	public List<String> getListUnavatarAvailable();
 	public void writeNewInfoFile();
-	public void deleteAvatar(List<String> list);
+	public void deleteAvatar(String element);
 	public void resumeFile();
 }

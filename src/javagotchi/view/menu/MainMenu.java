@@ -35,10 +35,6 @@ public class MainMenu implements Menu {
         final JButton guideButton = new JButton("Guide");
         final JButton exitButton = new JButton("Exit");
         final JButton freePetButton = new JButton("Free Tamagotchi");
-        /*
-         * final JButton changeSettingsAvatarButton = new JButton("change Avatar Settings");
-         * final JButton statisticsButton= new JButton("Statistics");
-         */
 
        selectionButton.addActionListener(new ActionListener() {
             @Override
@@ -48,7 +44,7 @@ public class MainMenu implements Menu {
                 controller.getMenuManager().showSavedAvatarMenu();
             }
         });
-       
+
         exitButton.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(final ActionEvent e) {
@@ -64,7 +60,7 @@ public class MainMenu implements Menu {
                 controller.getMenuManager().showInfoMenu();
             }
         });
-        
+
         freePetButton.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(final ActionEvent e) {
