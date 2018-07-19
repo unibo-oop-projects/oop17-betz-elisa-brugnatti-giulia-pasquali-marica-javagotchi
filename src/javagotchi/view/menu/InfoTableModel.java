@@ -36,7 +36,7 @@ public class InfoTableModel extends AbstractTableModel {
         InfoTableLine s = this.values.get(rowIndex);
         switch (columnIndex) {
         case 0:
-            return s.getName();
+            return s.getName().toUpperCase();
         case 1:
             return s.getAvatar();
         case 2:

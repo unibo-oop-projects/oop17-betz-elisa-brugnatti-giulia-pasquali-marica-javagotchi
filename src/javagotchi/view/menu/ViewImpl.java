@@ -3,8 +3,9 @@ package javagotchi.view.menu;
 import java.awt.Dimension;
 import java.awt.Toolkit;
 
+import javax.swing.JDialog;
 import javax.swing.JFrame;
-
+import javax.swing.JOptionPane;
 
 import javagotchi.controller.Controller;
 import javagotchi.model.Javagotchi;
@@ -18,12 +19,13 @@ public class ViewImpl implements View {
 	 private static final double WIDTH_PERC = 0.5;
 	 private static final double HEIGHT_PERC = 0.8;
 	 private MenuManager menu;
-	 private JFrame frame;
 	 private Javagotchi model = new JavagotchiImpl();
-	 public ViewImpl(final Controller ctrl) {
-	        this.controller = ctrl;
-	        this.setMenu((new MenuManagerImpl(ctrl, model)));
+
+	 public ViewImpl(final Controller controller) {
+	        this.controller = controller;
+	        this.setMenu((new MenuManagerImpl(controller, model)));
 	 }
+	
 	@Override
 	public MenuManager getMenu() {
 		return this.menu;

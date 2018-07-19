@@ -34,10 +34,7 @@ public class MainMenu implements Menu {
         final JButton infoButton = new JButton("Info");
         final JButton guideButton = new JButton("Guide");
         final JButton exitButton = new JButton("Exit");
-        /*final JButton freePetButton = new JButton("free Tamagotchi");
-         * final JButton changeSettingsAvatarButton = new JButton("change Avatar Settings");
-         * final JButton statisticsButton= new JButton("Statistics");
-         */
+        final JButton freePetButton = new JButton("Free Tamagotchi");
 
        selectionButton.addActionListener(new ActionListener() {
             @Override
@@ -47,6 +44,7 @@ public class MainMenu implements Menu {
                 controller.getMenuManager().showSavedAvatarMenu();
             }
         });
+
         exitButton.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(final ActionEvent e) {
@@ -63,6 +61,14 @@ public class MainMenu implements Menu {
             }
         });
 
+        freePetButton.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(final ActionEvent e) {
+            	MainMenu.this.frame.get().setVisible(false);
+            	System.out.println("Free avatar...");
+                controller.getMenuManager().showFreePetMenu();
+            }
+        });
         panel.setLayout(new GridBagLayout());
         panel.setBorder(new TitledBorder("Game Menu")); 
         final GridBagConstraints constraints = new GridBagConstraints(); 
@@ -75,6 +81,8 @@ public class MainMenu implements Menu {
         constraints.gridy++; // row 3
         panel.add(guideButton, constraints);
         constraints.gridy++; // row 4
+        panel.add(freePetButton, constraints);
+        constraints.gridy++; // row 5
         panel.add(exitButton, constraints);
 
         this.frame.get().setResizable(false);

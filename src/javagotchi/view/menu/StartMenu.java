@@ -22,21 +22,24 @@ public class StartMenu implements Menu {
     private static final double MENU_PERC_HEIGHT = 0.30;
     private final Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();
     private Optional<JFrame> frame;
-
+    
 public StartMenu(Controller controller) {
         System.out.println("Creating StartMenu..."); 
         this.frame = Optional.of(new JFrame("Tamagotchi"));
         this.frame.get().setSize((int) (screenSize.getWidth() * MENU_PERC_WIDTH), (int) (screenSize.getHeight() * MENU_PERC_HEIGHT));
         this.frame.get().setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         final JPanel panel = new JPanel();
-        final JButton startButton = new JButton("START");
+
+        final JButton startButton = new JButton("NEW GAME ");
         final JButton exitButton = new JButton("EXIT");
+        final JButton resume = new JButton("RESUME");
 
         startButton.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(final ActionEvent e) {
                 StartMenu.this.frame.get().setVisible(false);
                 controller.getMenuManager().showInitMenu();
+                controller.getInfoManager().writeNewInfoFile();
             }
         });
 
@@ -48,29 +51,33 @@ public StartMenu(Controller controller) {
             }
         });
 
+        resume.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(final ActionEvent e) {
+                System.out.println("riprendi partita...");
+                StartMenu.this.frame.get().setVisible(false);
+                controller.getInfoManager().resumeFile();
+                controller.getMenuManager().showSavedAvatarMenu();
+            }
+        });
+
         panel.setLayout(new GridBagLayout());
         panel.setBorder(new TitledBorder("TAMAGOTCHI STARTING MENU")); 
         final GridBagConstraints constraints = new GridBagConstraints(); 
         constraints.gridy = 0; // riga 
-        //cnst.gridx = 4;
-        //cnst.weightx=1;
-        //cnst.weighty=1; 
-        constraints.ipadx = 50;	//dimensione del bottone (asse x)
-        //cnst.ipady = 50;		//dimensione del bottone (asse y)
+        //constraints.ipadx = 20;	//dimensione del bottone (asse x)
         constraints.insets = new Insets(3, 3, 3, 3);
-        //cnst.anchor = GridBagConstraints.CENTER;
-        //cnst.fill = GridBagConstraints.NONE; 
-
         panel.add(startButton, constraints); 
+
         constraints.gridy++; // riga 2
-        /*cnst.insets.top = 0;
-        cnst.insets.bottom = 0;
-        cnst.insets.left = 0;
-        cnst.insets.right = 0;*/
-        constraints.ipadx = 60;
+        constraints.ipadx = 10;
         constraints.ipady = 0;
-        // cnst.gridx = 0;
-        //cnst.anchor = GridBagConstraints.LAST_LINE_END;
+        constraints.fill = GridBagConstraints.NONE;
+        panel.add(resume, constraints);
+
+        constraints.gridy++; // riga 3
+        constraints.ipadx = 40;
+        constraints.ipady = 0;
         constraints.fill = GridBagConstraints.NONE;
         panel.add(exitButton, constraints);
 

@@ -34,7 +34,7 @@ public class InfoMenu implements Menu {
     private final Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();
     private Optional<JFrame> frame;
     private InfoManager infoManager;
-     private Controller controller;
+    private Controller controller;
      
     public InfoMenu(final Controller controller) {
     	this.controller = controller;
@@ -43,8 +43,7 @@ public class InfoMenu implements Menu {
         this.infoManager = controller.getInfoManager();
         final JButton backButton = new JButton("BACK");
         controlPanel.add(backButton);
-        final JButton exitButton = new JButton("EXIT");
-        controlPanel.add(exitButton);
+
         List<Javagotchi> infoList = new ArrayList<>();
         infoList = infoManager.getListJavagotchi();
         System.out.println("Creating InfoMenu..."); 
@@ -63,23 +62,15 @@ public class InfoMenu implements Menu {
         JScrollPane scrc1 = new JScrollPane(valuesTable);
         scrc1.setBorder(new TitledBorder("Tamagotchi - Information")); 
         mainPanel.add(scrc1);
-        
+
         backButton.addActionListener(e -> {
         	InfoMenu.this.frame.get().setVisible(false); 
             InfoMenu.this.controller.
             getMenuManager().showMainMenu();
         });
 
-        exitButton.addActionListener(new ActionListener() {
-        	@Override
-            public void actionPerformed(final ActionEvent e) {
-                System.out.println("Exiting application...");
-                System.exit(0);
-            }
-        });
-
         this.frame.get().getContentPane().add(mainPanel, BorderLayout.CENTER);
-        
+
         this.frame.get().getContentPane().add(controlPanel, BorderLayout.SOUTH);
 
         this.frame.get().setResizable(true);
