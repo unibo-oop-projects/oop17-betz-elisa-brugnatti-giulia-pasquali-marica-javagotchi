@@ -31,12 +31,6 @@ public interface Controller {
 
 	/**
 	 * 
-	 * @return actual Game
-	 */
-	ViewGame getGame();
-
-	/**
-	 * 
 	 */
 	void closeGame();
 
@@ -54,96 +48,65 @@ public interface Controller {
 
 	/**
 	 * 
+	 */
+	void startGame();
+
+	/**
+	 * 
+	 */
+	void pauseGame();
+
+	/**
+	 * 
+	 */
+	void endGame();
+
+	/**
+	 * 
+	 */
+	void resumeGame();
+
+	/**
+	 * 
+	 */
+	void reset();
+
+	/**
+	 * 
 	 * @return model
 	 */
 	Model getModel();
-	
+
 	/**
 	 * 
-	 * @return row 
-	 */
-	int getRow();
-	
-	/**
-	 * 
-	 * @return col 
-	 */
-	int getCol();
-	
-	/**
-	 * 
-	 * @param button
 	 * @param coord
+	 *            coord of button
 	 */
-	void addCoord(GameButton button, Pair<Integer, Integer> coord);
-	
-	/**
-	 * 
-	 * @param gamestate
-	 *            actual state of game
-	 */
-	void setGameState(GameState gamestate);
-
-	/**
-	 * 
-	 * @return state of game
-	 */
-	GameState getGameState();
+	void add(Pair<Integer, Integer> coord);
 
 	/**
 	 * 
 	 */
-	void setTimeLabel();
-	
-	/**
-	 * 
-	 */
-	void startTimer();
+	void move();
 
 	/**
-	 * 
+	 * @param but
+	 *            button
+	 * @return true if but is in row initial
 	 */
-	void stopTimer();
-
-	/**
-	 * 
-	 */
-	void restartTimer();
+	boolean isRowOfGame(GameButton but);
 
 	/**
 	 * 
 	 * @param time
+	 *            actual
 	 */
 	void setTime(Time time);
 
 	/**
 	 * 
-	 * @return time start
 	 */
-	int getTimeStart();
-
-	/**
-	 * 
-	 * @return score
-	 */
-	int getScore();
-
-	/**
-	 * 
-	 * @param score
-	 */
-	void setScore();
-
-	/**
-	 * 
-	 * @return initial score
-	 */
-	int getScoreStart();
-
-	/**
-	 * 
-	 */
-	void restartTimerIfGameisStart();
+	void setTimeLabel();
 
 	/**
 	 * 
@@ -156,7 +119,7 @@ public interface Controller {
 	 * @return scorelab
 	 */
 	String getScorelab();
-	
+
 	/**
 	 * 
 	 * Debugging.

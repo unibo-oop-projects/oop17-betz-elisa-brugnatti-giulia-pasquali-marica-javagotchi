@@ -14,51 +14,17 @@ import minigame.view.component.GameButton;
  */
 public interface Model {
 
-    /**
-     * 
-     * @return  map 
-     */
-    Map<GameButton, Pair<Integer, Integer>> getCoord();
-
-    /**
-     * Movement of the game.
-     */
-    void moveDown();
-
-    /**
-     * 
-     * @return row
-     */
-    int getRow();
-
-    /**
-     * 
-     * @return col
-     */
-    int getCol();
-    
 	/**
-	 *
+	 * 
+	 * @return row
 	 */
-	int sizeCoordRow();
-
-	/**
-	*
-	*/
-	int sizeCoordCol();
-
-	/**
-	 *@param coord 
-	 *@return gamebutton
-	 */
-	GameButton getGameButton(Pair<Integer, Integer> coord);
+	int getRow();
 
 	/**
 	 * 
-	 * @param row
-	 * @return GameButton
+	 * @return col
 	 */
-	List<GameButton> getListGameButton(int row);
+	int getCol();
 
 	/**
 	 * 
@@ -68,8 +34,8 @@ public interface Model {
 
 	/**
 	 * 
-	 * @param row
-	 * @return
+	 * @param row 
+	 * @return true if row is initial val
 	 */
 	boolean isValStart(int row);
 
@@ -83,5 +49,22 @@ public interface Model {
 	 * 
 	 */
 	void setScore();
+	
+	/**
+	 * 
+	 * @return initial score
+	 */
+	int getScoreStart();
+
+	/**
+	 * 
+	 */
+	void move();
+
+	/**
+	 * 
+	 * @return list coord
+	 */
+	List<Pair<Integer, Integer>> getCoords();
 
 }
