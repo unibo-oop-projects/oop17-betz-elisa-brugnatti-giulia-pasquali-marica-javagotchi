@@ -1,5 +1,6 @@
 package minigame.model;
 
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -19,37 +20,15 @@ public class ModelImpl implements Model {
 	/**
 	 * 
 	 */
-	private final int row = 5;
-
-	/**
-	 * 
-	 */
-	private final int col = 4;
-
 	private static final int INC = 5;
+	private static final int ROW = 5;
+	private static final int COL = 4;
+	private static final int SCORE_INITIAL = 0;
+	private int score = 0;
+	private List<Pair<Integer, Integer>> coords = new ArrayList<>();
 
-	private Map<GameButton, Pair<Integer, Integer>> coord = new HashMap<>();
-	private int score;
-	
-	/**
-	 * 
-	 * @param scoreStart
-	 */
-	public ModelImpl(final int scoreStart) {
-		score = scoreStart;
-	}
-
-    @Override
-    public final Map<GameButton, Pair<Integer, Integer>> getCoord() {
-        return this.coord;
-    }
-
-	/**
-	 * 
-	 */
-	@Override
-	public int getInitialRow() {
-		return row - 2;
+	public ModelImpl() {
+		score = SCORE_INITIAL;
 	}
 
 	/**
@@ -57,7 +36,7 @@ public class ModelImpl implements Model {
 	 */
 	@Override
 	public int getRow() {
-		return row;
+		return ROW;
 	}
 
 	/**
@@ -65,54 +44,15 @@ public class ModelImpl implements Model {
 	 */
 	@Override
 	public int getCol() {
-		return col;
+		return COL;
 	}
 
 	/**
 	 * 
 	 */
 	@Override
-	public void moveDown() {
-		this.coord.entrySet().forEach(e -> {
-			int riga = this.coord.get(e.getKey()).left;
-			riga++;
-			Pair<Integer, Integer> p = Pair.of(riga >= row ? 0 : riga, e.getValue().right);
-			this.coord.compute(e.getKey(), (k, v) -> p);
-		});
-	}
-
-	/**
-	 * 
-	 */
-	@Override
-	public final int sizeCoordRow() {
-		return this.coord.values().size() / col;
-	}
-
-	/**
-	 * 
-	 */
-	@Override
-	public final int sizeCoordCol() {
-		return this.coord.values().size() / row;
-	}
-
-	/**
-	 * 
-	 */
-	@Override
-	public final GameButton getGameButton(final Pair<Integer, Integer> coord) {
-		return this.coord.entrySet().stream().filter(e -> e.getValue().equals(coord)).map(Map.Entry::getKey).findFirst()
-				.get();
-	}
-
-	/**
-	 * 
-	 */
-	@Override
-	public final List<GameButton> getListGameButton(final int row) {
-		return this.coord.entrySet().stream().filter(e -> e.getValue().left == row).map(Map.Entry::getKey)
-				.collect(Collectors.toList());
+	public int getInitialRow() {
+		return ROW - 2;
 	}
 
 	/**
@@ -139,4 +79,33 @@ public class ModelImpl implements Model {
 		this.score += INC;
 	}
 
+	/**
+	 * 
+	 */
+	@Override
+	public int getScoreStart() {
+		return SCORE_INITIAL;
+	}
+
+	/**
+	 * 
+	 */
+	@Override
+	public void move() {
+		for (int i = 0; i < this.coords.size(); i++) {
+			int riga = this.coords.get(i).left;
+			int colonna = this.coords.get(i).right;
+			riga++;
+			this.coords.remove(i);
+			this.coords.add(i, Pair.of(riga >= ROW ? 0 : riga, colonna));
+		}
+	}
+
+	/**
+	 * 
+	 */
+	@Override
+	public List<Pair<Integer, Integer>> getCoords() {
+		return coords;
+	}
 }
