@@ -47,6 +47,6 @@ public interface FactoryView {
      * @return ViewGameOver
      */
     static GameOver createViewGameOver() {
-        return new GameOver(ControllerMiniGame.getInstance().getGame());
+        return new GameOver(ControllerMiniGame.getInstance().createViewGame());
     }
 }
