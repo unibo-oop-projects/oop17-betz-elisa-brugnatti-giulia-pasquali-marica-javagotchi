@@ -8,7 +8,7 @@ import javax.swing.table.AbstractTableModel;
 import javagotchi.controller.Controller;
 
 
-public class InfoTableModel extends AbstractTableModel{
+public class InfoTableModel extends AbstractTableModel {
 
     private static final long serialVersionUID = 434851830275214191L;
     private static final int COLUMNS_NUM = 4;
@@ -16,7 +16,7 @@ public class InfoTableModel extends AbstractTableModel{
     private Controller controller;
 
     public InfoTableModel(final List<InfoTableLine> list, Controller controller) {
-    	this.controller= controller;
+    	this.controller = controller;
         this.values = list;
     }
 

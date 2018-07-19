@@ -32,7 +32,7 @@ public class ViewImpl implements View {
 	}
 
 	@Override
-	public void setMenu(MenuManager menu) {
+	public void setMenu(final MenuManager menu) {
 		this.menu = menu;
 	}
 }

@@ -16,7 +16,7 @@ import javagotchi.view.menu.MenuManager;
 import javagotchi.view.menu.MenuManagerImpl;
 import javagotchi.view.menu.ViewImpl;
 
-public class ControllerImpl implements Controller{
+public class ControllerImpl implements Controller {
 	private static final ControllerImpl SINGLETON = new ControllerImpl();
 	private static final int MAXLENGHTNAME = 15;
 	private Javagotchi model;
@@ -41,8 +41,8 @@ public class ControllerImpl implements Controller{
         return this.menuManager;
     }
 
-    boolean checkName(String name){
-    	if(!name.equals(null) || name.length()<MAXLENGHTNAME) {
+    boolean checkName(String name) {
+    	if (!name.equals(null) || name.length() < MAXLENGHTNAME) {
     		return true;
 		} else {
 			return false;
@@ -51,7 +51,7 @@ public class ControllerImpl implements Controller{
 
     @Override
 	public void setUserAvatarChoices(String name, Avatar avatar, Gender gender) {
-		if(this.checkName(name)) {
+		if (this.checkName(name)) {
 			model = new JavagotchiImpl();
 			model.setInfo(name, gender, avatar);
 			infoManager.addAvatarToList(model);

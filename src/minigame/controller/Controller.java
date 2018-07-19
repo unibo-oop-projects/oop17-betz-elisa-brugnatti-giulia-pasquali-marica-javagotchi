@@ -17,96 +17,155 @@ import minigame.view.component.GameButton;
  */
 public interface Controller {
 
-    /**
-     * 
-     * @return Game's score
-     */
-    int getscore();
+	/**
+	 * 
+	 * @return Minitutorial
+	 */
+	MiniTutorial createMiniTutorial();
 
-    /**
-     * 
-     * @param button 
-     * @param coord 
-     */
-    void addCoord(GameButton button, Pair<Integer, Integer> coord);
+	/**
+	 * 
+	 * @return View Game
+	 */
+	ViewGame createViewGame();
 
-    /**
-     * 
-     * @return model
-     */
-    Model getModel();
+	/**
+	 * 
+	 * @return actual Game
+	 */
+	ViewGame getGame();
 
-    /**
-     * 
-     * @return Minitutorial
-     */
-    MiniTutorial createMiniTutorial();
+	/**
+	 * 
+	 */
+	void closeGame();
 
-    /**
-     * 
-     * @return View Game
-     */
-    ViewGame createViewGame();
+	/**
+	 * 
+	 * @return View GameOver
+	 */
+	GameOver createViewGameOver();
 
-    /**
-     * 
-     * @return View GameOver
-     */
-    GameOver createViewGameOver();
+	/**
+	 * 
+	 * @return View Pause
+	 */
+	ViewPause createViewPause();
 
-    /**
-     * 
-     * @return View Pause
-     */
-    ViewPause createViewPause();
+	/**
+	 * 
+	 * @return model
+	 */
+	Model getModel();
+	
+	/**
+	 * 
+	 * @return row 
+	 */
+	int getRow();
+	
+	/**
+	 * 
+	 * @return col 
+	 */
+	int getCol();
+	
+	/**
+	 * 
+	 * @param button
+	 * @param coord
+	 */
+	void addCoord(GameButton button, Pair<Integer, Integer> coord);
+	
+	/**
+	 * 
+	 * @param gamestate
+	 *            actual state of game
+	 */
+	void setGameState(GameState gamestate);
 
-    /**
-     * 
-     * @param gamestate
-     *            actual state of game
-     */
-    void setGameState(GameState gamestate);
+	/**
+	 * 
+	 * @return state of game
+	 */
+	GameState getGameState();
 
-    /**
-     * 
-     * @return state of game
-     */
-    GameState getGameState();
+	/**
+	 * 
+	 */
+	void setTimeLabel();
+	
+	/**
+	 * 
+	 */
+	void startTimer();
 
-    /**
-     * 
-     * @param seconds
-     *            time
-     */
-    void setTimeLabel(int seconds);
+	/**
+	 * 
+	 */
+	void stopTimer();
 
-    /**
-     * 
-     * @return time
-     */
-    Time getTime();
+	/**
+	 * 
+	 */
+	void restartTimer();
 
-    /**
-     * 
-     * @param time 
-     */
-    void setTime(Time time);
+	/**
+	 * 
+	 * @param time
+	 */
+	void setTime(Time time);
 
-    /**
-     * 
-     * @return time start
-     */
-    int getTimeStart();
+	/**
+	 * 
+	 * @return time start
+	 */
+	int getTimeStart();
 
-    /**
-     * 
-     * Debugging.
-     * 
-     * @param string
-     *            msg
-     */
-    static void log(final String string) {
-        System.out.println(string);
-    }
+	/**
+	 * 
+	 * @return score
+	 */
+	int getScore();
+
+	/**
+	 * 
+	 * @param score
+	 */
+	void setScore();
+
+	/**
+	 * 
+	 * @return initial score
+	 */
+	int getScoreStart();
+
+	/**
+	 * 
+	 */
+	void restartTimerIfGameisStart();
+
+	/**
+	 * 
+	 * @return timelab
+	 */
+	String getTimelab();
+
+	/**
+	 * 
+	 * @return scorelab
+	 */
+	String getScorelab();
+	
+	/**
+	 * 
+	 * Debugging.
+	 * 
+	 * @param string
+	 *            msg
+	 */
+	static void log(final String string) {
+		System.out.println(string);
+	}
 
 }

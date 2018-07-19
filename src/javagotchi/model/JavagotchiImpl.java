@@ -13,7 +13,7 @@ import javagotchi.model.needs.*;
  * It includes and manages information and needs of a pet. 
  *
  */
-public class JavagotchiImpl implements Javagotchi, Serializable{
+public class JavagotchiImpl implements Javagotchi, Serializable {
     
     private final Information information;
     private final Cleanliness cleanliness;
@@ -33,14 +33,14 @@ public class JavagotchiImpl implements Javagotchi, Serializable{
         hunger = new Hunger();
     }
     
-    public void setInfo (String name, Gender gender, Avatar avatar) {
+    public void setInfo(String name, Gender gender, Avatar avatar) {
 	this.information.setName(name);
 	this.information.setGender(gender);
 	this.information.setAvatar(avatar);
-	System.out.println("JAVAGOTCHIIMPL saved"+  
-	                    "\n\tNAME : " + this.information.getName() +
-			    "\n\tGENDER : " + this.information.getGender() +
-			    "\n\tAVATAR : " + this.information.getAvatar());
+	System.out.println("JAVAGOTCHIIMPL saved"
+	                    + "\n\tNAME : " + this.information.getName() 
+	                    + "\n\tGENDER : " + this.information.getGender() 
+	                    + "\n\tAVATAR : " + this.information.getAvatar());
 	}
 	
     public Information getInfo() {

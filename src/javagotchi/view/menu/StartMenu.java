@@ -17,7 +17,7 @@ import javax.swing.border.TitledBorder;
 import javagotchi.controller.Controller;
 
 
-public class StartMenu implements Menu{
+public class StartMenu implements Menu {
     private static final double MENU_PERC_WIDTH = 0.30;
     private static final double MENU_PERC_HEIGHT = 0.30;
     private final Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();

@@ -41,6 +41,7 @@ public class SavedAvatarMenu implements Menu {
     	buttons = IntStream.range(0, 3).mapToObj(i -> new JButton(" ")).peek(jb -> jb.setEnabled(false)).collect(Collectors.toList());
         this.controller = controller;
         System.out.println("Creating SavedAvatarMenu...");
+
         this.frame = Optional.of(new JFrame("Tamagotchi  -  Saved Avatar"));
         this.frame.get().setSize((int) (screenSize.getWidth() * PERC_WIDTH),(int) (screenSize.getHeight() * PERC_HEIGHT));
         this.frame.get().setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
@@ -69,7 +70,7 @@ public class SavedAvatarMenu implements Menu {
 
         mainPanel.add(settingPanel, BorderLayout.SOUTH);
 
-        buttons.forEach(e-> e.addActionListener( l->{
+        buttons.forEach(e -> e.addActionListener(l -> {
         	//dovrai passare qualche info ad Eli
         }));
 
@@ -110,7 +111,7 @@ public class SavedAvatarMenu implements Menu {
     private void getInfoFile() {
     	listInformation = new ArrayList<>();
     	listInformation = this.controller.getInfoManager().getListJavagotchi();
-    	listInformation.forEach(e-> {
+    	listInformation.forEach(e -> {
     		buttons.get(listInformation.indexOf(e)).setEnabled(true);
 			buttons.get(listInformation.indexOf(e)).setText(listInformation.get(listInformation.indexOf(e)).getInfo().getName().toUpperCase());
 			System.out.println("\t\tindice" + listInformation.indexOf(e) + "\n\t\tlista: " + listInformation.get(listInformation.indexOf(e)).getInfo().getName().toUpperCase());

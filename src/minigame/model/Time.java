@@ -25,7 +25,8 @@ public interface Time {
     /**
      * 
      * @param sec to reastart
+     * @return Time
      */
 
-    void restart(int sec);
+    Time restart(int sec);
 }

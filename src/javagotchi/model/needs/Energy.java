@@ -1,16 +1,15 @@
 package javagotchi.model.needs;
 /**
- * Class that defines the energy of the animal
+ * Class that defines the energy of the animal.
  * 
  * @author elisabetz
  */
 public class Energy extends AbstractNeed {
+	private static final int INC = 30;
+	private static final int DEC = 20;
 
-    final private static int INC = 30;
-    final private static int DEC = 20;
-    
     /**
-     * Constructor; it sets the initial value of the level
+     * Constructor; it sets the initial value of the level.
      */
     public Energy() {
         this.setLevel(MAX_LEVEL);
@@ -18,12 +17,12 @@ public class Energy extends AbstractNeed {
 
     @Override
     public void incLevel() {
-        this.setLevel(getLevel()+INC);
+        this.setLevel(getLevel() + INC);
     }
 
     @Override
     public void decLevel() {
-       this.setLevel(getLevel()-DEC);     
+       this.setLevel(getLevel() - DEC);
     }
-    
+
 }
