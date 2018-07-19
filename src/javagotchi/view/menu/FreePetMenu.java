@@ -36,7 +36,7 @@ public class FreePetMenu implements Menu {
     private String avatarToDelete;
     
     public FreePetMenu(Controller controller) {
-		final JPanel avatarPanel = new JPanel();	//wolf, fox, panda
+		final JPanel avatarPanel = new JPanel();
         final JPanel mainPanel = new JPanel();
         
     	buttons = IntStream.range(0, 3).mapToObj(i -> new JRadioButton(" ")).peek(jb -> jb.setEnabled(false)).peek(jb -> avatarPanel.add(jb)).collect(Collectors.toList());
@@ -93,9 +93,6 @@ public class FreePetMenu implements Menu {
     	listInformation.forEach (e-> {
     		buttons.get(listInformation.indexOf(e)).setEnabled(true);
 			buttons.get(listInformation.indexOf(e)).setText(listInformation.get(listInformation.indexOf(e)).getInfo().getName().toUpperCase());
-			
-			System.out.println("\t\t\t[freePet]" + "\n\t\tindice " + listInformation.indexOf(e) + 
-								"\n\t\tlista: " + listInformation.get(listInformation.indexOf(e)).getInfo().getName().toUpperCase());
     	});
     }
 

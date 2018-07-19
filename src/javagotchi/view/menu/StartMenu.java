@@ -74,7 +74,7 @@ public StartMenu(Controller controller) {
         constraints.ipady = 0;
         constraints.fill = GridBagConstraints.NONE;
         panel.add(resume, constraints);
-        
+
         constraints.gridy++; // riga 3
         constraints.ipadx = 40;
         constraints.ipady = 0;

@@ -43,7 +43,7 @@ public class InfoManagerImpl implements InfoManager{
        	this.listJavagotchi.forEach(l -> {
 				System.out.println("read " + l.getInfo().getName().toUpperCase());
 				this.avatarUnavailable.add(l.getInfo().getAvatar().toString());
-			});N
+			});
        } catch (FileNotFoundException e2) {
        	System.out.println("[JavagotchiManager] information file not found. Trying to create a new one...");
            this.writeNewInfoFile();
@@ -98,7 +98,6 @@ public class InfoManagerImpl implements InfoManager{
     			index= this.listJavagotchi.indexOf(l);
     		}
     	});
-    	
     	this.listJavagotchi.remove(index);
     	this.avatarUnavailable.remove(index);
     }
