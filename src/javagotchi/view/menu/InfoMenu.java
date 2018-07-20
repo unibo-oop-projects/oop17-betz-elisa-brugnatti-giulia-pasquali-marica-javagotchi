@@ -35,11 +35,11 @@ public class InfoMenu implements Menu {
     private Optional<JFrame> frame;
     private InfoManager infoManager;
     private Controller controller;
-     
+
     public InfoMenu(final Controller controller) {
-    	this.controller = controller;
-    	JPanel mainPanel = new JPanel();
-    	JPanel controlPanel = new JPanel();
+        this.controller = controller;
+        JPanel mainPanel = new JPanel();
+        JPanel controlPanel = new JPanel();
         this.infoManager = controller.getInfoManager();
         final JButton backButton = new JButton("BACK");
         controlPanel.add(backButton);
@@ -53,7 +53,7 @@ public class InfoMenu implements Menu {
 
         List<InfoTableLine> lines = new ArrayList<>();
         infoList.forEach(e -> {
-        	lines.add(new InfoTableLine(e.getInformation().getName(), e.getInformation().getAvatar().toString(), e.getInformation().getGender().toString(), e.getInformation().getAge()));
+            lines.add(new InfoTableLine(e.getInformation().getName(), e.getInformation().getAvatar().toString(), e.getInformation().getGender().toString(), e.getInformation().getAge()));
         });
 
         InfoTableModel tableModel = new InfoTableModel(lines, controller);
@@ -64,7 +64,7 @@ public class InfoMenu implements Menu {
         mainPanel.add(scrc1);
 
         backButton.addActionListener(e -> {
-        	InfoMenu.this.frame.get().setVisible(false); 
+            InfoMenu.this.frame.get().setVisible(false); 
             InfoMenu.this.controller.
             getMenuManager().showMainMenu();
         });

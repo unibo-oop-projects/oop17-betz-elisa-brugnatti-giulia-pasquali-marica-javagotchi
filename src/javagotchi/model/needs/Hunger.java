@@ -5,9 +5,9 @@ package javagotchi.model.needs;
  *
  */
 public class Hunger extends AbstractNeed {
-	private static final int INC = 20;
-	private static final int DEC = 10;
-	private static final int INIT = 70;
+    private static final int INC = 20;
+    private static final int DEC = 5;
+    private static final int INIT = 70;
 
     /**
      * Constructor; it sets the initial value of the level.

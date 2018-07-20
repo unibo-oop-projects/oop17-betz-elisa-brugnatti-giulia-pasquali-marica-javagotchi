@@ -27,10 +27,10 @@ public class ControllerImpl implements Controller {
     private List<Information> listInformation;
 
     public ControllerImpl() {
-    	this.views = Collections.synchronizedCollection(new LinkedList<>());	//se Eli non la usa sta cosa della collezione di View è inutile
-    	this.listInformation = new ArrayList<>();
-    	infoManager = new InfoManagerImpl();
-	}
+        this.views = Collections.synchronizedCollection(new LinkedList<>());    //se Eli non la usa sta cosa della collezione di View è inutile
+        this.listInformation = new ArrayList<>();
+        infoManager = new InfoManagerImpl();
+    }
 
     public MenuManager getMenuManager() {
        for (View view: this.views) {
@@ -43,32 +43,32 @@ public class ControllerImpl implements Controller {
     }
 
     boolean checkName(String name) {
-    	if (!name.equals(null) || name.length() < MAXLENGHTNAME) {
-    		return true;
-		} else {
-			return false;
-		}
+        if (!name.equals(null) || name.length() < MAXLENGHTNAME) {
+            return true;
+        } else {
+            return false;
+        }
     }
 
     @Override
-	public void setUserAvatarChoices(String name, Avatar avatar, Gender gender) {
-		if (this.checkName(name)) {
-			model = new JavagotchiImpl();
-			model.setInfo(name, gender, avatar);
-			infoManager.addAvatarToList(model);
-		}else {
-		}
-	}
+    public void setUserAvatarChoices(String name, Avatar avatar, Gender gender) {
+        if (this.checkName(name)) {
+            model = new JavagotchiImpl();
+            model.setInfo(name, gender, avatar);
+            infoManager.addAvatarToList(model);
+        } else {
+        }
+    }
 
     public static ControllerImpl getControllerImpl() {
         return SINGLETON;
     }
 
-	@Override
-	public InfoManager getInfoManager() {
-		return this.infoManager;
-	}
-	
+    @Override
+    public InfoManager getInfoManager() {
+        return this.infoManager;
+    }
+
     @Override
     public void registerView(final View v) {
        views.add(v);

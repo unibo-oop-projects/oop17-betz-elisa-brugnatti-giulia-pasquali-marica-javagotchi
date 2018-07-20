@@ -13,12 +13,12 @@ import javagotchi.view.menu.ViewImpl;
 
 public class Application {
 
-	public static void main(final String[] args) {
-		Controller controller = ControllerImpl.getControllerImpl();
-		View view = new ViewImpl(controller);
-		controller.registerView(view);
-		view.getMenu().showStartMenu();
-		System.out.println("Starting Tamagotchi application..."); 
-	}
+    public static void main(final String[] args) {
+        Controller controller = ControllerImpl.getControllerImpl();
+        View view = new ViewImpl(controller);
+        controller.registerView(view);
+        view.getMenu().showStartMenu();
+        System.out.println("Starting Tamagotchi application..."); 
+    }
 
 }

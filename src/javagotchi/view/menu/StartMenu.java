@@ -22,7 +22,7 @@ public class StartMenu implements Menu {
     private static final double MENU_PERC_HEIGHT = 0.30;
     private final Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();
     private Optional<JFrame> frame;
-    
+
 public StartMenu(Controller controller) {
         System.out.println("Creating StartMenu..."); 
         this.frame = Optional.of(new JFrame("Tamagotchi"));
@@ -65,7 +65,7 @@ public StartMenu(Controller controller) {
         panel.setBorder(new TitledBorder("TAMAGOTCHI STARTING MENU")); 
         final GridBagConstraints constraints = new GridBagConstraints(); 
         constraints.gridy = 0; // riga 
-        //constraints.ipadx = 20;	//dimensione del bottone (asse x)
+        //constraints.ipadx = 20;    //dimensione del bottone (asse x)
         constraints.insets = new Insets(3, 3, 3, 3);
         panel.add(startButton, constraints); 
 

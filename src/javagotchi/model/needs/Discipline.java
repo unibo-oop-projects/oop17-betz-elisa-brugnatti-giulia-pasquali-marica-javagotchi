@@ -5,9 +5,9 @@ package javagotchi.model.needs;
  * @author elisabetz
  */
 public class Discipline extends AbstractNeed {
-	private static final int INC = 20;
-	private static final int DEC = 7;
-	private static final int INIT = 60;
+    private static final int INC = 20;
+    private static final int DEC = 7;
+    private static final int INIT = 60;
 
     /**
      * Constructor; it sets the initial value of the level.

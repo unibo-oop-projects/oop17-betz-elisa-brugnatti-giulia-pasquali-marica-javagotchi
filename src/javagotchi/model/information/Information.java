@@ -7,15 +7,15 @@ public interface Information {
     Avatar getAvatar();
 
     Gender getGender();
-    
+
     Integer getAge();
-    
+
     void setName(String name); 
 
     void setAvatar(Avatar avatar);
-    
+
     void setGender(Gender gender);
-    
+
     void setAge(int age);
 
 }

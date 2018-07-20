@@ -29,7 +29,7 @@ import javagotchi.model.Javagotchi;
 import javagotchi.model.information.Information;
 
 public class SavedAvatarMenu implements Menu {
-	private static final double PERC_WIDTH = 0.3;
+    private static final double PERC_WIDTH = 0.3;
     private static final double PERC_HEIGHT = 0.3;
     private final Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();
     private Optional<JFrame> frame;
@@ -38,16 +38,16 @@ public class SavedAvatarMenu implements Menu {
     private List<Javagotchi> listInformation;
 
     public SavedAvatarMenu(final Controller controller) {
-    	buttons = IntStream.range(0, 3).mapToObj(i -> new JButton(" ")).peek(jb -> jb.setEnabled(false)).collect(Collectors.toList());
+        buttons = IntStream.range(0, 3).mapToObj(i -> new JButton(" ")).peek(jb -> jb.setEnabled(false)).collect(Collectors.toList());
         this.controller = controller;
         System.out.println("Creating SavedAvatarMenu...");
 
         this.frame = Optional.of(new JFrame("Tamagotchi  -  Saved Avatar"));
-        this.frame.get().setSize((int) (screenSize.getWidth() * PERC_WIDTH),(int) (screenSize.getHeight() * PERC_HEIGHT));
+        this.frame.get().setSize((int) (screenSize.getWidth() * PERC_WIDTH), (int) (screenSize.getHeight() * PERC_HEIGHT));
         this.frame.get().setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 
         final JPanel mainPanel = new JPanel();
-        final JPanel avatarPanel = new JPanel();	//wolf, fox, panda
+        final JPanel avatarPanel = new JPanel();    //wolf, fox, panda
 
         final JButton playButton = new JButton("PLAY");
         final JButton backButton = new JButton("BACK");
@@ -71,24 +71,24 @@ public class SavedAvatarMenu implements Menu {
         mainPanel.add(settingPanel, BorderLayout.SOUTH);
 
         buttons.forEach(e -> e.addActionListener(l -> {
-        	//dovrai passare qualche info ad Eli
+            //dovrai passare qualche info ad Eli
         }));
 
         backButton.addActionListener(e -> {
-        	//option = new JOptionPane("Partita terminata, iniziare una nuova partita?", JOptionPane.QUESTION_MESSAGE, JOptionPane.YES_NO_OPTION);
-    		//dialog = option.createDialog(this.frame, "Game Over - Il vincitore e' il giocatore: " );
-    		
-        	SavedAvatarMenu.this.frame.get().setVisible(false); 
+            //option = new JOptionPane("Partita terminata, iniziare una nuova partita?", JOptionPane.QUESTION_MESSAGE, JOptionPane.YES_NO_OPTION);
+            //dialog = option.createDialog(this.frame, "Game Over - Il vincitore e' il giocatore: " );
+
+            SavedAvatarMenu.this.frame.get().setVisible(false); 
             SavedAvatarMenu.this.controller.
             getMenuManager().showMainMenu();
         });
 
 
         newAvatarButton.addActionListener(new ActionListener() {
-        	@Override
+            @Override
             public void actionPerformed(final ActionEvent e) {
-        		SavedAvatarMenu.this.frame.get().setVisible(false);
-            	System.out.println("Selcting NEW avatar...");
+                SavedAvatarMenu.this.frame.get().setVisible(false);
+                System.out.println("Selcting NEW avatar...");
                 controller.getMenuManager().showInitMenu();
             }
         });
@@ -101,7 +101,7 @@ public class SavedAvatarMenu implements Menu {
     @Override
     public void show() {
         if (this.frame.isPresent()) {
-        	this.getInfoFile();
+            this.getInfoFile();
             this.frame.get().setVisible(true);
             System.out.println("Showing SavedAvatar menu...");
             return;
@@ -109,12 +109,12 @@ public class SavedAvatarMenu implements Menu {
     }
 
     private void getInfoFile() {
-    	listInformation = new ArrayList<>();
-    	listInformation = this.controller.getInfoManager().getListJavagotchi();
-    	listInformation.forEach(e -> {
-    		buttons.get(listInformation.indexOf(e)).setEnabled(true);
-			buttons.get(listInformation.indexOf(e)).setText(listInformation.get(listInformation.indexOf(e)).getInformation().getName().toUpperCase());
-			System.out.println("\t\tindice" + listInformation.indexOf(e) + "\n\t\tlista: " + listInformation.get(listInformation.indexOf(e)).getInformation().getName().toUpperCase());
-    	});
+        listInformation = new ArrayList<>();
+        listInformation = this.controller.getInfoManager().getListJavagotchi();
+        listInformation.forEach(e -> {
+            buttons.get(listInformation.indexOf(e)).setEnabled(true);
+            buttons.get(listInformation.indexOf(e)).setText(listInformation.get(listInformation.indexOf(e)).getInformation().getName().toUpperCase());
+            System.out.println("\t\tindice" + listInformation.indexOf(e) + "\n\t\tlista: " + listInformation.get(listInformation.indexOf(e)).getInformation().getName().toUpperCase());
+        });
     }
 }

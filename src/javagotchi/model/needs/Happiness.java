@@ -5,10 +5,10 @@ package javagotchi.model.needs;
  * @author elisabetz
  */
 public class Happiness extends AbstractNeed {
-	private static final int INC = 20;
-	private static final int DEC = 15;
-	private static final int INIT = 80;
-	
+    private static final int INC = 20;
+    private static final int DEC = 15;
+    private static final int INIT = 80;
+
     /**
      * Constructor; it sets the initial value of the level.
      */

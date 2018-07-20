@@ -16,7 +16,7 @@ public class InfoTableModel extends AbstractTableModel {
     private Controller controller;
 
     public InfoTableModel(final List<InfoTableLine> list, Controller controller) {
-    	this.controller = controller;
+        this.controller = controller;
         this.values = list;
     }
 

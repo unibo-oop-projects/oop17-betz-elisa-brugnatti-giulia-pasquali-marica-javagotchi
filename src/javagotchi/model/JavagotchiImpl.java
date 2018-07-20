@@ -14,7 +14,7 @@ import javagotchi.model.needs.*;
  *
  */
 public class JavagotchiImpl implements Javagotchi, Serializable {
-    
+
     private final Information information;
     private final Cleanliness cleanliness;
     private final Discipline discipline;
@@ -25,34 +25,34 @@ public class JavagotchiImpl implements Javagotchi, Serializable {
 
 
     public Information getInformation() {
-		return information;
-	}
+        return information;
+    }
 
-	public Cleanliness getCleanliness() {
-		return cleanliness;
-	}
+    public Cleanliness getCleanliness() {
+        return cleanliness;
+    }
 
-	public Discipline getDiscipline() {
-		return discipline;
-	}
+    public Discipline getDiscipline() {
+        return discipline;
+    }
 
-	public Energy getEnergy() {
-		return energy;
-	}
+    public Energy getEnergy() {
+        return energy;
+    }
 
-	public Happiness getHappiness() {
-		return happiness;
-	}
+    public Happiness getHappiness() {
+        return happiness;
+    }
 
-	public Health getHealth() {
-		return health;
-	}
+    public Health getHealth() {
+        return health;
+    }
 
-	public Hunger getHunger() {
-		return hunger;
-	}
+    public Hunger getHunger() {
+        return hunger;
+    }
 
-	public JavagotchiImpl() {
+    public JavagotchiImpl() {
         information = new InformationImpl();
         cleanliness = new Cleanliness();
         discipline = new Discipline();
@@ -61,15 +61,15 @@ public class JavagotchiImpl implements Javagotchi, Serializable {
         health = new Health();
         hunger = new Hunger();
     }
-    
+
     public void setInfo(String name, Gender gender, Avatar avatar) {
-	this.information.setName(name);
-	this.information.setGender(gender);
-	this.information.setAvatar(avatar);
-	System.out.println("JAVAGOTCHIIMPL saved"
-	                    + "\n\tNAME : " + this.information.getName() 
-	                    + "\n\tGENDER : " + this.information.getGender() 
-	                    + "\n\tAVATAR : " + this.information.getAvatar());
-	}
+    this.information.setName(name);
+    this.information.setGender(gender);
+    this.information.setAvatar(avatar);
+    System.out.println("JAVAGOTCHIIMPL saved"
+                        + "\n\tNAME : " + this.information.getName() 
+                        + "\n\tGENDER : " + this.information.getGender() 
+                        + "\n\tAVATAR : " + this.information.getAvatar());
+    }
 
 }

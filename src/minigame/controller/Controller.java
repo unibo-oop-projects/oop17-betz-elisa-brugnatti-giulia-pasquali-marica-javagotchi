@@ -17,118 +17,118 @@ import minigame.view.component.GameButton;
  */
 public interface Controller {
 
-	/**
-	 * 
-	 * @return Minitutorial
-	 */
-	MiniTutorial createMiniTutorial();
+    /**
+     * 
+     * @return Minitutorial
+     */
+    MiniTutorial createMiniTutorial();
 
-	/**
-	 * 
-	 * @return View Game
-	 */
-	ViewGame createViewGame();
+    /**
+     * 
+     * @return View Game
+     */
+    ViewGame createViewGame();
 
-	/**
-	 * 
-	 */
-	void closeGame();
+    /**
+     * 
+     */
+    void closeGame();
 
-	/**
-	 * 
-	 * @return View GameOver
-	 */
-	GameOver createViewGameOver();
+    /**
+     * 
+     * @return View GameOver
+     */
+    GameOver createViewGameOver();
 
-	/**
-	 * 
-	 * @return View Pause
-	 */
-	ViewPause createViewPause();
+    /**
+     * 
+     * @return View Pause
+     */
+    ViewPause createViewPause();
 
-	/**
-	 * 
-	 */
-	void startGame();
+    /**
+     * 
+     */
+    void startGame();
 
-	/**
-	 * 
-	 */
-	void pauseGame();
+    /**
+     * 
+     */
+    void pauseGame();
 
-	/**
-	 * 
-	 */
-	void endGame();
+    /**
+     * 
+     */
+    void endGame();
 
-	/**
-	 * 
-	 */
-	void resumeGame();
+    /**
+     * 
+     */
+    void resumeGame();
 
-	/**
-	 * 
-	 */
-	void reset();
+    /**
+     * 
+     */
+    void reset();
 
-	/**
-	 * 
-	 * @return model
-	 */
-	Model getModel();
+    /**
+     * 
+     * @return model
+     */
+    Model getModel();
 
-	/**
-	 * 
-	 * @param coord
-	 *            coord of button
-	 */
-	void add(Pair<Integer, Integer> coord);
+    /**
+     * 
+     * @param coord
+     *            coord of button
+     */
+    void add(Pair<Integer, Integer> coord);
 
-	/**
-	 * 
-	 */
-	void move();
+    /**
+     * 
+     */
+    void move();
 
-	/**
-	 * @param but
-	 *            button
-	 * @return true if but is in row initial
-	 */
-	boolean isRowOfGame(GameButton but);
+    /**
+     * @param but
+     *            button
+     * @return true if but is in row initial
+     */
+    boolean isRowOfGame(GameButton but);
 
-	/**
-	 * 
-	 * @param time
-	 *            actual
-	 */
-	void setTime(Time time);
+    /**
+     * 
+     * @param time
+     *            actual
+     */
+    void setTime(Time time);
 
-	/**
-	 * 
-	 */
-	void setTimeLabel();
+    /**
+     * 
+     */
+    void setTimeLabel();
 
-	/**
-	 * 
-	 * @return timelab
-	 */
-	String getTimelab();
+    /**
+     * 
+     * @return timelab
+     */
+    String getTimelab();
 
-	/**
-	 * 
-	 * @return scorelab
-	 */
-	String getScorelab();
+    /**
+     * 
+     * @return scorelab
+     */
+    String getScorelab();
 
-	/**
-	 * 
-	 * Debugging.
-	 * 
-	 * @param string
-	 *            msg
-	 */
-	static void log(final String string) {
-		System.out.println(string);
-	}
+    /**
+     * 
+     * Debugging.
+     * 
+     * @param string
+     *            msg
+     */
+    static void log(final String string) {
+        System.out.println(string);
+    }
 
 }

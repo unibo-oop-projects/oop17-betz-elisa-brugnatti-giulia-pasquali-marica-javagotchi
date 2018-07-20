@@ -18,75 +18,75 @@ import minigame.view.component.FrameDefault;
  */
 public final class ViewPause extends FrameDefault {
 
-	/**
-	 * 
-	 */
-	private static final long serialVersionUID = 1268905697508565448L;
-	private static final double RATE_WIDTH = 300.0 / FrameDefault.DIMENSION_DEFAULT_SCREEN.width;
-	private static final double RATE_HEIGHT = 300.0 / FrameDefault.DIMENSION_DEFAULT_SCREEN.height;
-	private static final Controller CONTROLLER = ControllerMiniGame.getInstance();
+    /**
+     * 
+     */
+    private static final long serialVersionUID = 1268905697508565448L;
+    private static final double RATE_WIDTH = 300.0 / FrameDefault.DIMENSION_DEFAULT_SCREEN.width;
+    private static final double RATE_HEIGHT = 300.0 / FrameDefault.DIMENSION_DEFAULT_SCREEN.height;
+    private static final Controller CONTROLLER = ControllerMiniGame.getInstance();
 
-	/**
-	 * 
-	 */
-	public ViewPause() {
-		super(RATE_WIDTH, RATE_HEIGHT);
-		setPanels();
-	}
+    /**
+     * 
+     */
+    public ViewPause() {
+        super(RATE_WIDTH, RATE_HEIGHT);
+        setPanels();
+    }
 
-	/**
-	 * 
-	 */
-	private void setPanels() {
+    /**
+     * 
+     */
+    private void setPanels() {
 
-		// north panel
-		final JPanel northPanel = new JPanel(new FlowLayout());
-		this.getContentPane().add(northPanel, BorderLayout.NORTH);
-		final JLabel paused = new JLabel("PAUSED");
+        // north panel
+        final JPanel northPanel = new JPanel(new FlowLayout());
+        this.getContentPane().add(northPanel, BorderLayout.NORTH);
+        final JLabel paused = new JLabel("PAUSED");
 
-		northPanel.add(paused);
+        northPanel.add(paused);
 
-		// sound panel
-		final JPanel soundPanel = new JPanel(new FlowLayout(FlowLayout.CENTER));
-		this.getContentPane().add(soundPanel, BorderLayout.CENTER);
+        // sound panel
+        final JPanel soundPanel = new JPanel(new FlowLayout(FlowLayout.CENTER));
+        this.getContentPane().add(soundPanel, BorderLayout.CENTER);
 
-		final JButton sound = new JButton("Sound");
-		final JButton music = new JButton("Music");
+        final JButton sound = new JButton("Sound");
+        final JButton music = new JButton("Music");
 
-		soundPanel.add(sound);
-		soundPanel.add(music);
+        soundPanel.add(sound);
+        soundPanel.add(music);
 
-		// south panel
-		final JPanel southPanel = new JPanel(new FlowLayout());
-		this.getContentPane().add(southPanel, BorderLayout.SOUTH);
+        // south panel
+        final JPanel southPanel = new JPanel(new FlowLayout());
+        this.getContentPane().add(southPanel, BorderLayout.SOUTH);
 
-		final JButton reset = new JButton("Reset");
-		final JButton play = new JButton("Play");
-		southPanel.add(reset);
-		southPanel.add(play);
+        final JButton reset = new JButton("Reset");
+        final JButton play = new JButton("Play");
+        southPanel.add(reset);
+        southPanel.add(play);
 
-		setEvent(reset, play, sound, music);
+        setEvent(reset, play, sound, music);
 
-	}
+    }
 
-	private void setEvent(final JButton reset, final JButton resume, final JButton sound, final JButton music) {
+    private void setEvent(final JButton reset, final JButton resume, final JButton sound, final JButton music) {
 
-		reset.addActionListener(e -> {
-			Controller.log("Click Reset ...");
-			this.dispose();
-			CONTROLLER.reset();
-		});
+        reset.addActionListener(e -> {
+            Controller.log("Click Reset ...");
+            this.dispose();
+            CONTROLLER.reset();
+        });
 
-		resume.addActionListener(e -> {
-			Controller.log("Click Resume ...");
-			this.dispose();
-			CONTROLLER.resumeGame();
-		});
+        resume.addActionListener(e -> {
+            Controller.log("Click Resume ...");
+            this.dispose();
+            CONTROLLER.resumeGame();
+        });
 
-		music.addActionListener(e -> {
+        music.addActionListener(e -> {
 
-		});
+        });
 
-	}
+    }
 
 }

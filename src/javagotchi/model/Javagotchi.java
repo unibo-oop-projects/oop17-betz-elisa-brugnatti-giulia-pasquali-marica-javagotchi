@@ -11,25 +11,25 @@ import javagotchi.model.needs.Health;
 import javagotchi.model.needs.Hunger;
 
 /**
- * Javagotchi interface
+ * Javagotchi interface.
  *
  */
 public interface Javagotchi {
-    
-	void setInfo(String name, Gender gender, Avatar avatar);
+
+    void setInfo(String name, Gender gender, Avatar avatar);
 
     Information getInformation();
 
-	Cleanliness getCleanliness();
+    Cleanliness getCleanliness();
 
-	Discipline getDiscipline();
+    Discipline getDiscipline();
 
-	Energy getEnergy();
+    Energy getEnergy();
 
-	Happiness getHappiness();
+    Happiness getHappiness();
 
-	Health getHealth();
+    Health getHealth();
 
-	Hunger getHunger();
-	
+    Hunger getHunger();
+
 }
