@@ -18,12 +18,13 @@ public class HomeController {
     private final ActionListener dropCleanliness = e -> this.javagotchi.getCleanliness().decLevel();
     private final ActionListener dropEnergy = e -> this.javagotchi.getEnergy().decLevel();
     private final ActionListener dropHunger = e -> this.javagotchi.getHunger().decLevel();
-    private final EventHandler<ActionEvent> play = e -> this.play();
-    private final EventHandler<ActionEvent> cure = e -> this.cure();
-    private final EventHandler<ActionEvent> clean = e -> this.clean();
-    private final EventHandler<ActionEvent> sleep = e -> this.sleep();
-    private final EventHandler<ActionEvent> feed = e -> this.feed();
-    private final EventHandler<ActionEvent> scold = e -> this.scold();
+
+    private final EventHandler<ActionEvent> play = e -> this.javagotchi.play();
+    private final EventHandler<ActionEvent> cure = e -> this.javagotchi.cure();
+    private final EventHandler<ActionEvent> clean = e -> this.javagotchi.clean();
+    private final EventHandler<ActionEvent> sleep = e -> this.javagotchi.sleep();
+    private final EventHandler<ActionEvent> feed = e -> this.javagotchi.feed();
+    private final EventHandler<ActionEvent> scold = e -> this.javagotchi.scold();
 
      /**
      * Getter for the ActionListener dropCleanliness.
@@ -122,66 +123,6 @@ public class HomeController {
         this.javagotchi = javagotchi; 
     }
 
-    /**
-     * Method to feed the javagotchi. 
-     * It increases the Hunger and the Happiness but makes the Cleanliness drop.
-     */
-    public final void feed() {
-        this.javagotchi.getHunger().incLevel();
-        this.javagotchi.getHappiness().incLevel();
-        this.javagotchi.getCleanliness().decLevel();
-    }
-
-    /**
-     * Method to cure the javagotchi. 
-     * It increases the Health but makes the Happiness drop.
-     */
-    public final void cure() {
-        this.javagotchi.getHealth().incLevel();
-        this.javagotchi.getHappiness().incLevel();
-    }
-
-    /**
-     * Method to clean the javagotchi. 
-     * It increases the Cleanliness but makes the Happiness drop.
-     */
-    public final void clean() {
-        this.javagotchi.getCleanliness().incLevel();
-        this.javagotchi.getHappiness().decLevel();
-    }
-
-    /**
-     * Method to make the javagotchi sleep. 
-     * It increases the Energy but makes the Hunger drop.
-     */
-    public final void sleep() {
-        this.javagotchi.getEnergy().incLevel();
-        this.javagotchi.getHunger().decLevel();
-    }
-
-    /**
-     * Method to scold the javagotchi. 
-     * It increases the Discipline but makes the Happiness drop.
-     */
-    public final void scold() {
-        this.javagotchi.getDiscipline().incLevel();
-        this.javagotchi.getHappiness().decLevel();
-    }
-
-    /**
-     * Method to play with the javagotchi. 
-     * It increases the Happiness but makes the Energy, 
-     * the Cleanliness, the Discipline and the Hunger drop.
-     */
-    public final void play() {
-        //chiama il metodo per giocare e poi torna qua ...
-        this.javagotchi.getEnergy().decLevel();
-        this.javagotchi.getCleanliness().decLevel();
-        this.javagotchi.getDiscipline().decLevel();
-        this.javagotchi.getHunger().decLevel();
-        this.javagotchi.getHappiness().incLevel();
-    }
-    
     public void setInitLevels(HomeView hv) {
         hv.getCleanliness().setProgress(this.javagotchi.getCleanliness().getLevel());
         hv.getDiscipline().setProgress(this.javagotchi.getDiscipline().getLevel());

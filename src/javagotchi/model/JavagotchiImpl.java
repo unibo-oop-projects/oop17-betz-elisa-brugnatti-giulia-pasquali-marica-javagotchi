@@ -72,4 +72,63 @@ public class JavagotchiImpl implements Javagotchi, Serializable {
                         + "\n\tAVATAR : " + this.information.getAvatar());
     }
 
+    /**
+     * Method to feed the javagotchi. 
+     * It increases the Hunger and the Happiness but makes the Cleanliness drop.
+     */
+    public final void feed() {
+        this.hunger.incLevel();
+        this.happiness.incLevel();
+        this.cleanliness.decLevel();
+    }
+
+    /**
+     * Method to cure the javagotchi. 
+     * It increases the Health but makes the Happiness drop.
+     */
+    public final void cure() {
+        this.health.incLevel();
+        this.happiness.incLevel();
+    }
+
+    /**
+     * Method to clean the javagotchi. 
+     * It increases the Cleanliness but makes the Happiness drop.
+     */
+    public final void clean() {
+        this.cleanliness.incLevel();
+        this.happiness.decLevel();
+    }
+
+    /**
+     * Method to make the javagotchi sleep. 
+     * It increases the Energy but makes the Hunger drop.
+     */
+    public final void sleep() {
+        this.energy.incLevel();
+        this.hunger.decLevel();
+    }
+
+    /**
+     * Method to scold the javagotchi. 
+     * It increases the Discipline but makes the Happiness drop.
+     */
+    public final void scold() {
+        this.discipline.incLevel();
+        this.happiness.decLevel();
+    }
+
+    /**
+     * Method to play with the javagotchi. 
+     * It increases the Happiness but makes the Energy, 
+     * the Cleanliness, the Discipline and the Hunger drop.
+     */
+    public final void play() {
+        this.energy.decLevel();
+        this.cleanliness.decLevel();
+        this.discipline.decLevel();
+        this.hunger.decLevel();
+        this.happiness.incLevel();
+    }
+
 }
