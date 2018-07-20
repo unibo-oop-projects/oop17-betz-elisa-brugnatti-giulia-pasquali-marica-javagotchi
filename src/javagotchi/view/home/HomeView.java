@@ -2,6 +2,8 @@ package javagotchi.view.home;
 import javax.swing.Timer;
 
 import javafx.application.Application;
+import javafx.event.ActionEvent;
+import javafx.event.EventHandler;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
@@ -16,9 +18,9 @@ import javagotchi.controller.HomeController;
 public class HomeView extends Application {
 
         private static final int SCENESIZE = 400;
-        private static final int DROP_CLEANLINESS_DELAY = 15000;
-        private static final int DROP_ENERGY_DELAY = 20000;
-        private static final int DROP_HUNGER_DELAY = 10000;
+        private static final int DROP_CLEANLINESS_DELAY = 15000; //milliseconds
+        private static final int DROP_ENERGY_DELAY = 20000; //milliseconds
+        private static final int DROP_HUNGER_DELAY = 10000; //milliseconds
 
         private ImageView avatar;
         private Button play;
@@ -76,13 +78,22 @@ public class HomeView extends Application {
             return discipline;
         }
 
+
         public final void start(final Stage primaryStage) {
             try {
                 Pane root = (Pane) FXMLLoader.load(getClass().getResource("home.fxml"));
                 Scene scene = new Scene(root, SCENESIZE, SCENESIZE);
                 scene.getStylesheets().add(getClass().getResource("application.css").toExternalForm());
 
+                this.play.setOnAction(hc.getPlay());
+                this.cure.setOnAction(hc.getCure());
+                this.clean.setOnAction(hc.getClean());
+                this.sleep.setOnAction(hc.getSleep());
+                this.feed.setOnAction(hc.getFeed());
+                this.scold.setOnAction(hc.getScold());
+
                 hc.setAvatarImage(this);
+                hc.setInitLevels(this);
 
                 primaryStage.setScene(scene);
                 primaryStage.show();
