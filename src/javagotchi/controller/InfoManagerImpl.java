@@ -39,13 +39,6 @@ public class InfoManagerImpl implements InfoManager {
 				this.listJavagotchi.add((Javagotchi) o);
 				o = null;
 			}
-       	//REINIZIALIZZO LA LISTA DEGLI AVATAR NON DISPONIBILI
-       	/*
-       	this.listJavagotchi.forEach(l -> {
-				System.out.println("read " + l.getInfo().getName().toUpperCase());
-				this.avatarUnavailable.add(l.getInfo().getAvatar().toString());
-			});
-			*/
        } catch (FileNotFoundException e2) {
        	System.out.println("[JavagotchiManager] information file not found. Trying to create a new one...");
            this.writeNewInfoFile();
@@ -59,7 +52,7 @@ public class InfoManagerImpl implements InfoManager {
 		}
     	return listJavagotchi;
     }
-    
+
     //NUOVO FILE CONTENENTE 0 AVATAR
     public void writeNewInfoFile() {
         try {
@@ -75,11 +68,6 @@ public class InfoManagerImpl implements InfoManager {
     public final void writeOnFile(final List<Javagotchi> javagotchi) {
     	this.listJavagotchi= new ArrayList<>();
     	this.listJavagotchi = javagotchi;
-    	/*javagotchi.forEach(e->{
-    		listJavagotchi.add(e);
-    		System.out.println("ENTRATOOOOOOOOOOOOOOOOOOOOOOOOOOOO");
-    	});
-    	*/
     	System.out.println("LISTA PASSATA" + javagotchi.get(0).getInfo().getName());
     	System.out.println("LISTA in info" + listJavagotchi.get(0).getInfo().getName());
   		try (ObjectOutputStream objectOutputStream = new ObjectOutputStream(new BufferedOutputStream(new FileOutputStream(JAVAGOTCHI_FILE)))) {
@@ -96,77 +84,4 @@ public class InfoManagerImpl implements InfoManager {
   			e1.printStackTrace();
   		}
   	}
-    
-    /*
-    //AGGIUNTA DI UN AVATAR ALLA LISTA (NON AL FILE)
-    public final void addAvatarToList(final Javagotchi javagotchi) {
-    	this.listJavagotchi.add(javagotchi);
-    	this.avatarUnavailable.add(javagotchi.getInfo().getAvatar().toString());
-    	this.writeOnFile(listJavagotchi); 										//SOLO FINCHè ELI NON METTE IL PULSANTE DI SALVATAGGIO
-    }
-    
-    //ELIMINAZIONE DI UN AVATAR DALLA LISTA (NON DAL FILE)
-    public void deleteAvatar(String element) {
-    	this.listJavagotchi.forEach(l->{
-    		if(l.getInfo().getName().equalsIgnoreCase(element)) {
-    			index= this.listJavagotchi.indexOf(l);
-    		}
-    	});
-    	this.listJavagotchi.remove(index);
-    	this.avatarUnavailable.remove(index);
-    }
-
-
-    public final List<Javagotchi> getListJavagotchi() {
-  		return listJavagotchi;
-  	}
-
-  	 public final List<String> getListUnavatarAvailable(){
-     	return this.avatarUnavailable;
-     }
-  	 */
-  	/*
-     //ELIMINAZIONE DI UN AVATAR
-     @Override
- 	public void deleteAvatar(List<String> list) {
-     	this.listInt = new ArrayList<>();
-     	//COSì FUNZIONA
-     	list.forEach(i->{
-     		listJavagotchi.forEach(e-> {
-     			if (e.getInfo().getName().equalsIgnoreCase(i)) {
-     				System.out.println("UGUALI" + listJavagotchi.indexOf(e) + list.indexOf(i));
- 	    			listInt.add(this.listJavagotchi.indexOf(e));
- 	    		}
-     		});
-     		System.out.println("finito salvataggio  lunghezza lista" + this.listInt.size());
-     	});
-     	//Collections.reverse(listInt);
-     	listInt.forEach (e->{
-     		int index= listInt.indexOf(e);
-     		System.out.println("inizio rimozione");
-     		System.out.println("indice e " + e + this.listJavagotchi.get(e).getInfo().getName());
-     		this.listJavagotchi.remove(index);
-     	});
-     	
-     	File f = new File(JAVAGOTCHI_FILE);
-         try {
- 			f.createNewFile();
- 		} catch (IOException e2) {
- 			e2.printStackTrace();
- 		}
- 		try (ObjectOutputStream objectOutputStream = new ObjectOutputStream(new BufferedOutputStream(new FileOutputStream(JAVAGOTCHI_FILE)))) {
- 			this.avatarUnavailable = new ArrayList<>();
-   			listJavagotchi.forEach(e -> {
-   			this.avatarUnavailable.add(e.getInfo().getAvatar().toString());
-   			try {
-   				objectOutputStream.writeObject(listJavagotchi.get(this.listJavagotchi.indexOf(e)));
-   			} catch (IOException e1) {
-   				e1.printStackTrace();
-   			}
-   			});
-   			objectOutputStream.close();
- 		} catch (IOException e2) {	//aggiungi il controllo sulla NON esistenza del file
- 			e2.printStackTrace();
- 		}
-     }*/
-  }
+}

@@ -36,6 +36,7 @@ public class MenuManagerImpl implements MenuManager {
 		this.initMenu = new InitMenu(controller);
 		this.initMenu.show();
 	}
+	
 	@Override
 	public void showMainMenu() {
 		this.mainMenu.show();	
@@ -50,8 +51,6 @@ public class MenuManagerImpl implements MenuManager {
 	public void showGuideMenu() {
 		// TODO Auto-generated method stub
 	}
-
-
 
 	@Override
 	public void showFreePetMenu() {

@@ -24,11 +24,8 @@ public class ControllerImpl implements Controller {
 	private MenuManager menuManager;
 	private Collection<View> views;
 	private int index;
-	
-	///////////////////////////////////////////////////////////////////////////
 	private List<String> avatarUnavailable;		
 	private List<Javagotchi> listJavagotchi;
-	//////////////////////////////////////////////////////////////////////////
 	
 	public ControllerImpl() {
 		this.views = Collections.synchronizedCollection(new LinkedList<>());	//se Eli non la usa sta cosa della collezione di View è inutile
@@ -37,7 +34,7 @@ public class ControllerImpl implements Controller {
 		infoManager = new InfoManagerImpl();
 	}
 
-    public MenuManager getMenuManager() {
+    public MenuManager getMenuManager() {///////////////////////////////////////////////////////////////
        for (View view: this.views) {
             this.menuManager = view.getMenu();
             if (this.menuManager != null) {
@@ -47,23 +44,13 @@ public class ControllerImpl implements Controller {
         return this.menuManager;
     }
 
-    boolean checkName(String name) {
-    	if (!name.equals(null) || name.length() < MAXLENGHTNAME) {
-    		return true;
-		} else {
-			return false;
-		}
-    }
+  
 
     @Override
 	public void setUserAvatarChoices(String name, Avatar avatar, Gender gender) {
-		if (this.checkName(name)) {
-			model = new JavagotchiImpl();
-			model.setInfo(name, gender, avatar);
-			//infoManager.addAvatarToList(model);
-			this.addAvatarToList(model);
-		}else {
-		}
+		model = new JavagotchiImpl();
+		model.setInfo(name, gender, avatar);
+		this.addAvatarToList(model);
 	}
 
     public static ControllerImpl getControllerImpl() {
@@ -79,7 +66,7 @@ public class ControllerImpl implements Controller {
     public void registerView(final View v) {
        views.add(v);
     }
-    ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+    
     public final List<Javagotchi> getListJavagotchi() {
   		return listJavagotchi;
   	}
@@ -113,6 +100,4 @@ public class ControllerImpl implements Controller {
 			this.avatarUnavailable.add(l.getInfo().getAvatar().toString());
 		});
 	}
-
-
 }

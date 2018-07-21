@@ -153,17 +153,27 @@ public class InitMenu implements Menu {
         	//save button
         saveButton.addActionListener(new ActionListener() {
         	public void actionPerformed(final ActionEvent e) {
-               name = textField.getText();
-               InitMenu.this.frame.get().setVisible(false);
-               InitMenu.this.controller.setUserAvatarChoices(InitMenu.this.name, InitMenu.this.selectedAvatar, InitMenu.this.selectedGender);
-               controller.getMenuManager().showMainMenu();
+        		if(checkName(textField.getText())) {
+        			name = textField.getText();
+        			InitMenu.this.frame.get().setVisible(false);
+        			InitMenu.this.controller.setUserAvatarChoices(InitMenu.this.name, InitMenu.this.selectedAvatar, InitMenu.this.selectedGender);
+        			controller.getMenuManager().showMainMenu();
+        		}else{
+        			System.out.println("name field empty");
+        		}
             }
          });
 
         this.frame.get().getContentPane().add(mainPanel);
         this.frame.get().setLocationRelativeTo(null);
     }
-
+    
+    final boolean checkName(String name) {
+    	String firstName= "";
+    	firstName=name;
+        return firstName.equals("") ? false : true ;
+    }
+    
     @Override
     public void show() {
         if (this.frame.isPresent()) {

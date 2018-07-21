@@ -16,8 +16,6 @@ public interface Controller {
 	InfoManager getInfoManager();
 	MenuManager getMenuManager();
 	void registerView(View v);
-	
-	////////////////////////
 	public void addAvatarToList(final Javagotchi javagotchi);
 	public List<Javagotchi> getListJavagotchi() ;
 	public List<String> getListUnavatarAvailable();

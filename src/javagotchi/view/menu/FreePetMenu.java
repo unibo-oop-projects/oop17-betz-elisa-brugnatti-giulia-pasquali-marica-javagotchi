@@ -38,7 +38,6 @@ public class FreePetMenu implements Menu {
     public FreePetMenu(Controller controller) {
 		final JPanel avatarPanel = new JPanel();
         final JPanel mainPanel = new JPanel();
-        
     	buttons = IntStream.range(0, 3).mapToObj(i -> new JRadioButton(" ")).peek(jb -> jb.setEnabled(false)).peek(jb -> avatarPanel.add(jb)).collect(Collectors.toList());
         this.controller = controller;
         System.out.println("Creating FreeAvatarMenu...");
@@ -89,7 +88,6 @@ public class FreePetMenu implements Menu {
 	private void getInfoFile() {
     	listInformation = new ArrayList<>();
     	listInformation = this.controller.getListJavagotchi();
-    	
     	listInformation.forEach (e-> {
     		buttons.get(listInformation.indexOf(e)).setEnabled(true);
 			buttons.get(listInformation.indexOf(e)).setText(listInformation.get(listInformation.indexOf(e)).getInfo().getName().toUpperCase());

@@ -8,6 +8,4 @@ public interface MenuManager {
 	void showMainMenu();		//mostra le opzioni iniziali (gioca, info, guida, ...)
 	void showSavedAvatarMenu();	//mostra gli slot con gli avatar salvati
 	void showFreePetMenu();		//mostra gli slot con gli avatar salvati e permette di eliminarne uno
-	//void changeName();		//permette di cambiare il nome dell'avatar	
-
 }
