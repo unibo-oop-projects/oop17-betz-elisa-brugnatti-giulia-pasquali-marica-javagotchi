@@ -22,7 +22,7 @@ public class InfoTableModel extends AbstractTableModel {
 
     @Override
     public int getRowCount() {
-        return controller.getInfoManager().getListJavagotchi().size();
+        return controller.getListJavagotchi().size();
     }
 
     @Override

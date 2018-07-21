@@ -45,7 +45,7 @@ public class InfoMenu implements Menu {
         controlPanel.add(backButton);
 
         List<Javagotchi> infoList = new ArrayList<>();
-        infoList = infoManager.getListJavagotchi();
+        infoList = this.controller.getListJavagotchi();
         System.out.println("Creating InfoMenu..."); 
         this.frame = Optional.of(new JFrame("Tamagotchi - Information"));
         this.frame.get().setSize((int) (screenSize.getWidth() * MENU_PERC_WIDTH), (int) (screenSize.getHeight() * MENU_PERC_HEIGHT));

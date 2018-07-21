@@ -22,8 +22,7 @@ public class InfoManagerImpl implements InfoManager {
 	private List<String> avatarUnavailable;		
 	private List<Javagotchi> listJavagotchi;
 	private Object o= null;						////////////////////
-	private int index;
-	
+	//private int index;
 	
     public InfoManagerImpl(){
         this.avatarUnavailable = new ArrayList<>();
@@ -31,7 +30,8 @@ public class InfoManagerImpl implements InfoManager {
     }
 
     //RECUPERARE AVATAR SALVATI PRECEDENTEMENTE
-    public void resumeFile() {
+    public List<Javagotchi> resumeFile() {
+    	//aggiorna le liste
     	try (ObjectInputStream objectInputStream = new ObjectInputStream(new BufferedInputStream(new FileInputStream(JAVAGOTCHI_FILE)))) {
        	 System.out.println("[JavagotchiManager] information file found.");
        	 //REINIZIALIZZO LA LISTA DEGLI AVATAR SALVATI
@@ -40,10 +40,12 @@ public class InfoManagerImpl implements InfoManager {
 				o = null;
 			}
        	//REINIZIALIZZO LA LISTA DEGLI AVATAR NON DISPONIBILI
+       	/*
        	this.listJavagotchi.forEach(l -> {
 				System.out.println("read " + l.getInfo().getName().toUpperCase());
 				this.avatarUnavailable.add(l.getInfo().getAvatar().toString());
 			});
+			*/
        } catch (FileNotFoundException e2) {
        	System.out.println("[JavagotchiManager] information file not found. Trying to create a new one...");
            this.writeNewInfoFile();
@@ -55,6 +57,7 @@ public class InfoManagerImpl implements InfoManager {
 		} catch (IOException e) {
 			e.printStackTrace();
 		}
+    	return listJavagotchi;
     }
     
     //NUOVO FILE CONTENENTE 0 AVATAR
@@ -70,6 +73,15 @@ public class InfoManagerImpl implements InfoManager {
     
     //SCRITTURA SU FILE DELLA LISTA DEGLI AVATAR SALVATI
     public final void writeOnFile(final List<Javagotchi> javagotchi) {
+    	this.listJavagotchi= new ArrayList<>();
+    	this.listJavagotchi = javagotchi;
+    	/*javagotchi.forEach(e->{
+    		listJavagotchi.add(e);
+    		System.out.println("ENTRATOOOOOOOOOOOOOOOOOOOOOOOOOOOO");
+    	});
+    	*/
+    	System.out.println("LISTA PASSATA" + javagotchi.get(0).getInfo().getName());
+    	System.out.println("LISTA in info" + listJavagotchi.get(0).getInfo().getName());
   		try (ObjectOutputStream objectOutputStream = new ObjectOutputStream(new BufferedOutputStream(new FileOutputStream(JAVAGOTCHI_FILE)))) {
   			listJavagotchi.forEach(e -> { 
   			try {
@@ -84,6 +96,8 @@ public class InfoManagerImpl implements InfoManager {
   			e1.printStackTrace();
   		}
   	}
+    
+    /*
     //AGGIUNTA DI UN AVATAR ALLA LISTA (NON AL FILE)
     public final void addAvatarToList(final Javagotchi javagotchi) {
     	this.listJavagotchi.add(javagotchi);
@@ -103,14 +117,14 @@ public class InfoManagerImpl implements InfoManager {
     }
 
 
-  	public final List<Javagotchi> getListJavagotchi() {
+    public final List<Javagotchi> getListJavagotchi() {
   		return listJavagotchi;
   	}
 
   	 public final List<String> getListUnavatarAvailable(){
      	return this.avatarUnavailable;
      }
-  	 
+  	 */
   	/*
      //ELIMINAZIONE DI UN AVATAR
      @Override

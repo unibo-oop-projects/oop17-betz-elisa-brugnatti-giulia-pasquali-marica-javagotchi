@@ -56,7 +56,7 @@ public StartMenu(Controller controller) {
             public void actionPerformed(final ActionEvent e) {
                 System.out.println("riprendi partita...");
                 StartMenu.this.frame.get().setVisible(false);
-                controller.getInfoManager().resumeFile();
+                controller.resumeFile();
                 controller.getMenuManager().showSavedAvatarMenu();
             }
         });

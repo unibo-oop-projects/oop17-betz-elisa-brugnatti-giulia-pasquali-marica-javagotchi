@@ -47,7 +47,7 @@ public class SavedAvatarMenu implements Menu {
         this.frame.get().setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 
         final JPanel mainPanel = new JPanel();
-        final JPanel avatarPanel = new JPanel();	//wolf, fox, panda
+        final JPanel avatarPanel = new JPanel();	//cat, fox, panda
 
         final JButton playButton = new JButton("PLAY");
         final JButton backButton = new JButton("BACK");
@@ -75,9 +75,6 @@ public class SavedAvatarMenu implements Menu {
         }));
 
         backButton.addActionListener(e -> {
-        	//option = new JOptionPane("Partita terminata, iniziare una nuova partita?", JOptionPane.QUESTION_MESSAGE, JOptionPane.YES_NO_OPTION);
-    		//dialog = option.createDialog(this.frame, "Game Over - Il vincitore e' il giocatore: " );
-    		
         	SavedAvatarMenu.this.frame.get().setVisible(false); 
             SavedAvatarMenu.this.controller.
             getMenuManager().showMainMenu();
@@ -110,11 +107,10 @@ public class SavedAvatarMenu implements Menu {
 
     private void getInfoFile() {
     	listInformation = new ArrayList<>();
-    	listInformation = this.controller.getInfoManager().getListJavagotchi();
+    	listInformation = this.controller.getListJavagotchi();
     	listInformation.forEach(e -> {
     		buttons.get(listInformation.indexOf(e)).setEnabled(true);
 			buttons.get(listInformation.indexOf(e)).setText(listInformation.get(listInformation.indexOf(e)).getInfo().getName().toUpperCase());
-			System.out.println("\t\tindice" + listInformation.indexOf(e) + "\n\t\tlista: " + listInformation.get(listInformation.indexOf(e)).getInfo().getName().toUpperCase());
     	});
     }
 }

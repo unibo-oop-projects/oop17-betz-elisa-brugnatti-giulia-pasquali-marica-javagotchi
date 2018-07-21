@@ -72,7 +72,7 @@ public class FreePetMenu implements Menu {
         	});
         	FreePetMenu.this.frame.get().setVisible(false); 
             FreePetMenu.this.controller.getMenuManager().showMainMenu();
-        	controller.getInfoManager().deleteAvatar(this.avatarToDelete);
+        	controller.deleteAvatar(this.avatarToDelete);
         }); 
 
         backButton.addActionListener(e -> {
@@ -88,7 +88,7 @@ public class FreePetMenu implements Menu {
     //richiedo al gestore al controller quali Tamagotchi sno ancora disponibili
 	private void getInfoFile() {
     	listInformation = new ArrayList<>();
-    	listInformation = this.controller.getInfoManager().getListJavagotchi();
+    	listInformation = this.controller.getListJavagotchi();
     	
     	listInformation.forEach (e-> {
     		buttons.get(listInformation.indexOf(e)).setEnabled(true);

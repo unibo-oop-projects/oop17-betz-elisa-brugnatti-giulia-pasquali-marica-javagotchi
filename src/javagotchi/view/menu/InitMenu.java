@@ -57,7 +57,7 @@ public class InitMenu implements Menu {
 
         textField = new JTextField(40);
         listAvatarUnavailable = new ArrayList<>();
-        listAvatarUnavailable = this.controller.getInfoManager().getListUnavatarAvailable();
+        listAvatarUnavailable = this.controller.getListUnavatarAvailable();
         namePanel.add(textField);
 
         final ButtonGroup genderButtonGroup = new ButtonGroup();
