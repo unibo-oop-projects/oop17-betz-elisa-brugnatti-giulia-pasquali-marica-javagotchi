@@ -9,9 +9,6 @@ import javagotchi.view.View;
 import javagotchi.view.menu.MenuManager;
 
 public interface Controller {
-	/*
-	 * avvia/ferma il timer
-	 * */
 	void setUserAvatarChoices(String name, Avatar avatar, Gender gender);
 	InfoManager getInfoManager();
 	MenuManager getMenuManager();
@@ -21,4 +18,5 @@ public interface Controller {
 	public List<String> getListUnavatarAvailable();
 	public void deleteAvatar(String element);
 	void resumeFile();
+
 }

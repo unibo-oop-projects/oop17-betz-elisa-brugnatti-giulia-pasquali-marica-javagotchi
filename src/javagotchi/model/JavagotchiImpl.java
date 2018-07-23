@@ -14,7 +14,7 @@ import javagotchi.model.needs.*;
  *
  */
 public class JavagotchiImpl implements Javagotchi, Serializable {
-    
+
     private final Information information;
     private final Cleanliness cleanliness;
     private final Discipline discipline;
@@ -22,6 +22,35 @@ public class JavagotchiImpl implements Javagotchi, Serializable {
     private final Happiness happiness;
     private final Health health;
     private final Hunger hunger;
+
+
+    public Information getInformation() {
+        return information;
+    }
+
+    public Cleanliness getCleanliness() {
+        return cleanliness;
+    }
+
+    public Discipline getDiscipline() {
+        return discipline;
+    }
+
+    public Energy getEnergy() {
+        return energy;
+    }
+
+    public Happiness getHappiness() {
+        return happiness;
+    }
+
+    public Health getHealth() {
+        return health;
+    }
+
+    public Hunger getHunger() {
+        return hunger;
+    }
 
     public JavagotchiImpl() {
         information = new InformationImpl();
@@ -32,8 +61,9 @@ public class JavagotchiImpl implements Javagotchi, Serializable {
         health = new Health();
         hunger = new Hunger();
     }
-    
+
     public void setInfo(String name, Gender gender, Avatar avatar) {
+
 		this.information.setName(name);
 		this.information.setGender(gender);
 		this.information.setAvatar(avatar);
@@ -45,5 +75,66 @@ public class JavagotchiImpl implements Javagotchi, Serializable {
 	
     public Information getInfo() {
 	return information;
-    } 
+    }
+    
+    /**
+     * Method to feed the javagotchi.
+     * It increases the Hunger and the Happiness but makes the Cleanliness drop.
+     */
+    @Override
+	public void feed() {
+		this.hunger.incLevel();
+		this.happiness.incLevel();
+		this.cleanliness.decLevel();
+	}
+    /**
+     * Method to cure the javagotchi.
+     * It increases the Health but makes the Happiness drop.
+     */
+	@Override
+	public void cure() {
+		this.health.incLevel();
+		this.happiness.incLevel();
+	}
+	/**
+	 * Method to clean the javagotchi.
+	 * It increases the Cleanliness but makes the Happiness drop.
+	 */
+	@Override
+	public void clean() {
+		this.cleanliness.incLevel();
+		this.hunger.decLevel();
+	}
+	/**
+	 * Method to make the javagotchi sleep.
+	 * It increases the Energy but mkes the Hunger drop
+	 */
+	@Override
+	public void sleep() {
+		this.energy.incLevel();
+		this.hunger.decLevel();
+	}
+	/**
+	 * Method to scold the javagotchi.
+	 * It increases the Discipline but makes the Happiness drop.
+	 */
+	@Override
+	public void scold() {
+		this.discipline.incLevel();
+		this.happiness.decLevel();
+	} 
+	
+	/**
+	 * Method to play with the javagotchi.
+	 * It increases the Happiness but makes the Energy,
+	 * the Cleanliness, the Discipline and the Hunger drop.
+	 */
+	@Override
+	public void play() {
+		this.energy.decLevel();
+		this.cleanliness.decLevel();
+		this.discipline.decLevel();
+		this.hunger.decLevel();
+		this.happiness.decLevel();
+	}
 }

@@ -5,8 +5,8 @@ package javagotchi.model.needs;
  * @author elisabetz
  */
 public class Health extends AbstractNeed {
-	private static final int INC = 25;
-	private static final int DEC = 8;
+    private static final int INC = 25;
+    private static final int DEC = 8;
 
     /**
      * Constructor; it sets the initial value of the level.

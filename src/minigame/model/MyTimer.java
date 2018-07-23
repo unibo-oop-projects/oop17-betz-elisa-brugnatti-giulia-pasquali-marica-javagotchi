@@ -11,81 +11,112 @@ import minigame.controller.ControllerMiniGame;
  */
 public class MyTimer implements Time {
 
-	/**
-	 * 
-	 */
-	private final ControllerMiniGame controller = ControllerMiniGame.getInstance();
-	private static int seconds;
+    /**
+     * 
+     */
+    private static final int TIME_START = 5;
+    private static final Controller CONTROLLER = ControllerMiniGame.getInstance();
+    private static int seconds;
 
-	private Timer timer;
+    private Timer timer = new Timer();;
 
-	/**
-	 * 
-	 * @param secondsStart
-	 *            seconds start
-	 */
-	public MyTimer(final int secondsStart) {
-		seconds = secondsStart;
-		timer = new Timer();
-	}
+    /**
+     * 
+     */
+    public MyTimer() {
+        seconds = TIME_START;
+    }
 
-	private TimerTask timeTask = new TimerTask() {
-		@Override
-		public void run() {
-			if (!isStop()) {
-				seconds--;
-				Controller.log("" + seconds);
+    /**
+     * 
+     * @param secondsStart
+     *            seconds start
+     */
+    public MyTimer(final int secondsStart) {
+        seconds = secondsStart;
+    }
 
-				javax.swing.SwingUtilities.invokeLater(() -> {
-					controller.setTimeLabel();
-				});
+    private TimerTask timeTask = new TimerTask() {
+        @Override
+        public void run() {
+            if (!isStop()) {
+                seconds--;
+                Controller.log("Sec: " + seconds);
 
-			} else {
-				stopTimer();
-				controller.createViewGameOver();
-			}
-		};
-	};
+                javax.swing.SwingUtilities.invokeLater(() -> {
+                    CONTROLLER.setTimeLabel();
+                });
 
-	/**
-	 * 
-	 */
-	public void start() {
-		try {
-			timer.scheduleAtFixedRate(timeTask, 1000, 1000);
-		} catch (IllegalStateException ex) {
-		}
-	}
+            } else {
+                CONTROLLER.endGame();
+            }
+        };
+    };
 
-	/**
-	 * 
-	 */
-	public void stopTimer() {
-		timer.cancel();
-		timer.purge();
-	}
+    private boolean isStop() {
+        return seconds <= 0;
+    }
 
-	/**
-	 * @param sec
-	 *            seconds from which to start again
-	 * @return Time
-	 */
-	public Time restart(final int sec) {
-		final Time timer = new MyTimer(sec);
-		controller.setTime(timer);
-		return timer;
-	}
+    /**
+     * 
+     */
+    public void start() {
+        try {
+            timer.scheduleAtFixedRate(timeTask, 1000, 1000);
+        } catch (IllegalStateException ex) {
+        }
+    }
 
-	/**
-	 * 
-	 * @return seconds
-	 */
-	public int getSeconds() {
-		return seconds;
-	}
+    /**
+     * 
+     */
+    public void stopTimer() {
+        timer.cancel();
+        timer.purge();
+    }
 
-	private boolean isStop() {
-		return seconds <= 0;
-	}
+    /**
+     * @param sec
+     *            seconds from which to start again
+     * @return Time
+     */
+    public Time restart(final int sec) {
+        final Time timer = new MyTimer(sec);
+        CONTROLLER.setTime(timer);
+        return timer;
+    }
+
+    /**
+     * 
+     * @return seconds
+     */
+    public int getSeconds() {
+        return seconds;
+    }
+
+    /**
+     * 
+     * @return time start
+     */
+    @Override
+    public int getTimeStart() {
+        return TIME_START;
+    }
+
+    /**
+     * 
+     */
+    @Override
+    public boolean isTimeGame() {
+        return seconds < TIME_START && seconds > 0;
+    }
+
+    /**
+     * 
+     */
+    @Override
+    public boolean isTimeStart() {
+        return seconds == TIME_START;
+    }
 
 }

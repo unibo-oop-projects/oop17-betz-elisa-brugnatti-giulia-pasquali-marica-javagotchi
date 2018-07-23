@@ -41,8 +41,8 @@ public class InitMenu implements Menu {
     private Boolean flag = false;
 
     public InitMenu(final Controller controller) {
-    	System.out.println("Creating Init menu...");
-    	this.controller = controller;
+        System.out.println("Creating Init menu...");
+        this.controller = controller;
         this.frame = Optional.of(new JFrame("Tamagotchi  -  InitSetting"));
         this.frame.get().setSize((int) (screenSize.getWidth() * NEWGAME_PERC_WIDTH), (int) (screenSize.getHeight() * NEWGAME_PERC_HEIGHT));
         this.frame.get().setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
@@ -64,12 +64,12 @@ public class InitMenu implements Menu {
         final ButtonGroup avatarButtonGroup = new ButtonGroup();
         buttons = IntStream.range(0, 3).mapToObj(i -> new JRadioButton()).peek(jb -> jb.setEnabled(true)).peek(avatarPanel::add).peek(avatarButtonGroup::add).collect(Collectors.toList());
         buttons.forEach(jb -> {
-        	jb.setText(avatarNameList.get(buttons.indexOf(jb)));
-        	this.listAvatarUnavailable.forEach(e -> {
-        		if (e.equals(jb.getText())) {
-        			jb.setEnabled(false);
-        		}
-        	});
+            jb.setText(avatarNameList.get(buttons.indexOf(jb)));
+            this.listAvatarUnavailable.forEach(e -> {
+                if (e.equals(jb.getText())) {
+                    jb.setEnabled(false);
+                }
+            });
 
         	if (jb.isEnabled() && !flag) {
     			flag = true;				//
@@ -106,8 +106,8 @@ public class InitMenu implements Menu {
         namePanel.setLayout(new GridBagLayout());
 
         final GridBagConstraints constraint = new GridBagConstraints(); 
-        constraint.gridy = 0;	// row1
-        constraint.gridx = 0;	// column1
+        constraint.gridy = 0;    // row1
+        constraint.gridx = 0;    // column1
         constraint.insets = new Insets(3, 3, 3, 3);
 
         constraint.fill = GridBagConstraints.HORIZONTAL; 
@@ -130,27 +130,27 @@ public class InitMenu implements Menu {
         this.selectedGender = Gender.MALE;
 
         //LISTENERS
-        	//gender
+            //gender
         maleButton.addActionListener(e -> InitMenu.this.selectedGender = Gender.MALE);
         femaleButton.addActionListener(e -> InitMenu.this.selectedGender = Gender.FEMALE);
 
         //avatar
         ActionListener ac = e -> {
-        	final JRadioButton j = (JRadioButton) e.getSource();
-        	if (j.isSelected()) {
-        		if (j.getText().equals(Avatar.PANDA.toString())) {
-		        	InitMenu.this.selectedAvatar = Avatar.PANDA;
-        		} else if (j.getText().equals(Avatar.CAT.toString())) {
-		        		InitMenu.this.selectedAvatar = Avatar.CAT;
-        		} else {
-		        		InitMenu.this.selectedAvatar = Avatar.FOX;
-        		}
-        	}
+            final JRadioButton j = (JRadioButton) e.getSource();
+            if (j.isSelected()) {
+                if (j.getText().equals(Avatar.PANDA.toString())) {
+                    InitMenu.this.selectedAvatar = Avatar.PANDA;
+                } else if (j.getText().equals(Avatar.CAT.toString())) {
+                        InitMenu.this.selectedAvatar = Avatar.CAT;
+                } else {
+                        InitMenu.this.selectedAvatar = Avatar.FOX;
+                }
+            }
         };
 
         buttons.forEach(jb -> jb.addActionListener(ac));
 
-        	//save button
+            //save button
         saveButton.addActionListener(new ActionListener() {
         	public void actionPerformed(final ActionEvent e) {
         		if(checkName(textField.getText())) {

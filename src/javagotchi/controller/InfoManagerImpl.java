@@ -37,13 +37,15 @@ public class InfoManagerImpl implements InfoManager {
 				this.listJavagotchi.add((Javagotchi) o);
 				o = null;
 			}
+
        } catch (FileNotFoundException e2) {
-       	System.out.println("[JavagotchiManager] information file not found. Trying to create a new one...");
+           System.out.println("[JavagotchiManager] information file not found. Trying to create a new one...");
            this.writeNewInfoFile();
            System.out.println("[JavagotchiManager] information file created.");
-		} catch (ClassNotFoundException e2) {
-			e2.printStackTrace();
-		} catch (EOFException eof) {
+        } catch (ClassNotFoundException e2) {
+            e2.printStackTrace();
+        } catch (EOFException eof) {
+
 
 		} catch (IOException e) {
 			e.printStackTrace();
@@ -61,7 +63,7 @@ public class InfoManagerImpl implements InfoManager {
             e2.printStackTrace();
         }
     }
-    
+
     //SCRITTURA SU FILE DELLA LISTA DEGLI AVATAR SALVATI
     public final void writeOnFile(final List<Javagotchi> javagotchi) {
     	this.listJavagotchi= new ArrayList<>();

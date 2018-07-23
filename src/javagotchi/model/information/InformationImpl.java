@@ -8,8 +8,8 @@ import java.util.List;
 public class InformationImpl implements Information, Serializable {
  
 
-	private static final long serialVersionUID = 6317661835084379622L;
-	private String name; 
+    private static final long serialVersionUID = 6317661835084379622L;
+    private String name; 
     private int age;
     private Gender gender;
     private Avatar avatar;
@@ -19,26 +19,26 @@ public class InformationImpl implements Information, Serializable {
     }
 
     public void setName(String name) {
-    	this.name = name;
-	}
+        this.name = name;
+    }
 
-	public void setGender(Gender gender) {
-		this.gender = gender;
-	}
+    public void setGender(Gender gender) {
+        this.gender = gender;
+    }
 
-	public Gender getGender() {
+    public Gender getGender() {
         return gender;
     }
-	
-	public Avatar getAvatar() {
-		return avatar;
-	}
 
-	public void setAvatar(Avatar avatar) {
+    public Avatar getAvatar() {
+        return avatar;
+    }
+
+    public void setAvatar(Avatar avatar) {
         this.avatar = avatar;
     }
-	
-	public Integer getAge() {
+
+    public Integer getAge() {
         return age;
     }
 

@@ -26,21 +26,23 @@ import javagotchi.model.information.Avatar;
 public class FreePetMenu implements Menu {
     private static final double PERC_WIDTH = 0.32;
     private static final double PERC_HEIGHT =0.30;
+
     private final Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();
     private Optional<JFrame> frame;
     private Controller controller;
     private List<JRadioButton> buttons;
     private List<Javagotchi> listInformation;
     private String avatarToDelete;
-    
+
     public FreePetMenu(Controller controller) {
-		final JPanel avatarPanel = new JPanel();
+      final JPanel avatarPanel = new JPanel();
         final JPanel mainPanel = new JPanel();
     	buttons = IntStream.range(0, 3).mapToObj(i -> new JRadioButton(" ")).peek(jb -> jb.setEnabled(false)).peek(jb -> avatarPanel.add(jb)).collect(Collectors.toList());
+
         this.controller = controller;
         System.out.println("Creating FreeAvatarMenu...");
         this.frame = Optional.of(new JFrame("Tamagotchi  -  Free Avatar"));
-        this.frame.get().setSize((int) (screenSize.getWidth() * PERC_WIDTH),(int) (screenSize.getHeight() * PERC_HEIGHT));
+        this.frame.get().setSize((int) (screenSize.getWidth() * PERC_WIDTH), (int) (screenSize.getHeight() * PERC_HEIGHT)); 
         this.frame.get().setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 
         final JButton okButton = new JButton("OK");
@@ -61,19 +63,19 @@ public class FreePetMenu implements Menu {
         mainPanel.add(settingPanel, BorderLayout.SOUTH);
 
         okButton.addActionListener(e -> {
-        	buttons.forEach(j ->{
-        		if (j.isSelected()) {
-            		int index= this.buttons.indexOf(j);
-            		avatarToDelete=this.listInformation.get(index).getInfo().getName();
-               	}
-        	});
-        	FreePetMenu.this.frame.get().setVisible(false); 
+           buttons.forEach(j -> {
+              if (j.isSelected()) {
+                  int index = this.buttons.indexOf(j);
+                  avatarToDelete = this.listInformation.get(index).getInformation().getName();
+                  }
+           });
+           FreePetMenu.this.frame.get().setVisible(false); 
             FreePetMenu.this.controller.getMenuManager().showMainMenu();
         	controller.deleteAvatar(this.avatarToDelete);
         }); 
 
         backButton.addActionListener(e -> {
-        	FreePetMenu.this.frame.get().setVisible(false); 
+           FreePetMenu.this.frame.get().setVisible(false); 
             FreePetMenu.this.controller.getMenuManager().showMainMenu();
         });
 
@@ -81,21 +83,21 @@ public class FreePetMenu implements Menu {
         this.frame.get().getContentPane().add(mainPanel);
         this.frame.get().setLocationRelativeTo(null);
     }
-    
+
     //richiedo al gestore al controller quali Tamagotchi sno ancora disponibili
 	private void getInfoFile() {
     	listInformation = new ArrayList<>();
     	listInformation = this.controller.getListJavagotchi();
     	listInformation.forEach (e-> {
     		buttons.get(listInformation.indexOf(e)).setEnabled(true);
-			buttons.get(listInformation.indexOf(e)).setText(listInformation.get(listInformation.indexOf(e)).getInfo().getName().toUpperCase());
+			buttons.get(listInformation.indexOf(e)).setText(listInformation.get(listInformation.indexOf(e)).getInformation().getName().toUpperCase());
     	});
     }
 
-	@Override
+   @Override
     public void show() {
         if (this.frame.isPresent()) {
-        	this.getInfoFile();
+           this.getInfoFile();
             this.frame.get().setVisible(true);
             System.out.println("Showing InfoMenu...");
         }

@@ -6,6 +6,7 @@ import javax.swing.JButton;
 import javax.swing.JFrame;
 import javax.swing.JOptionPane;
 
+import minigame.controller.Controller;
 import minigame.controller.ControllerMiniGame;
 /**
  * 
@@ -19,6 +20,7 @@ public class GameOver extends OptionPane {
      */
     private static final long serialVersionUID = 1383305323764828150L;
 
+    private static final Controller CONTROLLER = ControllerMiniGame.getInstance();
     private static final String GAMESCORE = "Game Score: ";
     private static final String GAMEOVER = "Game Over";
     private static final String BACK = "BACK";
@@ -26,10 +28,12 @@ public class GameOver extends OptionPane {
 
     /**
      * 
-     * @param frame frame to close if press BACK
+     * @param frame
+     *            frame to close if press BACK
      */
     public GameOver(final JFrame frame) {
-        super(frame, GAMESCORE + ControllerMiniGame.getInstance().getScore(), GAMEOVER, JOptionPane.INFORMATION_MESSAGE);
+        super(frame, GAMESCORE + ControllerMiniGame.getInstance().getModel().getScore(), GAMEOVER,
+                JOptionPane.INFORMATION_MESSAGE);
     }
 
     @Override
@@ -48,6 +52,10 @@ public class GameOver extends OptionPane {
         });
 
         ((AbstractButton) super.getMyOptions().get(1)).addActionListener(e -> {
+            Controller.log("Click Replay");
+            super.getFrameclose().dispose();
+            CONTROLLER.reset();
         });
     }
+
 }

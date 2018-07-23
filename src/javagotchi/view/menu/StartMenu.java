@@ -22,7 +22,7 @@ public class StartMenu implements Menu {
     private static final double MENU_PERC_HEIGHT = 0.30;
     private final Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();
     private Optional<JFrame> frame;
-    
+
 public StartMenu(Controller controller) {
         System.out.println("Creating StartMenu..."); 
         this.frame = Optional.of(new JFrame("Tamagotchi"));

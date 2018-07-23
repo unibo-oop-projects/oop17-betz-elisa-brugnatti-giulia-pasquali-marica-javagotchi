@@ -5,8 +5,8 @@ package javagotchi.model.needs;
  * @author elisabetz
  */
 public class Energy extends AbstractNeed {
-	private static final int INC = 30;
-	private static final int DEC = 20;
+    private static final int INC = 30;
+    private static final int DEC = 20;
 
     /**
      * Constructor; it sets the initial value of the level.

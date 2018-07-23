@@ -17,6 +17,7 @@ import javagotchi.view.menu.MenuManagerImpl;
 import javagotchi.view.menu.ViewImpl;
 
 public class ControllerImpl implements Controller {
+
 	private static final ControllerImpl SINGLETON = new ControllerImpl();
 	private Javagotchi model;
 	private InfoManager infoManager;
@@ -33,21 +34,12 @@ public class ControllerImpl implements Controller {
 		this.avatarUnavailable = new ArrayList<>();
 		infoManager = new InfoManagerImpl();
 	}
-/*
-    public MenuManager getMenuManager() {///////////////////////////////////////////////////////////////
-       for (View view: this.views) {
-            this.menuManager = view.getMenu();
-            if (this.menuManager != null) {
-                break;
-            }
-        }
-        return this.menuManager;
-    }
-*/
+
 	public MenuManager getMenuManager() {///////////////////////////////////////////////////////////////
 		this.menuManager = view.getMenu();
 		return this.menuManager;
     }
+	
     @Override
 	public void setUserAvatarChoices(String name, Avatar avatar, Gender gender) {
 		model = new JavagotchiImpl();
@@ -59,11 +51,11 @@ public class ControllerImpl implements Controller {
         return SINGLETON;
     }
 
-	@Override
-	public InfoManager getInfoManager() {
-		return this.infoManager;
-	}
-	
+    @Override
+    public InfoManager getInfoManager() {
+        return this.infoManager;
+    }
+
     @Override
     public void registerView(final View v) {
        //views.add(v);
@@ -81,14 +73,14 @@ public class ControllerImpl implements Controller {
   	//AGGIUNTA DI UN AVATAR ALLA LISTA (NON AL FILE)
      public final void addAvatarToList(final Javagotchi javagotchi) {
      	this.listJavagotchi.add(javagotchi);
-     	this.avatarUnavailable.add(javagotchi.getInfo().getAvatar().toString());
+     	this.avatarUnavailable.add(javagotchi.getInformation().getAvatar().toString());
      	this.getInfoManager().writeOnFile(listJavagotchi); 										//SOLO FINCHè ELI NON METTE IL PULSANTE DI SALVATAGGIO
      }
      
      //ELIMINAZIONE DI UN AVATAR DALLA LISTA (NON DAL FILE)
      public void deleteAvatar(String element) {
      	this.listJavagotchi.forEach(l->{
-     		if(l.getInfo().getName().equalsIgnoreCase(element)) {
+     		if(l.getInformation().getName().equalsIgnoreCase(element)) {
      			index= this.listJavagotchi.indexOf(l);
      		}
      	});
@@ -101,7 +93,7 @@ public class ControllerImpl implements Controller {
 		this.listJavagotchi= this.infoManager.resumeFile();
 		this.listJavagotchi.forEach(l -> {
 			//System.out.println("read " + l.getInfo().getName().toUpperCase());
-			this.avatarUnavailable.add(l.getInfo().getAvatar().toString());
+			this.avatarUnavailable.add(l.getInformation().getAvatar().toString());
 		});
 	}
 }

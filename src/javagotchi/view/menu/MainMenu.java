@@ -39,8 +39,8 @@ public class MainMenu implements Menu {
        selectionButton.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(final ActionEvent e) {
-            	MainMenu.this.frame.get().setVisible(false);
-            	System.out.println("Selcting avatar...");
+                MainMenu.this.frame.get().setVisible(false);
+                System.out.println("Selcting avatar...");
                 controller.getMenuManager().showSavedAvatarMenu();
             }
         });
@@ -56,7 +56,7 @@ public class MainMenu implements Menu {
         infoButton.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(final ActionEvent e) {
-            	MainMenu.this.frame.get().setVisible(false);
+                MainMenu.this.frame.get().setVisible(false);
                 controller.getMenuManager().showInfoMenu();
             }
         });
@@ -64,8 +64,8 @@ public class MainMenu implements Menu {
         freePetButton.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(final ActionEvent e) {
-            	MainMenu.this.frame.get().setVisible(false);
-            	System.out.println("Free avatar...");
+                MainMenu.this.frame.get().setVisible(false);
+                System.out.println("Free avatar...");
                 controller.getMenuManager().showFreePetMenu();
             }
         });
