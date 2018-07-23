@@ -30,7 +30,7 @@ public interface Time {
 	 * @return Time
 	 */
 
-	Time restart(int sec);
+	Time restart();
 
 	/**
 	 * 
@@ -49,5 +49,16 @@ public interface Time {
 	 * @return
 	 */
 	boolean isTimeStart();
+	
+	/**
+	 * 
+	 */
+	void addTime();
+
+	/**
+	 * 
+	 * @return
+	 */
+	boolean isTimeToAddTime();
 
 }

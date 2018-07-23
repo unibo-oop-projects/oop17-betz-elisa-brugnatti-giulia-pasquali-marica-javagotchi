@@ -1,21 +1,22 @@
 package minigame.model;
 
+import java.util.Random;
 import java.util.Timer;
 import java.util.TimerTask;
 
 import minigame.controller.Controller;
-import minigame.controller.ControllerMiniGame;
+import minigame.main.MiniGame;
 
 /**
  * 
  */
-public class MyTimer implements Time {
+public class TimeImpl implements Time {
 
 	/**
 	 * 
 	 */
-	private static final int TIME_START = 5;
-	private static final Controller CONTROLLER = ControllerMiniGame.getInstance();
+	private static final int TIME_START = 15;
+	private static final int INC = 3;
 	private static int seconds;
 
 	private Timer timer = new Timer();;
@@ -23,7 +24,7 @@ public class MyTimer implements Time {
 	/**
 	 * 
 	 */
-	public MyTimer() {
+	public TimeImpl() {
 		seconds = TIME_START;
 	}
 
@@ -32,7 +33,7 @@ public class MyTimer implements Time {
 	 * @param secondsStart
 	 *            seconds start
 	 */
-	public MyTimer(final int secondsStart) {
+	public TimeImpl(final int secondsStart) {
 		seconds = secondsStart;	
 	}
 	
@@ -43,12 +44,10 @@ public class MyTimer implements Time {
 				seconds--;
 				Controller.log("Sec: " + seconds);
 
-				javax.swing.SwingUtilities.invokeLater(() -> {
-					CONTROLLER.setTimeLabel();
-				});
+				MiniGame.CONTROLLER.updateTimeGui(seconds);
 
 			} else {
-				CONTROLLER.endGame();
+				MiniGame.CONTROLLER.endGame();
 			}
 		};
 	};
@@ -76,14 +75,10 @@ public class MyTimer implements Time {
 	}
 
 	/**
-	 * @param sec
-	 *            seconds from which to start again
 	 * @return Time
 	 */
-	public Time restart(final int sec) {
-		final Time timer = new MyTimer(sec);
-		CONTROLLER.setTime(timer);
-		return timer;
+	public Time restart() {
+		return new TimeImpl(seconds);
 	}
 
 	/**
@@ -118,5 +113,25 @@ public class MyTimer implements Time {
 	public boolean isTimeStart() {
 		return seconds == TIME_START;
 	}
+	
+	/**
+	 * 
+	 */
+	@Override
+	public void addTime() {
+		seconds += INC;
+		if (seconds > TIME_START) {
+			seconds = TIME_START;
+		}
+		MiniGame.CONTROLLER.updateTimeGui(seconds);
+	}
 
+	/**
+	 * 
+	 */
+	@Override
+	public boolean isTimeToAddTime() {
+		return new Random().nextInt(TIME_START - 1) + 1 == seconds;
+	}
 }
+
