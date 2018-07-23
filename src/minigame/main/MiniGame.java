@@ -1,4 +1,7 @@
-package minigame.view;
+package minigame.main;
+
+import minigame.controller.Controller;
+import minigame.controller.ControllerMiniGame;
 
 /**
  * 
@@ -7,8 +10,15 @@ package minigame.view;
  */
 public interface MiniGame {
 
+	/**
+	 * 
+	 */
+	Controller CONTROLLER = ControllerMiniGame.getInstance();
     /**
      * 
      */
-    void startGame();
+    static void startGame() {
+    	CONTROLLER.createViewGame().display();
+		CONTROLLER.createMiniTutorial();
+    }
 }
