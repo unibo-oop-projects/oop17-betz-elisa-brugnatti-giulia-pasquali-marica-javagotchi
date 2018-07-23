@@ -1,15 +1,12 @@
 package minigame.controller;
 
-import org.apache.commons.lang3.Pair;
-
-import minigame.model.GameState;
-import minigame.model.Model;
+import minigame.model.GameTable;
+import minigame.model.Score;
 import minigame.model.Time;
 import minigame.view.ViewGame;
 import minigame.view.ViewPause;
 import minigame.view.DialogWindows.GameOver;
 import minigame.view.DialogWindows.MiniTutorial;
-import minigame.view.component.GameButton;
 
 /**
  * @author maric
@@ -25,17 +22,6 @@ public interface Controller {
 
 	/**
 	 * 
-	 * @return View Game
-	 */
-	ViewGame createViewGame();
-
-	/**
-	 * 
-	 */
-	void closeGame();
-
-	/**
-	 * 
 	 * @return View GameOver
 	 */
 	GameOver createViewGameOver();
@@ -45,6 +31,17 @@ public interface Controller {
 	 * @return View Pause
 	 */
 	ViewPause createViewPause();
+
+	/**
+	 * 
+	 * @return View Game
+	 */
+	ViewGame createViewGame();
+
+	/**
+	 * 
+	 */
+	void closeGame();
 
 	/**
 	 * 
@@ -75,14 +72,18 @@ public interface Controller {
 	 * 
 	 * @return model
 	 */
-	Model getModel();
+	GameTable getGameTable();
 
 	/**
 	 * 
-	 * @param coord
-	 *            coord of button
+	 * @return time
 	 */
-	void add(Pair<Integer, Integer> coord);
+	Time getTime();
+	
+	/**
+	 * @return score
+	 */
+	Score getScore();
 
 	/**
 	 * 
@@ -90,35 +91,10 @@ public interface Controller {
 	void move();
 
 	/**
-	 * @param but
-	 *            button
-	 * @return true if but is in row initial
-	 */
-	boolean isRowOfGame(GameButton but);
-
-	/**
 	 * 
-	 * @param time
-	 *            actual
+	 * @param sec
 	 */
-	void setTime(Time time);
-
-	/**
-	 * 
-	 */
-	void setTimeLabel();
-
-	/**
-	 * 
-	 * @return timelab
-	 */
-	String getTimelab();
-
-	/**
-	 * 
-	 * @return scorelab
-	 */
-	String getScorelab();
+	void updateTimeGui(int sec);
 
 	/**
 	 * 

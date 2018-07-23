@@ -1,21 +1,19 @@
 package minigame.controller;
 
 import java.util.Iterator;
-import java.util.List;
-
 import org.apache.commons.lang3.Pair;
 
 import minigame.model.GameState;
-import minigame.model.Model;
-import minigame.model.ModelImpl;
-import minigame.model.MyTimer;
+import minigame.model.GameTable;
+import minigame.model.GameTableImpl;
+import minigame.model.TimeImpl;
+import minigame.model.Score;
+import minigame.model.ScoreImpl;
 import minigame.model.Time;
-import minigame.view.FactoryView;
 import minigame.view.ViewGame;
 import minigame.view.ViewPause;
 import minigame.view.DialogWindows.GameOver;
 import minigame.view.DialogWindows.MiniTutorial;
-import minigame.view.component.GameButton;
 
 /**
  * 
@@ -27,13 +25,11 @@ public final class ControllerMiniGame implements Controller {
 	/**
 	 * 
 	 */
-	private static final String TIMELAB = "Time: ";
-	private static final String SCORELAB = "Score: ";
 	private static GameState gameState = GameState.NULL;
-
-	private static Time time = new MyTimer();
-	private Model model = new ModelImpl();
-	private ViewGame actualGame = null;
+	private static Time time = new TimeImpl();
+	private static Score score = new ScoreImpl();
+	private static GameTable gameTable = new GameTableImpl();
+	private static ViewGame actualGame = null;
 
 	private static class LazyController {
 		private static final ControllerMiniGame CONTROLLER = new ControllerMiniGame();
@@ -56,35 +52,7 @@ public final class ControllerMiniGame implements Controller {
 	 */
 	@Override
 	public MiniTutorial createMiniTutorial() {
-		return FactoryView.createMiniTutorial();
-	}
-
-	/**
-	 * 
-	 * @return View Game
-	 */
-	@Override
-	public ViewGame createViewGame() {
-		if (isNotInUse(actualGame)) {
-			actualGame = FactoryView.createViewGame();
-		}
-		return actualGame;
-	}
-
-	private boolean isNotInUse(final ViewGame game) {
-		return game == null;
-	}
-
-	/**
-	 * 
-	 */
-	@Override
-	public void closeGame() {
-		actualGame.dispose();
-		actualGame = null;
-		this.setGameState(GameState.NULL);
-		model = new ModelImpl();
-		time = new MyTimer();
+		return new MiniTutorial();
 	}
 
 	/**
@@ -92,7 +60,7 @@ public final class ControllerMiniGame implements Controller {
 	 */
 	@Override
 	public GameOver createViewGameOver() {
-		return FactoryView.createViewGameOver();
+		return new GameOver(this.createViewGame());
 	}
 
 	/**
@@ -101,12 +69,40 @@ public final class ControllerMiniGame implements Controller {
 	 */
 	@Override
 	public ViewPause createViewPause() {
-		return FactoryView.createViewPause();
+		return new ViewPause();
+	}
+
+	/**
+	 * 
+	 * @return View Game
+	 */
+	@Override
+	public ViewGame createViewGame() {
+		if (!this.isInUseViewGame()) {
+			actualGame = new ViewGame();
+		}
+		return actualGame;
+	}
+
+	private boolean isInUseViewGame() {
+		return actualGame != null;
+	}
+	
+	/**
+	 * 
+	 */
+	@Override
+	public void closeGame() {
+		actualGame.dispose();
+		actualGame = null;
+		this.setGameState(GameState.NULL);
+		score = new ScoreImpl();
+		gameTable = new GameTableImpl();
+		time = new TimeImpl();
 	}
 
 	@Override
 	public void startGame() {
-		Controller.log("Start Game ...");
 
 		this.setGameState(GameState.STARTED);
 		time.start();
@@ -116,34 +112,32 @@ public final class ControllerMiniGame implements Controller {
 
 	@Override
 	public void endGame() {
-		Controller.log("End Game ...");
 
 		this.setGameState(GameState.FINISHED);
+		checkGameState();
+
 		time.stopTimer();
 		this.createViewGameOver();
-
-		checkGameState();
 	}
 
 	@Override
 	public void pauseGame() {
-		Controller.log("Pause Game ...");
 
 		if (gameState.equals(GameState.STARTED)) {
 			time.stopTimer();
 		}
 		this.setGameState(GameState.PAUSE);
 		this.createViewPause().display();
-		
+
 		checkGameState();
 	}
 
 	@Override
 	public void resumeGame() {
-		Controller.log("Resume Game ...");
 
 		if (time.isTimeGame()) {
-			time.restart(time.getSeconds()).start();
+			time = time.restart();
+			time.start();
 			this.setGameState(GameState.STARTED);
 		} else if (time.isTimeStart()) {
 			this.setGameState(GameState.NULL);
@@ -161,7 +155,6 @@ public final class ControllerMiniGame implements Controller {
 
 	@Override
 	public void reset() {
-		Controller.log("Reset Game ...");
 
 		this.closeGame();
 		this.createViewGame().display();
@@ -171,17 +164,24 @@ public final class ControllerMiniGame implements Controller {
 	 * 
 	 */
 	@Override
-	public Model getModel() {
-		return model;
+	public GameTable getGameTable() {
+		return gameTable;
 	}
 
 	/**
 	 * 
-	 * @param p
 	 */
 	@Override
-	public void add(final Pair<Integer, Integer> p) {
-		model.getCoords().add(p);
+	public Time getTime() {
+		return time;
+	}
+	
+	/**
+	 * 
+	 */
+	@Override
+	public Score getScore() {
+		return score;
 	}
 
 	/**
@@ -189,67 +189,36 @@ public final class ControllerMiniGame implements Controller {
 	 */
 	@Override
 	public void move() {
-		Controller.log("Moving ...");
-		model.move();
-		Iterator<Pair<Integer, Integer>> it = model.getCoords().iterator();
-		this.gameButtons().forEach(b -> b.setCoord(it.next()));
+		final Iterator<Pair<Integer, Integer>> it = gameTable.move().iterator();
+		actualGame.getButtons().forEach(b -> b.setCoord(it.next()));
 	}
 	
-	private List<GameButton> gameButtons() {
-		return this.actualGame.getButtons();
-	}
-
 	/**
 	 * 
+	 * @param sec
 	 */
 	@Override
-	public boolean isRowOfGame(final GameButton but) {
-		return but.getCoord().left == model.getInitialRow();
+	public void updateTimeGui(final int sec) {
+		if (this.isInUseViewGame()) {
+			this.update(() -> actualGame.setTime(sec));
+		}
+	}
+	
+	private void update(final Runnable run) {
+		javax.swing.SwingUtilities.invokeLater(run);
 	}
 
-	/**
-	 * 
-	 */
-	@Override
-	public void setTimeLabel() {
-		this.actualGame.setTimeLabel(this.getTimelab());
-	}
-
-	/**
-	 * 
-	 * @param time
-	 */
-	@Override
-	public void setTime(final Time time) {
-		ControllerMiniGame.time = time;
-	}
-
-	/**
-	 * 
-	 */
-	@Override
-	public String getTimelab() {
-		return TIMELAB + time.getSeconds();
-	}
-
-	/**
-	 * 
-	 */
-	@Override
-	public String getScorelab() {
-		return SCORELAB + this.model.getScore();
-	}
-
+	// DEBUGGING
 	/**
 	 * 
 	 */
 	@Override
 	public String toString() {
-		return "GameState: " + gameState + ", Time: " + time.getSeconds() + ", Score : " + this.model.getScore();
+		return "GameState: " + gameState + ", Time: " + time.getSeconds() + ", Score : " + score.getScore();
 	}
 
-	private void checkGameState() {
+	private static void checkGameState() {
 		Controller.log("Game State: " + gameState);
 	}
-
 }
+

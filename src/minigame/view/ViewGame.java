@@ -15,8 +15,7 @@ import javax.swing.JPanel;
 import org.apache.commons.lang3.Pair;
 
 import minigame.controller.Controller;
-import minigame.controller.ControllerMiniGame;
-import minigame.model.GameState;
+import minigame.main.MiniGame;
 import minigame.utility.Utility;
 import minigame.view.component.FrameDefault;
 import minigame.view.component.GameButton;
@@ -35,28 +34,29 @@ public final class ViewGame extends FrameDefault {
 	private static final double RATE_WIDTH = 600.0 / FrameDefault.DIMENSION_DEFAULT_SCREEN.getWidth();
 	private static final double RATE_HEIGHT = 850.0 / FrameDefault.DIMENSION_DEFAULT_SCREEN.getHeight();
 	private static final double RATE_HEIGHT_GAME = 800.0 / 850.0;
-
 	private final int heightPanelGame = (int) (this.getHeight() * RATE_HEIGHT_GAME);
 
-	private static final Controller CONTROLLER = ControllerMiniGame.getInstance();
-	private final int row = CONTROLLER.getModel().getRow();
-	private final int col = CONTROLLER.getModel().getCol();
+	private static final Controller CONTROLLER = MiniGame.CONTROLLER;
+	private final int row = CONTROLLER.getGameTable().getRow();
+	private final int col = CONTROLLER.getGameTable().getCol();
 
-	private static final String START = "START!";
-	private JLabel timeLabel;
-	private JLabel scoreLabel;
-
+	private static final String TIMELAB = "Time: ";
+	private static final String SCORELAB = "Score: ";
+	private static final String BESTSCORELAB = "Best Score: ";
+	private static final String START = GameButton.getStartString();
+	private static final String VOID = GameButton.getDefaultString();
 	private final JPanel panelGame = new JPanel(new GridLayout(row, col));
-	private List<GameButton> buttons;
+	private final JLabel timeLabel = new JLabel(textTime(CONTROLLER.getTime().getSeconds()));
+	private final JLabel scoreLabel = new JLabel(textScore());
+	private final List<GameButton> buttons = new ArrayList<>();
 
 	/**
 	 * 
 	 */
 	public ViewGame() {
 		super(RATE_WIDTH, RATE_HEIGHT);
-
-		setPanels();
-		setWorldGame();
+		this.setPanels();
+		this.setWorldGame();
 	}
 
 	/**
@@ -69,63 +69,45 @@ public final class ViewGame extends FrameDefault {
 		panelNorth.setMinimumSize(new Dimension(this.getWidth(), this.getHeight() - heightPanelGame));
 
 		final JButton pause = new JButton("Pause");
-
+		pause.addActionListener(e -> {
+			Controller.log("Click Pause ...");
+			CONTROLLER.pauseGame();
+		});
 		panelNorth.add(pause);
-		timeLabel = new JLabel(CONTROLLER.getTimelab());
-		scoreLabel = new JLabel(CONTROLLER.getScorelab());
+
 		panelNorth.add(timeLabel);
 		panelNorth.add(scoreLabel);
 		this.getContentPane().add(panelNorth, BorderLayout.NORTH);
 
 		// Panello Game
 		panelGame.setSize(new Dimension(this.getWidth(), heightPanelGame));
-
-		pause.addActionListener(e -> {
-			Controller.log("Click Pause ...");
-			CONTROLLER.pauseGame();
-		});
-
 		this.getContentPane().add(panelGame);
 	}
 
 	private void setWorldGame() {
 		Controller.log("Set WorldGame ...");
-		buttons = new ArrayList<>();
 		for (int i = 0; i < row; i++) {
 			for (int j = 0; j < col; j++) {
 				final Pair<Integer, Integer> p = Pair.of(i, j);
 				final GameButton button = new GameButton(p);
 				this.buttons.add(button);
 				this.panelGame.add(button);
-				CONTROLLER.add(p);
+				CONTROLLER.getGameTable().add(p);
 			}
-			this.paintRandomButton(i);
+			if (i != row - 1) {
+				this.paintRandomButton(i);
+			}
 		}
 		Controller.log(CONTROLLER.toString());
 	}
 
 	private void paintRandomButton(final int i) {
-		if (i != row - 1) {
-			final GameButton b = getGameButton(Pair.of(i, Utility.generateRandom(col, false).intValue()));
-			b.setBackground(Utility.generateRandomColor());
-			if (i == CONTROLLER.getModel().getInitialRow()) {
-				b.setText(START);
-			}
+
+		final GameButton b = getGameButton(Pair.of(i, Utility.generateRandom(col, false).intValue()));
+		b.setBackground(Utility.generateRandomColor());
+		if (CONTROLLER.getGameTable().isInitialRow(i)) {
+			b.setText(START);
 		}
-	}
-
-	/**
-	 * @param text
-	 */
-	public void setTimeLabel(final String text) {
-		timeLabel.setText(text);
-	}
-
-	/**
-	 * @param text
-	 */
-	public void setScoreLabel(final String text) {
-		scoreLabel.setText(text);
 	}
 
 	/**
@@ -141,7 +123,7 @@ public final class ViewGame extends FrameDefault {
 	 */
 	public void setWorld() {
 		Controller.log("Repaint ...");
-		this.setScoreLabel(CONTROLLER.getScorelab());
+		this.scoreLabel.setText(textScore());
 		this.repaint(getListGameButton(0));
 		this.panelGame.removeAll();
 
@@ -150,7 +132,7 @@ public final class ViewGame extends FrameDefault {
 				final GameButton bt = getGameButton(Pair.of(i, j));
 				this.panelGame.add(bt);
 				if (bt.getText() == START) {
-					bt.setText("");
+					bt.setText(VOID);
 				}
 			}
 		}
@@ -159,9 +141,17 @@ public final class ViewGame extends FrameDefault {
 	}
 
 	private void repaint(final List<GameButton> list) {
-		list.forEach(b -> b.setBackground(Color.WHITE));
-		list.get(Utility.generateRandom(col, false).intValue()).setBackground(Utility.generateRandomColor());
+		list.forEach(b -> {
+			b.setBackground(Color.WHITE);
+			b.setText(VOID);
+		});
 		list.forEach(b -> b.setEnabled(true));
+
+		final int indexRandom = Utility.generateRandom(col, false).intValue();
+		if (CONTROLLER.getTime().isTimeToAddTime()) {
+			list.get(indexRandom).setText(GameButton.getTimeString());
+		}
+		list.get(indexRandom).setBackground(Utility.generateRandomColor());
 	}
 
 	private GameButton getGameButton(final Pair<Integer, Integer> coord) {
@@ -175,4 +165,31 @@ public final class ViewGame extends FrameDefault {
 	private void disableLastRow() {
 		this.buttons.stream().filter(e -> e.getCoord().left == row - 1).forEach(e -> e.setEnabled(false));
 	}
+
+	/**
+	 * @param sec
+	 */
+
+	public void setTime(final int sec) {
+		timeLabel.setText(textTime(sec));
+	}
+
+	private String textTime(final int sec) {
+		return TIMELAB + sec;
+	}
+
+	/**
+	 * @return
+	 */
+	public String textScore() {
+		return SCORELAB + CONTROLLER.getScore().getScore();
+	}
+
+	/**
+	 * @return
+	 */
+	public String textBestScore() {
+		return BESTSCORELAB + CONTROLLER.getScore().getBestScore();
+	}
 }
+
