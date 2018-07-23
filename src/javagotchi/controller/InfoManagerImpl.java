@@ -19,21 +19,19 @@ import javagotchi.model.Javagotchi;
 
 public class InfoManagerImpl implements InfoManager {
 	private static final String JAVAGOTCHI_FILE = System.getProperty("user.home") + System.getProperty("file.separator") + "infoTamagotchi.dat";	//file che puï¿½ contenere qulasiasi tipo di dato, non ne si conosce il contenuto finchï¿½ non li si apre
-	private List<String> avatarUnavailable;		
 	private List<Javagotchi> listJavagotchi;
-	private Object o= null;						////////////////////
-	//private int index;
-	
+	private Object o;						////////////////////
+
     public InfoManagerImpl(){
-        this.avatarUnavailable = new ArrayList<>();
-        this.listJavagotchi = new ArrayList<>();   
+        this.listJavagotchi = new ArrayList<>();
+        this.o=null;
     }
 
     //RECUPERARE AVATAR SALVATI PRECEDENTEMENTE
     public List<Javagotchi> resumeFile() {
     	//aggiorna le liste
     	try (ObjectInputStream objectInputStream = new ObjectInputStream(new BufferedInputStream(new FileInputStream(JAVAGOTCHI_FILE)))) {
-       	 System.out.println("[JavagotchiManager] information file found.");
+    		System.out.println("[JavagotchiManager] information file found.");
        	 //REINIZIALIZZO LA LISTA DEGLI AVATAR SALVATI
        	while ((o = objectInputStream.readObject()) != null) {
 				this.listJavagotchi.add((Javagotchi) o);
@@ -68,9 +66,8 @@ public class InfoManagerImpl implements InfoManager {
     public final void writeOnFile(final List<Javagotchi> javagotchi) {
     	this.listJavagotchi= new ArrayList<>();
     	this.listJavagotchi = javagotchi;
-    	System.out.println("LISTA PASSATA" + javagotchi.get(0).getInfo().getName());
-    	System.out.println("LISTA in info" + listJavagotchi.get(0).getInfo().getName());
-  		try (ObjectOutputStream objectOutputStream = new ObjectOutputStream(new BufferedOutputStream(new FileOutputStream(JAVAGOTCHI_FILE)))) {
+    	
+    	try (ObjectOutputStream objectOutputStream = new ObjectOutputStream(new BufferedOutputStream(new FileOutputStream(JAVAGOTCHI_FILE)))) {
   			listJavagotchi.forEach(e -> { 
   			try {
   				objectOutputStream.writeObject(listJavagotchi.get(this.listJavagotchi.indexOf(e)));

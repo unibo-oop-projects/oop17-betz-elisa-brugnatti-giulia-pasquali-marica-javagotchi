@@ -18,22 +18,22 @@ import javagotchi.view.menu.ViewImpl;
 
 public class ControllerImpl implements Controller {
 	private static final ControllerImpl SINGLETON = new ControllerImpl();
-	private static final int MAXLENGHTNAME = 15;
 	private Javagotchi model;
 	private InfoManager infoManager;
 	private MenuManager menuManager;
-	private Collection<View> views;
+	//private Collection<View> views;
+	private View view;
 	private int index;
 	private List<String> avatarUnavailable;		
 	private List<Javagotchi> listJavagotchi;
 	
 	public ControllerImpl() {
-		this.views = Collections.synchronizedCollection(new LinkedList<>());	//se Eli non la usa sta cosa della collezione di View è inutile
+		//this.views = Collections.synchronizedCollection(new LinkedList<>());	
 		this.listJavagotchi = new ArrayList<>();
 		this.avatarUnavailable = new ArrayList<>();
 		infoManager = new InfoManagerImpl();
 	}
-
+/*
     public MenuManager getMenuManager() {///////////////////////////////////////////////////////////////
        for (View view: this.views) {
             this.menuManager = view.getMenu();
@@ -43,9 +43,11 @@ public class ControllerImpl implements Controller {
         }
         return this.menuManager;
     }
-
-  
-
+*/
+	public MenuManager getMenuManager() {///////////////////////////////////////////////////////////////
+		this.menuManager = view.getMenu();
+		return this.menuManager;
+    }
     @Override
 	public void setUserAvatarChoices(String name, Avatar avatar, Gender gender) {
 		model = new JavagotchiImpl();
@@ -64,9 +66,10 @@ public class ControllerImpl implements Controller {
 	
     @Override
     public void registerView(final View v) {
-       views.add(v);
+       //views.add(v);
+    	view=v;
     }
-    
+
     public final List<Javagotchi> getListJavagotchi() {
   		return listJavagotchi;
   	}
@@ -74,6 +77,7 @@ public class ControllerImpl implements Controller {
   	 public final List<String> getListUnavatarAvailable(){
      	return this.avatarUnavailable;
      }
+  	 
   	//AGGIUNTA DI UN AVATAR ALLA LISTA (NON AL FILE)
      public final void addAvatarToList(final Javagotchi javagotchi) {
      	this.listJavagotchi.add(javagotchi);
@@ -96,7 +100,7 @@ public class ControllerImpl implements Controller {
 	public void resumeFile() {
 		this.listJavagotchi= this.infoManager.resumeFile();
 		this.listJavagotchi.forEach(l -> {
-			System.out.println("read " + l.getInfo().getName().toUpperCase());
+			//System.out.println("read " + l.getInfo().getName().toUpperCase());
 			this.avatarUnavailable.add(l.getInfo().getAvatar().toString());
 		});
 	}

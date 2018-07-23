@@ -34,10 +34,10 @@ public class InitMenu implements Menu {
     private Gender selectedGender;
     private Avatar selectedAvatar;
     private String name;
-    private Controller controller;
+    private final Controller controller;
     private List<String> listAvatarUnavailable;
-    private List<JRadioButton> buttons;
-    private JTextField textField;
+    private final List<JRadioButton> buttons;
+    private final JTextField textField;
     private Boolean flag = false;
 
     public InitMenu(final Controller controller) {
@@ -48,14 +48,14 @@ public class InitMenu implements Menu {
         this.frame.get().setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         final JPanel mainPanel = new JPanel();
         final JPanel genderPanel = new JPanel();	//female, male
-        final JPanel avatarPanel = new JPanel();	//wolf, fox, panda
+        final JPanel avatarPanel = new JPanel();	//cat, fox, panda
         final JPanel namePanel = new JPanel();
         final List<String> avatarNameList = new ArrayList<>();
         avatarNameList.add(Avatar.FOX.toString());
         avatarNameList.add(Avatar.PANDA.toString());
         avatarNameList.add(Avatar.CAT.toString());
 
-        textField = new JTextField(40);
+        textField = new JTextField(5);
         listAvatarUnavailable = new ArrayList<>();
         listAvatarUnavailable = this.controller.getListUnavatarAvailable();
         namePanel.add(textField);
@@ -72,7 +72,7 @@ public class InitMenu implements Menu {
         	});
 
         	if (jb.isEnabled() && !flag) {
-    			flag = true;
+    			flag = true;				//
     			jb.doClick();
     			if (jb.getText().equals(Avatar.PANDA.toString())) {
     				this.selectedAvatar = Avatar.PANDA;
@@ -171,7 +171,7 @@ public class InitMenu implements Menu {
     final boolean checkName(String name) {
     	String firstName= "";
     	firstName=name;
-        return firstName.equals("") ? false : true ;
+        return firstName.equals("") ? false : true;
     }
     
     @Override

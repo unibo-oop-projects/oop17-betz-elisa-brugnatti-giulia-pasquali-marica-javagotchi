@@ -26,6 +26,7 @@ import javax.swing.border.TitledBorder;
 
 import javagotchi.controller.Controller;
 import javagotchi.model.Javagotchi;
+import javagotchi.model.JavagotchiImpl;
 import javagotchi.model.information.Information;
 
 public class SavedAvatarMenu implements Menu {
@@ -34,11 +35,12 @@ public class SavedAvatarMenu implements Menu {
     private final Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();
     private Optional<JFrame> frame;
     private Controller controller;
-    private List<JButton> buttons;
+    private List<JRadioButton> buttons;
     private List<Javagotchi> listInformation;
+    private Javagotchi avatarChosen;
 
     public SavedAvatarMenu(final Controller controller) {
-    	buttons = IntStream.range(0, 3).mapToObj(i -> new JButton(" ")).peek(jb -> jb.setEnabled(false)).collect(Collectors.toList());
+    	buttons = IntStream.range(0, 3).mapToObj(i -> new JRadioButton(" ")).peek(jb -> jb.setEnabled(false)).collect(Collectors.toList());
         this.controller = controller;
         System.out.println("Creating SavedAvatarMenu...");
 
@@ -60,7 +62,8 @@ public class SavedAvatarMenu implements Menu {
         avatarPanel.setLayout(new GridBagLayout());
 
         buttons.forEach(e -> avatarPanel.add(e));
-
+        
+        this.avatarChosen = new JavagotchiImpl();
         mainPanel.add(avatarPanel, BorderLayout.CENTER);
 
         JPanel settingPanel = new JPanel();
@@ -73,7 +76,20 @@ public class SavedAvatarMenu implements Menu {
         buttons.forEach(e -> e.addActionListener(l -> {
         	//dovrai passare qualche info ad Eli
         }));
-
+        
+        
+        playButton.addActionListener(e -> {
+        	buttons.forEach(j ->{
+        		if (j.isSelected()) {
+            		int index= this.buttons.indexOf(j);
+            		this.avatarChosen =this.listInformation.get(index);
+               	}
+        	});
+        	SavedAvatarMenu.this.frame.get().setVisible(false); 
+        	System.out.println("Avatar scelto:" + avatarChosen.getInfo().getName());
+            //ELi da qui devi chiamare la tua roba AvatarChosen contiene una copia dell'avatar
+        });
+        
         backButton.addActionListener(e -> {
         	SavedAvatarMenu.this.frame.get().setVisible(false); 
             SavedAvatarMenu.this.controller.

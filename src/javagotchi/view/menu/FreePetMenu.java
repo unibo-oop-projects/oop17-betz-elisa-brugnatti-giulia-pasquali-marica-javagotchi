@@ -26,11 +26,9 @@ import javagotchi.model.information.Avatar;
 public class FreePetMenu implements Menu {
     private static final double PERC_WIDTH = 0.32;
     private static final double PERC_HEIGHT =0.30;
-
     private final Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();
     private Optional<JFrame> frame;
     private Controller controller;
-
     private List<JRadioButton> buttons;
     private List<Javagotchi> listInformation;
     private String avatarToDelete;

@@ -32,15 +32,13 @@ public class InfoMenu implements Menu {
     private static final int TABLES_NUM = 1;
 
     private final Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();
-    private Optional<JFrame> frame;
-    private InfoManager infoManager;
+    private Optional<JFrame> frame;  
     private Controller controller;
      
     public InfoMenu(final Controller controller) {
     	this.controller = controller;
     	JPanel mainPanel = new JPanel();
     	JPanel controlPanel = new JPanel();
-        this.infoManager = controller.getInfoManager();
         final JButton backButton = new JButton("BACK");
         controlPanel.add(backButton);
 

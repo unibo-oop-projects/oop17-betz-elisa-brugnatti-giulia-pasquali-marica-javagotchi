@@ -54,7 +54,7 @@ public StartMenu(Controller controller) {
         resume.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(final ActionEvent e) {
-                System.out.println("riprendi partita...");
+                System.out.println("resume the game...");
                 StartMenu.this.frame.get().setVisible(false);
                 controller.resumeFile();
                 controller.getMenuManager().showSavedAvatarMenu();
@@ -65,7 +65,6 @@ public StartMenu(Controller controller) {
         panel.setBorder(new TitledBorder("TAMAGOTCHI STARTING MENU")); 
         final GridBagConstraints constraints = new GridBagConstraints(); 
         constraints.gridy = 0; // riga 
-        //constraints.ipadx = 20;	//dimensione del bottone (asse x)
         constraints.insets = new Insets(3, 3, 3, 3);
         panel.add(startButton, constraints); 
 
