@@ -34,10 +34,10 @@ public class InitMenu implements Menu {
     private Gender selectedGender;
     private Avatar selectedAvatar;
     private String name;
-    private Controller controller;
+    private final Controller controller;
     private List<String> listAvatarUnavailable;
-    private List<JRadioButton> buttons;
-    private JTextField textField;
+    private final List<JRadioButton> buttons;
+    private final JTextField textField;
     private Boolean flag = false;
 
     public InitMenu(final Controller controller) {
@@ -47,17 +47,17 @@ public class InitMenu implements Menu {
         this.frame.get().setSize((int) (screenSize.getWidth() * NEWGAME_PERC_WIDTH), (int) (screenSize.getHeight() * NEWGAME_PERC_HEIGHT));
         this.frame.get().setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         final JPanel mainPanel = new JPanel();
-        final JPanel genderPanel = new JPanel();    //female, male
-        final JPanel avatarPanel = new JPanel();    //wolf, fox, panda
+        final JPanel genderPanel = new JPanel();	//female, male
+        final JPanel avatarPanel = new JPanel();	//cat, fox, panda
         final JPanel namePanel = new JPanel();
         final List<String> avatarNameList = new ArrayList<>();
         avatarNameList.add(Avatar.FOX.toString());
         avatarNameList.add(Avatar.PANDA.toString());
         avatarNameList.add(Avatar.CAT.toString());
 
-        textField = new JTextField(40);
+        textField = new JTextField(5);
         listAvatarUnavailable = new ArrayList<>();
-        listAvatarUnavailable = this.controller.getInfoManager().getListUnavatarAvailable();
+        listAvatarUnavailable = this.controller.getListUnavatarAvailable();
         namePanel.add(textField);
 
         final ButtonGroup genderButtonGroup = new ButtonGroup();
@@ -71,17 +71,17 @@ public class InitMenu implements Menu {
                 }
             });
 
-            if (jb.isEnabled() && !flag) {
-                flag = true;
-                jb.doClick();
-                if (jb.getText().equals(Avatar.PANDA.toString())) {
-                    this.selectedAvatar = Avatar.PANDA;
-                } else if (jb.getText().equals(Avatar.CAT.toString())) {
-                    this.selectedAvatar = Avatar.CAT;
-                } else {
-                    this.selectedAvatar = Avatar.FOX;
-                }
-            }
+        	if (jb.isEnabled() && !flag) {
+    			flag = true;				//
+    			jb.doClick();
+    			if (jb.getText().equals(Avatar.PANDA.toString())) {
+    				this.selectedAvatar = Avatar.PANDA;
+        		} else if (jb.getText().equals(Avatar.CAT.toString())) {
+        			this.selectedAvatar = Avatar.CAT;
+        		} else {
+        			this.selectedAvatar = Avatar.FOX;
+        		}
+    		}
         });
 
         final JButton saveButton = new JButton("SAVE");
@@ -152,18 +152,28 @@ public class InitMenu implements Menu {
 
             //save button
         saveButton.addActionListener(new ActionListener() {
-            public void actionPerformed(final ActionEvent e) {
-               name = textField.getText();
-               InitMenu.this.frame.get().setVisible(false);
-               InitMenu.this.controller.setUserAvatarChoices(InitMenu.this.name, InitMenu.this.selectedAvatar, InitMenu.this.selectedGender);
-               controller.getMenuManager().showMainMenu();
+        	public void actionPerformed(final ActionEvent e) {
+        		if(checkName(textField.getText())) {
+        			name = textField.getText();
+        			InitMenu.this.frame.get().setVisible(false);
+        			InitMenu.this.controller.setUserAvatarChoices(InitMenu.this.name, InitMenu.this.selectedAvatar, InitMenu.this.selectedGender);
+        			controller.getMenuManager().showMainMenu();
+        		}else{
+        			System.out.println("name field empty");
+        		}
             }
          });
 
         this.frame.get().getContentPane().add(mainPanel);
         this.frame.get().setLocationRelativeTo(null);
     }
-
+    
+    final boolean checkName(String name) {
+    	String firstName= "";
+    	firstName=name;
+        return firstName.equals("") ? false : true;
+    }
+    
     @Override
     public void show() {
         if (this.frame.isPresent()) {

@@ -32,20 +32,19 @@ public class InfoMenu implements Menu {
     private static final int TABLES_NUM = 1;
 
     private final Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();
-    private Optional<JFrame> frame;
-    private InfoManager infoManager;
+    private Optional<JFrame> frame;  
     private Controller controller;
 
     public InfoMenu(final Controller controller) {
-        this.controller = controller;
-        JPanel mainPanel = new JPanel();
-        JPanel controlPanel = new JPanel();
-        this.infoManager = controller.getInfoManager();
+    	this.controller = controller;
+    	JPanel mainPanel = new JPanel();
+    	JPanel controlPanel = new JPanel();
+
         final JButton backButton = new JButton("BACK");
         controlPanel.add(backButton);
 
         List<Javagotchi> infoList = new ArrayList<>();
-        infoList = infoManager.getListJavagotchi();
+        infoList = this.controller.getListJavagotchi();
         System.out.println("Creating InfoMenu..."); 
         this.frame = Optional.of(new JFrame("Tamagotchi - Information"));
         this.frame.get().setSize((int) (screenSize.getWidth() * MENU_PERC_WIDTH), (int) (screenSize.getHeight() * MENU_PERC_HEIGHT));

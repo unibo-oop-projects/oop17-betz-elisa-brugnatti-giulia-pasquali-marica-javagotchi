@@ -25,12 +25,11 @@ import javagotchi.model.information.Avatar;
 
 public class FreePetMenu implements Menu {
     private static final double PERC_WIDTH = 0.32;
-    private static final double PERC_HEIGHT = 0.30;
+    private static final double PERC_HEIGHT =0.30;
 
     private final Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();
     private Optional<JFrame> frame;
     private Controller controller;
-
     private List<JRadioButton> buttons;
     private List<Javagotchi> listInformation;
     private String avatarToDelete;
@@ -38,8 +37,8 @@ public class FreePetMenu implements Menu {
     public FreePetMenu(Controller controller) {
       final JPanel avatarPanel = new JPanel();
         final JPanel mainPanel = new JPanel();
+    	buttons = IntStream.range(0, 3).mapToObj(i -> new JRadioButton(" ")).peek(jb -> jb.setEnabled(false)).peek(jb -> avatarPanel.add(jb)).collect(Collectors.toList());
 
-       buttons = IntStream.range(0, 3).mapToObj(i -> new JRadioButton(" ")).peek(jb -> jb.setEnabled(false)).peek(jb -> avatarPanel.add(jb)).collect(Collectors.toList());
         this.controller = controller;
         System.out.println("Creating FreeAvatarMenu...");
         this.frame = Optional.of(new JFrame("Tamagotchi  -  Free Avatar"));
@@ -72,7 +71,7 @@ public class FreePetMenu implements Menu {
            });
            FreePetMenu.this.frame.get().setVisible(false); 
             FreePetMenu.this.controller.getMenuManager().showMainMenu();
-           controller.getInfoManager().deleteAvatar(this.avatarToDelete);
+        	controller.deleteAvatar(this.avatarToDelete);
         }); 
 
         backButton.addActionListener(e -> {
@@ -86,14 +85,13 @@ public class FreePetMenu implements Menu {
     }
 
     //richiedo al gestore al controller quali Tamagotchi sno ancora disponibili
-   private void getInfoFile() {
-       listInformation = new ArrayList<>();
-       listInformation = this.controller.getInfoManager().getListJavagotchi();
-
-       listInformation.forEach(e -> {
-          buttons.get(listInformation.indexOf(e)).setEnabled(true);
-         buttons.get(listInformation.indexOf(e)).setText(listInformation.get(listInformation.indexOf(e)).getInformation().getName().toUpperCase());
-       });
+	private void getInfoFile() {
+    	listInformation = new ArrayList<>();
+    	listInformation = this.controller.getListJavagotchi();
+    	listInformation.forEach (e-> {
+    		buttons.get(listInformation.indexOf(e)).setEnabled(true);
+			buttons.get(listInformation.indexOf(e)).setText(listInformation.get(listInformation.indexOf(e)).getInformation().getName().toUpperCase());
+    	});
     }
 
    @Override
