@@ -1,15 +1,12 @@
 package minigame.controller;
 
-import org.apache.commons.lang3.Pair;
-
-import minigame.model.GameState;
-import minigame.model.Model;
+import minigame.model.GameTable;
+import minigame.model.Score;
 import minigame.model.Time;
 import minigame.view.ViewGame;
 import minigame.view.ViewPause;
 import minigame.view.DialogWindows.GameOver;
 import minigame.view.DialogWindows.MiniTutorial;
-import minigame.view.component.GameButton;
 
 /**
  * @author maric
@@ -17,118 +14,97 @@ import minigame.view.component.GameButton;
  */
 public interface Controller {
 
-    /**
-     * 
-     * @return Minitutorial
-     */
-    MiniTutorial createMiniTutorial();
+	/**
+	 * 
+	 * @return Minitutorial
+	 */
+	MiniTutorial createMiniTutorial();
 
-    /**
-     * 
-     * @return View Game
-     */
-    ViewGame createViewGame();
+	/**
+	 * 
+	 * @return View GameOver
+	 */
+	GameOver createViewGameOver();
 
-    /**
-     * 
-     */
-    void closeGame();
+	/**
+	 * 
+	 * @return View Pause
+	 */
+	ViewPause createViewPause();
 
-    /**
-     * 
-     * @return View GameOver
-     */
-    GameOver createViewGameOver();
+	/**
+	 * 
+	 * @return View Game
+	 */
+	ViewGame createViewGame();
 
-    /**
-     * 
-     * @return View Pause
-     */
-    ViewPause createViewPause();
+	/**
+	 * 
+	 */
+	void closeGame();
 
-    /**
-     * 
-     */
-    void startGame();
+	/**
+	 * 
+	 */
+	void startGame();
 
-    /**
-     * 
-     */
-    void pauseGame();
+	/**
+	 * 
+	 */
+	void pauseGame();
 
-    /**
-     * 
-     */
-    void endGame();
+	/**
+	 * 
+	 */
+	void endGame();
 
-    /**
-     * 
-     */
-    void resumeGame();
+	/**
+	 * 
+	 */
+	void resumeGame();
 
-    /**
-     * 
-     */
-    void reset();
+	/**
+	 * 
+	 */
+	void reset();
 
-    /**
-     * 
-     * @return model
-     */
-    Model getModel();
+	/**
+	 * 
+	 * @return model
+	 */
+	GameTable getGameTable();
 
-    /**
-     * 
-     * @param coord
-     *            coord of button
-     */
-    void add(Pair<Integer, Integer> coord);
+	/**
+	 * 
+	 * @return time
+	 */
+	Time getTime();
+	
+	/**
+	 * @return score
+	 */
+	Score getScore();
 
-    /**
-     * 
-     */
-    void move();
+	/**
+	 * 
+	 */
+	void move();
 
-    /**
-     * @param but
-     *            button
-     * @return true if but is in row initial
-     */
-    boolean isRowOfGame(GameButton but);
+	/**
+	 * 
+	 * @param sec
+	 */
+	void updateTimeGui(int sec);
 
-    /**
-     * 
-     * @param time
-     *            actual
-     */
-    void setTime(Time time);
-
-    /**
-     * 
-     */
-    void setTimeLabel();
-
-    /**
-     * 
-     * @return timelab
-     */
-    String getTimelab();
-
-    /**
-     * 
-     * @return scorelab
-     */
-    String getScorelab();
-
-    /**
-     * 
-     * Debugging.
-     * 
-     * @param string
-     *            msg
-     */
-    static void log(final String string) {
-        System.out.println(string);
-    }
+	/**
+	 * 
+	 * Debugging.
+	 * 
+	 * @param string
+	 *            msg
+	 */
+	static void log(final String string) {
+		System.out.println(string);
+	}
 
 }

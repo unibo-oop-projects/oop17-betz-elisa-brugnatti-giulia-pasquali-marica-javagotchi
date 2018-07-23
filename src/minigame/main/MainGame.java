@@ -1,7 +1,5 @@
 package minigame.main;
 
-import minigame.view.FactoryView;
-
 /**
  * 
  * @author maric
@@ -17,6 +15,6 @@ public final class MainGame {
      * @param args 
      */
     public static void main(final String[] args) {
-        FactoryView.createMiniGame().startGame();
+        MiniGame.startGame();
     }
 }
