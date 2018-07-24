@@ -30,12 +30,14 @@ public class FreePetMenu implements Menu {
     private final Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();
     private Optional<JFrame> frame;
     private Controller controller;
+    final View view;
     private List<JRadioButton> buttons;
     private List<Javagotchi> listInformation;
     private String avatarToDelete;
 
-    public FreePetMenu(Controller controller) {
-      final JPanel avatarPanel = new JPanel();
+    public FreePetMenu(Controller controller,  View view) {
+    	 this.view = view;
+    	final JPanel avatarPanel = new JPanel();
         final JPanel mainPanel = new JPanel();
     	buttons = IntStream.range(0, 3).mapToObj(i -> new JRadioButton(" ")).peek(jb -> jb.setEnabled(false)).peek(jb -> avatarPanel.add(jb)).collect(Collectors.toList());
 
@@ -70,13 +72,13 @@ public class FreePetMenu implements Menu {
                   }
            });
            FreePetMenu.this.frame.get().setVisible(false); 
-            FreePetMenu.this.controller.getMenuManager().showMainMenu();
+            FreePetMenu.this.view.getMenuManager().showMainMenu();
         	controller.deleteAvatar(this.avatarToDelete);
         }); 
 
         backButton.addActionListener(e -> {
            FreePetMenu.this.frame.get().setVisible(false); 
-            FreePetMenu.this.controller.getMenuManager().showMainMenu();
+            FreePetMenu.this.view.getMenuManager().showMainMenu();
         });
 
         this.frame.get().setResizable(false);

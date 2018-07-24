@@ -35,14 +35,15 @@ public class SavedAvatarMenu implements Menu {
     private final Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();
     private Optional<JFrame> frame;
     private Controller controller;
+    private View view;
     private List<JRadioButton> buttons;
     private List<Javagotchi> listInformation;
     private Javagotchi avatarChosen;
 
-    public SavedAvatarMenu(final Controller controller) {
+    public SavedAvatarMenu(final Controller controller, final View view) {
 
     	buttons = IntStream.range(0, 3).mapToObj(i -> new JRadioButton(" ")).peek(jb -> jb.setEnabled(false)).collect(Collectors.toList());
-
+    	this.view= view;
         this.controller = controller;
         System.out.println("Creating SavedAvatarMenu...");
 
@@ -93,7 +94,7 @@ public class SavedAvatarMenu implements Menu {
         
         backButton.addActionListener(e -> {
         	SavedAvatarMenu.this.frame.get().setVisible(false); 
-            SavedAvatarMenu.this.controller.
+            SavedAvatarMenu.this.view.
             getMenuManager().showMainMenu();
         });
 
@@ -103,7 +104,7 @@ public class SavedAvatarMenu implements Menu {
             public void actionPerformed(final ActionEvent e) {
                 SavedAvatarMenu.this.frame.get().setVisible(false);
                 System.out.println("Selcting NEW avatar...");
-                controller.getMenuManager().showInitMenu();
+                view.getMenuManager().showInitMenu();
             }
         });
 

@@ -22,8 +22,8 @@ public class StartMenu implements Menu {
     private static final double MENU_PERC_HEIGHT = 0.30;
     private final Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();
     private Optional<JFrame> frame;
-
-public StartMenu(Controller controller) {
+    private View view;
+public StartMenu(Controller controller, View view) {
         System.out.println("Creating StartMenu..."); 
         this.frame = Optional.of(new JFrame("Tamagotchi"));
         this.frame.get().setSize((int) (screenSize.getWidth() * MENU_PERC_WIDTH), (int) (screenSize.getHeight() * MENU_PERC_HEIGHT));
@@ -38,7 +38,7 @@ public StartMenu(Controller controller) {
             @Override
             public void actionPerformed(final ActionEvent e) {
                 StartMenu.this.frame.get().setVisible(false);
-                controller.getMenuManager().showInitMenu();
+                view.getMenuManager().showInitMenu();
                 controller.getInfoManager().writeNewInfoFile();
             }
         });
@@ -57,7 +57,7 @@ public StartMenu(Controller controller) {
                 System.out.println("resume the game...");
                 StartMenu.this.frame.get().setVisible(false);
                 controller.resumeFile();
-                controller.getMenuManager().showSavedAvatarMenu();
+                view.getMenuManager().showSavedAvatarMenu();
             }
         });
 
