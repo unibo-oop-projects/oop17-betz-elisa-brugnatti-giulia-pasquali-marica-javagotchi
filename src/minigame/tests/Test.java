@@ -10,10 +10,10 @@ import org.apache.commons.lang3.Pair;
 
 import minigame.controller.Controller;
 import minigame.controller.ControllerMiniGame;
-import minigame.model.Model;
-import minigame.model.MyTimer;
+import minigame.main.MiniGame;
+import minigame.model.GameTable;
+import minigame.model.TimeImpl;
 import minigame.model.Time;
-import minigame.view.FactoryView;
 
 /**
  * 
@@ -22,22 +22,24 @@ import minigame.view.FactoryView;
  */
 public class Test {
 
-    /**
-     * 
-     */
-    @org.junit.Test
-    public void testAddCoord() {
-        final int numberCoord = 20;
-        FactoryView.createViewGame();
-        final Model model = ControllerMiniGame.getInstance().getModel();
+	/**
+	 * 
+	 */
+	@org.junit.Test
+	public void testAddCoord() {
+		final int numberCoord = 20;
+		final Controller con = MiniGame.CONTROLLER;
+		con.createViewGame();
+		final GameTable model = con.getGameTable();
 
-        assertEquals(model.getCoords().size(), numberCoord);
-        assertTrue(model.getCoords()
-                .containsAll(Arrays.asList(Pair.of(0, 0), Pair.of(0, 1), Pair.of(0, 2), Pair.of(0, 3), Pair.of(1, 0),
-                        Pair.of(1, 1), Pair.of(1, 2), Pair.of(1, 3), Pair.of(2, 0), Pair.of(2, 1), Pair.of(2, 2),
-                        Pair.of(2, 3), Pair.of(3, 0), Pair.of(3, 1), Pair.of(3, 2), Pair.of(3, 3), Pair.of(4, 0),
-                        Pair.of(4, 1), Pair.of(4, 2), Pair.of(4, 3))));
-    }
+		assertEquals(model.getCoords().size(), numberCoord);
+		assertTrue(model.getCoords()
+				.containsAll(Arrays.asList(Pair.of(0, 0), Pair.of(0, 1), Pair.of(0, 2), Pair.of(0, 3), Pair.of(1, 0),
+						Pair.of(1, 1), Pair.of(1, 2), Pair.of(1, 3), Pair.of(2, 0), Pair.of(2, 1), Pair.of(2, 2),
+						Pair.of(2, 3), Pair.of(3, 0), Pair.of(3, 1), Pair.of(3, 2), Pair.of(3, 3), Pair.of(4, 0),
+						Pair.of(4, 1), Pair.of(4, 2), Pair.of(4, 3))));
+		con.closeGame();
+	}
 
     /**
     * 
@@ -47,8 +49,7 @@ public class Test {
         int oneSecond = 1000;
         int secondStart = 5;
         int secondEnd = 0;
-
-        final Time time1 = new MyTimer(secondStart);
+		final Time time1 = new TimeImpl(secondStart);
 
         ControllerMiniGame.getInstance().createViewGame();
 
