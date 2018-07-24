@@ -10,7 +10,9 @@ import java.util.Random;
  */
 public final class Utility {
 
-
+	/**
+	 * 
+	 */
 	private static final int NOTHING = -1;
 
 	private Utility() {
