@@ -23,8 +23,9 @@ public class MainMenu implements Menu {
     private static final double MENU_PERC_HEIGHT = 0.30;
     private final Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();
     private Optional<JFrame> frame;
-
-    public MainMenu(final Controller controller) {
+    private View view;
+    public MainMenu(final Controller controller, final View view) {
+    	this.view= view;
         System.out.println("Creating MainMenu..."); // log for testing
         this.frame = Optional.of(new JFrame("Menu"));
         this.frame.get().setSize((int) (screenSize.getWidth() * MENU_PERC_WIDTH), (int) (screenSize.getHeight() * MENU_PERC_HEIGHT));
@@ -41,7 +42,7 @@ public class MainMenu implements Menu {
             public void actionPerformed(final ActionEvent e) {
                 MainMenu.this.frame.get().setVisible(false);
                 System.out.println("Selcting avatar...");
-                controller.getMenuManager().showSavedAvatarMenu();
+                view.getMenuManager().showSavedAvatarMenu();
             }
         });
 
@@ -57,7 +58,7 @@ public class MainMenu implements Menu {
             @Override
             public void actionPerformed(final ActionEvent e) {
                 MainMenu.this.frame.get().setVisible(false);
-                controller.getMenuManager().showInfoMenu();
+                view.getMenuManager().showInfoMenu();
             }
         });
 
@@ -66,7 +67,7 @@ public class MainMenu implements Menu {
             public void actionPerformed(final ActionEvent e) {
                 MainMenu.this.frame.get().setVisible(false);
                 System.out.println("Free avatar...");
-                controller.getMenuManager().showFreePetMenu();
+                view.getMenuManager().showFreePetMenu();
             }
         });
         panel.setLayout(new GridBagLayout());

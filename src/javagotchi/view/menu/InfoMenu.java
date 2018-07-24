@@ -34,8 +34,9 @@ public class InfoMenu implements Menu {
     private final Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();
     private Optional<JFrame> frame;  
     private Controller controller;
-
-    public InfoMenu(final Controller controller) {
+    private View view;
+    public InfoMenu(final Controller controller, final View view) {
+    	this.view = view;
     	this.controller = controller;
     	JPanel mainPanel = new JPanel();
     	JPanel controlPanel = new JPanel();
@@ -64,8 +65,7 @@ public class InfoMenu implements Menu {
 
         backButton.addActionListener(e -> {
             InfoMenu.this.frame.get().setVisible(false); 
-            InfoMenu.this.controller.
-            getMenuManager().showMainMenu();
+            InfoMenu.this.view.getMenuManager().showMainMenu();
         });
 
         this.frame.get().getContentPane().add(mainPanel, BorderLayout.CENTER);

@@ -11,9 +11,9 @@ import javagotchi.model.JavagotchiImpl;
 import javagotchi.model.information.Avatar;
 import javagotchi.model.information.Gender;
 import javagotchi.model.information.Information;
-import javagotchi.view.View;
 import javagotchi.view.menu.MenuManager;
 import javagotchi.view.menu.MenuManagerImpl;
+import javagotchi.view.menu.View;
 import javagotchi.view.menu.ViewImpl;
 
 public class ControllerImpl implements Controller {
@@ -22,23 +22,16 @@ public class ControllerImpl implements Controller {
 	private Javagotchi model;
 	private InfoManager infoManager;
 	private MenuManager menuManager;
-	//private Collection<View> views;
 	private View view;
 	private int index;
 	private List<String> avatarUnavailable;		
 	private List<Javagotchi> listJavagotchi;
 	
-	public ControllerImpl() {
-		//this.views = Collections.synchronizedCollection(new LinkedList<>());	
+	public ControllerImpl() {	
 		this.listJavagotchi = new ArrayList<>();
 		this.avatarUnavailable = new ArrayList<>();
 		infoManager = new InfoManagerImpl();
 	}
-
-	public MenuManager getMenuManager() {///////////////////////////////////////////////////////////////
-		this.menuManager = view.getMenu();
-		return this.menuManager;
-    }
 	
     @Override
 	public void setUserAvatarChoices(String name, Avatar avatar, Gender gender) {
@@ -92,7 +85,6 @@ public class ControllerImpl implements Controller {
 	public void resumeFile() {
 		this.listJavagotchi= this.infoManager.resumeFile();
 		this.listJavagotchi.forEach(l -> {
-			//System.out.println("read " + l.getInfo().getName().toUpperCase());
 			this.avatarUnavailable.add(l.getInformation().getAvatar().toString());
 		});
 	}

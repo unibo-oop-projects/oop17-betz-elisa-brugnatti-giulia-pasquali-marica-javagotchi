@@ -1,6 +1,8 @@
 package javagotchi.view.menu;
 
 import java.awt.BorderLayout;
+import java.awt.Color;
+import java.awt.Component;
 import java.awt.Dimension;
 import java.awt.GridBagConstraints;
 import java.awt.GridBagLayout;
@@ -8,6 +10,8 @@ import java.awt.Insets;
 import java.awt.Toolkit;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.net.URL;
+import java.text.NumberFormat;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
@@ -15,12 +19,18 @@ import java.util.stream.Collectors;
 import java.util.stream.IntStream;
 
 import javax.swing.ButtonGroup;
+import javax.swing.ImageIcon;
 import javax.swing.JButton;
+import javax.swing.JFormattedTextField;
 import javax.swing.JFrame;
+import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.JRadioButton;
 import javax.swing.JTextField;
 import javax.swing.border.TitledBorder;
+import javax.swing.text.AttributeSet;
+import javax.swing.text.BadLocationException;
+import javax.swing.text.PlainDocument;
 
 import javagotchi.controller.Controller;
 import javagotchi.model.information.Avatar;
@@ -39,9 +49,12 @@ public class InitMenu implements Menu {
     private final List<JRadioButton> buttons;
     private final JTextField textField;
     private Boolean flag = false;
-
-    public InitMenu(final Controller controller) {
+    private View view;
+    public InitMenu(final Controller controller, final View view) {
+    	this.view= view;
         System.out.println("Creating Init menu...");
+        textField = new JTextField(30);
+        textField.setDocument(new JTextFieldLimit(10));
         this.controller = controller;
         this.frame = Optional.of(new JFrame("Tamagotchi  -  InitSetting"));
         this.frame.get().setSize((int) (screenSize.getWidth() * NEWGAME_PERC_WIDTH), (int) (screenSize.getHeight() * NEWGAME_PERC_HEIGHT));
@@ -49,13 +62,17 @@ public class InitMenu implements Menu {
         final JPanel mainPanel = new JPanel();
         final JPanel genderPanel = new JPanel();	//female, male
         final JPanel avatarPanel = new JPanel();	//cat, fox, panda
+        final JPanel avatarImagesPanel = new JPanel();
         final JPanel namePanel = new JPanel();
         final List<String> avatarNameList = new ArrayList<>();
         avatarNameList.add(Avatar.FOX.toString());
         avatarNameList.add(Avatar.PANDA.toString());
         avatarNameList.add(Avatar.CAT.toString());
-
-        textField = new JTextField(5);
+        List<JLabel>imagesLabel = view.getImagesList();
+        imagesLabel.forEach(e->{
+    		avatarImagesPanel.add(e);
+    	});
+        //avatarPanel.add(avatarImagesPanel, BorderLayout.NORTH);
         listAvatarUnavailable = new ArrayList<>();
         listAvatarUnavailable = this.controller.getListUnavatarAvailable();
         namePanel.add(textField);
@@ -72,7 +89,7 @@ public class InitMenu implements Menu {
             });
 
         	if (jb.isEnabled() && !flag) {
-    			flag = true;				//
+    			flag = true;				
     			jb.doClick();
     			if (jb.getText().equals(Avatar.PANDA.toString())) {
     				this.selectedAvatar = Avatar.PANDA;
@@ -85,7 +102,6 @@ public class InitMenu implements Menu {
         });
 
         final JButton saveButton = new JButton("SAVE");
-        //final JButton exitButton = new JButton("EXIT");
 
         final JRadioButton maleButton = new JRadioButton("Male");
         maleButton.setName(Gender.MALE.toString());
@@ -118,12 +134,13 @@ public class InitMenu implements Menu {
         genderPanel.add(femaleButton, constraint);
 
         mainPanel.add(genderPanel, BorderLayout.WEST);
-        mainPanel.add(avatarPanel, BorderLayout.CENTER);
+        mainPanel.add(avatarImagesPanel, BorderLayout.CENTER);
+        mainPanel.add(avatarPanel, BorderLayout.SOUTH);
         mainPanel.add(namePanel, BorderLayout.NORTH);
 
         JPanel settingPanel = new JPanel();
         settingPanel.add(saveButton);
-        mainPanel.add(settingPanel, BorderLayout.SOUTH);
+        mainPanel.add(settingPanel, BorderLayout.EAST);
 
         maleButton.doClick();
 
@@ -150,20 +167,19 @@ public class InitMenu implements Menu {
 
         buttons.forEach(jb -> jb.addActionListener(ac));
 
-            //save button
-        saveButton.addActionListener(new ActionListener() {
+         //save button
+        saveButton.addActionListener(new ActionListener(){
         	public void actionPerformed(final ActionEvent e) {
         		if(checkName(textField.getText())) {
         			name = textField.getText();
         			InitMenu.this.frame.get().setVisible(false);
         			InitMenu.this.controller.setUserAvatarChoices(InitMenu.this.name, InitMenu.this.selectedAvatar, InitMenu.this.selectedGender);
-        			controller.getMenuManager().showMainMenu();
+        			view.getMenuManager().showMainMenu();
         		}else{
         			System.out.println("name field empty");
         		}
             }
          });
-
         this.frame.get().getContentPane().add(mainPanel);
         this.frame.get().setLocationRelativeTo(null);
     }
@@ -181,5 +197,25 @@ public class InitMenu implements Menu {
             System.out.println("Showing New Game menu...");
             return;
         }
+    }
+    
+    class JTextFieldLimit extends PlainDocument {
+		private static final long serialVersionUID = 1L;
+		private int limit;
+    	  JTextFieldLimit(int limit) {
+    	    super();
+    	    this.limit = limit;
+    	  }
+
+    	  JTextFieldLimit(int limit, boolean upper) {
+    	    super();
+    	    this.limit = limit;
+    	  }
+
+    	  public void insertString(int offset, String str, AttributeSet attr) throws BadLocationException {
+    		   if ((getLength() + str.length()) <= limit) {
+    	    	      super.insertString(offset, str, attr);
+    	    	    }
+    	  }
     }
 }
