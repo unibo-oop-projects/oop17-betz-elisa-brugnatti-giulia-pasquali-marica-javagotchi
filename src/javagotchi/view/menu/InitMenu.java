@@ -8,6 +8,7 @@ import java.awt.Insets;
 import java.awt.Toolkit;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.text.NumberFormat;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
@@ -16,11 +17,15 @@ import java.util.stream.IntStream;
 
 import javax.swing.ButtonGroup;
 import javax.swing.JButton;
+import javax.swing.JFormattedTextField;
 import javax.swing.JFrame;
 import javax.swing.JPanel;
 import javax.swing.JRadioButton;
 import javax.swing.JTextField;
 import javax.swing.border.TitledBorder;
+import javax.swing.text.AttributeSet;
+import javax.swing.text.BadLocationException;
+import javax.swing.text.PlainDocument;
 
 import javagotchi.controller.Controller;
 import javagotchi.model.information.Avatar;
@@ -42,6 +47,8 @@ public class InitMenu implements Menu {
 
     public InitMenu(final Controller controller) {
         System.out.println("Creating Init menu...");
+        textField = new JTextField(30);
+        textField.setDocument(new JTextFieldLimit(10));
         this.controller = controller;
         this.frame = Optional.of(new JFrame("Tamagotchi  -  InitSetting"));
         this.frame.get().setSize((int) (screenSize.getWidth() * NEWGAME_PERC_WIDTH), (int) (screenSize.getHeight() * NEWGAME_PERC_HEIGHT));
@@ -55,7 +62,7 @@ public class InitMenu implements Menu {
         avatarNameList.add(Avatar.PANDA.toString());
         avatarNameList.add(Avatar.CAT.toString());
 
-        textField = new JTextField(5);
+
         listAvatarUnavailable = new ArrayList<>();
         listAvatarUnavailable = this.controller.getListUnavatarAvailable();
         namePanel.add(textField);
@@ -85,7 +92,6 @@ public class InitMenu implements Menu {
         });
 
         final JButton saveButton = new JButton("SAVE");
-        //final JButton exitButton = new JButton("EXIT");
 
         final JRadioButton maleButton = new JRadioButton("Male");
         maleButton.setName(Gender.MALE.toString());
@@ -150,8 +156,8 @@ public class InitMenu implements Menu {
 
         buttons.forEach(jb -> jb.addActionListener(ac));
 
-            //save button
-        saveButton.addActionListener(new ActionListener() {
+         //save button
+        saveButton.addActionListener(new ActionListener(){
         	public void actionPerformed(final ActionEvent e) {
         		if(checkName(textField.getText())) {
         			name = textField.getText();
@@ -163,7 +169,6 @@ public class InitMenu implements Menu {
         		}
             }
          });
-
         this.frame.get().getContentPane().add(mainPanel);
         this.frame.get().setLocationRelativeTo(null);
     }
@@ -181,5 +186,25 @@ public class InitMenu implements Menu {
             System.out.println("Showing New Game menu...");
             return;
         }
+    }
+    
+    class JTextFieldLimit extends PlainDocument {
+		private static final long serialVersionUID = 1L;
+		private int limit;
+    	  JTextFieldLimit(int limit) {
+    	    super();
+    	    this.limit = limit;
+    	  }
+
+    	  JTextFieldLimit(int limit, boolean upper) {
+    	    super();
+    	    this.limit = limit;
+    	  }
+
+    	  public void insertString(int offset, String str, AttributeSet attr) throws BadLocationException {
+    		   if ((getLength() + str.length()) <= limit) {
+    	    	      super.insertString(offset, str, attr);
+    	    	    }
+    	  }
     }
 }
