@@ -10,6 +10,7 @@ import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.awt.event.WindowAdapter;
 import java.awt.event.WindowEvent;
+import java.awt.event.WindowListener;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
@@ -58,16 +59,7 @@ public class SavedAvatarMenu<JRadioButtons> implements Menu {
         this.frame = new JFrame("Tamagotchi  -  Saved Avatar");
         this.frame.setSize((int) (screenSize.getWidth() * PERC_WIDTH), (int) (screenSize.getHeight() * PERC_HEIGHT));
 
-        this.frame.setDefaultCloseOperation ( WindowConstants.DO_NOTHING_ON_CLOSE );
-        frame.addWindowListener ( new WindowAdapter (){
-        	public void windowClosing ( WindowEvent e) {
-	        	int n = JOptionPane . showConfirmDialog (frame ,"Do you really want to quit ?",
-	        	" Quitting ..", JOptionPane . YES_NO_OPTION );
-	        	if (n == JOptionPane . YES_OPTION ){
-	        		System . exit (0) ;
-	        	}
-        	}
-        });
+        this.frame.setDefaultCloseOperation ( WindowConstants.EXIT_ON_CLOSE );
         final JPanel mainPanel = new JPanel();
         this.avatarPanel = new JPanel();		//cat, fox, panda
         final JButton playButton = new JButton("PLAY");
@@ -117,7 +109,7 @@ public class SavedAvatarMenu<JRadioButtons> implements Menu {
         	System.out.println("Avatar scelto:" + avatarChosen.getInformation().getName());
             //ELi da qui devi chiamare la tua roba AvatarChosen contiene una copia dell'avatar
         });
-        
+
         backButton.addActionListener(e -> {
         	SavedAvatarMenu.this.frame.setVisible(false); 
             SavedAvatarMenu.this.view.
@@ -135,16 +127,30 @@ public class SavedAvatarMenu<JRadioButtons> implements Menu {
         });
         
         deleteButton.addActionListener(e -> {
+        	int n = JOptionPane.showConfirmDialog(
+                    frame, "Are you sure?",
+                    "delete avatar question",
+                    JOptionPane.YES_NO_OPTION);
+            if (n == JOptionPane.YES_OPTION) {
+            	buttons.forEach(j -> {
+                    if (j.isSelected()) {
+                        int index = this.buttons.indexOf(j);
+                        avatarToDelete = this.listInformation.get(index).getInformation().getName();
+                        SavedAvatarMenu.this.frame.setVisible(false); 
+                        SavedAvatarMenu.this.view.getMenuManager().showMainMenu();
+                     	controller.deleteAvatar(this.avatarToDelete);
+                    }
+            	});
+            }/*
             buttons.forEach(j -> {
                if (j.isSelected()) {
                    int index = this.buttons.indexOf(j);
                    avatarToDelete = this.listInformation.get(index).getInformation().getName();
                }
-            });
-            SavedAvatarMenu.this.frame.setVisible(false); 
-            SavedAvatarMenu.this.view.getMenuManager().showMainMenu();
-         	controller.deleteAvatar(this.avatarToDelete);
+            });*/
+            
          }); 
+        
         this.frame.setResizable(false);
         this.frame.getContentPane().add(mainPanel);
         this.frame.setLocationRelativeTo(null);

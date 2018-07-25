@@ -21,7 +21,6 @@ public class ControllerImpl implements Controller {
 	private static final ControllerImpl SINGLETON = new ControllerImpl();
 	private Javagotchi model;
 	private InfoManager infoManager;
-	private MenuManager menuManager;
 	private View view;
 	private int index;
 	private List<String> avatarUnavailable;		
@@ -63,11 +62,11 @@ public class ControllerImpl implements Controller {
      	return this.avatarUnavailable;
      }
   	 
-  	//AGGIUNTA DI UN AVATAR ALLA LISTA (NON AL FILE)
+  	//AGGIUNTA DI UN AVATAR ALLA LISTA
      public final void addAvatarToList(final Javagotchi javagotchi) {
      	this.listJavagotchi.add(javagotchi);
      	this.avatarUnavailable.add(javagotchi.getInformation().getAvatar().toString());
-     	this.getInfoManager().writeOnFile(listJavagotchi); 										//SOLO FINCHè ELI NON METTE IL PULSANTE DI SALVATAGGIO
+     	this.getInfoManager().writeOnFile(listJavagotchi);
      }
      
      //ELIMINAZIONE DI UN AVATAR DALLA LISTA (NON DAL FILE)
