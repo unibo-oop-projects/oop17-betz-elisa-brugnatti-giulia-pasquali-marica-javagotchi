@@ -8,6 +8,8 @@ import java.awt.Insets;
 import java.awt.Toolkit;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.awt.event.WindowAdapter;
+import java.awt.event.WindowEvent;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
@@ -23,6 +25,7 @@ import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JRadioButton;
 import javax.swing.JTextField;
+import javax.swing.WindowConstants;
 import javax.swing.border.TitledBorder;
 
 import javagotchi.controller.Controller;
@@ -35,7 +38,7 @@ public class SavedAvatarMenu<JRadioButtons> implements Menu {
     private static final double PERC_WIDTH = 0.6;
     private static final double PERC_HEIGHT = 0.49;
     private final Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();
-    private Optional<JFrame> frame;
+    private JFrame frame;
     private Controller controller;
     private View view;
     private List<JRadioButton> buttons;
@@ -52,13 +55,21 @@ public class SavedAvatarMenu<JRadioButtons> implements Menu {
         this.imagesLabel = view.getImagesList();
         System.out.println("Creating SavedAvatarMenu...");
 
-        this.frame = Optional.of(new JFrame("Tamagotchi  -  Saved Avatar"));
-        this.frame.get().setSize((int) (screenSize.getWidth() * PERC_WIDTH), (int) (screenSize.getHeight() * PERC_HEIGHT));
-        this.frame.get().setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        this.frame = new JFrame("Tamagotchi  -  Saved Avatar");
+        this.frame.setSize((int) (screenSize.getWidth() * PERC_WIDTH), (int) (screenSize.getHeight() * PERC_HEIGHT));
 
+        this.frame.setDefaultCloseOperation ( WindowConstants.DO_NOTHING_ON_CLOSE );
+        frame.addWindowListener ( new WindowAdapter (){
+        	public void windowClosing ( WindowEvent e) {
+	        	int n = JOptionPane . showConfirmDialog (frame ,"Do you really want to quit ?",
+	        	" Quitting ..", JOptionPane . YES_NO_OPTION );
+	        	if (n == JOptionPane . YES_OPTION ){
+	        		System . exit (0) ;
+	        	}
+        	}
+        });
         final JPanel mainPanel = new JPanel();
         this.avatarPanel = new JPanel();		//cat, fox, panda
-
         final JButton playButton = new JButton("PLAY");
         final JButton backButton = new JButton("BACK");
         final JButton newAvatarButton = new JButton("NEW AVATAR");
@@ -102,13 +113,13 @@ public class SavedAvatarMenu<JRadioButtons> implements Menu {
             		this.avatarChosen = this.listInformation.get(index);
                	}
         	});
-        	SavedAvatarMenu.this.frame.get().setVisible(false); 
+        	SavedAvatarMenu.this.frame.setVisible(false); 
         	System.out.println("Avatar scelto:" + avatarChosen.getInformation().getName());
             //ELi da qui devi chiamare la tua roba AvatarChosen contiene una copia dell'avatar
         });
         
         backButton.addActionListener(e -> {
-        	SavedAvatarMenu.this.frame.get().setVisible(false); 
+        	SavedAvatarMenu.this.frame.setVisible(false); 
             SavedAvatarMenu.this.view.
             getMenuManager().showMainMenu();
         });
@@ -117,7 +128,7 @@ public class SavedAvatarMenu<JRadioButtons> implements Menu {
         newAvatarButton.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(final ActionEvent e) {
-                SavedAvatarMenu.this.frame.get().setVisible(false);
+                SavedAvatarMenu.this.frame.setVisible(false);
                 System.out.println("Selcting NEW avatar...");
                 view.getMenuManager().showInitMenu();
             }
@@ -130,13 +141,13 @@ public class SavedAvatarMenu<JRadioButtons> implements Menu {
                    avatarToDelete = this.listInformation.get(index).getInformation().getName();
                }
             });
-            SavedAvatarMenu.this.frame.get().setVisible(false); 
+            SavedAvatarMenu.this.frame.setVisible(false); 
             SavedAvatarMenu.this.view.getMenuManager().showMainMenu();
          	controller.deleteAvatar(this.avatarToDelete);
          }); 
-        this.frame.get().setResizable(false);
-        this.frame.get().getContentPane().add(mainPanel);
-        this.frame.get().setLocationRelativeTo(null);
+        this.frame.setResizable(false);
+        this.frame.getContentPane().add(mainPanel);
+        this.frame.setLocationRelativeTo(null);
     }
 
     public void setAvatarPanel() {
@@ -148,10 +159,13 @@ public class SavedAvatarMenu<JRadioButtons> implements Menu {
 			buttons.get(listInformation.indexOf(e)).setText(listInformation.get(listInformation.indexOf(e)).getInformation().getName().toUpperCase());
 			if (listInformation.get(listInformation.indexOf(e)).getInformation().getAvatar().toString().equals(Avatar.FOX.toString())) {
     			avatarPanel.add( this.imagesLabel.get(0) , constraint);
+    			this.imagesLabel.get(0).setEnabled(true);
     		} else if (listInformation.get(listInformation.indexOf(e)).getInformation().getAvatar().toString().equals(Avatar.PANDA.toString())) {
     			avatarPanel.add( this.imagesLabel.get(1) , constraint);
+    			this.imagesLabel.get(1).setEnabled(true);
     		} else {
     			avatarPanel.add( this.imagesLabel.get(2) , constraint);
+    			this.imagesLabel.get(2).setEnabled(true);
     		}
 			constraint.gridx++;
     	});
@@ -159,10 +173,8 @@ public class SavedAvatarMenu<JRadioButtons> implements Menu {
     
     @Override
     public void show() {
-        if (this.frame.isPresent()) {
             this.setAvatarPanel();
-            this.frame.get().setVisible(true);
+            this.frame.setVisible(true);
             System.out.println("Showing SavedAvatar menu...");
-        }
     }
 }

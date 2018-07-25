@@ -10,6 +10,8 @@ import java.awt.Insets;
 import java.awt.Toolkit;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.awt.event.WindowAdapter;
+import java.awt.event.WindowEvent;
 import java.net.URL;
 import java.text.NumberFormat;
 import java.util.ArrayList;
@@ -24,9 +26,11 @@ import javax.swing.JButton;
 import javax.swing.JFormattedTextField;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
+import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JRadioButton;
 import javax.swing.JTextField;
+import javax.swing.WindowConstants;
 import javax.swing.border.TitledBorder;
 import javax.swing.text.AttributeSet;
 import javax.swing.text.BadLocationException;
@@ -43,7 +47,7 @@ public class InitMenu implements Menu {
     private final Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();
     private final View view;
     private final Controller controller;
-    private Optional<JFrame> frame;
+    private JFrame frame;
     private Gender selectedGender;
     private Avatar selectedAvatar;
     private String name;
@@ -53,6 +57,7 @@ public class InitMenu implements Menu {
     private final JTextField textField;
     private Boolean flag = false;
     List<JLabel>imagesLabel;
+    
     public InitMenu(final Controller controller, final View view) {
         System.out.println("Creating Init menu...");
         this.controller = controller;
@@ -65,9 +70,18 @@ public class InitMenu implements Menu {
                 
         textField = new JTextField(30);
         textField.setDocument(new JTextFieldLimit(10));
-        this.frame = Optional.of(new JFrame("Tamagotchi  -  InitSetting"));
-        this.frame.get().setSize((int) (screenSize.getWidth() * NEWGAME_PERC_WIDTH), (int) (screenSize.getHeight() * NEWGAME_PERC_HEIGHT));
-        this.frame.get().setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        this.frame = new JFrame("Tamagotchi  -  InitSetting");
+        this.frame.setSize((int) (screenSize.getWidth() * NEWGAME_PERC_WIDTH), (int) (screenSize.getHeight() * NEWGAME_PERC_HEIGHT));
+        this.frame.setDefaultCloseOperation ( WindowConstants.DO_NOTHING_ON_CLOSE );
+        frame.addWindowListener ( new WindowAdapter (){
+        	public void windowClosing ( WindowEvent e) {
+	        	int n = JOptionPane . showConfirmDialog (frame ,"Do you really want to quit without saving ?",
+	        	" Quitting ..", JOptionPane . YES_NO_OPTION );
+	        	if (n == JOptionPane . YES_OPTION ){
+	        		System . exit (0) ;
+	        	}
+        	}
+        });
         final JPanel mainPanel = new JPanel();
         final JPanel genderPanel = new JPanel();	//female, male's buttons panel
         final JPanel avatarPanel = new JPanel();	//cat, fox, panda's buttons panel
@@ -119,6 +133,7 @@ public class InitMenu implements Menu {
         avatarPanel.setBorder(new TitledBorder("Avatar"));
         avatarPanel.setLayout(new GridBagLayout());
         namePanel.setBorder(new TitledBorder("Name"));
+        
         namePanel.setLayout(new GridBagLayout());
         final GridBagConstraints constraint = new GridBagConstraints(); 
         constraint.gridy = 0;    // row1
@@ -132,7 +147,8 @@ public class InitMenu implements Menu {
     		avatarPanel.add(e, constraint);
     		constraint.gridx++;
     	});
-        constraint.gridx=0;
+        
+        constraint.gridx=0;	// column1 in order to alli
         constraint.gridy++; // row 2
         genderPanel.add(femaleButton, constraint);
         buttons.forEach(e->{
@@ -178,26 +194,24 @@ public class InitMenu implements Menu {
         	public void actionPerformed(final ActionEvent e) {
         		if(checkName(textField.getText())) {
         			name = textField.getText();
-        			InitMenu.this.frame.get().setVisible(false);
+        			InitMenu.this.frame.setVisible(false);
         			InitMenu.this.controller.setUserAvatarChoices(InitMenu.this.name, InitMenu.this.selectedAvatar, InitMenu.this.selectedGender);
         			view.getMenuManager().showMainMenu();
         		}else{
-        			System.out.println("name field empty");
+        			JOptionPane.showMessageDialog (frame , "Write a name please ..");
         		}
             }
          });
-        this.frame.get().setResizable(false);
-        this.frame.get().getContentPane().add(mainPanel);
-        this.frame.get().setLocationRelativeTo(null);
+        this.frame.setResizable(false);
+        this.frame.getContentPane().add(mainPanel);
+        this.frame.setLocationRelativeTo(null);
     }
     
     @Override
     public void show() {
-        if (this.frame.isPresent()) {
-            this.frame.get().setVisible(true);
-            System.out.println("Showing New Game menu...");
-            return;
-        }
+        this.frame.setVisible(true);
+        System.out.println("Showing New Game menu...");
+        return;
     }
 
     final boolean checkName(String name) {			//controlla se il textField del nome del avatar
