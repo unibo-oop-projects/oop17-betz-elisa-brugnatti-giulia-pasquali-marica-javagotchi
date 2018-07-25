@@ -18,6 +18,7 @@ import javax.swing.ButtonGroup;
 import javax.swing.JButton;
 import javax.swing.JDialog;
 import javax.swing.JFrame;
+import javax.swing.JLabel;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JRadioButton;
@@ -27,11 +28,12 @@ import javax.swing.border.TitledBorder;
 import javagotchi.controller.Controller;
 import javagotchi.model.Javagotchi;
 import javagotchi.model.JavagotchiImpl;
+import javagotchi.model.information.Avatar;
 import javagotchi.model.information.Information;
 
 public class SavedAvatarMenu implements Menu {
-    private static final double PERC_WIDTH = 0.3;
-    private static final double PERC_HEIGHT = 0.3;
+    private static final double PERC_WIDTH = 0.6;
+    private static final double PERC_HEIGHT = 0.49;
     private final Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();
     private Optional<JFrame> frame;
     private Controller controller;
@@ -39,12 +41,15 @@ public class SavedAvatarMenu implements Menu {
     private List<JRadioButton> buttons;
     private List<Javagotchi> listInformation;
     private Javagotchi avatarChosen;
-
+    private List<JLabel> imagesLabel;
+    private JPanel avatarPanel;
+    private final GridBagConstraints constraint;
+    
     public SavedAvatarMenu(final Controller controller, final View view) {
-
     	buttons = IntStream.range(0, 3).mapToObj(i -> new JRadioButton(" ")).peek(jb -> jb.setEnabled(false)).collect(Collectors.toList());
-    	this.view= view;
+    	this.view = view;
         this.controller = controller;
+        this.imagesLabel = view.getImagesList();
         System.out.println("Creating SavedAvatarMenu...");
 
         this.frame = Optional.of(new JFrame("Tamagotchi  -  Saved Avatar"));
@@ -52,7 +57,7 @@ public class SavedAvatarMenu implements Menu {
         this.frame.get().setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 
         final JPanel mainPanel = new JPanel();
-        final JPanel avatarPanel = new JPanel();	//cat, fox, panda
+        this.avatarPanel = new JPanel();	//cat, fox, panda
 
         final JButton playButton = new JButton("PLAY");
         final JButton backButton = new JButton("BACK");
@@ -64,8 +69,18 @@ public class SavedAvatarMenu implements Menu {
         avatarPanel.setBorder(new TitledBorder("Avatar"));
         avatarPanel.setLayout(new GridBagLayout());
 
-        buttons.forEach(e -> avatarPanel.add(e));
-        
+        this.constraint = new GridBagConstraints(); 
+        constraint.gridy = 1;    // row1
+        constraint.gridx = 0;    // column1
+        constraint.insets = new Insets(3, 3, 3, 3);
+
+        constraint.fill = GridBagConstraints.HORIZONTAL; 
+
+        buttons.forEach(e -> {
+        	avatarPanel.add(e, constraint);
+        	constraint.gridx++;
+        });
+
         this.avatarChosen = new JavagotchiImpl();
         mainPanel.add(avatarPanel, BorderLayout.CENTER);
 
@@ -75,16 +90,12 @@ public class SavedAvatarMenu implements Menu {
         settingPanel.add(backButton);
 
         mainPanel.add(settingPanel, BorderLayout.SOUTH);
-
-        buttons.forEach(e -> e.addActionListener(l -> {
-            //dovrai passare qualche info ad Eli
-        }));
         
         playButton.addActionListener(e -> {
         	buttons.forEach(j ->{
         		if (j.isSelected()) {
-            		int index= this.buttons.indexOf(j);
-            		this.avatarChosen =this.listInformation.get(index);
+            		int index = this.buttons.indexOf(j);
+            		this.avatarChosen = this.listInformation.get(index);
                	}
         	});
         	SavedAvatarMenu.this.frame.get().setVisible(false); 
@@ -112,6 +123,26 @@ public class SavedAvatarMenu implements Menu {
         this.frame.get().getContentPane().add(mainPanel);
         this.frame.get().setLocationRelativeTo(null);
     }
+    
+    private void getInfoFile() {
+    	listInformation = this.controller.getListJavagotchi();
+    	constraint.gridy = 0;
+    	constraint.gridx = 0;
+    	listInformation.forEach(e -> {
+    		buttons.get(listInformation.indexOf(e)).setEnabled(true);
+    		if (listInformation.get(listInformation.indexOf(e)).getInformation().getName().equals(Avatar.PANDA.toString())) {
+    			avatarPanel.add( this.imagesLabel.get(0) , constraint);
+    		} else if (listInformation.get(listInformation.indexOf(e)).getInformation().getName().equals(Avatar.CAT.toString())) {
+    			avatarPanel.add( this.imagesLabel.get(1) , constraint);
+    		} else {
+    			avatarPanel.add( this.imagesLabel.get(2) , constraint);
+    		}
+    		constraint.gridx++;
+			buttons.get(listInformation.indexOf(e)).
+					setText(listInformation.get(listInformation.indexOf(e)).
+					getInformation().getName().toUpperCase());
+    	});
+    }
 
     @Override
     public void show() {
@@ -119,16 +150,6 @@ public class SavedAvatarMenu implements Menu {
             this.getInfoFile();
             this.frame.get().setVisible(true);
             System.out.println("Showing SavedAvatar menu...");
-            return;
         }
-    }
-
-    private void getInfoFile() {
-    	listInformation = new ArrayList<>();
-    	listInformation = this.controller.getListJavagotchi();
-    	listInformation.forEach(e -> {
-    		buttons.get(listInformation.indexOf(e)).setEnabled(true);
-			buttons.get(listInformation.indexOf(e)).setText(listInformation.get(listInformation.indexOf(e)).getInformation().getName().toUpperCase());
-    	});
     }
 }

@@ -8,4 +8,5 @@ public interface View {
     void setMenu(MenuManager menu);
 	MenuManager getMenuManager();
 	public List<JLabel> getImagesList();
+	List<String> getListAvatarName();
 }

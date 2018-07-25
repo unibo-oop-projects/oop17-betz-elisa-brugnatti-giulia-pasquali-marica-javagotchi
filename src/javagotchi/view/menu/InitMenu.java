@@ -37,49 +37,45 @@ import javagotchi.model.information.Avatar;
 import javagotchi.model.information.Gender;
 
 public class InitMenu implements Menu {
-    private static final double NEWGAME_PERC_WIDTH = 0.3;
-    private static final double NEWGAME_PERC_HEIGHT = 0.3;
+    private static final double NEWGAME_PERC_WIDTH = 0.6;
+    private static final double NEWGAME_PERC_HEIGHT = 0.58;
     private final Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();
+    private final View view;
+    private final Controller controller;
     private Optional<JFrame> frame;
     private Gender selectedGender;
     private Avatar selectedAvatar;
     private String name;
-    private final Controller controller;
     private List<String> listAvatarUnavailable;
     private final List<JRadioButton> buttons;
     private final JTextField textField;
     private Boolean flag = false;
-    private View view;
+
     public InitMenu(final Controller controller, final View view) {
-    	this.view= view;
+    	
         System.out.println("Creating Init menu...");
+        this.controller = controller;
+        this.view= view;
+        listAvatarUnavailable = this.controller.getListUnavatarAvailable();
+        List<String> avatarNameList = view.getListAvatarName();
+        List<JLabel>imagesLabel = view.getImagesList();
+                
         textField = new JTextField(30);
         textField.setDocument(new JTextFieldLimit(10));
-        this.controller = controller;
         this.frame = Optional.of(new JFrame("Tamagotchi  -  InitSetting"));
         this.frame.get().setSize((int) (screenSize.getWidth() * NEWGAME_PERC_WIDTH), (int) (screenSize.getHeight() * NEWGAME_PERC_HEIGHT));
         this.frame.get().setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         final JPanel mainPanel = new JPanel();
-        final JPanel genderPanel = new JPanel();	//female, male
-        final JPanel avatarPanel = new JPanel();	//cat, fox, panda
-        final JPanel avatarImagesPanel = new JPanel();
-        final JPanel namePanel = new JPanel();
-        final List<String> avatarNameList = new ArrayList<>();
-        avatarNameList.add(Avatar.FOX.toString());
-        avatarNameList.add(Avatar.PANDA.toString());
-        avatarNameList.add(Avatar.CAT.toString());
-        List<JLabel>imagesLabel = view.getImagesList();
-        imagesLabel.forEach(e->{
-    		avatarImagesPanel.add(e);
-    	});
-        //avatarPanel.add(avatarImagesPanel, BorderLayout.NORTH);
-        listAvatarUnavailable = new ArrayList<>();
-        listAvatarUnavailable = this.controller.getListUnavatarAvailable();
-        namePanel.add(textField);
+        final JPanel genderPanel = new JPanel();	//female, male's buttons panel
+        final JPanel avatarPanel = new JPanel();	//cat, fox, panda's buttons panel
+        final JPanel namePanel = new JPanel();		// avatar's name panel
 
         final ButtonGroup genderButtonGroup = new ButtonGroup();
         final ButtonGroup avatarButtonGroup = new ButtonGroup();
-        buttons = IntStream.range(0, 3).mapToObj(i -> new JRadioButton()).peek(jb -> jb.setEnabled(true)).peek(avatarPanel::add).peek(avatarButtonGroup::add).collect(Collectors.toList());
+
+        namePanel.add(textField);
+        
+        buttons = IntStream.range(0, 3).mapToObj(i -> new JRadioButton()).peek(jb -> jb.setEnabled(true))./*peek(avatarPanel::add).*/peek(avatarButtonGroup::add).collect(Collectors.toList());
         buttons.forEach(jb -> {
             jb.setText(avatarNameList.get(buttons.indexOf(jb)));
             this.listAvatarUnavailable.forEach(e -> {
@@ -120,7 +116,6 @@ public class InitMenu implements Menu {
         avatarPanel.setLayout(new GridBagLayout());
         namePanel.setBorder(new TitledBorder("Name"));
         namePanel.setLayout(new GridBagLayout());
-
         final GridBagConstraints constraint = new GridBagConstraints(); 
         constraint.gridy = 0;    // row1
         constraint.gridx = 0;    // column1
@@ -129,18 +124,25 @@ public class InitMenu implements Menu {
         constraint.fill = GridBagConstraints.HORIZONTAL; 
         genderPanel.add(maleButton, constraint); 
         namePanel.add(textField);
-
+        imagesLabel.forEach(e->{
+    		avatarPanel.add(e, constraint);
+    		constraint.gridx++;
+    	});
+        constraint.gridx=0;
         constraint.gridy++; // row 2
         genderPanel.add(femaleButton, constraint);
+        buttons.forEach(e->{
+        	avatarPanel.add(e, constraint);
+        	constraint.gridx++;
+        });
 
         mainPanel.add(genderPanel, BorderLayout.WEST);
-        mainPanel.add(avatarImagesPanel, BorderLayout.CENTER);
-        mainPanel.add(avatarPanel, BorderLayout.SOUTH);
+        mainPanel.add(avatarPanel, BorderLayout.CENTER);
         mainPanel.add(namePanel, BorderLayout.NORTH);
 
         JPanel settingPanel = new JPanel();
         settingPanel.add(saveButton);
-        mainPanel.add(settingPanel, BorderLayout.EAST);
+        mainPanel.add(settingPanel, BorderLayout.SOUTH);
 
         maleButton.doClick();
 
@@ -151,7 +153,7 @@ public class InitMenu implements Menu {
         maleButton.addActionListener(e -> InitMenu.this.selectedGender = Gender.MALE);
         femaleButton.addActionListener(e -> InitMenu.this.selectedGender = Gender.FEMALE);
 
-        //avatar
+        	//avatar
         ActionListener ac = e -> {
             final JRadioButton j = (JRadioButton) e.getSource();
             if (j.isSelected()) {
@@ -180,14 +182,9 @@ public class InitMenu implements Menu {
         		}
             }
          });
+        this.frame.get().setResizable(false);
         this.frame.get().getContentPane().add(mainPanel);
         this.frame.get().setLocationRelativeTo(null);
-    }
-    
-    final boolean checkName(String name) {
-    	String firstName= "";
-    	firstName=name;
-        return firstName.equals("") ? false : true;
     }
     
     @Override
@@ -198,8 +195,14 @@ public class InitMenu implements Menu {
             return;
         }
     }
+
+    final boolean checkName(String name) {			//controlla se il textField del nome del avatar
+    	String firstName= "";
+    	firstName=name;
+        return firstName.equals("") ? false : true;
+    }
     
-    class JTextFieldLimit extends PlainDocument {
+    class JTextFieldLimit extends PlainDocument {		//limita il numero di carattere che è possibile inserire nel textField del nome dell'avatar
 		private static final long serialVersionUID = 1L;
 		private int limit;
     	  JTextFieldLimit(int limit) {
