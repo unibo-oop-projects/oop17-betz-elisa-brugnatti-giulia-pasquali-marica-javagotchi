@@ -79,5 +79,4 @@ public class ViewImpl<JRadioButtons, Constraint> implements View {
     public ViewImpl getView() {
     	return this;
     }
-
 }
