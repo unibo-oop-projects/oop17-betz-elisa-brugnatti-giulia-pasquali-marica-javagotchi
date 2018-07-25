@@ -33,6 +33,7 @@ import javax.swing.text.BadLocationException;
 import javax.swing.text.PlainDocument;
 
 import javagotchi.controller.Controller;
+import javagotchi.model.Javagotchi;
 import javagotchi.model.information.Avatar;
 import javagotchi.model.information.Gender;
 
@@ -47,18 +48,20 @@ public class InitMenu implements Menu {
     private Avatar selectedAvatar;
     private String name;
     private List<String> listAvatarUnavailable;
+    private List<Javagotchi> listInformation;
     private final List<JRadioButton> buttons;
     private final JTextField textField;
     private Boolean flag = false;
-
+    List<JLabel>imagesLabel;
     public InitMenu(final Controller controller, final View view) {
-    	
         System.out.println("Creating Init menu...");
         this.controller = controller;
         this.view= view;
-        listAvatarUnavailable = this.controller.getListUnavatarAvailable();
+        this.listAvatarUnavailable = this.controller.getListUnavatarAvailable();
+        this.listInformation = this.controller.getListJavagotchi();
+        
         List<String> avatarNameList = view.getListAvatarName();
-        List<JLabel>imagesLabel = view.getImagesList();
+        imagesLabel = view.getImagesList();
                 
         textField = new JTextField(30);
         textField.setDocument(new JTextFieldLimit(10));
@@ -75,12 +78,13 @@ public class InitMenu implements Menu {
 
         namePanel.add(textField);
         
-        buttons = IntStream.range(0, 3).mapToObj(i -> new JRadioButton()).peek(jb -> jb.setEnabled(true))./*peek(avatarPanel::add).*/peek(avatarButtonGroup::add).collect(Collectors.toList());
+        buttons = IntStream.range(0, 3).mapToObj(i -> new JRadioButton()).peek(jb -> jb.setEnabled(true)).peek(avatarButtonGroup::add).collect(Collectors.toList());
         buttons.forEach(jb -> {
             jb.setText(avatarNameList.get(buttons.indexOf(jb)));
             this.listAvatarUnavailable.forEach(e -> {
                 if (e.equals(jb.getText())) {
                     jb.setEnabled(false);
+                    imagesLabel.get(buttons.indexOf(jb)).setEnabled(false);;
                 }
             });
 

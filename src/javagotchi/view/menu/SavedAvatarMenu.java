@@ -31,7 +31,7 @@ import javagotchi.model.JavagotchiImpl;
 import javagotchi.model.information.Avatar;
 import javagotchi.model.information.Information;
 
-public class SavedAvatarMenu implements Menu {
+public class SavedAvatarMenu<JRadioButtons> implements Menu {
     private static final double PERC_WIDTH = 0.6;
     private static final double PERC_HEIGHT = 0.49;
     private final Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();
@@ -44,9 +44,9 @@ public class SavedAvatarMenu implements Menu {
     private List<JLabel> imagesLabel;
     private JPanel avatarPanel;
     private final GridBagConstraints constraint;
+    private String avatarToDelete;
     
     public SavedAvatarMenu(final Controller controller, final View view) {
-    	buttons = IntStream.range(0, 3).mapToObj(i -> new JRadioButton(" ")).peek(jb -> jb.setEnabled(false)).collect(Collectors.toList());
     	this.view = view;
         this.controller = controller;
         this.imagesLabel = view.getImagesList();
@@ -57,12 +57,16 @@ public class SavedAvatarMenu implements Menu {
         this.frame.get().setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 
         final JPanel mainPanel = new JPanel();
-        this.avatarPanel = new JPanel();	//cat, fox, panda
+        this.avatarPanel = new JPanel();		//cat, fox, panda
 
         final JButton playButton = new JButton("PLAY");
         final JButton backButton = new JButton("BACK");
         final JButton newAvatarButton = new JButton("NEW AVATAR");
-
+        final JButton deleteButton = new JButton("FREE AVATAR");
+        
+        final ButtonGroup buttonsGroup= new ButtonGroup();
+    	buttons = IntStream.range(0, 3).mapToObj(i -> new JRadioButton(" ")).peek(buttonsGroup ::add).peek(jb -> jb.setEnabled(false)).collect(Collectors.toList());
+    	
         mainPanel.setBorder(new TitledBorder("Saved Avatar")); 
         mainPanel.setLayout(new BorderLayout());
 
@@ -87,8 +91,8 @@ public class SavedAvatarMenu implements Menu {
         JPanel settingPanel = new JPanel();
         settingPanel.add(playButton);
         settingPanel.add(newAvatarButton);
+        settingPanel.add(deleteButton);
         settingPanel.add(backButton);
-
         mainPanel.add(settingPanel, BorderLayout.SOUTH);
         
         playButton.addActionListener(e -> {
@@ -118,36 +122,45 @@ public class SavedAvatarMenu implements Menu {
                 view.getMenuManager().showInitMenu();
             }
         });
-
+        
+        deleteButton.addActionListener(e -> {
+            buttons.forEach(j -> {
+               if (j.isSelected()) {
+                   int index = this.buttons.indexOf(j);
+                   avatarToDelete = this.listInformation.get(index).getInformation().getName();
+               }
+            });
+            SavedAvatarMenu.this.frame.get().setVisible(false); 
+            SavedAvatarMenu.this.view.getMenuManager().showMainMenu();
+         	controller.deleteAvatar(this.avatarToDelete);
+         }); 
         this.frame.get().setResizable(false);
         this.frame.get().getContentPane().add(mainPanel);
         this.frame.get().setLocationRelativeTo(null);
     }
-    
-    private void getInfoFile() {
+
+    public void setAvatarPanel() {
     	listInformation = this.controller.getListJavagotchi();
     	constraint.gridy = 0;
     	constraint.gridx = 0;
     	listInformation.forEach(e -> {
     		buttons.get(listInformation.indexOf(e)).setEnabled(true);
-    		if (listInformation.get(listInformation.indexOf(e)).getInformation().getName().equals(Avatar.PANDA.toString())) {
+			buttons.get(listInformation.indexOf(e)).setText(listInformation.get(listInformation.indexOf(e)).getInformation().getName().toUpperCase());
+			if (listInformation.get(listInformation.indexOf(e)).getInformation().getAvatar().toString().equals(Avatar.FOX.toString())) {
     			avatarPanel.add( this.imagesLabel.get(0) , constraint);
-    		} else if (listInformation.get(listInformation.indexOf(e)).getInformation().getName().equals(Avatar.CAT.toString())) {
+    		} else if (listInformation.get(listInformation.indexOf(e)).getInformation().getAvatar().toString().equals(Avatar.PANDA.toString())) {
     			avatarPanel.add( this.imagesLabel.get(1) , constraint);
     		} else {
     			avatarPanel.add( this.imagesLabel.get(2) , constraint);
     		}
-    		constraint.gridx++;
-			buttons.get(listInformation.indexOf(e)).
-					setText(listInformation.get(listInformation.indexOf(e)).
-					getInformation().getName().toUpperCase());
+			constraint.gridx++;
     	});
     }
-
+    
     @Override
     public void show() {
         if (this.frame.isPresent()) {
-            this.getInfoFile();
+            this.setAvatarPanel();
             this.frame.get().setVisible(true);
             System.out.println("Showing SavedAvatar menu...");
         }

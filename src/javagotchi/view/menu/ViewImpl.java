@@ -10,6 +10,7 @@ import javax.swing.JDialog;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JOptionPane;
+import javax.swing.JPanel;
 
 import javagotchi.controller.Controller;
 import javagotchi.controller.ControllerImpl;
@@ -18,9 +19,8 @@ import javagotchi.model.JavagotchiImpl;
 import javagotchi.model.information.Avatar;
 
 
-public class ViewImpl implements View {
+public class ViewImpl<JRadioButtons, Constraint> implements View {
 	private final Controller controller;
-	private static ViewImpl SINGLETON;
 	private final Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();
 	private static final double WIDTH_PERC = 0.5;
 	private static final double HEIGHT_PERC = 0.8;
@@ -28,7 +28,7 @@ public class ViewImpl implements View {
 	private Javagotchi model = new JavagotchiImpl();
 	private List<JLabel> imagesLabel = new ArrayList<JLabel>();
 	private List<String> avatarNameList = new ArrayList<>();
-
+	private List<Javagotchi> listInformation = new ArrayList<>();
      public ViewImpl(final Controller controller) {
     	menu= new MenuManagerImpl(controller, model, this);
 		this.controller = controller;
@@ -62,8 +62,7 @@ public class ViewImpl implements View {
      
      @Override
      public List<String> getListAvatarName(){
-    	 System.out.println("list viewImpl" + avatarNameList.get(0));
-    	 return avatarNameList;
+    	return avatarNameList;
      }
      
     @Override
@@ -76,7 +75,9 @@ public class ViewImpl implements View {
         this.menu = menu;
     }
     
+
     public ViewImpl getView() {
     	return this;
     }
+
 }
