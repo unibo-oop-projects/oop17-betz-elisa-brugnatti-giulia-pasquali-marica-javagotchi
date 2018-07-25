@@ -31,12 +31,11 @@ public class MainMenu implements Menu {
         this.frame.get().setSize((int) (screenSize.getWidth() * MENU_PERC_WIDTH), (int) (screenSize.getHeight() * MENU_PERC_HEIGHT));
         this.frame.get().setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         final JPanel panel = new JPanel();
-        final JButton selectionButton = new JButton("Select Avatar");
+        final JButton selectionButton = new JButton("Saved Avatar");
         final JButton infoButton = new JButton("Info");
         final JButton guideButton = new JButton("Guide");
         final JButton exitButton = new JButton("Exit");
-        final JButton freePetButton = new JButton("Free Tamagotchi");
-
+        
        selectionButton.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(final ActionEvent e) {
@@ -62,14 +61,6 @@ public class MainMenu implements Menu {
             }
         });
 
-        freePetButton.addActionListener(new ActionListener() {
-            @Override
-            public void actionPerformed(final ActionEvent e) {
-                MainMenu.this.frame.get().setVisible(false);
-                System.out.println("Free avatar...");
-                view.getMenuManager().showFreePetMenu();
-            }
-        });
         panel.setLayout(new GridBagLayout());
         panel.setBorder(new TitledBorder("Game Menu")); 
         final GridBagConstraints constraints = new GridBagConstraints(); 
@@ -82,8 +73,6 @@ public class MainMenu implements Menu {
         constraints.gridy++; // row 3
         panel.add(guideButton, constraints);
         constraints.gridy++; // row 4
-        panel.add(freePetButton, constraints);
-        constraints.gridy++; // row 5
         panel.add(exitButton, constraints);
 
         this.frame.get().setResizable(false);

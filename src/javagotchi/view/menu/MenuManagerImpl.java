@@ -16,7 +16,6 @@ public class MenuManagerImpl implements MenuManager {
     private MainMenu mainMenu;
     private InfoMenu info;
     private SavedAvatarMenu savedAvatarMenu;
-    private FreePetMenu freePetMenu;
     
 
     public MenuManagerImpl(final Controller controller, final Javagotchi model, final View view) {
@@ -51,12 +50,6 @@ public class MenuManagerImpl implements MenuManager {
 	@Override
 	public void showGuideMenu() {
 		// TODO Auto-generated method stub
-	}
-
-	@Override
-	public void showFreePetMenu() {
-		this.freePetMenu = new FreePetMenu(controller, view);
-		this.freePetMenu.show();
 	}
 
 	@Override
