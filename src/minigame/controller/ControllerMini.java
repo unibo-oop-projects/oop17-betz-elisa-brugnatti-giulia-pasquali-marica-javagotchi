@@ -1,47 +1,34 @@
 package minigame.controller;
 
+import minigame.main.MiniGame;
+import minigame.model.GameState;
 import minigame.model.GameTable;
 import minigame.model.Score;
 import minigame.model.Time;
 import minigame.view.ViewGame;
-import minigame.view.ViewPause;
-import minigame.view.DialogWindows.GameOver;
-import minigame.view.DialogWindows.MiniTutorial;
 
 /**
  * @author maric
  *
  */
-public interface Controller {
+public interface ControllerMini {
+	/**
+	 * 
+	 * @return minigame 
+	 */
+	MiniGame getMiniGame();
 
 	/**
 	 * 
-	 * @return Minitutorial
+	 * @param mini
 	 */
-	MiniTutorial createMiniTutorial();
-
-	/**
-	 * 
-	 * @return View GameOver
-	 */
-	GameOver createViewGameOver();
-
-	/**
-	 * 
-	 * @return View Pause
-	 */
-	ViewPause createViewPause();
+	void setMiniGame(MiniGame mini);
 
 	/**
 	 * 
 	 * @return View Game
 	 */
-	ViewGame createViewGame();
-
-	/**
-	 * 
-	 */
-	void closeGame();
+	ViewGame getViewGame();
 
 	/**
 	 * 
@@ -56,12 +43,12 @@ public interface Controller {
 	/**
 	 * 
 	 */
-	void endGame();
-
+	void resumeGame();
+	
 	/**
 	 * 
 	 */
-	void resumeGame();
+	void endGame();
 
 	/**
 	 * 
@@ -79,11 +66,23 @@ public interface Controller {
 	 * @return time
 	 */
 	Time getTime();
-	
+
 	/**
 	 * @return score
 	 */
 	Score getScore();
+	
+	/**
+	 * 
+	 * @return game state
+	 */
+	GameState getGameState();
+	
+	/**
+	 * 
+	 * @param state
+	 */
+	void setGameState(GameState state);
 
 	/**
 	 * 
@@ -106,5 +105,4 @@ public interface Controller {
 	static void log(final String string) {
 		System.out.println(string);
 	}
-
 }

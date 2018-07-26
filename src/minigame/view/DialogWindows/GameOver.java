@@ -3,11 +3,9 @@ package minigame.view.DialogWindows;
 import java.util.Arrays;
 import javax.swing.AbstractButton;
 import javax.swing.JButton;
-import javax.swing.JFrame;
-import javax.swing.JOptionPane;
 
-import minigame.controller.Controller;
-import minigame.controller.ControllerMiniGame;
+import minigame.controller.ControllerMini;
+import minigame.main.MiniGame;
 /**
  * 
  * @author maric
@@ -20,19 +18,17 @@ public class GameOver extends OptionPane {
 	 */
 	private static final long serialVersionUID = 1383305323764828150L;
 
-	private static final Controller CONTROLLER = ControllerMiniGame.getInstance();
+	private static final ControllerMini CONTROLLER = MiniGame.getControllerMiniGame();
 	private static final String GAMEOVER = "Game Over";
 	private static final String BACK = "BACK";
 	private static final String REPLAY = "Replay";
 
 	/**
 	 * 
-	 * @param frame
-	 *            frame to close if press BACK
 	 */
-	public GameOver(final JFrame frame) {
-		super(frame, CONTROLLER.createViewGame().textBestScore() + "\n" + CONTROLLER.createViewGame().textScore(), GAMEOVER,
-				JOptionPane.INFORMATION_MESSAGE);
+	public GameOver() {
+		super(CONTROLLER.getViewGame(),
+				CONTROLLER.getScore().textBestScore() + "\n" + CONTROLLER.getScore().textScore(), GAMEOVER);
 	}
 
 	@Override
@@ -47,12 +43,17 @@ public class GameOver extends OptionPane {
 	@Override
 	public final void setEvent() {
 		((AbstractButton) super.getMyOptions().get(0)).addActionListener(e -> {
-			super.getFrameclose().dispose();
+			ControllerMini.log("Click Back");
+			ControllerMini.log("GameState: " + CONTROLLER.getGameState());
+			synchronized (CONTROLLER.getMiniGame()) {
+				ControllerMini.log("Notify ...");
+				CONTROLLER.getMiniGame().notify();
+			}
 		});
 
 		((AbstractButton) super.getMyOptions().get(1)).addActionListener(e -> {
-			Controller.log("Click Replay");
-			super.getFrameclose().dispose();
+			ControllerMini.log("Click Replay");
+			CONTROLLER.getViewGame().dispose();
 			CONTROLLER.reset();
 		});
 	}

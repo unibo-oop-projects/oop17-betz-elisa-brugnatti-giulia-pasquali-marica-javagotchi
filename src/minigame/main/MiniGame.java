@@ -1,6 +1,6 @@
 package minigame.main;
 
-import minigame.controller.Controller;
+import minigame.controller.ControllerMini;
 import minigame.controller.ControllerMiniGame;
 
 /**
@@ -13,12 +13,19 @@ public interface MiniGame {
 	/**
 	 * 
 	 */
-	Controller CONTROLLER = ControllerMiniGame.getInstance();
+    void startGame();
+
     /**
-     * 
-     */
-    static void startGame() {
-    	CONTROLLER.createViewGame().display();
-		CONTROLLER.createMiniTutorial();
-    }
+	 * 
+	 * @return Controller MiniGame
+	 */
+	static ControllerMini getControllerMiniGame() {
+		return ControllerMiniGame.getInstance();
+	}
+
+	/**
+	 * 
+	 * @return true if minigame is over
+	 */
+	boolean isOver();
 }

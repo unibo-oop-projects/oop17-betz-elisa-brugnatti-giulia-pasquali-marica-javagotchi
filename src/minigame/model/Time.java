@@ -24,8 +24,6 @@ public interface Time {
 
 	/**
 	 * 
-	 * @param sec
-	 *            to reastart
 	 * @return Time
 	 */
 
@@ -61,3 +59,4 @@ public interface Time {
 	boolean isTimeToAddTime();
 
 }
+

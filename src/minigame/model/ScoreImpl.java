@@ -9,7 +9,7 @@ import java.io.IOException;
 import java.util.HashMap;
 import java.util.Map;
 
-import minigame.controller.Controller;
+import minigame.controller.ControllerMini;
 
 /**
  * 
@@ -21,6 +21,8 @@ public class ScoreImpl implements Score {
 	/**
 	 * 
 	 */
+	private static final String SCORELAB = "Score: ";
+	private static final String BESTSCORELAB = "Best Score: ";
 	private static final int SCORE_START = 0;
 	private int score;
 	private static final int INC = 5;
@@ -29,32 +31,36 @@ public class ScoreImpl implements Score {
 			+ "BestScore.txt";
 	private static final String NAME = "";
 	private final Map<String, Integer> bestScoreMap = new HashMap<>();
-	
+
 	/**
 	 * 
 	 */
 	public ScoreImpl() {
 		score = SCORE_START;
 	}
-	
+
 	@Override
-	public int getScore() {
+	public final int getScore() {
 		return this.score;
 	}
 
 	@Override
-	public void setScore() {
+	public final void setScore() {
 		this.score += INC;
 	}
 
+	@Override
+	public final String textScore() {
+		return SCORELAB + this.score;
+	}
 
 	@Override
-	public int getBestScore() {
+	public final int getBestScore() {
 		this.createOrReadFile();
 		this.writeBestScore();
 		return bestScoreMap.get(NAME);
 	}
-	
+
 	private void createOrReadFile() {
 		final File f = new File(fileBestScore);
 		if (!f.exists()) {
@@ -76,7 +82,7 @@ public class ScoreImpl implements Score {
 		} catch (IOException e) {
 			e.printStackTrace();
 		}
-		Controller.log("BEST SCORE OF ALL AVATAR:");
+		ControllerMini.log("BEST SCORE OF ALL AVATAR:");
 		bestScoreMap.entrySet().forEach(System.out::println);
 	}
 
@@ -105,6 +111,11 @@ public class ScoreImpl implements Score {
 		if (!isRegistered || (isRegistered && this.bestScoreMap.get(NAME) < score)) {
 			this.bestScoreMap.put(NAME, score);
 		}
+	}
+
+	@Override
+	public final String textBestScore() {
+		return BESTSCORELAB + this.getBestScore();
 	}
 
 }
