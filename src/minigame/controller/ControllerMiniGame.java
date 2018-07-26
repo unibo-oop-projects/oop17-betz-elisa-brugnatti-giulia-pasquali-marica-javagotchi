@@ -1,34 +1,43 @@
 package minigame.controller;
 
 import java.util.Iterator;
+
+import javax.swing.SwingUtilities;
+
 import org.apache.commons.lang3.Pair;
 
+import minigame.main.MiniGame;
+import minigame.model.FactoryModel;
+import minigame.model.FactoryModelImpl;
 import minigame.model.GameState;
 import minigame.model.GameTable;
-import minigame.model.GameTableImpl;
-import minigame.model.TimeImpl;
 import minigame.model.Score;
-import minigame.model.ScoreImpl;
 import minigame.model.Time;
+import minigame.view.FactoryView;
+import minigame.view.FactoryViewImpl;
 import minigame.view.ViewGame;
-import minigame.view.ViewPause;
-import minigame.view.DialogWindows.GameOver;
-import minigame.view.DialogWindows.MiniTutorial;
+import minigame.view.component.FactoryComponent;
+import minigame.view.component.FactoryComponentImpl;
 
 /**
  * 
  * @author maric
  *
  */
-public final class ControllerMiniGame implements Controller {
+public final class ControllerMiniGame implements ControllerMini {
 
 	/**
 	 * 
 	 */
+	private static MiniGame minigame;
+	private static final FactoryComponent FACTORYCOMPONENT = new FactoryComponentImpl();
+	private static final FactoryView FACTORYVIEW = new FactoryViewImpl();
+	private static final FactoryModel FACTORYMODEL = new FactoryModelImpl();
+
 	private static GameState gameState = GameState.NULL;
-	private static Time time = new TimeImpl();
-	private static Score score = new ScoreImpl();
-	private static GameTable gameTable = new GameTableImpl();
+	private static Time time = FACTORYMODEL.createTime();
+	private static Score score = FACTORYMODEL.createScore();
+	private static GameTable gameTable = FACTORYMODEL.createGameTable();
 	private static ViewGame actualGame = null;
 
 	private static class LazyController {
@@ -48,38 +57,42 @@ public final class ControllerMiniGame implements Controller {
 
 	/**
 	 * 
-	 * @return View Start
+	 * @return FactoryComponent
 	 */
-	@Override
-	public MiniTutorial createMiniTutorial() {
-		return new MiniTutorial();
-	}
-
-	/**
-	 * @return View GameOver
-	 */
-	@Override
-	public GameOver createViewGameOver() {
-		return new GameOver(this.createViewGame());
+	public static FactoryComponent getFactoryComponent() {
+		return FACTORYCOMPONENT;
 	}
 
 	/**
 	 * 
-	 * @return View Pause
+	 * @return FactoryComponent
 	 */
-	@Override
-	public ViewPause createViewPause() {
-		return new ViewPause();
+	public static FactoryView getFactoryView() {
+		return FACTORYVIEW;
 	}
 
 	/**
 	 * 
-	 * @return View Game
+	 * @return FactoryModel
 	 */
+	public static FactoryModel getFactoryModel() {
+		return FACTORYMODEL;
+	}
+
 	@Override
-	public ViewGame createViewGame() {
+	public MiniGame getMiniGame() {
+		return minigame;
+	}
+
+	@Override
+	public void setMiniGame(final MiniGame mini) {
+		minigame = mini;
+	}
+
+	@Override
+	public ViewGame getViewGame() {
 		if (!this.isInUseViewGame()) {
-			actualGame = new ViewGame();
+			actualGame = FACTORYVIEW.createViewGame();
 		}
 		return actualGame;
 	}
@@ -87,23 +100,9 @@ public final class ControllerMiniGame implements Controller {
 	private boolean isInUseViewGame() {
 		return actualGame != null;
 	}
-	
-	/**
-	 * 
-	 */
-	@Override
-	public void closeGame() {
-		actualGame.dispose();
-		actualGame = null;
-		this.setGameState(GameState.NULL);
-		score = new ScoreImpl();
-		gameTable = new GameTableImpl();
-		time = new TimeImpl();
-	}
 
 	@Override
 	public void startGame() {
-
 		this.setGameState(GameState.STARTED);
 		time.start();
 
@@ -111,114 +110,108 @@ public final class ControllerMiniGame implements Controller {
 	}
 
 	@Override
-	public void endGame() {
-
-		this.setGameState(GameState.FINISHED);
-		checkGameState();
-
-		time.stopTimer();
-		this.createViewGameOver();
-	}
-
-	@Override
 	public void pauseGame() {
-
 		if (gameState.equals(GameState.STARTED)) {
 			time.stopTimer();
 		}
 		this.setGameState(GameState.PAUSE);
-		this.createViewPause().display();
+		FACTORYVIEW.createViewPause().display();
 
 		checkGameState();
 	}
 
 	@Override
 	public void resumeGame() {
+		actualGame.setEnabled(true);
 
 		if (time.isTimeGame()) {
-			time = time.restart();
+			this.setTime(time.restart());
 			time.start();
 			this.setGameState(GameState.STARTED);
 		} else if (time.isTimeStart()) {
 			this.setGameState(GameState.NULL);
 		} else {
-			this.createViewGameOver();
-			this.setGameState(GameState.FINISHED);
+			FACTORYVIEW.createViewGameOver();
+			this.setGameState(GameState.OVER);
 		}
 
 		checkGameState();
 	}
 
-	private void setGameState(final GameState state) {
-		gameState = state;
+	@Override
+	public void endGame() {
+		this.setGameState(GameState.OVER);
+		checkGameState();
+
+		time.stopTimer();
+		FACTORYVIEW.createViewGameOver();
 	}
 
 	@Override
 	public void reset() {
-
 		this.closeGame();
-		this.createViewGame().display();
+		this.getViewGame().display();
 	}
 
-	/**
-	 * 
-	 */
+	private void closeGame() {
+		actualGame.dispose();
+		actualGame = null;
+		this.setGameState(GameState.NULL);
+		score = FACTORYMODEL.createScore();
+		gameTable = FACTORYMODEL.createGameTable();
+		time = FACTORYMODEL.createTime();
+	}
+
 	@Override
 	public GameTable getGameTable() {
 		return gameTable;
 	}
 
-	/**
-	 * 
-	 */
 	@Override
 	public Time getTime() {
 		return time;
 	}
 	
-	/**
-	 * 
-	 */
+	private void setTime(final Time t) {
+		time = t;
+	}
+
 	@Override
 	public Score getScore() {
 		return score;
 	}
 
-	/**
-	 * 
-	 */
+	@Override
+	public GameState getGameState() {
+		return gameState;
+	}
+
+	@Override
+	public void setGameState(final GameState state) {
+		gameState = state;
+	}
+
 	@Override
 	public void move() {
 		final Iterator<Pair<Integer, Integer>> it = gameTable.move().iterator();
 		actualGame.getButtons().forEach(b -> b.setCoord(it.next()));
 	}
-	
-	/**
-	 * 
-	 * @param sec
-	 */
+
 	@Override
 	public void updateTimeGui(final int sec) {
 		if (this.isInUseViewGame()) {
-			this.update(() -> actualGame.setTime(sec));
+			SwingUtilities.invokeLater(() -> actualGame.setTime(sec));
 		}
-	}
-	
-	private void update(final Runnable run) {
-		javax.swing.SwingUtilities.invokeLater(run);
 	}
 
 	// DEBUGGING
-	/**
-	 * 
-	 */
 	@Override
 	public String toString() {
 		return "GameState: " + gameState + ", Time: " + time.getSeconds() + ", Score : " + score.getScore();
 	}
 
 	private static void checkGameState() {
-		Controller.log("Game State: " + gameState);
+		ControllerMini.log("Game State: " + gameState);
 	}
-}
 
+}
