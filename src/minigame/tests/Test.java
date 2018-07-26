@@ -8,7 +8,7 @@ import java.util.Arrays;
 
 import org.apache.commons.lang3.Pair;
 
-import minigame.controller.Controller;
+import minigame.controller.ControllerMini;
 import minigame.controller.ControllerMiniGame;
 import minigame.main.MiniGame;
 import minigame.model.GameTable;
@@ -27,8 +27,8 @@ public class Test {
 	@org.junit.Test
 	public void testAddCoord() {
 		final int numberCoord = 20;
-		final Controller con = MiniGame.CONTROLLER;
-		con.createViewGame();
+		final ControllerMini con = MiniGame.getControllerMiniGame();
+		con.getViewGame();
 		final GameTable model = con.getGameTable();
 
 		assertEquals(model.getCoords().size(), numberCoord);
@@ -37,7 +37,6 @@ public class Test {
 						Pair.of(1, 1), Pair.of(1, 2), Pair.of(1, 3), Pair.of(2, 0), Pair.of(2, 1), Pair.of(2, 2),
 						Pair.of(2, 3), Pair.of(3, 0), Pair.of(3, 1), Pair.of(3, 2), Pair.of(3, 3), Pair.of(4, 0),
 						Pair.of(4, 1), Pair.of(4, 2), Pair.of(4, 3))));
-		con.closeGame();
 	}
 
 	/**
@@ -45,21 +44,27 @@ public class Test {
 	*/
 	@org.junit.Test
 	public void testTimeThread() {
-		int oneSecond = 1000;
-		int secondStart = 5;
-		int secondEnd = 0;
+		final int oneSecond = 1000;
+		final int startTime = 5;
+		final int timeAfterAdd = 13;
+		Time time = MiniGame.getControllerMiniGame().getTime();
 
-		final Time time1 = new TimeImpl(secondStart);
-
-		ControllerMiniGame.getInstance().createViewGame();
-
-		time1.start();
+		time.start();
 		try {
-			Thread.sleep(secondStart * oneSecond);
+			Thread.sleep(startTime * oneSecond);
 		} catch (InterruptedException e) {
-			e.printStackTrace();
 		}
-		assertEquals(time1.getSeconds(), secondEnd);
+		time.addTime();
+		assertEquals(time.getSeconds(), timeAfterAdd);
+
+		time.stopTimer();
+		time = time.restart();
+		time.start();
+		try {
+			Thread.sleep((timeAfterAdd - startTime) * oneSecond);
+		} catch (InterruptedException e) {
+		}
+		assertEquals(time.getSeconds(), startTime);
 
 	}
 

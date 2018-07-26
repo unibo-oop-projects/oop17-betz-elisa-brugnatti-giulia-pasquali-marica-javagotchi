@@ -6,7 +6,6 @@ package minigame.model;
  */
 public interface Time {
 
-
 	/**
 	 * Beginning of the actual game.
 	 */
@@ -25,8 +24,6 @@ public interface Time {
 
 	/**
 	 * 
-	 * @param sec
-	 *            to reastart
 	 * @return Time
 	 */
 
@@ -62,3 +59,4 @@ public interface Time {
 	boolean isTimeToAddTime();
 
 }
+
