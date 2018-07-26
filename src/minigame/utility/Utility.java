@@ -1,7 +1,11 @@
 package minigame.utility;
 
 import java.awt.Color;
+import java.awt.Image;
 import java.util.Random;
+
+import javax.swing.Icon;
+import javax.swing.ImageIcon;
 
 /**
  * 
@@ -42,5 +46,16 @@ public final class Utility {
 	 */
 	public static Number generateRandom(final int max, final boolean isFloatNum) {
 		return isFloatNum ? new Random().nextFloat() : new Random().nextInt(max - 1);
+	}
+	
+	/**
+	 * 
+	 * @param path 
+	 * @param width 
+	 * @param height 
+	 * @return Icon
+	 */
+	public static Icon createIcon(final String path, final int width, final int height) {
+		return new ImageIcon(new ImageIcon(path).getImage().getScaledInstance(width, height, Image.SCALE_DEFAULT));
 	}
 }

@@ -1,13 +1,8 @@
 package minigame.model;
 
 import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
-import java.util.stream.Collectors;
 import org.apache.commons.lang3.Pair;
-
-import minigame.view.component.GameButton;
 
 /**
  * 
@@ -15,11 +10,12 @@ import minigame.view.component.GameButton;
  *
  */
 public class GameTableImpl implements GameTable {
+
 	/**
 	 * 
 	 */
-	private static final int ROW = 5;
-	private static final int COL = 4;
+	private static final int ROW = 5; // almeno 3
+	private static final int COL = 4; // almeno 2
 	private final List<Pair<Integer, Integer>> coords = new ArrayList<>();
 
 
@@ -27,16 +23,8 @@ public class GameTableImpl implements GameTable {
 	 * 
 	 */
 	@Override
-	public int getRow() {
-		return ROW;
-	}
-
-	/**
-	 * 
-	 */
-	@Override
-	public int getCol() {
-		return COL;
+	public Pair<Integer, Integer> getDimensionGamew() {
+		return Pair.of(ROW, COL);
 	}
 
 	/**
@@ -75,8 +63,16 @@ public class GameTableImpl implements GameTable {
 	 * 
 	 */
 	@Override
-	public boolean isInitialRow(final int r) {
-		return r == ROW - 2;
+	public int getInitialRow() {
+		return ROW - 2;
+	}
+
+	/**
+	 * 
+	 */
+	@Override
+	public boolean isValStart(final int rowStart) {
+		return rowStart == this.getInitialRow();
 	}
 
 }

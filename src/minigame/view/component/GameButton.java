@@ -1,35 +1,35 @@
 package minigame.view.component;
 
 import java.awt.Color;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
+
+import javax.swing.Icon;
 import javax.swing.JButton;
 
 import org.apache.commons.lang3.Pair;
 
-import minigame.controller.Controller;
+import minigame.controller.ControllerMini;
 import minigame.main.MiniGame;
+import minigame.utility.Utility;
 
 /**
  * 
  * @author maric
  *
  */
-public class GameButton extends JButton {
+public class GameButton extends JButton implements ActionListener {
 
 	/**
 	 * 
 	 */
 	private static final long serialVersionUID = 5145531697585249604L;
 
-	private static final String VOID_LAB = " ";
+	private static final ControllerMini CONTROLLER = MiniGame.getControllerMiniGame();
 	private static final String START_LAB = "START!";
-	private static final String TIME_LAB = "TIME!";
-	
 	private Pair<Integer, Integer> coord;
-	/**
-	 * 
-	 */
-	private static final Controller CONTROLLER = MiniGame.CONTROLLER;
-
+	private boolean isButtonTime = false;
+	private static final Icon ICONTIME = GameButtonIcon.createTimeIcon();
 	/**
 	 * @param p
 	 *            coord
@@ -37,31 +37,36 @@ public class GameButton extends JButton {
 	public GameButton(final Pair<Integer, Integer> p) {
 		this.setBackground(Color.WHITE);
 		this.setCoord(p);
+		this.addActionListener(this);
+	}
+	
+	@Override
+	public final void actionPerformed(final ActionEvent e) {
+		ControllerMini.log(this.toString());
 
-		this.addActionListener(e -> {
-
-			final GameButton but = ((GameButton) e.getSource());
-			Controller.log(this.toString());
-
-			if (CONTROLLER.getGameTable().isInitialRow(this.coord.left)) {
-				if (but.getText() == START_LAB) {
-					CONTROLLER.startGame();
-				}
-
-				if (but.getText() == TIME_LAB) {
-					CONTROLLER.getTime().addTime();
-					Controller.log("Add Time");
-				}
-
-				if (but.getBackground().equals(Color.WHITE)) {
-					CONTROLLER.endGame();
-				} else {
-					CONTROLLER.move();
-					CONTROLLER.getScore().setScore();
-					CONTROLLER.createViewGame().setWorld();
-				}
+		if (this.isRowOfGame()) {
+			if (this.getText() == START_LAB) {
+				CONTROLLER.startGame();
 			}
-		});
+
+			if (this.isButtonTime) {
+				CONTROLLER.getTime().addTime();
+				ControllerMini.log("Add Time");
+			}
+
+			if (this.getBackground().equals(Color.WHITE)) {
+				this.setBackground(Color.RED);
+				CONTROLLER.endGame();
+			} else {
+				CONTROLLER.move();
+				CONTROLLER.getScore().setScore();
+				CONTROLLER.getViewGame().setWorld();
+			}
+		}
+	}
+	
+	private boolean isRowOfGame() {
+		return this.coord.left == CONTROLLER.getGameTable().getInitialRow();
 	}
 
 	/**
@@ -79,28 +84,48 @@ public class GameButton extends JButton {
 	public void setCoord(final Pair<Integer, Integer> coord) {
 		this.coord = coord;
 	}
+	
+	/**
+	 * 
+	 * @param cond
+	 *            if is true add time
+	 */
+	public void setAsButtonTime(final boolean cond) {
+		isButtonTime = cond;
+	}
+	
+	/**
+	 * 
+	 */
+	public void setTextStart() {
+		this.setText(START_LAB);
+	}
 
 	/**
 	 * 
 	 * @return Start String
 	 */
-	public static String getStartString() {
-		return START_LAB;
+	public boolean isGameButtonStart() {
+		return this.getText() == START_LAB;
 	}
 
 	/**
 	 * 
-	 * @return Time String 
 	 */
-	public static String getTimeString() {
-		return TIME_LAB;
+	public void setIcon() {
+		if (this.isButtonTime) {
+			this.setIcon(ICONTIME);
+		} 
 	}
 	
 	/**
-	 * @return String Default 
+	 * 
 	 */
-	public static String getDefaultString() {
-		return VOID_LAB;
+	public void reset() {
+		this.setBackground(Color.WHITE);
+		this.setIcon(null);
+		this.setEnabled(true);
+		this.setAsButtonTime(false);
 	}
 
 	/**
@@ -109,6 +134,33 @@ public class GameButton extends JButton {
 	@Override
 	public String toString() {
 		return "Button: [ coord: " + this.getCoord() + ", color: " +  this.getBackground() + " ]";
+	}
+
+	
+	/**
+	 * 
+	 * @author maric
+	 *
+	 */
+	private static final class GameButtonIcon {
+
+		/**
+		 * 
+		 */
+		private static final String PATH_TIME = "res/minigame/time.gif";
+		private static final int HEIGHT_TIME = 100;
+		private static final int WIDTH_TIME = 100;
+
+		private GameButtonIcon() {
+		}
+
+		/**
+		 * 
+		 * @return icon time
+		 */
+		public static Icon createTimeIcon() {
+			return Utility.createIcon(PATH_TIME, WIDTH_TIME, HEIGHT_TIME);
+		}
 	}
 
 }
