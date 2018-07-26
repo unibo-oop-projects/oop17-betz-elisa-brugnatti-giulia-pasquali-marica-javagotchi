@@ -112,6 +112,7 @@ public final class ViewGame extends FrameDefault {
 	private void paintRandomButton(final int i) {
 		final GameButton b = getGameButton(Pair.of(i, Utility.generateRandom(dimensionGame.right, false).intValue()));
 		b.setBackground(Utility.generateRandomColor());
+		b.setIcon();
 		if (i == CONTROLLER.getGameTable().getInitialRow()) {
 			b.setTextStart();
 		}

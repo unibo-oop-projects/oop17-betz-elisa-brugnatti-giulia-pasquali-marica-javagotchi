@@ -9,6 +9,7 @@ import javax.swing.JButton;
 
 import org.apache.commons.lang3.Pair;
 
+import javagotchi.model.information.Avatar;
 import minigame.controller.ControllerMini;
 import minigame.main.MiniGame;
 import minigame.utility.Utility;
@@ -30,6 +31,7 @@ public class GameButton extends JButton implements ActionListener {
 	private Pair<Integer, Integer> coord;
 	private boolean isButtonTime = false;
 	private static final Icon ICONTIME = GameButtonIcon.createTimeIcon();
+	private static final Icon ICONAVATAR = null; // = GameButtonIcon.createAvatarIcon(Avatar.PANDA);
 	/**
 	 * @param p
 	 *            coord
@@ -115,9 +117,11 @@ public class GameButton extends JButton implements ActionListener {
 	public void setIcon() {
 		if (this.isButtonTime) {
 			this.setIcon(ICONTIME);
-		} 
+		} else {
+			this.setIcon(ICONAVATAR);
+		}
 	}
-	
+
 	/**
 	 * 
 	 */
@@ -133,9 +137,9 @@ public class GameButton extends JButton implements ActionListener {
 	 */
 	@Override
 	public String toString() {
-		return "Button: [ coord: " + this.getCoord() + ", color: " +  this.getBackground() + " ]";
+		return "Button: [ coord: " + this.getCoord() + ", color: " + this.getBackground() + " ]";
 	}
-	
+
 	/**
 	 * 
 	 * @author maric
@@ -150,6 +154,13 @@ public class GameButton extends JButton implements ActionListener {
 		private static final int HEIGHT_TIME = 100;
 		private static final int WIDTH_TIME = 100;
 
+		/**
+		 * 
+		 */
+		private static String pathAvatar;
+		private static final int HEIGHT_AVATAR = 80;
+		private static final int WIDTH_AVATAR = 80;
+
 		private GameButtonIcon() {
 		}
 
@@ -159,6 +170,31 @@ public class GameButton extends JButton implements ActionListener {
 		 */
 		public static Icon createTimeIcon() {
 			return Utility.createIcon(PATH_TIME, WIDTH_TIME, HEIGHT_TIME);
+		}
+
+		/**
+		 * @param avatar
+		 * @return icon avatar
+		 */
+		public static Icon createAvatarIcon(final Avatar avatar) {
+			selectedAvatar(avatar);
+			return Utility.createIcon(pathAvatar, WIDTH_AVATAR, HEIGHT_AVATAR);
+		}
+
+		private static void selectedAvatar(final Avatar avatar) {
+			switch (avatar) {
+			case FOX:
+				pathAvatar = "res/home/fox.gif";
+				break;
+			case CAT:
+				pathAvatar = "res/home/cat.gif";
+				break;
+			case PANDA:
+				pathAvatar = "res/home/panda.gif";
+				break;
+			default:
+				break;
+			}
 		}
 	}
 
