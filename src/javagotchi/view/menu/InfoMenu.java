@@ -27,61 +27,64 @@ import javagotchi.model.information.Information;
 
 public class InfoMenu implements Menu {
 
-    private static final double MENU_PERC_WIDTH = 0.32;
-    private static final double MENU_PERC_HEIGHT = 0.30;
-    private static final int TABLES_NUM = 1;
+	private static final double MENU_PERC_WIDTH = 0.32;
+	private static final double MENU_PERC_HEIGHT = 0.30;
+	private static final int TABLES_NUM = 1;
 
-    private final Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();
-    private Optional<JFrame> frame;  
-    private Controller controller;
-    private View view;
-    public InfoMenu(final Controller controller, final View view) {
-    	this.view = view;
-    	this.controller = controller;
-    	JPanel mainPanel = new JPanel();
-    	JPanel controlPanel = new JPanel();
+	private final Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();
+	private Optional<JFrame> frame;
+	private Controller controller;
+	private View view;
 
-        final JButton backButton = new JButton("BACK");
-        controlPanel.add(backButton);
+	public InfoMenu(final Controller controller, final View view) {
+		this.view = view;
+		this.controller = controller;
+		JPanel mainPanel = new JPanel();
+		JPanel controlPanel = new JPanel();
 
-        List<Javagotchi> infoList = new ArrayList<>();
-        infoList = this.controller.getListJavagotchi();
-        System.out.println("Creating InfoMenu..."); 
-        this.frame = Optional.of(new JFrame("Tamagotchi - Information"));
-        this.frame.get().setSize((int) (screenSize.getWidth() * MENU_PERC_WIDTH), (int) (screenSize.getHeight() * MENU_PERC_HEIGHT));
-        this.frame.get().setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+		final JButton backButton = new JButton("BACK");
+		controlPanel.add(backButton);
 
-        List<InfoTableLine> lines = new ArrayList<>();
-        infoList.forEach(e -> {
-            lines.add(new InfoTableLine(e.getInformation().getName(), e.getInformation().getAvatar().toString(), e.getInformation().getGender().toString(), e.getInformation().getAge()));
-        });
+		List<Javagotchi> infoList = new ArrayList<>();
+		infoList = this.controller.getListJavagotchi();
+		System.out.println("Creating InfoMenu...");
+		this.frame = Optional.of(new JFrame("Tamagotchi - Information"));
+		this.frame.get().setSize((int) (screenSize.getWidth() * MENU_PERC_WIDTH),
+				(int) (screenSize.getHeight() * MENU_PERC_HEIGHT));
+		this.frame.get().setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 
-        InfoTableModel tableModel = new InfoTableModel(lines, controller);
-        JTable valuesTable = new JTable(tableModel);
+		List<InfoTableLine> lines = new ArrayList<>();
+		infoList.forEach(e -> {
+			lines.add(new InfoTableLine(e.getInformation().getName(), e.getInformation().getAvatar().toString(),
+					e.getInformation().getGender().toString(), e.getInformation().getAge()));
+		});
 
-        JScrollPane scrc1 = new JScrollPane(valuesTable);
-        scrc1.setBorder(new TitledBorder("Tamagotchi - Information")); 
-        mainPanel.add(scrc1);
+		InfoTableModel tableModel = new InfoTableModel(lines, controller);
+		JTable valuesTable = new JTable(tableModel);
 
-        backButton.addActionListener(e -> {
-            InfoMenu.this.frame.get().setVisible(false); 
-            InfoMenu.this.view.getMenuManager().showMainMenu();
-        });
+		JScrollPane scrc1 = new JScrollPane(valuesTable);
+		scrc1.setBorder(new TitledBorder("Tamagotchi - Information"));
+		mainPanel.add(scrc1);
 
-        this.frame.get().getContentPane().add(mainPanel, BorderLayout.CENTER);
+		backButton.addActionListener(e -> {
+			InfoMenu.this.frame.get().setVisible(false);
+			InfoMenu.this.view.getMenuManager().showMainMenu();
+		});
 
-        this.frame.get().getContentPane().add(controlPanel, BorderLayout.SOUTH);
+		this.frame.get().getContentPane().add(mainPanel, BorderLayout.CENTER);
 
-        this.frame.get().setResizable(true);
-        this.frame.get().setLocationRelativeTo(null);
-        this.frame.get().setDefaultCloseOperation(WindowConstants.HIDE_ON_CLOSE);
-    }
+		this.frame.get().getContentPane().add(controlPanel, BorderLayout.SOUTH);
 
-    @Override
-    public void show() {
-        if (this.frame.isPresent()) {
-            this.frame.get().setVisible(true);
-            System.out.println("Showing StatsMenu...");
-        }
-    }
+		this.frame.get().setResizable(true);
+		this.frame.get().setLocationRelativeTo(null);
+		this.frame.get().setDefaultCloseOperation(WindowConstants.HIDE_ON_CLOSE);
+	}
+
+	@Override
+	public void show() {
+		if (this.frame.isPresent()) {
+			this.frame.get().setVisible(true);
+			System.out.println("Showing StatsMenu...");
+		}
+	}
 }

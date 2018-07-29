@@ -8,6 +8,7 @@ import javax.swing.JOptionPane;
 
 import minigame.controller.Controller;
 import minigame.controller.ControllerMiniGame;
+
 /**
  * 
  * @author maric
@@ -31,8 +32,8 @@ public class GameOver extends OptionPane {
 	 *            frame to close if press BACK
 	 */
 	public GameOver(final JFrame frame) {
-		super(frame, CONTROLLER.createViewGame().textBestScore() + "\n" + CONTROLLER.createViewGame().textScore(), GAMEOVER,
-				JOptionPane.INFORMATION_MESSAGE);
+		super(frame, CONTROLLER.createViewGame().textBestScore() + "\n" + CONTROLLER.createViewGame().textScore(),
+				GAMEOVER, JOptionPane.INFORMATION_MESSAGE);
 	}
 
 	@Override

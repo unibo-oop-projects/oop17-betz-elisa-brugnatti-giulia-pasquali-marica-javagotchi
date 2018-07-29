@@ -192,4 +192,3 @@ public final class ViewGame extends FrameDefault {
 		return BESTSCORELAB + CONTROLLER.getScore().getBestScore();
 	}
 }
-

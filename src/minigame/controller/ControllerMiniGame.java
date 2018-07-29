@@ -87,7 +87,7 @@ public final class ControllerMiniGame implements Controller {
 	private boolean isInUseViewGame() {
 		return actualGame != null;
 	}
-	
+
 	/**
 	 * 
 	 */
@@ -175,7 +175,7 @@ public final class ControllerMiniGame implements Controller {
 	public Time getTime() {
 		return time;
 	}
-	
+
 	/**
 	 * 
 	 */
@@ -192,7 +192,7 @@ public final class ControllerMiniGame implements Controller {
 		final Iterator<Pair<Integer, Integer>> it = gameTable.move().iterator();
 		actualGame.getButtons().forEach(b -> b.setCoord(it.next()));
 	}
-	
+
 	/**
 	 * 
 	 * @param sec
@@ -203,7 +203,7 @@ public final class ControllerMiniGame implements Controller {
 			this.update(() -> actualGame.setTime(sec));
 		}
 	}
-	
+
 	private void update(final Runnable run) {
 		javax.swing.SwingUtilities.invokeLater(run);
 	}
@@ -221,4 +221,3 @@ public final class ControllerMiniGame implements Controller {
 		Controller.log("Game State: " + gameState);
 	}
 }
-

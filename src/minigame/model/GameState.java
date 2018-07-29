@@ -1,4 +1,5 @@
 package minigame.model;
+
 /**
  * 
  * @author maric
@@ -6,8 +7,8 @@ package minigame.model;
  */
 
 public enum GameState {
-    /**
-     * 
-     */
-    NULL, STARTED, FINISHED, PAUSE;
+	/**
+	 * 
+	 */
+	NULL, STARTED, FINISHED, PAUSE;
 }

@@ -21,13 +21,13 @@ public interface GameTable {
 	 * @return col
 	 */
 	int getCol();
-	
+
 	/**
 	 * 
 	 * @return list coord
 	 */
 	List<Pair<Integer, Integer>> getCoords();
-	
+
 	/**
 	 * 
 	 * @param coord

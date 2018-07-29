@@ -14,11 +14,12 @@ public interface MiniGame {
 	 * 
 	 */
 	Controller CONTROLLER = ControllerMiniGame.getInstance();
-    /**
-     * 
-     */
-    static void startGame() {
-    	CONTROLLER.createViewGame().display();
+
+	/**
+	 * 
+	 */
+	static void startGame() {
+		CONTROLLER.createViewGame().display();
 		CONTROLLER.createMiniTutorial();
-    }
+	}
 }

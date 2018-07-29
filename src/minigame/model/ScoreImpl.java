@@ -29,14 +29,14 @@ public class ScoreImpl implements Score {
 			+ "BestScore.txt";
 	private static final String NAME = "";
 	private final Map<String, Integer> bestScoreMap = new HashMap<>();
-	
+
 	/**
 	 * 
 	 */
 	public ScoreImpl() {
 		score = SCORE_START;
 	}
-	
+
 	@Override
 	public int getScore() {
 		return this.score;
@@ -47,14 +47,13 @@ public class ScoreImpl implements Score {
 		this.score += INC;
 	}
 
-
 	@Override
 	public int getBestScore() {
 		this.createOrReadFile();
 		this.writeBestScore();
 		return bestScoreMap.get(NAME);
 	}
-	
+
 	private void createOrReadFile() {
 		final File f = new File(fileBestScore);
 		if (!f.exists()) {

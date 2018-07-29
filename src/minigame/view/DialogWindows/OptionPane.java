@@ -13,79 +13,77 @@ import javax.swing.JOptionPane;
  */
 public abstract class OptionPane extends JOptionPane {
 
-    /**
-     * 
-     */
-    private static final long serialVersionUID = -5612370877343423058L;
+	/**
+	 * 
+	 */
+	private static final long serialVersionUID = -5612370877343423058L;
 
-    /**
-     * 
-     */
-    private List<Object> options = new ArrayList<>();
+	/**
+	 * 
+	 */
+	private List<Object> options = new ArrayList<>();
 
-    /**
-     * 
-     */
-    private JFrame frameclose;
+	/**
+	 * 
+	 */
+	private JFrame frameclose;
 
-    /**
-     * 
-     * @param frame 
-     * @param string 
-     * @param nameJDialog 
-     * @param messageType 
-     */
-    public OptionPane(final JFrame frame, final String string, final String nameJDialog, final int messageType) {
-        this.frameclose = frame;
-        JOptionPane.showOptionDialog(frame, string, nameJDialog, this.optionType(), messageType, null,
-                options.toArray(), options.get(1));
-    }
+	/**
+	 * 
+	 * @param frame
+	 * @param string
+	 * @param nameJDialog
+	 * @param messageType
+	 */
+	public OptionPane(final JFrame frame, final String string, final String nameJDialog, final int messageType) {
+		this.frameclose = frame;
+		JOptionPane.showOptionDialog(frame, string, nameJDialog, this.optionType(), messageType, null,
+				options.toArray(), options.get(1));
+	}
 
-    /**
-     * 
-     * @param string 
-     * @param nameJDialog 
-     * @param messageType 
-     */
-    public OptionPane(final String string, final String nameJDialog, final int messageType) {
-        JOptionPane.showOptionDialog(this, string, nameJDialog, this.optionType(), messageType, null,
-                options.toArray(), options.get(0));
-    }
+	/**
+	 * 
+	 * @param string
+	 * @param nameJDialog
+	 * @param messageType
+	 */
+	public OptionPane(final String string, final String nameJDialog, final int messageType) {
+		JOptionPane.showOptionDialog(this, string, nameJDialog, this.optionType(), messageType, null, options.toArray(),
+				options.get(0));
+	}
 
-    /**
-     * 
-     * @return 
-     */
-    public abstract int optionType();
+	/**
+	 * 
+	 * @return
+	 */
+	public abstract int optionType();
 
+	/**
+	 * 
+	 */
+	public abstract void setEvent();
 
+	/**
+	 * 
+	 * @return
+	 */
+	public List<Object> getMyOptions() {
+		return options;
+	}
 
-    /**
-     * 
-     */
-    public abstract void setEvent();
+	/**
+	 * 
+	 * @param options
+	 */
+	public void setOptions(final List<Object> options) {
+		this.options.addAll(options);
+	}
 
-    /**
-     * 
-     * @return 
-     */
-    public List<Object> getMyOptions() {
-        return options;
-    }
-
-    /**
-     * 
-     * @param options 
-     */
-    public void setOptions(final List<Object> options) {
-        this.options.addAll(options);
-    }
-
-    /**
-     * 
-     * @return 
-     */
-    public JFrame getFrameclose() {
-        return frameclose;
-    }
+	/**
+	 * 
+	 * @return
+	 */
+	public JFrame getFrameclose() {
+		return frameclose;
+	}
 }

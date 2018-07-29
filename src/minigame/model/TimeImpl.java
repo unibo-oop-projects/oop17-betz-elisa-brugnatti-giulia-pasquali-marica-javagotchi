@@ -34,9 +34,9 @@ public class TimeImpl implements Time {
 	 *            seconds start
 	 */
 	public TimeImpl(final int secondsStart) {
-		seconds = secondsStart;	
+		seconds = secondsStart;
 	}
-	
+
 	private TimerTask timeTask = new TimerTask() {
 		@Override
 		public void run() {
@@ -51,7 +51,7 @@ public class TimeImpl implements Time {
 			}
 		};
 	};
-	
+
 	private boolean isStop() {
 		return seconds <= 0;
 	}
@@ -105,7 +105,7 @@ public class TimeImpl implements Time {
 	public boolean isTimeGame() {
 		return seconds < TIME_START && seconds > 0;
 	}
-	
+
 	/**
 	 * 
 	 */
@@ -113,7 +113,7 @@ public class TimeImpl implements Time {
 	public boolean isTimeStart() {
 		return seconds == TIME_START;
 	}
-	
+
 	/**
 	 * 
 	 */
@@ -134,4 +134,3 @@ public class TimeImpl implements Time {
 		return new Random().nextInt(TIME_START - 1) + 1 == seconds;
 	}
 }
-

@@ -5,7 +5,6 @@ import static org.junit.Assert.assertTrue;
 
 import java.util.Arrays;
 
-
 import org.apache.commons.lang3.Pair;
 
 import minigame.controller.Controller;
@@ -41,27 +40,26 @@ public class Test {
 		con.closeGame();
 	}
 
-    /**
-    * 
-    */
-    @org.junit.Test
-    public void testTimeThread() {
-        int oneSecond = 1000;
-        int secondStart = 5;
-        int secondEnd = 0;
+	/**
+	* 
+	*/
+	@org.junit.Test
+	public void testTimeThread() {
+		int oneSecond = 1000;
+		int secondStart = 5;
+		int secondEnd = 0;
 		final Time time1 = new TimeImpl(secondStart);
 
-        ControllerMiniGame.getInstance().createViewGame();
+		ControllerMiniGame.getInstance().createViewGame();
 
-        time1.start();
-        try {
-            Thread.sleep(secondStart * oneSecond);
-        } catch (InterruptedException e) {
-            e.printStackTrace();
-        }
-        assertEquals(time1.getSeconds(), secondEnd);
+		time1.start();
+		try {
+			Thread.sleep(secondStart * oneSecond);
+		} catch (InterruptedException e) {
+			e.printStackTrace();
+		}
+		assertEquals(time1.getSeconds(), secondEnd);
 
-    }
-
+	}
 
 }

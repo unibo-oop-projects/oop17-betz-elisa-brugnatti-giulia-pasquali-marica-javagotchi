@@ -23,7 +23,7 @@ public class GameButton extends JButton {
 	private static final String VOID_LAB = " ";
 	private static final String START_LAB = "START!";
 	private static final String TIME_LAB = "TIME!";
-	
+
 	private Pair<Integer, Integer> coord;
 	/**
 	 * 
@@ -74,7 +74,7 @@ public class GameButton extends JButton {
 
 	/**
 	 * 
-	 * @param coord 
+	 * @param coord
 	 */
 	public void setCoord(final Pair<Integer, Integer> coord) {
 		this.coord = coord;
@@ -90,14 +90,14 @@ public class GameButton extends JButton {
 
 	/**
 	 * 
-	 * @return Time String 
+	 * @return Time String
 	 */
 	public static String getTimeString() {
 		return TIME_LAB;
 	}
-	
+
 	/**
-	 * @return String Default 
+	 * @return String Default
 	 */
 	public static String getDefaultString() {
 		return VOID_LAB;
@@ -108,6 +108,6 @@ public class GameButton extends JButton {
 	 */
 	@Override
 	public String toString() {
-		return "Button: [ coord: " + this.getCoord() + ", color: " +  this.getBackground() + " ]";
+		return "Button: [ coord: " + this.getCoord() + ", color: " + this.getBackground() + " ]";
 	}
 }

@@ -1,48 +1,50 @@
 package javagotchi.model.information;
 
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
 import java.io.Serializable;
-import java.util.ArrayList;
-import java.util.Iterator;
-import java.util.List;
+
+import javax.swing.Timer;
+
 
 public class InformationImpl implements Information, Serializable {
- 
 
-    private static final long serialVersionUID = 6317661835084379622L;
-    private String name; 
-    private int age;
-    private Gender gender;
-    private Avatar avatar;
+	private static final long serialVersionUID = 6317661835084379622L;
+	private String name;
+	private int age;
+	private Gender gender;
+	private Avatar avatar;
+	int delay=1;
+	
+	public String getName() {
+		return name;
+	}
 
-    public String getName() {
-        return name;
-    }
+	public void setName(String name) {
+		this.name = name;
+	}
 
-    public void setName(String name) {
-        this.name = name;
-    }
+	public void setGender(Gender gender) {
+		this.gender = gender;
+	}
 
-    public void setGender(Gender gender) {
-        this.gender = gender;
-    }
+	public Gender getGender() {
+		return gender;
+	}
 
-    public Gender getGender() {
-        return gender;
-    }
+	public Avatar getAvatar() {
+		return avatar;
+	}
 
-    public Avatar getAvatar() {
-        return avatar;
-    }
+	public void setAvatar(Avatar avatar) {
+		this.avatar = avatar;
+	}
 
-    public void setAvatar(Avatar avatar) {
-        this.avatar = avatar;
-    }
+	public Integer getAge() {
+		return age;
+	}
 
-    public Integer getAge() {
-        return age;
-    }
-
-    public void setAge(final int age) {
-        this.age = age;
-    }
+	public void getOlder() {
+		this.age++;
+	}
 }

@@ -16,76 +16,77 @@ import javax.swing.border.TitledBorder;
 
 import javagotchi.controller.Controller;
 
-
 public class MainMenu implements Menu {
 
-    private static final double MENU_PERC_WIDTH = 0.30;
-    private static final double MENU_PERC_HEIGHT = 0.30;
-    private final Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();
-    private Optional<JFrame> frame;
-    private View view;
-    public MainMenu(final Controller controller, final View view) {
-    	this.view= view;
-        System.out.println("Creating MainMenu..."); // log for testing
-        this.frame = Optional.of(new JFrame("Menu"));
-        this.frame.get().setSize((int) (screenSize.getWidth() * MENU_PERC_WIDTH), (int) (screenSize.getHeight() * MENU_PERC_HEIGHT));
-        this.frame.get().setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        final JPanel panel = new JPanel();
-        final JButton selectionButton = new JButton("Saved Avatar");
-        final JButton infoButton = new JButton("Info");
-        final JButton guideButton = new JButton("Guide");
-        final JButton exitButton = new JButton("Exit");
-        
-       selectionButton.addActionListener(new ActionListener() {
-            @Override
-            public void actionPerformed(final ActionEvent e) {
-                MainMenu.this.frame.get().setVisible(false);
-                System.out.println("Selcting avatar...");
-                view.getMenuManager().showSavedAvatarMenu();
-            }
-        });
+	private static final double MENU_PERC_WIDTH = 0.30;
+	private static final double MENU_PERC_HEIGHT = 0.30;
+	private final Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();
+	private Optional<JFrame> frame;
+	private View view;
 
-        exitButton.addActionListener(new ActionListener() {
-            @Override
-            public void actionPerformed(final ActionEvent e) {
-                System.out.println("Exiting application...");
-                System.exit(0);
-            }
-        });
+	public MainMenu(final Controller controller, final View view) {
+		this.view = view;
+		System.out.println("Creating MainMenu..."); // log for testing
+		this.frame = Optional.of(new JFrame("Menu"));
+		this.frame.get().setSize((int) (screenSize.getWidth() * MENU_PERC_WIDTH),
+				(int) (screenSize.getHeight() * MENU_PERC_HEIGHT));
+		this.frame.get().setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+		final JPanel panel = new JPanel();
+		final JButton selectionButton = new JButton("Saved Avatar");
+		final JButton infoButton = new JButton("Info");
+		final JButton guideButton = new JButton("Guide");
+		final JButton exitButton = new JButton("Exit");
 
-        infoButton.addActionListener(new ActionListener() {
-            @Override
-            public void actionPerformed(final ActionEvent e) {
-                MainMenu.this.frame.get().setVisible(false);
-                view.getMenuManager().showInfoMenu();
-            }
-        });
+		selectionButton.addActionListener(new ActionListener() {
+			@Override
+			public void actionPerformed(final ActionEvent e) {
+				MainMenu.this.frame.get().setVisible(false);
+				System.out.println("Selcting avatar...");
+				view.getMenuManager().showSavedAvatarMenu();
+			}
+		});
 
-        panel.setLayout(new GridBagLayout());
-        panel.setBorder(new TitledBorder("Game Menu")); 
-        final GridBagConstraints constraints = new GridBagConstraints(); 
-        constraints.gridy = 0; // row 1
-        constraints.insets = new Insets(4, 4, 4, 4);
-        constraints.fill = GridBagConstraints.HORIZONTAL; 
-        panel.add(selectionButton, constraints); 
-        constraints.gridy++; // row 2
-        panel.add(infoButton, constraints);
-        constraints.gridy++; // row 3
-        panel.add(guideButton, constraints);
-        constraints.gridy++; // row 4
-        panel.add(exitButton, constraints);
+		exitButton.addActionListener(new ActionListener() {
+			@Override
+			public void actionPerformed(final ActionEvent e) {
+				System.out.println("Exiting application...");
+				System.exit(0);
+			}
+		});
 
-        this.frame.get().setResizable(false);
-        this.frame.get().getContentPane().add(panel);
-        this.frame.get().setLocationRelativeTo(null);
-    }
+		infoButton.addActionListener(new ActionListener() {
+			@Override
+			public void actionPerformed(final ActionEvent e) {
+				MainMenu.this.frame.get().setVisible(false);
+				view.getMenuManager().showInfoMenu();
+			}
+		});
 
-    @Override
-    public void show() {
-        if (this.frame.isPresent()) {
-            this.frame.get().setVisible(true);
-            System.out.println("Showing MainMenu..."); // log
-            return;
-        }
-    }
+		panel.setLayout(new GridBagLayout());
+		panel.setBorder(new TitledBorder("Game Menu"));
+		final GridBagConstraints constraints = new GridBagConstraints();
+		constraints.gridy = 0; // row 1
+		constraints.insets = new Insets(4, 4, 4, 4);
+		constraints.fill = GridBagConstraints.HORIZONTAL;
+		panel.add(selectionButton, constraints);
+		constraints.gridy++; // row 2
+		panel.add(infoButton, constraints);
+		constraints.gridy++; // row 3
+		panel.add(guideButton, constraints);
+		constraints.gridy++; // row 4
+		panel.add(exitButton, constraints);
+
+		this.frame.get().setResizable(false);
+		this.frame.get().getContentPane().add(panel);
+		this.frame.get().setLocationRelativeTo(null);
+	}
+
+	@Override
+	public void show() {
+		if (this.frame.isPresent()) {
+			this.frame.get().setVisible(true);
+			System.out.println("Showing MainMenu..."); // log
+			return;
+		}
+	}
 }

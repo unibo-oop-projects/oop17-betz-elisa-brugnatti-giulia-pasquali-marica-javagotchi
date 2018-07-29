@@ -79,7 +79,7 @@ public interface Controller {
 	 * @return time
 	 */
 	Time getTime();
-	
+
 	/**
 	 * @return score
 	 */

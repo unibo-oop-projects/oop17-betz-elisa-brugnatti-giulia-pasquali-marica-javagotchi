@@ -1,4 +1,5 @@
 package minigame.model;
+
 /**
  * 
  * @author maric
@@ -36,19 +37,19 @@ public interface Time {
 	 * @return time start
 	 */
 	int getTimeStart();
-	
+
 	/**
 	 * 
 	 * @return
 	 */
 	boolean isTimeGame();
-	
+
 	/**
 	 * 
 	 * @return
 	 */
 	boolean isTimeStart();
-	
+
 	/**
 	 * 
 	 */
