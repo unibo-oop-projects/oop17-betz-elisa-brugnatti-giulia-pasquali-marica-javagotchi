@@ -14,7 +14,7 @@ public class InformationImpl implements Information, Serializable {
 	private int age;
 	private Gender gender;
 	private Avatar avatar;
-	int delay=1;
+	private boolean alive = false;
 	
 	public String getName() {
 		return name;
@@ -46,5 +46,13 @@ public class InformationImpl implements Information, Serializable {
 
 	public void getOlder() {
 		this.age++;
+	}
+	
+	public void setAlive(Boolean bool) {
+		this.alive = bool;
+	}
+
+	public Boolean getAlive() {
+		return alive;
 	}
 }

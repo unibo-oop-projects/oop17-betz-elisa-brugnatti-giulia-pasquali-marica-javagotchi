@@ -70,8 +70,7 @@ public class SavedAvatarMenu<JRadioButtons> implements Menu {
 		final JButton deleteButton = new JButton("FREE AVATAR");
 
 		final ButtonGroup buttonsGroup = new ButtonGroup();
-		buttons = IntStream.range(0, 3).mapToObj(i -> new JRadioButton(" ")).peek(buttonsGroup::add)
-				.peek(jb -> jb.setEnabled(false)).collect(Collectors.toList());
+		buttons = IntStream.range(0, 3).mapToObj(i -> new JRadioButton(" ")).peek(buttonsGroup::add).peek(jb -> jb.setEnabled(false)).collect(Collectors.toList());
 
 		mainPanel.setBorder(new TitledBorder("Saved Avatar"));
 		mainPanel.setLayout(new BorderLayout());
@@ -103,15 +102,16 @@ public class SavedAvatarMenu<JRadioButtons> implements Menu {
 
 		playButton.addActionListener(e -> {
 			buttons.forEach(j -> {
-				if (j.isSelected()) {
-					int index = this.buttons.indexOf(j);
+				int index = this.buttons.indexOf(j);
+				if (j.isSelected() && listInformation.get(index).getInformation().getAlive()) {
 					this.avatarChosen = this.listInformation.get(index);
+				}else {
+					JOptionPane.showMessageDialog(frame, "This Javagotchi is dead, \n you have to choose another one");
 				}
 			});
 			SavedAvatarMenu.this.frame.setVisible(false);
 			System.out.println("Avatar scelto:" + avatarChosen.getInformation().getName());
-			// ELi da qui devi chiamare la tua roba AvatarChosen contiene una copia
-			// dell'avatar
+			// ELi da qui devi chiamare la tua roba AvatarChosen contiene una copia dell'avatar
 		});
 
 		backButton.addActionListener(e -> {
@@ -156,20 +156,19 @@ public class SavedAvatarMenu<JRadioButtons> implements Menu {
 	private void setAvatarPanel() {
 		constraint.gridy = 0;
 		constraint.gridx = 0;
-		listInformation.forEach(e -> {
-			buttons.get(listInformation.indexOf(e)).setEnabled(true);
-			buttons.get(listInformation.indexOf(e))
-					.setText(listInformation.get(listInformation.indexOf(e)).getInformation().getName().toUpperCase());
-			if (listInformation.get(listInformation.indexOf(e)).getInformation().getAvatar().toString()
-					.equals(Avatar.FOX.toString())) {
+		listInformation.forEach(e -> {		
+			buttons.get(listInformation.indexOf(e)).setText(listInformation.get(listInformation.indexOf(e)).getInformation().getName().toUpperCase());
+			if (listInformation.get(listInformation.indexOf(e)).getInformation().getAvatar().toString().equals(Avatar.FOX.toString())) {
 				avatarPanel.add(this.imagesLabel.get(0), constraint);
+				buttons.get(listInformation.indexOf(e)).setEnabled(true);
 				this.imagesLabel.get(0).setEnabled(true);
-			} else if (listInformation.get(listInformation.indexOf(e)).getInformation().getAvatar().toString()
-					.equals(Avatar.PANDA.toString())) {
+			} else if (listInformation.get(listInformation.indexOf(e)).getInformation().getAvatar().toString().equals(Avatar.PANDA.toString())) {
 				avatarPanel.add(this.imagesLabel.get(1), constraint);
+				buttons.get(listInformation.indexOf(e)).setEnabled(true);
 				this.imagesLabel.get(1).setEnabled(true);
 			} else {
 				avatarPanel.add(this.imagesLabel.get(2), constraint);
+				buttons.get(listInformation.indexOf(e)).setEnabled(true);
 				this.imagesLabel.get(2).setEnabled(true);
 			}
 			constraint.gridx++;

@@ -24,7 +24,7 @@ public class ViewImpl<JRadioButtons, Constraint> implements View {
 	private final Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();
 	private static final double WIDTH_PERC = 0.5;
 	private static final double HEIGHT_PERC = 0.8;
-	private static final int DELAY = 500000;
+	private static final int DELAY = 1000;
 	private Timer foxTimer;
 	private Timer catTimer;
 	private Timer pandaTimer;
@@ -89,10 +89,10 @@ public class ViewImpl<JRadioButtons, Constraint> implements View {
 		return this;
 	}
 	
-	public void startTimer(Avatar avatar) {
-		if(avatar== Avatar.FOX) {
+	public void startTimer(final Avatar avatar) {
+		if(avatar == Avatar.FOX) {
 			foxTimer.restart();
-		}else if(avatar== Avatar.PANDA) {
+		}else if(avatar == Avatar.PANDA) {
 			pandaTimer.restart();
 		}else {
 			catTimer.restart();

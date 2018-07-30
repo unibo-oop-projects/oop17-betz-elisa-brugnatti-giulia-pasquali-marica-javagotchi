@@ -43,7 +43,7 @@ public class ControllerImpl implements Controller {
 		this.addAvatarToList(model);
 		this.model.getInformation().getOlder();
 	}
-
+    
     public static ControllerImpl getControllerImpl() {
         return SINGLETON;
     }
@@ -58,23 +58,32 @@ public class ControllerImpl implements Controller {
        //views.add(v);
     	view=v;
     }
-
+    
+    @Override
     public final List<Javagotchi> getListJavagotchi() {
   		return listJavagotchi;
   	}
-
+    
+    @Override
   	 public final List<String> getListUnavatarAvailable(){
      	return this.avatarUnavailable;
      }
   	 
   	//AGGIUNTA DI UN AVATAR ALLA LISTA 
+    @Override
      public final void addAvatarToList(final Javagotchi javagotchi) {
      	this.listJavagotchi.add(javagotchi);
      	this.avatarUnavailable.add(javagotchi.getInformation().getAvatar().toString());
-     	this.getInfoManager().writeOnFile(listJavagotchi);
+     	writeOnFile();
      }
-     
+    
+    @Override
+     public final void writeOnFile() {
+    	 this.getInfoManager().writeOnFile(listJavagotchi);
+     }
+    
      //ELIMINAZIONE DI UN AVATAR DALLA LISTA (NON DAL FILE)
+    @Override
      public void deleteAvatar(String element) {
      	this.listJavagotchi.forEach(l->{
      		if(l.getInformation().getName().equalsIgnoreCase(element)) {
@@ -90,6 +99,7 @@ public class ControllerImpl implements Controller {
 		this.listJavagotchi= this.infoManager.resumeFile();
 		this.listJavagotchi.forEach(l -> {
 			this.avatarUnavailable.add(l.getInformation().getAvatar().toString());
+			this.view.startTimer(l.getInformation().getAvatar());
 		});
 	}
 	
@@ -102,6 +112,7 @@ public class ControllerImpl implements Controller {
 		}	
 	};
 	
+	@Override
 	public final ActionListener getGetOlder() {
 		return getOlder;
 	}

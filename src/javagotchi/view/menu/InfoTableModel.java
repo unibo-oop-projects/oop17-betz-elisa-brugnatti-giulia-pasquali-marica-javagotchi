@@ -10,7 +10,7 @@ import javagotchi.controller.Controller;
 public class InfoTableModel extends AbstractTableModel {
 
 	private static final long serialVersionUID = 434851830275214191L;
-	private static final int COLUMNS_NUM = 4;
+	private static final int COLUMNS_NUM = 5;
 	private List<InfoTableLine> values = new ArrayList<>();
 	private Controller controller;
 
@@ -42,7 +42,8 @@ public class InfoTableModel extends AbstractTableModel {
 			return s.getGender();
 		case 3:
 			return s.getAge();
-		// default:
+		case 4:
+			return s.getAlive();
 		}
 		return 0;
 	}
@@ -59,7 +60,8 @@ public class InfoTableModel extends AbstractTableModel {
 			return "Gender";
 		case 3:
 			return "Age";
-		default:
+		case 4: 
+			return "Alive";
 		}
 		return "";
 	}
@@ -76,7 +78,8 @@ public class InfoTableModel extends AbstractTableModel {
 			return String.class;
 		case 3:
 			return Integer.class;
-		default:
+		case 4:
+			return String.class;
 		}
 		return Object.class;
 	}
