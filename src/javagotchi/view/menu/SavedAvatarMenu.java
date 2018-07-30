@@ -43,17 +43,19 @@ public class SavedAvatarMenu<JRadioButtons> implements Menu {
 	private Controller controller;
 	private View view;
 	private List<JRadioButton> buttons;
-	private List<Javagotchi> listInformation;
 	private Javagotchi avatarChosen;
 	private List<JLabel> imagesLabel;
 	private JPanel avatarPanel;
 	private final GridBagConstraints constraint;
 	private String avatarToDelete;
-
+	private List<Javagotchi> listInformation;
+	private final Integer MAX_AVATAR=3;
+	
 	public SavedAvatarMenu(final Controller controller, final View view) {
 		this.view = view;
 		this.controller = controller;
 		this.imagesLabel = view.getImagesList();
+		this.listInformation = this.controller.getListJavagotchi();
 		System.out.println("Creating SavedAvatarMenu...");
 
 		this.frame = new JFrame("Tamagotchi  -  Saved Avatar");
@@ -120,9 +122,13 @@ public class SavedAvatarMenu<JRadioButtons> implements Menu {
 		newAvatarButton.addActionListener(new ActionListener() {
 			@Override
 			public void actionPerformed(final ActionEvent e) {
-				SavedAvatarMenu.this.frame.setVisible(false);
-				System.out.println("Selcting NEW avatar...");
-				view.getMenuManager().showInitMenu();
+				if(listInformation.size()== MAX_AVATAR) {
+					JOptionPane.showMessageDialog(frame, "There is no more space, \nif you want do create a new Javagotchi, \nyou have to delete one");
+				}else {
+					SavedAvatarMenu.this.frame.setVisible(false);
+					System.out.println("Selcting NEW avatar...");
+					view.getMenuManager().showInitMenu();
+				}
 			}
 		});
 
@@ -139,12 +145,7 @@ public class SavedAvatarMenu<JRadioButtons> implements Menu {
 						controller.deleteAvatar(this.avatarToDelete);
 					}
 				});
-			} /*
-				 * buttons.forEach(j -> { if (j.isSelected()) { int index =
-				 * this.buttons.indexOf(j); avatarToDelete =
-				 * this.listInformation.get(index).getInformation().getName(); } });
-				 */
-
+			} 
 		});
 
 		this.frame.setResizable(false);
@@ -152,8 +153,7 @@ public class SavedAvatarMenu<JRadioButtons> implements Menu {
 		this.frame.setLocationRelativeTo(null);
 	}
 
-	public void setAvatarPanel() {
-		listInformation = this.controller.getListJavagotchi();
+	private void setAvatarPanel() {
 		constraint.gridy = 0;
 		constraint.gridx = 0;
 		listInformation.forEach(e -> {

@@ -12,15 +12,10 @@ public interface GameTable {
 
 	/**
 	 * 
-	 * @return row
+	 * @return Dimension of MiniGame 
 	 */
-	int getRow();
 
-	/**
-	 * 
-	 * @return col
-	 */
-	int getCol();
+	Pair<Integer, Integer> getDimensionGamew();
 
 	/**
 	 * 
@@ -37,9 +32,16 @@ public interface GameTable {
 
 	/**
 	 * 
-	 * @return true
+	 * @return row
 	 */
-	boolean isInitialRow(final int r);
+	int getInitialRow();
+
+	/**
+	 * 
+	 * @param row selected
+	 * @return true if row is initial val
+	 */
+	boolean isValStart(int row);
 
 	/**
 	 * @return new list of coord

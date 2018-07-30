@@ -4,7 +4,7 @@ import java.util.Random;
 import java.util.Timer;
 import java.util.TimerTask;
 
-import minigame.controller.Controller;
+import minigame.controller.ControllerMini;
 import minigame.main.MiniGame;
 
 /**
@@ -19,7 +19,8 @@ public class TimeImpl implements Time {
 	private static final int INC = 3;
 	private static int seconds;
 
-	private Timer timer = new Timer();;
+	private static final ControllerMini CONTROLLER = MiniGame.getControllerMiniGame();
+	private final Timer timer = new Timer();
 
 	/**
 	 * 
@@ -28,109 +29,80 @@ public class TimeImpl implements Time {
 		seconds = TIME_START;
 	}
 
-	/**
-	 * 
-	 * @param secondsStart
-	 *            seconds start
-	 */
-	public TimeImpl(final int secondsStart) {
-		seconds = secondsStart;
+	private TimeImpl(final int secondsStart) {
+		seconds = secondsStart;	
 	}
-
-	private TimerTask timeTask = new TimerTask() {
+	
+	private final TimerTask timeTask = new TimerTask() {
 		@Override
 		public void run() {
 			if (!isStop()) {
 				seconds--;
-				Controller.log("Sec: " + seconds);
+				ControllerMini.log("Sec: " + seconds);
 
-				MiniGame.CONTROLLER.updateTimeGui(seconds);
+				CONTROLLER.updateTimeGui(seconds);
 
 			} else {
-				MiniGame.CONTROLLER.endGame();
+				CONTROLLER.endGame();
 			}
 		};
 	};
-
+	
 	private boolean isStop() {
 		return seconds <= 0;
 	}
 
-	/**
-	 * 
-	 */
-	public void start() {
+	@Override
+	public final void start() {
 		try {
 			timer.scheduleAtFixedRate(timeTask, 1000, 1000);
 		} catch (IllegalStateException ex) {
+			ex.printStackTrace();
 		}
 	}
 
-	/**
-	 * 
-	 */
-	public void stopTimer() {
+	@Override
+	public final void stopTimer() {
 		timer.cancel();
 		timer.purge();
 	}
 
-	/**
-	 * @return Time
-	 */
-	public Time restart() {
+	@Override
+	public final Time restart() {
 		return new TimeImpl(seconds);
 	}
 
-	/**
-	 * 
-	 * @return seconds
-	 */
-	public int getSeconds() {
+	@Override
+	public final int getSeconds() {
 		return seconds;
 	}
 
-	/**
-	 * 
-	 * @return time start
-	 */
 	@Override
-	public int getTimeStart() {
+	public final int getTimeStart() {
 		return TIME_START;
 	}
 
-	/**
-	 * 
-	 */
 	@Override
-	public boolean isTimeGame() {
+	public final boolean isTimeGame() {
 		return seconds < TIME_START && seconds > 0;
 	}
 
-	/**
-	 * 
-	 */
 	@Override
-	public boolean isTimeStart() {
+	public final boolean isTimeStart() {
 		return seconds == TIME_START;
 	}
 
-	/**
-	 * 
-	 */
 	@Override
-	public void addTime() {
+	public final void addTime() {
 		seconds += INC;
 		if (seconds > TIME_START) {
 			seconds = TIME_START;
 		}
-		MiniGame.CONTROLLER.updateTimeGui(seconds);
+		CONTROLLER.updateTimeGui(seconds);
 	}
 
-	/**
-	 * 
-	 */
 	@Override
-	public boolean isTimeToAddTime() {
+	public final boolean isTimeToAddTime() {
 		return new Random().nextInt(TIME_START - 1) + 1 == seconds;
 	}
 }

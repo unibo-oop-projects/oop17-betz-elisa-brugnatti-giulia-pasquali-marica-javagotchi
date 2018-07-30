@@ -2,6 +2,7 @@ package javagotchi.view.menu;
 
 import java.awt.Dimension;
 import java.awt.Toolkit;
+import java.net.URL;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -20,27 +21,29 @@ import javagotchi.model.JavagotchiImpl;
 import javagotchi.model.information.Avatar;
 
 public class ViewImpl<JRadioButtons, Constraint> implements View {
-	private static final int DELAY = 500000;
-	private final Controller controller;
 	private final Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();
 	private static final double WIDTH_PERC = 0.5;
 	private static final double HEIGHT_PERC = 0.8;
-	private MenuManager menu;
-	private Javagotchi model = new JavagotchiImpl();
-	private List<JLabel> imagesLabel = new ArrayList<JLabel>();
-	private List<String> avatarNameList = new ArrayList<>();
-	private List<Javagotchi> listInformation = new ArrayList<>();
+	private static final int DELAY = 500000;
 	private Timer foxTimer;
 	private Timer catTimer;
 	private Timer pandaTimer;
-
+	private final Controller controller;
+	private Javagotchi model;
+	private MenuManager menu;
+	private List<JLabel> imagesLabel = new ArrayList<JLabel>();
+	private List<String> avatarNameList = new ArrayList<>();
+	private List<Javagotchi> listInformation = new ArrayList<>();
+	
 	public ViewImpl(final Controller controller) {
-		menu = new MenuManagerImpl(controller, model, this);
 		this.controller =  controller;
+		this.model = new JavagotchiImpl();
+		menu = new MenuManagerImpl(controller, model, this);
+		this.setMenu(menu);
 		foxTimer = new Timer(DELAY, controller.getGetOlder());
 		catTimer = new Timer(DELAY, controller.getGetOlder());
 		pandaTimer = new Timer(DELAY, controller.getGetOlder());
-		this.setMenu(menu);
+		
 		final String catURL = "res/javagotchi/lovelyCat.gif";
 		final ImageIcon cat = new ImageIcon(catURL);
 		final String pandaURL = "res/javagotchi/lovelyPanda.gif";

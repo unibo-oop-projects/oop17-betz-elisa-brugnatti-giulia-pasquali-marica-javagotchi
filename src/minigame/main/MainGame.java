@@ -7,14 +7,16 @@ package minigame.main;
  */
 public final class MainGame {
 
-    private MainGame() {
-    }
+	private MainGame() {
+	}
 
-    /**
-     * 
-     * @param args 
-     */
-    public static void main(final String[] args) {
-        MiniGame.startGame();
-    }
+	/**
+	 * 
+	 * @param args
+	 */
+	public static void main(final String[] args) {
+		final MiniGame minigame = new MiniGameImpl();
+		minigame.startGame();
+
+	}
 }
