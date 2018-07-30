@@ -16,81 +16,82 @@ import javax.swing.border.TitledBorder;
 
 import javagotchi.controller.Controller;
 
-
 public class StartMenu implements Menu {
-    private static final double MENU_PERC_WIDTH = 0.30;
-    private static final double MENU_PERC_HEIGHT = 0.30;
-    private final Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();
-    private Optional<JFrame> frame;
-    private View view;
-public StartMenu(Controller controller, View view) {
-        System.out.println("Creating StartMenu..."); 
-        this.frame = Optional.of(new JFrame("Tamagotchi"));
-        this.frame.get().setSize((int) (screenSize.getWidth() * MENU_PERC_WIDTH), (int) (screenSize.getHeight() * MENU_PERC_HEIGHT));
-        this.frame.get().setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        final JPanel panel = new JPanel();
+	private static final double MENU_PERC_WIDTH = 0.30;
+	private static final double MENU_PERC_HEIGHT = 0.30;
+	private final Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();
+	private Optional<JFrame> frame;
+	private View view;
 
-        final JButton startButton = new JButton("NEW GAME ");
-        final JButton exitButton = new JButton("EXIT");
-        final JButton resume = new JButton("RESUME");
+	public StartMenu(Controller controller, View view) {
+		System.out.println("Creating StartMenu...");
+		this.frame = Optional.of(new JFrame("Tamagotchi"));
+		this.frame.get().setSize((int) (screenSize.getWidth() * MENU_PERC_WIDTH),
+				(int) (screenSize.getHeight() * MENU_PERC_HEIGHT));
+		this.frame.get().setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+		final JPanel panel = new JPanel();
 
-        startButton.addActionListener(new ActionListener() {
-            @Override
-            public void actionPerformed(final ActionEvent e) {
-                StartMenu.this.frame.get().setVisible(false);
-                view.getMenuManager().showInitMenu();
-                controller.getInfoManager().writeNewInfoFile();
-            }
-        });
+		final JButton startButton = new JButton("NEW GAME ");
+		final JButton exitButton = new JButton("EXIT");
+		final JButton resume = new JButton("RESUME");
 
-        exitButton.addActionListener(new ActionListener() {
-            @Override
-            public void actionPerformed(final ActionEvent e) {
-                System.out.println("Closing application...");
-                System.exit(0);
-            }
-        });
+		startButton.addActionListener(new ActionListener() {
+			@Override
+			public void actionPerformed(final ActionEvent e) {
+				StartMenu.this.frame.get().setVisible(false);
+				view.getMenuManager().showInitMenu();
+				controller.getInfoManager().writeNewInfoFile();
+			}
+		});
 
-        resume.addActionListener(new ActionListener() {
-            @Override
-            public void actionPerformed(final ActionEvent e) {
-                System.out.println("resume the game...");
-                StartMenu.this.frame.get().setVisible(false);
-                controller.resumeFile();
-                view.getMenuManager().showSavedAvatarMenu();
-            }
-        });
+		exitButton.addActionListener(new ActionListener() {
+			@Override
+			public void actionPerformed(final ActionEvent e) {
+				System.out.println("Closing application...");
+				System.exit(0);
+			}
+		});
 
-        panel.setLayout(new GridBagLayout());
-        panel.setBorder(new TitledBorder("TAMAGOTCHI STARTING MENU")); 
-        final GridBagConstraints constraints = new GridBagConstraints(); 
-        constraints.gridy = 0; // riga 
-        constraints.insets = new Insets(3, 3, 3, 3);
-        panel.add(startButton, constraints); 
+		resume.addActionListener(new ActionListener() {
+			@Override
+			public void actionPerformed(final ActionEvent e) {
+				System.out.println("resume the game...");
+				StartMenu.this.frame.get().setVisible(false);
+				controller.resumeFile();
+				view.getMenuManager().showSavedAvatarMenu();
+			}
+		});
 
-        constraints.gridy++; // riga 2
-        constraints.ipadx = 10;
-        constraints.ipady = 0;
-        constraints.fill = GridBagConstraints.NONE;
-        panel.add(resume, constraints);
+		panel.setLayout(new GridBagLayout());
+		panel.setBorder(new TitledBorder("TAMAGOTCHI STARTING MENU"));
+		final GridBagConstraints constraints = new GridBagConstraints();
+		constraints.gridy = 0; // riga
+		constraints.insets = new Insets(3, 3, 3, 3);
+		panel.add(startButton, constraints);
 
-        constraints.gridy++; // riga 3
-        constraints.ipadx = 40;
-        constraints.ipady = 0;
-        constraints.fill = GridBagConstraints.NONE;
-        panel.add(exitButton, constraints);
+		constraints.gridy++; // riga 2
+		constraints.ipadx = 10;
+		constraints.ipady = 0;
+		constraints.fill = GridBagConstraints.NONE;
+		panel.add(resume, constraints);
 
-        this.frame.get().setResizable(false);
-        this.frame.get().getContentPane().add(panel);
-        this.frame.get().setLocationRelativeTo(null);
-    }
+		constraints.gridy++; // riga 3
+		constraints.ipadx = 40;
+		constraints.ipady = 0;
+		constraints.fill = GridBagConstraints.NONE;
+		panel.add(exitButton, constraints);
 
-    @Override
-    public void show() {
-        if (this.frame.isPresent()) {
-            this.frame.get().setVisible(true);
-            System.out.println("Showing StartMenu...");
-            return;
-        }
-    }
+		this.frame.get().setResizable(false);
+		this.frame.get().getContentPane().add(panel);
+		this.frame.get().setLocationRelativeTo(null);
+	}
+
+	@Override
+	public void show() {
+		if (this.frame.isPresent()) {
+			this.frame.get().setVisible(true);
+			System.out.println("Showing StartMenu...");
+			return;
+		}
+	}
 }

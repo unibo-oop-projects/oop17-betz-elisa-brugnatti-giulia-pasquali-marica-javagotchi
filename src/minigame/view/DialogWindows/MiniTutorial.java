@@ -21,6 +21,7 @@ public class MiniTutorial extends OptionPane {
 	private static final String DETAILS_2 = "Se si tocca i pulsanti con la clessidra, si aumenta di 3 secondi il tempo!";
 	private static final String IMAGETUTORIAL = "res/minigame/Tutorial.jpg";
 
+
 	/**
 	 * 
 	 */
@@ -35,6 +36,7 @@ public class MiniTutorial extends OptionPane {
 		super.setOptions(Arrays.asList(imageTutorials));
 		setEvent();
 		return 0;
+
 	}
 
 	@Override

@@ -106,4 +106,3 @@ public class TimeImpl implements Time {
 		return new Random().nextInt(TIME_START - 1) + 1 == seconds;
 	}
 }
-

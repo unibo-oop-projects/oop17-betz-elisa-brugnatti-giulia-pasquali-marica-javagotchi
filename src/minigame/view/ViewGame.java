@@ -179,4 +179,3 @@ public final class ViewGame extends FrameDefault {
 		progressTime.setString(String.valueOf(sec));
 	}
 }
-

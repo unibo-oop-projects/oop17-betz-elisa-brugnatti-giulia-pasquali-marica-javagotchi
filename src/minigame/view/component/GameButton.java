@@ -81,7 +81,7 @@ public class GameButton extends JButton implements ActionListener {
 
 	/**
 	 * 
-	 * @param coord 
+	 * @param coord
 	 */
 	public void setCoord(final Pair<Integer, Integer> coord) {
 		this.coord = coord;
@@ -113,6 +113,10 @@ public class GameButton extends JButton implements ActionListener {
 
 	/**
 	 * 
+<<<<<<< HEAD
+	 * @return Time String
+=======
+>>>>>>> refs/remotes/origin/master
 	 */
 	public void setIcon() {
 		if (this.isButtonTime) {
@@ -123,7 +127,6 @@ public class GameButton extends JButton implements ActionListener {
 	}
 
 	/**
-	 * 
 	 */
 	public void reset() {
 		this.setBackground(Color.WHITE);

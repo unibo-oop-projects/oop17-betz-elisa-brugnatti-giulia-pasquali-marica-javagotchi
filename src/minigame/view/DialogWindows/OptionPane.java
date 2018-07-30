@@ -17,10 +17,10 @@ public abstract class OptionPane extends JOptionPane {
 	 * 
 	 */
 	private static final long serialVersionUID = -5612370877343423058L;
+
 	private final List<Object> options = new ArrayList<>();
 
 	/**
-	 * 
 	 * @param frame
 	 * @param string
 	 * @param nameJDialog
@@ -41,9 +41,9 @@ public abstract class OptionPane extends JOptionPane {
 		JOptionPane.showOptionDialog(this, string, nameJDialog, this.optionType(), JOptionPane.INFORMATION_MESSAGE,
 				null, options.toArray(), options.get(0));
 	}
-
 	/**
 	 * 
+
 	 * @return
 	 */
 	public abstract int optionType();
@@ -63,10 +63,10 @@ public abstract class OptionPane extends JOptionPane {
 
 	/**
 	 * 
+
 	 * @param options
 	 */
 	public void setOptions(final List<Object> options) {
 		this.options.addAll(options);
 	}
-
 }

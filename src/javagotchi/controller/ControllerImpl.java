@@ -1,5 +1,7 @@
 package javagotchi.controller;
 
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Collections;
@@ -21,6 +23,7 @@ public class ControllerImpl implements Controller {
 	private static final ControllerImpl SINGLETON = new ControllerImpl();
 	private Javagotchi model;
 	private InfoManager infoManager;
+	private MenuManager menuManager;
 	private View view;
 	private int index;
 	private List<String> avatarUnavailable;		
@@ -36,7 +39,9 @@ public class ControllerImpl implements Controller {
 	public void setUserAvatarChoices(String name, Avatar avatar, Gender gender) {
 		model = new JavagotchiImpl();
 		model.setInfo(name, gender, avatar);
+		view.startTimer(avatar);
 		this.addAvatarToList(model);
+		this.model.getInformation().getOlder();
 	}
 
     public static ControllerImpl getControllerImpl() {
@@ -62,7 +67,7 @@ public class ControllerImpl implements Controller {
      	return this.avatarUnavailable;
      }
   	 
-  	//AGGIUNTA DI UN AVATAR ALLA LISTA
+  	//AGGIUNTA DI UN AVATAR ALLA LISTA 
      public final void addAvatarToList(final Javagotchi javagotchi) {
      	this.listJavagotchi.add(javagotchi);
      	this.avatarUnavailable.add(javagotchi.getInformation().getAvatar().toString());
@@ -86,5 +91,18 @@ public class ControllerImpl implements Controller {
 		this.listJavagotchi.forEach(l -> {
 			this.avatarUnavailable.add(l.getInformation().getAvatar().toString());
 		});
+	}
+	
+	private final ActionListener getOlder = new ActionListener() {
+		@Override
+		public void actionPerformed(ActionEvent evt) {
+			listJavagotchi.forEach(e->{
+				e.getInformation().getOlder();
+			});
+		}	
+	};
+	
+	public final ActionListener getGetOlder() {
+		return getOlder;
 	}
 }

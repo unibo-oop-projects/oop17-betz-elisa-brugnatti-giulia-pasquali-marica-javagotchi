@@ -4,6 +4,7 @@ import java.util.Arrays;
 import javax.swing.AbstractButton;
 import javax.swing.JButton;
 
+
 import minigame.controller.ControllerMini;
 import minigame.main.MiniGame;
 /**
@@ -26,6 +27,7 @@ public class GameOver extends OptionPane {
 	/**
 	 * 
 	 */
+
 	public GameOver() {
 		super(CONTROLLER.getViewGame(),
 				CONTROLLER.getScore().textBestScore() + "\n" + CONTROLLER.getScore().textScore(), GAMEOVER);

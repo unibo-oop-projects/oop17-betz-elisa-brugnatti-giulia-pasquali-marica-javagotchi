@@ -171,6 +171,7 @@ public final class ControllerMiniGame implements ControllerMini {
 	public Time getTime() {
 		return time;
 	}
+
 	
 	private void setTime(final Time t) {
 		time = t;
@@ -197,12 +198,14 @@ public final class ControllerMiniGame implements ControllerMini {
 		actualGame.getButtons().forEach(b -> b.setCoord(it.next()));
 	}
 
+
 	@Override
 	public void updateTimeGui(final int sec) {
 		if (this.isInUseViewGame()) {
 			SwingUtilities.invokeLater(() -> actualGame.setTime(sec));
 		}
 	}
+
 
 	// DEBUGGING
 	@Override
@@ -213,5 +216,4 @@ public final class ControllerMiniGame implements ControllerMini {
 	private static void checkGameState() {
 		ControllerMini.log("Game State: " + gameState);
 	}
-
 }

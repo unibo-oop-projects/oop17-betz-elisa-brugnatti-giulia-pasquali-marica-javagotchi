@@ -44,6 +44,7 @@ public class Test {
 	*/
 	@org.junit.Test
 	public void testTimeThread() {
+
 		final int oneSecond = 1000;
 		final int startTime = 5;
 		final int timeAfterAdd = 13;
@@ -65,6 +66,5 @@ public class Test {
 		} catch (InterruptedException e) {
 		}
 		assertEquals(time.getSeconds(), startTime);
-
 	}
 }

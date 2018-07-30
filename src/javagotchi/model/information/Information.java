@@ -2,20 +2,20 @@ package javagotchi.model.information;
 
 public interface Information {
 
-    String getName(); 
+	String getName();
 
-    Avatar getAvatar();
+	Avatar getAvatar();
 
-    Gender getGender();
+	Gender getGender();
 
-    Integer getAge();
+	Integer getAge();
 
-    void setName(String name); 
+	void setName(String name);
 
-    void setAvatar(Avatar avatar);
+	void setAvatar(Avatar avatar);
 
-    void setGender(Gender gender);
+	void setGender(Gender gender);
 
-    void setAge(int age);
+	void getOlder();
 
 }

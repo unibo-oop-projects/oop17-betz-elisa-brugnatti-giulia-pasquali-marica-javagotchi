@@ -26,6 +26,7 @@ public final class ViewPause extends FrameDefault {
 	private static final long serialVersionUID = 1268905697508565448L;
 	private static final double RATE_WIDTH = 300.0 / FrameDefault.DIMENSION_DEFAULT_SCREEN.width;
 	private static final double RATE_HEIGHT = 300.0 / FrameDefault.DIMENSION_DEFAULT_SCREEN.height;
+
 	private static final ControllerMini CONTROLLER = MiniGame.getControllerMiniGame();
 
 	private final JLabel paused = new JLabel(GameState.PAUSE.toString());
@@ -35,14 +36,11 @@ public final class ViewPause extends FrameDefault {
 	private final JButton reset = new JButton("Reset");
 	private final JButton resume = new JButton("Resume");
 
-	/**
-	 * 
-	 */
 	public ViewPause() {
 		super(RATE_WIDTH, RATE_HEIGHT);
 		setPanels();
 	}
-
+	
 	/**
 	 * 
 	 */
@@ -66,12 +64,13 @@ public final class ViewPause extends FrameDefault {
 		// south panel
 		final JPanel southPanel = new JPanel(new FlowLayout());
 		this.getContentPane().add(southPanel, BorderLayout.SOUTH);
+
 		southPanel.add(reset);
 		southPanel.add(resume);
 
 		this.setEvent();
-
 	}
+
 
 	private void setEvent() {
 
@@ -81,11 +80,13 @@ public final class ViewPause extends FrameDefault {
 
 		sound.addActionListener(e -> {
 			ControllerMini.log("Click Sound ...");
+
 		});
 
 		minitut.addActionListener(e -> {
 			ControllerMini.log("Click Tutorial ...");
 			ControllerMiniGame.getFactoryView().createMiniTutorial();
+
 		});
 
 		reset.addActionListener(e -> {
@@ -99,6 +100,7 @@ public final class ViewPause extends FrameDefault {
 			this.dispose();
 			CONTROLLER.resumeGame();
 		});
+
 	}
 
 }
