@@ -11,7 +11,9 @@ import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
+import javafx.scene.control.Label;
 import javafx.scene.control.ProgressBar;
+import javafx.scene.control.TextField;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.Pane;
@@ -32,6 +34,8 @@ public class HomeView extends Application{
 	@FXML
 	private Pane root;
 	@FXML
+	private ImageView gender;
+	@FXML
 	private ImageView avatar;
 	@FXML
 	private Button play;
@@ -46,6 +50,8 @@ public class HomeView extends Application{
 	@FXML
 	private Button scold;
 	@FXML
+	private Button back;
+	@FXML
 	private ProgressBar cleanlinessBar;
 	@FXML
 	private ProgressBar hungerBar;
@@ -57,6 +63,11 @@ public class HomeView extends Application{
 	private ProgressBar healthBar;
 	@FXML
 	private ProgressBar disciplineBar;
+	@FXML
+	private Label name;
+	@FXML
+	private Label age;
+	
 	
 	@FXML
 	public final void play() {
@@ -114,19 +125,58 @@ public class HomeView extends Application{
 		healthBar.setProgress(this.javagotchi.getHealth().getLevel());
 		hungerBar.setProgress(this.javagotchi.getHunger().getLevel());
 	}
+	
+	private void updateAge() {
+		age.setText(this.javagotchi.getInformation().getAge().toString());
+	}
+	
+	private void setName() {
+		name.setText(this.javagotchi.getInformation().getName().toUpperCase().toString());
+	}
 
-	private void setAvatarImage() {
+	private void setAvatarAppearance() {
 		String file = "";
 		if (this.javagotchi.getInformation().getAvatar() == Avatar.CAT) {
 			file = "cat.gif";
+			cleanlinessBar.setStyle("-fx-accent: #d367a4;"); 
+			disciplineBar.setStyle("-fx-accent: #d367a4;");
+			energyBar.setStyle("-fx-accent: #d367a4;");
+			happinessBar.setStyle("-fx-accent: #d367a4;");
+			healthBar.setStyle("-fx-accent: #d367a4;");
+			hungerBar.setStyle("-fx-accent: #d367a4;");
+			root.setStyle("-fx-background-color: #fbf2f7;");
 		} else if (this.javagotchi.getInformation().getAvatar() == Avatar.PANDA) {
 			file = "panda.gif";
+			cleanlinessBar.setStyle("-fx-accent: #5863b5;"); 
+			disciplineBar.setStyle("-fx-accent: #5863b5;");
+			energyBar.setStyle("-fx-accent: #5863b5;");
+			happinessBar.setStyle("-fx-accent: #5863b5;");
+			healthBar.setStyle("-fx-accent: #5863b5;");
+			hungerBar.setStyle("-fx-accent: #5863b5;");
+			root.setStyle("-fx-background-color: #edf2ff;");
 		} else if (this.javagotchi.getInformation().getAvatar() == Avatar.FOX) {
 			file = "fox.gif";
+			cleanlinessBar.setStyle("-fx-accent: #eaa83d;"); 
+			disciplineBar.setStyle("-fx-accent: #eaa83d;");
+			energyBar.setStyle("-fx-accent: #eaa83d;");
+			happinessBar.setStyle("-fx-accent: #eaa83d;");
+			healthBar.setStyle("-fx-accent: #eaa83d;");
+			hungerBar.setStyle("-fx-accent: #eaa83d;");
+			root.setStyle("-fx-background-color: #fff8ee;");
 		}
-		System.out.println(getClass().getResource(file));
 		Image avatarImage = new Image(getClass().getResource(file).toExternalForm());
 		this.avatar.setImage(avatarImage);
+	}
+	
+	private void setGenderImage() {
+		String file = "";
+		if (this.javagotchi.getInformation().getGender() == Gender.FEMALE) {
+			file = "female.png";
+		} else if (this.javagotchi.getInformation().getGender() == Gender.MALE) {
+			file = "male.png";
+		}
+		Image genderImage = new Image(getClass().getResource(file).toExternalForm());
+		this.gender.setImage(genderImage);
 	}
 	
 	private void setTimers() {
@@ -142,19 +192,18 @@ public class HomeView extends Application{
 			this.javagotchi.getHunger().decLevel();
 			this.updateBarsValues();
 		};
-
 		dropCleanlinessTimer = new Timer(DROP_CLEANLINESS_DELAY, dropCleanliness);
 		dropEnergyTimer = new Timer(DROP_ENERGY_DELAY, dropEnergy);
 		dropHungerTimer = new Timer(DROP_HUNGER_DELAY, dropHunger);
 	}
 	
-	public final void startTimers() {
+	private final void startTimers() {
 		this.dropCleanlinessTimer.start();
 		this.dropEnergyTimer.start();
 		this.dropHungerTimer.start();
 	}
 	
-	public final void stopTimers() {
+	private final void stopTimers() {
 		this.dropCleanlinessTimer.stop();
 		this.dropEnergyTimer.stop();
 		this.dropHungerTimer.stop();
@@ -162,13 +211,15 @@ public class HomeView extends Application{
 	
 	@Override
 	public void init() {
-		this.updateBarsValues();
-		this.setAvatarImage();
-		this.setTimers();
+		updateBarsValues();
+		updateAge();
+		setName();
+		setAvatarAppearance();
+		setGenderImage();
+		setTimers();
 	}
 	
 	public final void start(Stage stage) {
-
 		//setting default close operations
 		EventHandler<WindowEvent> close = e -> {
 		this.stopTimers();
@@ -201,7 +252,7 @@ public class HomeView extends Application{
 	public static void main(final String[] args) {
 		Platform.runLater(() -> {
 			Javagotchi jv = new JavagotchiImpl();
-			jv.setInfo("panda", Gender.FEMALE, Avatar.FOX);
+			jv.setInfo("giulia", Gender.FEMALE, Avatar.FOX);
 			HomeView hv = new HomeView(jv);
 			Stage stage = new Stage();
 			hv.start(stage);
