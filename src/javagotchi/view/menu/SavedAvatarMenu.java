@@ -36,6 +36,7 @@ import javagotchi.model.information.Avatar;
 import javagotchi.model.information.Information;
 
 public class SavedAvatarMenu<JRadioButtons> implements Menu {
+	private static final Integer MAX_AVATAR=3;
 	private static final double PERC_WIDTH = 0.6;
 	private static final double PERC_HEIGHT = 0.49;
 	private final Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();
@@ -49,7 +50,7 @@ public class SavedAvatarMenu<JRadioButtons> implements Menu {
 	private final GridBagConstraints constraint;
 	private String avatarToDelete;
 	private List<Javagotchi> listInformation;
-	private final Integer MAX_AVATAR=3;
+
 	
 	public SavedAvatarMenu(final Controller controller, final View view) {
 		this.view = view;
@@ -158,17 +159,15 @@ public class SavedAvatarMenu<JRadioButtons> implements Menu {
 		constraint.gridx = 0;
 		listInformation.forEach(e -> {		
 			buttons.get(listInformation.indexOf(e)).setText(listInformation.get(listInformation.indexOf(e)).getInformation().getName().toUpperCase());
+			buttons.get(listInformation.indexOf(e)).setEnabled(true);
 			if (listInformation.get(listInformation.indexOf(e)).getInformation().getAvatar().toString().equals(Avatar.FOX.toString())) {
 				avatarPanel.add(this.imagesLabel.get(0), constraint);
-				buttons.get(listInformation.indexOf(e)).setEnabled(true);
 				this.imagesLabel.get(0).setEnabled(true);
 			} else if (listInformation.get(listInformation.indexOf(e)).getInformation().getAvatar().toString().equals(Avatar.PANDA.toString())) {
 				avatarPanel.add(this.imagesLabel.get(1), constraint);
-				buttons.get(listInformation.indexOf(e)).setEnabled(true);
 				this.imagesLabel.get(1).setEnabled(true);
 			} else {
 				avatarPanel.add(this.imagesLabel.get(2), constraint);
-				buttons.get(listInformation.indexOf(e)).setEnabled(true);
 				this.imagesLabel.get(2).setEnabled(true);
 			}
 			constraint.gridx++;

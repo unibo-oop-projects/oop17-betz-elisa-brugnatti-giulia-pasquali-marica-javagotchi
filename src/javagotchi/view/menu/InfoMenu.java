@@ -77,7 +77,6 @@ public class InfoMenu implements Menu {
 
 		this.frame.get().setResizable(true);
 		this.frame.get().setLocationRelativeTo(null);
-		this.frame.get().setDefaultCloseOperation(WindowConstants.HIDE_ON_CLOSE);
 	}
 
 	@Override

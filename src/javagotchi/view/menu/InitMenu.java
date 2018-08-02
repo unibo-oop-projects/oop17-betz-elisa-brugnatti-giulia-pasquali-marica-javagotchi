@@ -129,7 +129,7 @@ public class InitMenu implements Menu {
 		// save button
 		saveButton.addActionListener(new ActionListener() {
 			public void actionPerformed(final ActionEvent e) {
-				if (checkName(textField.getText())) {
+				if (Javagotchi.checkName(textField.getText())) {
 					name = textField.getText();
 					InitMenu.this.frame.setVisible(false);
 					InitMenu.this.controller.setUserAvatarChoices(InitMenu.this.name, InitMenu.this.selectedAvatar, InitMenu.this.selectedGender);
@@ -200,12 +200,6 @@ public class InitMenu implements Menu {
 		this.frame.setVisible(true);
 		System.out.println("Showing New Game menu...");
 		return;
-	}
-
-	final boolean checkName(final String name) { // controlla se il textField del nome del avatar è vuoto o contiene caratteri diversi da lettere
-		String firstName = "";
-		firstName = name;
-		return ((firstName.equals("")  ? false : true) && firstName.chars().allMatch(Character::isLetter));
 	}
 
 	class JTextFieldLimit extends PlainDocument { // limita il numero di carattere che è possibile inserire nel

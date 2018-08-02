@@ -7,6 +7,7 @@ import java.util.Collection;
 import java.util.Collections;
 import java.util.LinkedList;
 import java.util.List;
+import java.util.stream.IntStream;
 
 import javagotchi.model.Javagotchi;
 import javagotchi.model.JavagotchiImpl;
@@ -25,7 +26,6 @@ public class ControllerImpl implements Controller {
 	private InfoManager infoManager;
 	private MenuManager menuManager;
 	private View view;
-	private int index;
 	private List<String> avatarUnavailable;		
 	private List<Javagotchi> listJavagotchi;
 	
@@ -85,18 +85,12 @@ public class ControllerImpl implements Controller {
      //ELIMINAZIONE DI UN AVATAR DALLA LISTA (NON DAL FILE)
     @Override
      public void deleteAvatar(String element) {
-     	this.listJavagotchi.forEach(l->{
-     		if(l.getInformation().getName().equalsIgnoreCase(element)) {
-     			index= this.listJavagotchi.indexOf(l);
-     		}
-     	});
-     	this.listJavagotchi.remove(index);
-     	this.avatarUnavailable.remove(index);
+    	IntStream.range(0, listJavagotchi.size()).filter(i -> listJavagotchi.get(i).getInformation().getName().equalsIgnoreCase(element)).boxed().findFirst().map(i -> listJavagotchi.remove((int)i));
      }
 
 	@Override
 	public void resumeFile() {
-		this.listJavagotchi= this.infoManager.resumeFile();
+		this.listJavagotchi = this.infoManager.resumeFile();
 		this.listJavagotchi.forEach(l -> {
 			this.avatarUnavailable.add(l.getInformation().getAvatar().toString());
 			this.view.startTimer(l.getInformation().getAvatar());
