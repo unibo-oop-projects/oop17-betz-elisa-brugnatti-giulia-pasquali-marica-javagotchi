@@ -68,6 +68,9 @@ public class HomeView extends Application{
 	@FXML
 	private Label age;
 	
+	private String barsColour;
+	private String barsRed = "-fx-accent: #e42929;";
+	
 	
 	@FXML
 	public final void play() {
@@ -119,11 +122,41 @@ public class HomeView extends Application{
 
 	private void updateBarsValues() {
 		cleanlinessBar.setProgress(this.javagotchi.getCleanliness().getLevel());
+		if (this.javagotchi.getCleanliness().getLevel()<=this.javagotchi.getCleanliness().MIN_LEVEL) {
+			cleanlinessBar.setStyle(barsRed);
+		} else {
+			cleanlinessBar.setStyle(barsColour);
+		}
 		disciplineBar.setProgress(this.javagotchi.getDiscipline().getLevel());
+		if (this.javagotchi.getDiscipline().getLevel()<=this.javagotchi.getDiscipline().MIN_LEVEL) {
+			disciplineBar.setStyle(barsRed);
+		} else {
+			disciplineBar.setStyle(barsColour);
+		}
 		energyBar.setProgress(this.javagotchi.getEnergy().getLevel());
+		if (this.javagotchi.getEnergy().getLevel()<=this.javagotchi.getEnergy().MIN_LEVEL) {
+			energyBar.setStyle(barsRed);
+		} else {
+			energyBar.setStyle(barsColour);
+		}
 		happinessBar.setProgress(this.javagotchi.getHappiness().getLevel());
+		if (this.javagotchi.getHappiness().getLevel()<=this.javagotchi.getHappiness().MIN_LEVEL) {
+			happinessBar.setStyle(barsRed);
+		} else {
+			happinessBar.setStyle(barsColour);
+		}
 		healthBar.setProgress(this.javagotchi.getHealth().getLevel());
+		if (this.javagotchi.getHealth().getLevel()<=this.javagotchi.getHealth().MIN_LEVEL) {
+			healthBar.setStyle(barsRed);
+		} else {
+			healthBar.setStyle(barsColour);
+		}
 		hungerBar.setProgress(this.javagotchi.getHunger().getLevel());
+		if (this.javagotchi.getHunger().getLevel()<=this.javagotchi.getHunger().MIN_LEVEL) {
+			hungerBar.setStyle(barsRed);
+		} else {
+			hungerBar.setStyle(barsColour);
+		}
 	}
 	
 	private void updateAge() {
@@ -138,30 +171,15 @@ public class HomeView extends Application{
 		String file = "";
 		if (this.javagotchi.getInformation().getAvatar() == Avatar.CAT) {
 			file = "cat.gif";
-			cleanlinessBar.setStyle("-fx-accent: #d367a4;"); 
-			disciplineBar.setStyle("-fx-accent: #d367a4;");
-			energyBar.setStyle("-fx-accent: #d367a4;");
-			happinessBar.setStyle("-fx-accent: #d367a4;");
-			healthBar.setStyle("-fx-accent: #d367a4;");
-			hungerBar.setStyle("-fx-accent: #d367a4;");
+			barsColour = "-fx-accent: #d367a4;";
 			root.setStyle("-fx-background-color: #fbf2f7;");
 		} else if (this.javagotchi.getInformation().getAvatar() == Avatar.PANDA) {
 			file = "panda.gif";
-			cleanlinessBar.setStyle("-fx-accent: #5863b5;"); 
-			disciplineBar.setStyle("-fx-accent: #5863b5;");
-			energyBar.setStyle("-fx-accent: #5863b5;");
-			happinessBar.setStyle("-fx-accent: #5863b5;");
-			healthBar.setStyle("-fx-accent: #5863b5;");
-			hungerBar.setStyle("-fx-accent: #5863b5;");
+			barsColour = "-fx-accent: #5863b5;";
 			root.setStyle("-fx-background-color: #edf2ff;");
 		} else if (this.javagotchi.getInformation().getAvatar() == Avatar.FOX) {
 			file = "fox.gif";
-			cleanlinessBar.setStyle("-fx-accent: #eaa83d;"); 
-			disciplineBar.setStyle("-fx-accent: #eaa83d;");
-			energyBar.setStyle("-fx-accent: #eaa83d;");
-			happinessBar.setStyle("-fx-accent: #eaa83d;");
-			healthBar.setStyle("-fx-accent: #eaa83d;");
-			hungerBar.setStyle("-fx-accent: #eaa83d;");
+			barsColour = "-fx-accent: #eaa83d;";
 			root.setStyle("-fx-background-color: #fff8ee;");
 		}
 		Image avatarImage = new Image(getClass().getResource(file).toExternalForm());
@@ -211,11 +229,11 @@ public class HomeView extends Application{
 	
 	@Override
 	public void init() {
+		setName();
+		setGenderImage();
+		setAvatarAppearance();
 		updateBarsValues();
 		updateAge();
-		setName();
-		setAvatarAppearance();
-		setGenderImage();
 		setTimers();
 	}
 	

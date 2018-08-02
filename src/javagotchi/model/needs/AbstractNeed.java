@@ -15,7 +15,7 @@ public abstract class AbstractNeed implements Serializable {
 	 */
 	private static final long serialVersionUID = -7667249865943462372L;
 	protected static final double MAX_LEVEL = 1.0;
-	private static final double MIN_LEVEL = 0.4;
+	public static final double MIN_LEVEL = 0.5;
 	private static final double DEATH_LEVEL = 0;
 	private double level;
 
