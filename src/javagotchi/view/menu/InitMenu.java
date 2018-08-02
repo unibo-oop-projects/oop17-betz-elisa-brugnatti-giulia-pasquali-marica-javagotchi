@@ -127,18 +127,17 @@ public class InitMenu implements Menu {
 		};
 
 		// save button
-		saveButton.addActionListener(new ActionListener() {
-			public void actionPerformed(final ActionEvent e) {
-				if (Javagotchi.checkName(textField.getText())) {
-					name = textField.getText();
-					InitMenu.this.frame.setVisible(false);
-					InitMenu.this.controller.setUserAvatarChoices(InitMenu.this.name, InitMenu.this.selectedAvatar, InitMenu.this.selectedGender);
-					view.getMenuManager().showMainMenu();
-				} else {
-					JOptionPane.showMessageDialog(frame, "This not a name, \n if you want to create a new avatar \n you must write a name, \n please ..");
-				}
+		saveButton.addActionListener(e-> {
+			if (Javagotchi.checkName(textField.getText())) {
+				name = textField.getText();
+				InitMenu.this.frame.setVisible(false);
+				InitMenu.this.controller.setUserAvatarChoices(InitMenu.this.name, InitMenu.this.selectedAvatar, InitMenu.this.selectedGender);
+				view.getMenuManager().showMainMenu();
+			} else {
+				JOptionPane.showMessageDialog(frame, "This not a name, \n if you want to create a new avatar \n you must write a name, \n please ..");
 			}
 		});
+		
 				
 		buttons = IntStream.range(0, 3).mapToObj(i -> new JRadioButton()).peek(jb -> jb.setEnabled(true)).peek(avatarButtonGroup::add).peek(jb -> jb.setText(avatarNameList.next())).peek(jb->jb.addActionListener(ac)).collect(Collectors.toList());
 		
@@ -177,7 +176,7 @@ public class InitMenu implements Menu {
 			avatarPanel.add(e, constraint);
 			constraint.gridx++;
 		});
-
+		
 		mainPanel.add(genderPanel, BorderLayout.WEST);
 		mainPanel.add(avatarPanel, BorderLayout.CENTER);
 		mainPanel.add(namePanel, BorderLayout.NORTH);

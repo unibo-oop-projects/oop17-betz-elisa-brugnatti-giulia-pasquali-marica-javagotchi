@@ -26,8 +26,7 @@ public class StartMenu implements Menu {
 	public StartMenu(Controller controller, View view) {
 		System.out.println("Creating StartMenu...");
 		this.frame = Optional.of(new JFrame("Tamagotchi"));
-		this.frame.get().setSize((int) (screenSize.getWidth() * MENU_PERC_WIDTH),
-				(int) (screenSize.getHeight() * MENU_PERC_HEIGHT));
+		this.frame.get().setSize((int) (screenSize.getWidth() * MENU_PERC_WIDTH), (int) (screenSize.getHeight() * MENU_PERC_HEIGHT));
 		this.frame.get().setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 		final JPanel panel = new JPanel();
 

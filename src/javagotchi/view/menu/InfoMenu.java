@@ -58,7 +58,7 @@ public class InfoMenu implements Menu {
 			lines.add(new InfoTableLine(e.getInformation().getName(), e.getInformation().getAvatar().toString(),
 					e.getInformation().getGender().toString(), e.getInformation().getAge(), e.getInformation().getAlive()));
 		});
-
+		
 		InfoTableModel tableModel = new InfoTableModel(lines, controller);
 		JTable valuesTable = new JTable(tableModel);
 

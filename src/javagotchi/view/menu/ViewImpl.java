@@ -31,9 +31,9 @@ public class ViewImpl<JRadioButtons, Constraint> implements View {
 	private final Controller controller;
 	private Javagotchi model;
 	private MenuManager menu;
-	private List<JLabel> imagesLabel = new ArrayList<JLabel>();
+	private List<JLabel> imagesLabelList = new ArrayList<JLabel>();
 	private List<String> avatarNameList = new ArrayList<>();
-	private List<Javagotchi> listInformation = new ArrayList<>();
+	private List<Javagotchi> informationList = new ArrayList<>();
 	
 	public ViewImpl(final Controller controller) {
 		this.controller =  controller;
@@ -56,9 +56,9 @@ public class ViewImpl<JRadioButtons, Constraint> implements View {
 		imagePanda.setIcon(panda);
 		JLabel imageCat = new JLabel();
 		imageCat.setIcon(cat);
-		imagesLabel.add(imageFox);
-		imagesLabel.add(imagePanda);
-		imagesLabel.add(imageCat);
+		imagesLabelList.add(imageFox);
+		imagesLabelList.add(imagePanda);
+		imagesLabelList.add(imageCat);
 
 		avatarNameList.add(Avatar.FOX.toString());
 		avatarNameList.add(Avatar.PANDA.toString());
@@ -67,7 +67,7 @@ public class ViewImpl<JRadioButtons, Constraint> implements View {
 
 	@Override
 	public List<JLabel> getImagesList() {
-		return this.imagesLabel;
+		return this.imagesLabelList;
 	}
 
 	@Override

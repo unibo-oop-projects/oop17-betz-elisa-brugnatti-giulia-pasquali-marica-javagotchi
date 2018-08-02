@@ -7,7 +7,9 @@ import java.util.Collection;
 import java.util.Collections;
 import java.util.LinkedList;
 import java.util.List;
+import java.util.stream.Collectors;
 import java.util.stream.IntStream;
+import java.util.stream.Stream;
 
 import javagotchi.model.Javagotchi;
 import javagotchi.model.JavagotchiImpl;
@@ -77,32 +79,29 @@ public class ControllerImpl implements Controller {
      	writeOnFile();
      }
     
-    @Override
-     public final void writeOnFile() {
-    	 this.getInfoManager().writeOnFile(listJavagotchi);
-     }
-    
-     //ELIMINAZIONE DI UN AVATAR DALLA LISTA (NON DAL FILE)
+     //ELIMINAZIONE DI UN AVATAR DALLA LISTA
     @Override
      public void deleteAvatar(String element) {
     	IntStream.range(0, listJavagotchi.size()).filter(i -> listJavagotchi.get(i).getInformation().getName().equalsIgnoreCase(element)).boxed().findFirst().map(i -> listJavagotchi.remove((int)i));
-     }
+    	writeOnFile();
+    }
+    
+    @Override
+    public final void writeOnFile() {
+   	 this.getInfoManager().writeOnFile(listJavagotchi);
+    }
 
 	@Override
 	public void resumeFile() {
 		this.listJavagotchi = this.infoManager.resumeFile();
-		this.listJavagotchi.forEach(l -> {
-			this.avatarUnavailable.add(l.getInformation().getAvatar().toString());
-			this.view.startTimer(l.getInformation().getAvatar());
-		});
+		this.listJavagotchi.stream().forEach(l->this.avatarUnavailable.add(l.getInformation().getAvatar().toString()));
+		this.listJavagotchi.stream().forEach(l->this.view.startTimer(l.getInformation().getAvatar()));
 	}
 	
 	private final ActionListener getOlder = new ActionListener() {
 		@Override
 		public void actionPerformed(ActionEvent evt) {
-			listJavagotchi.forEach(e->{
-				e.getInformation().getOlder();
-			});
+			listJavagotchi.stream().forEach(e -> e.getInformation().getOlder());
 		}	
 	};
 	
