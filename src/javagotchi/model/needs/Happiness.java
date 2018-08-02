@@ -11,7 +11,7 @@ public class Happiness extends AbstractNeed {
 	 */
 	private static final long serialVersionUID = 975475124336401378L;
 	private static final double INC = 0.2;
-	private static final double DEC = 0.15;
+	private static final double DEC = 0.25;
 	private static final double INIT = 0.8;
 
 	/**

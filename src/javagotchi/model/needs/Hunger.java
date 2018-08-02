@@ -11,8 +11,8 @@ public class Hunger extends AbstractNeed {
 	 * 
 	 */
 	private static final long serialVersionUID = -6456092539009377451L;
-	private static final double INC = 0.2;
-	private static final double DEC = 0.05;
+	private static final double INC = 0.25;
+	private static final double DEC = 0.1;
 	private static final double INIT = 0.7;
 
 	/**

@@ -11,7 +11,7 @@ public class Energy extends AbstractNeed {
 	 */
 	private static final long serialVersionUID = 194853816908502252L;
 	private static final double INC = 0.3;
-	private static final double DEC = 0.2;
+	private static final double DEC = 0.15;
 
 	/**
 	 * Constructor; it sets the initial value of the level.

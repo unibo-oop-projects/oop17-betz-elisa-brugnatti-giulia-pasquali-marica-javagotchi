@@ -14,7 +14,7 @@ public class Cleanliness extends AbstractNeed {
 	 */
 	private static final long serialVersionUID = 444385910981678831L;
 	private static final double INC = 0.3;
-	private static final double DEC = 0.05;
+	private static final double DEC = 0.1;
 
 	/**
 	 * Constructor; it sets the initial value of the level.

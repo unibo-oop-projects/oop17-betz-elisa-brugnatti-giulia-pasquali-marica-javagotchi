@@ -10,7 +10,7 @@ public class Health extends AbstractNeed {
 	 */
 	private static final long serialVersionUID = 8407461363824519229L;
 	private static final double INC = 0.25;
-    private static final double DEC = 0.8;
+    private static final double DEC = 0.4;
 
     /**
      * Constructor; it sets the initial value of the level.
