@@ -1,118 +1,177 @@
 package javagotchi.view.home;
 
+import java.awt.event.ActionListener;
 import javax.swing.Timer;
-
 import javafx.application.Application;
-import javafx.event.ActionEvent;
-import javafx.event.EventHandler;
+import javafx.application.Platform;
+import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.ProgressBar;
+import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.Pane;
 import javafx.stage.Stage;
-import javagotchi.controller.HomeController;
+import javagotchi.model.Javagotchi;
+import javagotchi.model.JavagotchiImpl;
+import javagotchi.model.information.Avatar;
+import javagotchi.model.information.Gender;
 
-//dividere in avatar, button e progress bar ??? DA VALUTARE
+public class HomeView extends Application{
 
-public class HomeView extends Application {
-
-	private static final int SCENESIZE = 400;
-	private static final int DROP_CLEANLINESS_DELAY = 15000; // milliseconds
-	private static final int DROP_ENERGY_DELAY = 20000; // milliseconds
-	private static final int DROP_HUNGER_DELAY = 10000; // milliseconds
-
+	private static final int DROP_CLEANLINESS_DELAY = 1000; // milliseconds
+	private static final int DROP_ENERGY_DELAY = 2000; // milliseconds
+	private static final int DROP_HUNGER_DELAY = 1000; // milliseconds
+	
+	private Javagotchi javagotchi;
+	@FXML
+	private Pane root;
+	@FXML
 	private ImageView avatar;
+	@FXML
 	private Button play;
+	@FXML
 	private Button cure;
+	@FXML
 	private Button clean;
+	@FXML
 	private Button sleep;
+	@FXML
 	private Button feed;
+	@FXML
 	private Button scold;
-	private ProgressBar cleanliness;
-	private ProgressBar hunger;
-	private ProgressBar happiness;
-	private ProgressBar energy;
-	private ProgressBar health;
-	private ProgressBar discipline;
-	private HomeController hc;
+	@FXML
+	private ProgressBar cleanlinessBar;
+	@FXML
+	private ProgressBar hungerBar;
+	@FXML
+	private ProgressBar happinessBar;
+	@FXML
+	private ProgressBar energyBar;
+	@FXML
+	private ProgressBar healthBar;
+	@FXML
+	private ProgressBar disciplineBar;
+	
+	@FXML
+	public final void play() {
+		this.javagotchi.play();
+	}
+	@FXML
+	public final void cure() {
+		this.javagotchi.cure();
+	}
+	@FXML
+	public final void clean() {
+		this.javagotchi.clean();
+	}
+	@FXML
+	public final void sleep() {
+		this.javagotchi.sleep();
+	}
+	@FXML
+	public final void feed() {
+		this.javagotchi.feed();
+	}
+	@FXML
+	public final void scold() {
+		this.javagotchi.scold();
+	}
 
-	private final Timer dropCleanlinessTimer = new Timer(DROP_CLEANLINESS_DELAY, hc.getDropCleanliness());
-	private final Timer dropEnergyTimer = new Timer(DROP_ENERGY_DELAY, hc.getDropEnergy());
-	private final Timer dropHungerTimer = new Timer(DROP_HUNGER_DELAY, hc.getDropHunger());
-
+	private ActionListener dropCleanliness;
+	private ActionListener dropEnergy;
+	private ActionListener dropHunger;
+	
+	private Timer dropCleanlinessTimer;
+	private Timer dropEnergyTimer;
+	private Timer dropHungerTimer;
+	
 	/**
 	 * Constructor for the HomeView.
 	 * 
 	 * @param hc
 	 */
-	public HomeView(final HomeController hc) {
-		this.hc = hc;
+	public HomeView(final Javagotchi javagotchi) {
+		this.javagotchi = javagotchi;
 	}
 
-	public final ImageView getAvatar() {
-		return avatar;
+	private void setBarsInitialValues() {
+		cleanlinessBar.setProgress(this.javagotchi.getCleanliness().getLevel());
+		disciplineBar.setProgress(this.javagotchi.getDiscipline().getLevel());
+		energyBar.setProgress(this.javagotchi.getEnergy().getLevel());
+		happinessBar.setProgress(this.javagotchi.getHappiness().getLevel());
+		healthBar.setProgress(this.javagotchi.getHealth().getLevel());
+		hungerBar.setProgress(this.javagotchi.getHunger().getLevel());
 	}
 
-	public final ProgressBar getCleanliness() {
-		return cleanliness;
+	private void setAvatarImage() {
+		String file = "";
+		if (this.javagotchi.getInformation().getAvatar() == Avatar.CAT) {
+			file = "cat.gif";
+		} else if (this.javagotchi.getInformation().getAvatar() == Avatar.PANDA) {
+			file = "panda.gif";
+		} else if (this.javagotchi.getInformation().getAvatar() == Avatar.FOX) {
+			file = "fox.gif";
+		}
+		System.out.println(getClass().getResource(file));
+		Image avatarImage = new Image(getClass().getResource(file).toExternalForm());
+		this.avatar.setImage(avatarImage);
+	}
+	
+	private void setTimers() {
+		dropCleanliness =  e -> this.javagotchi.getCleanliness().decLevel();
+		dropEnergy = e -> this.javagotchi.getEnergy().decLevel();
+		dropHunger = e -> this.javagotchi.getHunger().decLevel();
+		dropCleanlinessTimer = new Timer(DROP_CLEANLINESS_DELAY, dropCleanliness);
+		dropEnergyTimer = new Timer(DROP_ENERGY_DELAY, dropEnergy);
+		dropHungerTimer = new Timer(DROP_HUNGER_DELAY, dropHunger);
+	}
+	
+	public final void startTimers() {
+		this.dropCleanlinessTimer.start();
+		this.dropEnergyTimer.start();
+		this.dropHungerTimer.start();
+	}
+	
+	public final void stopTimers() {
+		this.dropCleanlinessTimer.stop();
+		this.dropEnergyTimer.stop();
+		this.dropHungerTimer.stop();
 	}
 
-	public final ProgressBar getHunger() {
-		return hunger;
+	@Override
+	public void init() {
+		this.setBarsInitialValues();
+		this.setAvatarImage();
+		this.setTimers();
 	}
-
-	public final ProgressBar getHappiness() {
-		return happiness;
-	}
-
-	public final ProgressBar getEnergy() {
-		return energy;
-	}
-
-	public final ProgressBar getHealth() {
-		return health;
-	}
-
-	public final ProgressBar getDiscipline() {
-		return discipline;
-	}
-
-	public final void start(final Stage primaryStage) {
+	
+	public final void start(Stage stage) {
 		try {
-			Pane root = (Pane) FXMLLoader.load(getClass().getResource("home.fxml"));
-			Scene scene = new Scene(root, SCENESIZE, SCENESIZE);
-			scene.getStylesheets().add(getClass().getResource("application.css").toExternalForm());
-
-			this.play.setOnAction(hc.getPlay());
-			this.cure.setOnAction(hc.getCure());
-			this.clean.setOnAction(hc.getClean());
-			this.sleep.setOnAction(hc.getSleep());
-			this.feed.setOnAction(hc.getFeed());
-			this.scold.setOnAction(hc.getScold());
-
-			hc.setAvatarImage(this);
-			hc.setInitLevels(this);
-
-			primaryStage.setScene(scene);
-			primaryStage.show();
-
-			this.dropCleanlinessTimer.start();
-			this.dropEnergyTimer.start();
-			this.dropHungerTimer.start();
-
+			FXMLLoader loader = new FXMLLoader();
+			loader.setLocation(getClass().getResource("home.fxml"));
+			loader.setController(this);
+			root = (Pane) loader.load();
+			Scene scene = new Scene(root);
+			stage.setScene(scene);
+			this.init();
+			this.startTimers();
+			stage.show();
 		} catch (Exception e) {
 			e.printStackTrace();
 		}
 	}
 
-	/**
-	 * Method to launch the view. (ANDRA' CHIAMATO PER FARLA PARTIRE DOPO IL MENU)
-	 * 
-	 */
-	public final void homeLaunch() {
-		launch();
+	public static void main(final String[] args) {
+		Platform.runLater(() -> {
+			Javagotchi jv = new JavagotchiImpl();
+			jv.setInfo("ciccio", Gender.FEMALE, Avatar.CAT);
+			HomeView hv = new HomeView(jv);
+			Stage stage = new Stage();
+			hv.start(stage);
+		});
 	}
-
+	
+	
 }

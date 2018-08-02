@@ -62,7 +62,6 @@ public class JavagotchiImpl implements Javagotchi, Serializable {
 	}
 
 	public void setInfo(String name, Gender gender, Avatar avatar) {
-
 		this.information.setName(name);
 		this.information.setGender(gender);
 		this.information.setAvatar(avatar);
@@ -70,9 +69,6 @@ public class JavagotchiImpl implements Javagotchi, Serializable {
 				+ this.information.getGender() + "\n\tAVATAR : " + this.information.getAvatar());
 	}
 
-	public Information getInfo() {
-		return information;
-	}
 
 	/**
 	 * Method to feed the javagotchi. It increases the Hunger and the Happiness but
