@@ -1,148 +1,138 @@
 package javagotchi.controller;
 
 import java.awt.event.ActionListener;
-import java.io.File;
-
+import javax.swing.Timer;
 import javafx.event.ActionEvent;
 import javafx.event.EventHandler;
+import javafx.fxml.FXML;
 import javafx.scene.control.Button;
+import javafx.scene.control.ProgressBar;
 import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
 import javagotchi.model.Javagotchi;
 import javagotchi.model.information.Avatar;
-import javagotchi.view.home.HomeView;
 
 public class HomeController {
-
+	
+	private static final int DROP_CLEANLINESS_DELAY = 15000; // milliseconds
+	private static final int DROP_ENERGY_DELAY = 20000; // milliseconds
+	private static final int DROP_HUNGER_DELAY = 10000; // milliseconds
+	
 	private Javagotchi javagotchi;
+	
+	@FXML
+	private ImageView avatar;
+	@FXML
+	private Button play;
+	@FXML
+	private Button cure;
+	@FXML
+	private Button clean;
+	@FXML
+	private Button sleep;
+	@FXML
+	private Button feed;
+	@FXML
+	private Button scold;
+	@FXML
+	private ProgressBar cleanliness;
+	@FXML
+	private ProgressBar hunger;
+	@FXML
+	private ProgressBar happiness;
+	@FXML
+	private ProgressBar energy;
+	@FXML
+	private ProgressBar health;
+	@FXML
+	private ProgressBar discipline;
+	
+	@FXML
+	private final EventHandler<ActionEvent> evhPlay = e -> this.javagotchi.play();
+	@FXML
+	private final EventHandler<ActionEvent> evhCure = e -> this.javagotchi.cure();
+	@FXML
+	private final EventHandler<ActionEvent> evhClean = e -> this.javagotchi.clean();
+	@FXML
+	private final EventHandler<ActionEvent> evhSleep = e -> this.javagotchi.sleep();
+	@FXML
+	private final EventHandler<ActionEvent> evhFeed = e -> this.javagotchi.feed();
+	@FXML
+	private final EventHandler<ActionEvent> evhScold = e -> this.javagotchi.scold();
 
-	private final ActionListener dropCleanliness = e -> this.javagotchi.getCleanliness().decLevel();
-	private final ActionListener dropEnergy = e -> this.javagotchi.getEnergy().decLevel();
-	private final ActionListener dropHunger = e -> this.javagotchi.getHunger().decLevel();
-
-	private final EventHandler<ActionEvent> play = e -> this.javagotchi.play();
-	private final EventHandler<ActionEvent> cure = e -> this.javagotchi.cure();
-	private final EventHandler<ActionEvent> clean = e -> this.javagotchi.clean();
-	private final EventHandler<ActionEvent> sleep = e -> this.javagotchi.sleep();
-	private final EventHandler<ActionEvent> feed = e -> this.javagotchi.feed();
-	private final EventHandler<ActionEvent> scold = e -> this.javagotchi.scold();
-
+	private ActionListener dropCleanliness;
+	private ActionListener dropEnergy;
+	private ActionListener dropHunger;
+	
+	private Timer dropCleanlinessTimer;
+	private Timer dropEnergyTimer;
+	private Timer dropHungerTimer;
+	
 	/**
-	 * Getter for the ActionListener dropCleanliness.
-	 * 
-	 * @return the ActionListener dropCleanliness
-	 */
-	public final ActionListener getDropCleanliness() {
-		return dropCleanliness;
-	}
-
-	/**
-	 * Getter for the ActionListener dropEnergy.
-	 * 
-	 * @return the ActionListener dropEnergy
-	 */
-	public final ActionListener getDropEnergy() {
-		return dropEnergy;
-	}
-
-	/**
-	 * Getter for the ActionListener dropHunger.
-	 * 
-	 * @return the ActionListener dropHunger
-	 */
-	public final ActionListener getDropHunger() {
-		return dropHunger;
-	}
-
-	/**
-	 * Getter for the EventHandler play.
-	 * 
-	 * @return the EventHandler play.
-	 */
-	public EventHandler<ActionEvent> getPlay() {
-		return play;
-	}
-
-	/**
-	 * Getter for the EventHandler cure.
-	 * 
-	 * @return the EventHandler cure.
-	 */
-
-	public EventHandler<ActionEvent> getCure() {
-		return cure;
-	}
-
-	/**
-	 * Getter for the EventHandler clean.
-	 * 
-	 * @return the EventHandler clean.
-	 */
-
-	public EventHandler<ActionEvent> getClean() {
-		return clean;
-	}
-
-	/**
-	 * Getter for the EventHandler sleep.
-	 * 
-	 * @return the EventHandler sleep.
-	 */
-
-	public EventHandler<ActionEvent> getSleep() {
-		return sleep;
-	}
-
-	/**
-	 * Getter for the EventHandler feed.
-	 * 
-	 * @return the EventHandler feed.
-	 */
-
-	public EventHandler<ActionEvent> getFeed() {
-		return feed;
-	}
-
-	/**
-	 * Getter for the EventHandler scold.
-	 * 
-	 * @return the EventHandler scold.
-	 */
-
-	public EventHandler<ActionEvent> getScold() {
-		return scold;
-	}
-
-	/**
-	 * Home controller constructor.
+	 * Home controller constructor. It sets the progress bars initial values, 
+	 * the avatar image, the buttons event handlers and the timers.
 	 * 
 	 * @param javagotchi
 	 *            the javagotchi chosen to play
 	 */
 	public HomeController(final Javagotchi javagotchi) {
 		this.javagotchi = javagotchi;
+		this.setBarsInitialValues();
+		this.setAvatarImage();
+		this.setEventHandlers();
+		this.setTimers();
+	}
+	
+	private void setBarsInitialValues() {
+		this.cleanliness.setProgress(this.javagotchi.getCleanliness().getLevel());
+		this.discipline.setProgress(this.javagotchi.getDiscipline().getLevel());
+		this.energy.setProgress(this.javagotchi.getEnergy().getLevel());
+		this.happiness.setProgress(this.javagotchi.getHappiness().getLevel());
+		this.health.setProgress(this.javagotchi.getHealth().getLevel());
+		this.hunger.setProgress(this.javagotchi.getHunger().getLevel());
 	}
 
-	public void setInitLevels(HomeView hv) {
-		hv.getCleanliness().setProgress(this.javagotchi.getCleanliness().getLevel());
-		hv.getDiscipline().setProgress(this.javagotchi.getDiscipline().getLevel());
-		hv.getEnergy().setProgress(this.javagotchi.getEnergy().getLevel());
-		hv.getHappiness().setProgress(this.javagotchi.getHappiness().getLevel());
-		hv.getHealth().setProgress(this.javagotchi.getHealth().getLevel());
-		hv.getHunger().setProgress(this.javagotchi.getHunger().getLevel());
-	}
-
-	public void setAvatarImage(HomeView hv) {
-		String imgpath = "";
+	private void setAvatarImage() {
+		String file = "";
 		if (this.javagotchi.getInformation().getAvatar() == Avatar.CAT) {
-			imgpath = "cat.gif";
+			file = "cat.gif";
 		} else if (this.javagotchi.getInformation().getAvatar() == Avatar.PANDA) {
-			imgpath = "panda.gif";
+			file = "panda.gif";
 		} else if (this.javagotchi.getInformation().getAvatar() == Avatar.FOX) {
-			imgpath = "fox.gif";
+			file = "fox.gif";
 		}
-		File file = new File(HomeView.class.getClassLoader().getResource(imgpath).toExternalForm());
-		Image image = new Image(file.toURI().toString());
-		hv.getAvatar().setImage(image);
+		System.out.println(getClass().getResource(file));
+		Image avatarImage = new Image(getClass().getResource(file).toExternalForm());
+		this.avatar.setImage(avatarImage);
 	}
-
+	
+	private void setEventHandlers() {
+		this.play.setOnAction(evhPlay);
+		this.cure.setOnAction(evhCure);
+		this.clean.setOnAction(evhClean);
+		this.sleep.setOnAction(evhSleep);
+		this.feed.setOnAction(evhFeed);
+		this.scold.setOnAction(evhScold);
+	}
+	
+	private void setTimers() {
+		dropCleanliness =  e -> this.javagotchi.getCleanliness().decLevel();
+		dropEnergy = e -> this.javagotchi.getEnergy().decLevel();
+		dropHunger = e -> this.javagotchi.getHunger().decLevel();
+		dropCleanlinessTimer = new Timer(DROP_CLEANLINESS_DELAY, dropCleanliness);
+		dropEnergyTimer = new Timer(DROP_ENERGY_DELAY, dropEnergy);
+		dropHungerTimer = new Timer(DROP_HUNGER_DELAY, dropHunger);
+	}
+	
+	public final void startTimers() {
+		this.dropCleanlinessTimer.start();
+		this.dropEnergyTimer.start();
+		this.dropHungerTimer.start();
+	}
+	
+	public final void stopTimers() {
+		this.dropCleanlinessTimer.stop();
+		this.dropEnergyTimer.stop();
+		this.dropHungerTimer.stop();
+	}
 }

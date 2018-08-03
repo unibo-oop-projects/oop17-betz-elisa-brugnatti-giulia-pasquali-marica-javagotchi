@@ -1,12 +1,16 @@
 package javagotchi.model;
 
 import java.io.Serializable;
-
 import javagotchi.model.information.Avatar;
 import javagotchi.model.information.Gender;
 import javagotchi.model.information.Information;
 import javagotchi.model.information.InformationImpl;
-import javagotchi.model.needs.*;
+import javagotchi.model.needs.Cleanliness;
+import javagotchi.model.needs.Discipline;
+import javagotchi.model.needs.Energy;
+import javagotchi.model.needs.Happiness;
+import javagotchi.model.needs.Health;
+import javagotchi.model.needs.Hunger;
 
 /**
  * Class that implements the Javagotchi interface. It includes and manages
@@ -15,6 +19,10 @@ import javagotchi.model.needs.*;
  */
 public class JavagotchiImpl implements Javagotchi, Serializable {
 
+	/**
+	 * 
+	 */
+	private static final long serialVersionUID = -3415353151607677561L;
 	private final Information information;
 	private final Cleanliness cleanliness;
 	private final Discipline discipline;
@@ -69,9 +77,6 @@ public class JavagotchiImpl implements Javagotchi, Serializable {
 				+ this.information.getGender() + "\n\tAVATAR : " + this.information.getAvatar());*/
 	}
 
-	public Information getInfo() {
-		return information;
-	}
 
 	/**
 	 * Method to feed the javagotchi. It increases the Hunger and the Happiness but
@@ -134,7 +139,7 @@ public class JavagotchiImpl implements Javagotchi, Serializable {
 		this.cleanliness.decLevel();
 		this.discipline.decLevel();
 		this.hunger.decLevel();
-		this.happiness.decLevel();
+		this.happiness.incLevel();
 	}
 
 }

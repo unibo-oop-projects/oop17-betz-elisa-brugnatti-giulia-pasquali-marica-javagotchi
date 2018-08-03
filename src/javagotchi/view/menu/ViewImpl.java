@@ -44,11 +44,11 @@ public class ViewImpl<JRadioButtons, Constraint> implements View {
 		catTimer = new Timer(DELAY, controller.getGetOlder());
 		pandaTimer = new Timer(DELAY, controller.getGetOlder());
 		
-		final String catURL = "res/javagotchi/lovelyCat.gif";
+		final String catURL = "res/javagotchi/cat.gif";
 		final ImageIcon cat = new ImageIcon(catURL);
-		final String pandaURL = "res/javagotchi/lovelyPanda.gif";
+		final String pandaURL = "res/javagotchi/panda.gif";
 		final ImageIcon panda = new ImageIcon(pandaURL);
-		final String foxURL = "res/javagotchi/lovelyFox.gif";
+		final String foxURL = "res/javagotchi/fox.gif";
 		final ImageIcon fox = new ImageIcon(foxURL);
 		JLabel imageFox = new JLabel();
 		imageFox.setIcon(fox);

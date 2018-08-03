@@ -10,17 +10,21 @@ import java.io.Serializable;
  *
  */
 public abstract class AbstractNeed implements Serializable {
-	protected static final int MAX_LEVEL = 100;
-	private static final int MIN_LEVEL = 40;
-	private static final int DEATH_LEVEL = 0;
-	private int level;
+	/**
+	 * 
+	 */
+	private static final long serialVersionUID = -7667249865943462372L;
+	protected static final double MAX_LEVEL = 1.0;
+	public static final double MIN_LEVEL = 0.5;
+	private static final double DEATH_LEVEL = 0;
+	private double level;
 
 	/**
 	 * Getter for the level of the need.
 	 * 
 	 * @return The current level of the need.
 	 */
-	public final int getLevel() {
+	public final double getLevel() {
 		return level;
 	}
 
@@ -28,8 +32,9 @@ public abstract class AbstractNeed implements Serializable {
 	 * Setter for the level of the need.
 	 * 
 	 * @param value
+	 * 
 	 */
-	public final void setLevel(final int value) {
+	public final void setLevel(final double value) {
 		this.level = value;
 	}
 

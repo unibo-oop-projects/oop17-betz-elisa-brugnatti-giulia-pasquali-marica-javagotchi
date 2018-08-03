@@ -26,14 +26,20 @@ import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JRadioButton;
 import javax.swing.JTextField;
+import javax.swing.SwingUtilities;
 import javax.swing.WindowConstants;
 import javax.swing.border.TitledBorder;
 
+import javafx.application.Platform;
+import javafx.embed.swing.JFXPanel;
 import javagotchi.controller.Controller;
+import javagotchi.controller.HomeController;
 import javagotchi.model.Javagotchi;
 import javagotchi.model.JavagotchiImpl;
 import javagotchi.model.information.Avatar;
+import javagotchi.model.information.Gender;
 import javagotchi.model.information.Information;
+import javagotchi.view.home.HomeView;
 
 public class SavedAvatarMenu<JRadioButtons> implements Menu {
 	private static final Integer MAX_AVATAR=3;
@@ -112,7 +118,22 @@ public class SavedAvatarMenu<JRadioButtons> implements Menu {
 			});
 			SavedAvatarMenu.this.frame.setVisible(false);
 			System.out.println("Avatar scelto:" + avatarChosen.getInformation().getName());
-			// ELi da qui devi chiamare la tua roba AvatarChosen contiene una copia dell'avatar
+
+			// ELi da qui devi chiamare la tua roba AvatarChosen contiene una copia
+			// dell'avatar
+
+	            	JFXPanel fxPanel = new JFXPanel();
+	            	this.frame.add(fxPanel);
+	           
+	            	Platform.runLater(new Runnable() { 
+	                @Override
+	                public void run() {
+	                	HomeController hc = new HomeController(avatarChosen);
+	               		HomeView hv = new HomeView(hc);
+	               		hv.initHomeView(fxPanel);
+	               		
+	                }
+	        });
 		});
 
 		backButton.addActionListener(e -> {

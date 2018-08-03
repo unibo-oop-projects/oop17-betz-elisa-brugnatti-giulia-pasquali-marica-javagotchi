@@ -137,7 +137,6 @@ public class InitMenu implements Menu {
 				JOptionPane.showMessageDialog(frame, "This not a name, \n if you want to create a new avatar \n you must write a name, \n please ..");
 			}
 		});
-		
 				
 		buttons = IntStream.range(0, 3).mapToObj(i -> new JRadioButton()).peek(jb -> jb.setEnabled(true)).peek(avatarButtonGroup::add).peek(jb -> jb.setText(avatarNameList.next())).peek(jb->jb.addActionListener(ac)).collect(Collectors.toList());
 		
