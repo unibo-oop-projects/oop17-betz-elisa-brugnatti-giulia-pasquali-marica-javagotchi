@@ -113,7 +113,7 @@ public class SavedAvatarMenu<JRadioButtons> implements Menu {
 				int index = this.buttons.indexOf(j);
 				if (j.isSelected() && listInformation.get(index).getInformation().getAlive()) {
 					this.avatarChosen = this.listInformation.get(index);
-				}else {
+				} else {
 					JOptionPane.showMessageDialog(frame, "This Javagotchi is dead, \n you have to choose another one");
 				}
 			});
@@ -126,9 +126,8 @@ public class SavedAvatarMenu<JRadioButtons> implements Menu {
 	            	JFXPanel fxPanel = new JFXPanel();
 	            	this.frame.add(fxPanel);
 	            	Platform.runLater(() -> {
-	            		HomeView.showHomeView(avatarChosen);
+	            		HomeView.show(avatarChosen);
 	        		});
-
 		});
 
 		backButton.addActionListener(e -> {
