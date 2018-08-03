@@ -64,15 +64,14 @@ public class InitMenu implements Menu {
 		this.controller = controller;
 		this.view = view;
 		this.listAvatarUnavailable = this.controller.getListUnavatarAvailable();
-		this.imagesLabel = view.getImagesList();
+		this.imagesLabel = view.getImagesAvatarList();
 		Iterator<String> avatarNameList = view.getListAvatarName().iterator();
 		
 		textField = new JTextField(30);
 		
 		textField.setDocument(new JTextFieldLimit(10));
 		this.frame = new JFrame("Tamagotchi  -  InitSetting");
-		this.frame.setSize((int) (screenSize.getWidth() * NEWGAME_PERC_WIDTH),
-				(int) (screenSize.getHeight() * NEWGAME_PERC_HEIGHT));
+		this.frame.setSize((int) (screenSize.getWidth() * NEWGAME_PERC_WIDTH),(int) (screenSize.getHeight() * NEWGAME_PERC_HEIGHT));
 		this.frame.setDefaultCloseOperation(WindowConstants.DO_NOTHING_ON_CLOSE);
 		
 		frame.addWindowListener(new WindowAdapter() {

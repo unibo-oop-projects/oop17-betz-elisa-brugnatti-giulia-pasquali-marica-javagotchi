@@ -56,12 +56,12 @@ public class SavedAvatarMenu<JRadioButtons> implements Menu {
 	private final GridBagConstraints constraint;
 	private String avatarToDelete;
 	private List<Javagotchi> listInformation;
-
+	private int pos;
 	
 	public SavedAvatarMenu(final Controller controller, final View view) {
 		this.view = view;
 		this.controller = controller;
-		this.imagesLabel = view.getImagesList();
+		this.imagesLabel = view.getImagesAvatarList();
 		this.listInformation = this.controller.getListJavagotchi();
 		System.out.println("Creating SavedAvatarMenu...");
 
@@ -106,16 +106,19 @@ public class SavedAvatarMenu<JRadioButtons> implements Menu {
 		settingPanel.add(deleteButton);
 		settingPanel.add(backButton);
 		mainPanel.add(settingPanel, BorderLayout.SOUTH);
-
+		ActionListener ac = (src)->{
+			JRadioButton b = (JRadioButton) src.getSource();
+			pos =buttons.indexOf(b);		
+		};
+		buttons.stream().forEach( jb->jb.addActionListener(ac));
+		
 		playButton.addActionListener(e -> {
-			buttons.forEach(j -> {
-				int index = this.buttons.indexOf(j);
-				if (j.isSelected() && listInformation.get(index).getInformation().getAlive()) {
-					this.avatarChosen = this.listInformation.get(index);
-				}else {
-					JOptionPane.showMessageDialog(frame, "This Javagotchi is dead, \n you have to choose another one");
-				}
-			});
+			if (buttons.get(pos).isSelected() && listInformation.get(pos).getInformation().getAlive()) {
+				this.avatarChosen = this.listInformation.get(pos);
+			}else {
+				JOptionPane.showMessageDialog(frame, "This Javagotchi is dead, \n you have to choose another one");
+			}
+		
 			SavedAvatarMenu.this.frame.setVisible(false);
 			System.out.println("Avatar scelto:" + avatarChosen.getInformation().getName());
 

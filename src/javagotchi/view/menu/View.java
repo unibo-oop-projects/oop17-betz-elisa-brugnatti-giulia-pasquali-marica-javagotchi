@@ -13,9 +13,11 @@ public interface View {
 
 	MenuManager getMenuManager();
 
-	public List<JLabel> getImagesList();
-
 	List<String> getListAvatarName();
 	
-	public void startTimer(Avatar avatar);
+	void startTimer(Avatar avatar);
+
+	List<JLabel> getImagesAvatarList();
+
+	List<JLabel> getImagesGenderList();
 }

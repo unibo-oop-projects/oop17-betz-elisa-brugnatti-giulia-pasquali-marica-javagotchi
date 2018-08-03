@@ -18,13 +18,19 @@ import java.util.List;
 import javagotchi.model.Javagotchi;
 
 public class InfoManagerImpl implements InfoManager {
-	private static final String JAVAGOTCHI_FILE = System.getProperty("user.home") + System.getProperty("file.separator") + "infoTamagotchi.dat";
+	private String JAVAGOTCHI_FILE;
+	private String fileName = "infoTamagotchi.dat";
 	private List<Javagotchi> listJavagotchi;
 	private Object o; 
 
 	public InfoManagerImpl() {
 		this.listJavagotchi = new ArrayList<>(); 
 		this.o = null;
+		JAVAGOTCHI_FILE = System.getProperty("user.home") + System.getProperty("file.separator") + fileName;
+	}
+	public InfoManagerImpl(String string) {
+		super();
+		fileName= string;	
 	}
 	
 
