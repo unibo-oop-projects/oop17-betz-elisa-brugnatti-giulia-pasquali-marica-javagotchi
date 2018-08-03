@@ -1,8 +1,6 @@
 package javagotchi.view.home;
 
-import java.awt.event.ActionListener;
 import java.io.IOException;
-
 import javax.swing.Timer;
 import javafx.application.Application;
 import javafx.application.Platform;
@@ -13,7 +11,6 @@ import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.ProgressBar;
-import javafx.scene.control.TextField;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.Pane;
@@ -23,12 +20,14 @@ import javagotchi.model.Javagotchi;
 import javagotchi.model.JavagotchiImpl;
 import javagotchi.model.information.Avatar;
 import javagotchi.model.information.Gender;
+import javagotchi.model.needs.AbstractNeed;
 
 public class HomeView extends Application{
 
 	private static final int DROP_CLEANLINESS_DELAY = 10000; // milliseconds
 	private static final int DROP_ENERGY_DELAY = 20000; // milliseconds
 	private static final int DROP_HUNGER_DELAY = 15000; // milliseconds
+	private static final int UPDATE_AGE_DELAY = 200000; // milliseconds
 	
 	private Javagotchi javagotchi;
 	@FXML
@@ -67,96 +66,72 @@ public class HomeView extends Application{
 	private Label name;
 	@FXML
 	private Label age;
-	
-	private String barsColour;
-	private String barsRed = "-fx-accent: #e42929;";
-	
-	
-	@FXML
-	public final void play() {
-		this.javagotchi.play();
-		this.updateBarsValues();
-	}
-	@FXML
-	public final void cure() {
-		this.javagotchi.cure();
-		this.updateBarsValues();
-	}
-	@FXML
-	public final void clean() {
-		this.javagotchi.clean();
-		this.updateBarsValues();
-	}
-	@FXML
-	public final void sleep() {
-		this.javagotchi.sleep();
-		this.updateBarsValues();
-	}
-	@FXML
-	public final void feed() {
-		this.javagotchi.feed();
-		this.updateBarsValues();
-	}
-	@FXML
-	public final void scold() {
-		this.javagotchi.scold();
-		this.updateBarsValues();
-	}
 
-	private ActionListener dropCleanliness;
-	private ActionListener dropEnergy;
-	private ActionListener dropHunger;
-	
 	private Timer dropCleanlinessTimer;
 	private Timer dropEnergyTimer;
 	private Timer dropHungerTimer;
+	private Timer updateAgeTimer;
+
+	private String defaultColour;
+	private String red = "-fx-accent: #e42929;";
+	
 	
 	/**
 	 * Constructor for the HomeView.
 	 * 
-	 * @param hc
+	 * @param javagotchi
 	 */
 	public HomeView(final Javagotchi javagotchi) {
 		this.javagotchi = javagotchi;
 	}
+	
+	@FXML
+	public final void play() {
+		this.javagotchi.play();
+		this.updateBarsValuesAndColours();
+	}
+	@FXML
+	public final void cure() {
+		this.javagotchi.cure();
+		this.updateBarsValuesAndColours();
+	}
+	@FXML
+	public final void clean() {
+		this.javagotchi.clean();
+		this.updateBarsValuesAndColours();
+	}
+	@FXML
+	public final void sleep() {
+		this.javagotchi.sleep();
+		this.updateBarsValuesAndColours();
+	}
+	@FXML
+	public final void feed() {
+		this.javagotchi.feed();
+		this.updateBarsValuesAndColours();
+	}
+	@FXML
+	public final void scold() {
+		this.javagotchi.scold();
+		this.updateBarsValuesAndColours();
+	}
+	
+	private void updateBar(final ProgressBar bar, final double level) {
+		bar.setProgress(level);
+		if (level <= AbstractNeed.MIN_LEVEL) {
+			bar.setStyle(red);
+		} else {
+			bar.setStyle(defaultColour);
+		}
+	}
 
-	private void updateBarsValues() {
-		cleanlinessBar.setProgress(this.javagotchi.getCleanliness().getLevel());
-		if (this.javagotchi.getCleanliness().getLevel()<=this.javagotchi.getCleanliness().MIN_LEVEL) {
-			cleanlinessBar.setStyle(barsRed);
-		} else {
-			cleanlinessBar.setStyle(barsColour);
-		}
-		disciplineBar.setProgress(this.javagotchi.getDiscipline().getLevel());
-		if (this.javagotchi.getDiscipline().getLevel()<=this.javagotchi.getDiscipline().MIN_LEVEL) {
-			disciplineBar.setStyle(barsRed);
-		} else {
-			disciplineBar.setStyle(barsColour);
-		}
-		energyBar.setProgress(this.javagotchi.getEnergy().getLevel());
-		if (this.javagotchi.getEnergy().getLevel()<=this.javagotchi.getEnergy().MIN_LEVEL) {
-			energyBar.setStyle(barsRed);
-		} else {
-			energyBar.setStyle(barsColour);
-		}
-		happinessBar.setProgress(this.javagotchi.getHappiness().getLevel());
-		if (this.javagotchi.getHappiness().getLevel()<=this.javagotchi.getHappiness().MIN_LEVEL) {
-			happinessBar.setStyle(barsRed);
-		} else {
-			happinessBar.setStyle(barsColour);
-		}
-		healthBar.setProgress(this.javagotchi.getHealth().getLevel());
-		if (this.javagotchi.getHealth().getLevel()<=this.javagotchi.getHealth().MIN_LEVEL) {
-			healthBar.setStyle(barsRed);
-		} else {
-			healthBar.setStyle(barsColour);
-		}
-		hungerBar.setProgress(this.javagotchi.getHunger().getLevel());
-		if (this.javagotchi.getHunger().getLevel()<=this.javagotchi.getHunger().MIN_LEVEL) {
-			hungerBar.setStyle(barsRed);
-		} else {
-			hungerBar.setStyle(barsColour);
-		}
+	private void updateBarsValuesAndColours() {
+		updateBar(cleanlinessBar, this.javagotchi.getCleanliness().getLevel());
+		updateBar(disciplineBar, this.javagotchi.getDiscipline().getLevel());
+		updateBar(energyBar, this.javagotchi.getEnergy().getLevel());
+		updateBar(happinessBar, this.javagotchi.getHappiness().getLevel());
+		updateBar(healthBar, this.javagotchi.getHealth().getLevel());
+		updateBar(hungerBar, this.javagotchi.getHunger().getLevel());
 	}
 	
 	private void updateAge() {
@@ -171,15 +146,15 @@ public class HomeView extends Application{
 		String file = "";
 		if (this.javagotchi.getInformation().getAvatar() == Avatar.CAT) {
 			file = "cat.gif";
-			barsColour = "-fx-accent: #d367a4;";
+			defaultColour = "-fx-accent: #d367a4;";
 			root.setStyle("-fx-background-color: #fbf2f7;");
 		} else if (this.javagotchi.getInformation().getAvatar() == Avatar.PANDA) {
 			file = "panda.gif";
-			barsColour = "-fx-accent: #5863b5;";
+			defaultColour = "-fx-accent: #5863b5;";
 			root.setStyle("-fx-background-color: #edf2ff;");
 		} else if (this.javagotchi.getInformation().getAvatar() == Avatar.FOX) {
 			file = "fox.gif";
-			barsColour = "-fx-accent: #eaa83d;";
+			defaultColour = "-fx-accent: #eaa83d;";
 			root.setStyle("-fx-background-color: #fff8ee;");
 		}
 		Image avatarImage = new Image(getClass().getResource(file).toExternalForm());
@@ -198,33 +173,33 @@ public class HomeView extends Application{
 	}
 	
 	private void setTimers() {
-		dropCleanliness =  e -> { 
+		dropCleanlinessTimer = new Timer(DROP_CLEANLINESS_DELAY, e -> { 
 			this.javagotchi.getCleanliness().decLevel();
-			this.updateBarsValues();
-		};
-		dropEnergy = e -> {
+			this.updateBarsValuesAndColours();
+		});
+		dropEnergyTimer = new Timer(DROP_ENERGY_DELAY, e -> {
 			this.javagotchi.getEnergy().decLevel();
-			this.updateBarsValues();
-		};
-		dropHunger = e -> {
+			this.updateBarsValuesAndColours();
+		});
+		dropHungerTimer = new Timer(DROP_HUNGER_DELAY, e -> {
 			this.javagotchi.getHunger().decLevel();
-			this.updateBarsValues();
-		};
-		dropCleanlinessTimer = new Timer(DROP_CLEANLINESS_DELAY, dropCleanliness);
-		dropEnergyTimer = new Timer(DROP_ENERGY_DELAY, dropEnergy);
-		dropHungerTimer = new Timer(DROP_HUNGER_DELAY, dropHunger);
+			this.updateBarsValuesAndColours();
+		});
+		updateAgeTimer = new Timer(UPDATE_AGE_DELAY, e -> updateAge());
 	}
 	
-	private final void startTimers() {
-		this.dropCleanlinessTimer.start();
-		this.dropEnergyTimer.start();
-		this.dropHungerTimer.start();
+	private void startTimers() {
+		dropCleanlinessTimer.start();
+		dropEnergyTimer.start();
+		dropHungerTimer.start();
+		updateAgeTimer.start();
 	}
 	
-	private final void stopTimers() {
-		this.dropCleanlinessTimer.stop();
-		this.dropEnergyTimer.stop();
-		this.dropHungerTimer.stop();
+	private void stopTimers() {
+		dropCleanlinessTimer.stop();
+		dropEnergyTimer.stop();
+		dropHungerTimer.stop();
+		updateAgeTimer.stop();
 	}
 	
 	@Override
@@ -232,7 +207,7 @@ public class HomeView extends Application{
 		setName();
 		setGenderImage();
 		setAvatarAppearance();
-		updateBarsValues();
+		updateBarsValuesAndColours();
 		updateAge();
 		setTimers();
 	}
@@ -267,14 +242,10 @@ public class HomeView extends Application{
 		stage.show();
 	}
 
-	public static void main(final String[] args) {
-		Platform.runLater(() -> {
-			Javagotchi jv = new JavagotchiImpl();
-			jv.setInfo("giulia", Gender.FEMALE, Avatar.FOX);
-			HomeView hv = new HomeView(jv);
+	public static final void showHomeView(final Javagotchi javagotchi) {
+			HomeView homeview = new HomeView(javagotchi);
 			Stage stage = new Stage();
-			hv.start(stage);
-		});
+			homeview.start(stage);
 	}
 	
 	

@@ -17,6 +17,7 @@ public class HomeController {
 	private static final int DROP_CLEANLINESS_DELAY = 15000; // milliseconds
 	private static final int DROP_ENERGY_DELAY = 20000; // milliseconds
 	private static final int DROP_HUNGER_DELAY = 10000; // milliseconds
+	private static final int UPDATE_AGE_DELAY = 200000; // milliseconds
 	
 	private Javagotchi javagotchi;
 	

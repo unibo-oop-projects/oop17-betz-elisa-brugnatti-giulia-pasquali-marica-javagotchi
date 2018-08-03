@@ -32,6 +32,7 @@ import javax.swing.border.TitledBorder;
 
 import javafx.application.Platform;
 import javafx.embed.swing.JFXPanel;
+import javafx.stage.Stage;
 import javagotchi.controller.Controller;
 import javagotchi.controller.HomeController;
 import javagotchi.model.Javagotchi;
@@ -127,16 +128,10 @@ public class SavedAvatarMenu<JRadioButtons> implements Menu {
 
 	            	JFXPanel fxPanel = new JFXPanel();
 	            	this.frame.add(fxPanel);
-	           
-	            	Platform.runLater(new Runnable() { 
-	                @Override
-	                public void run() {
-	                	HomeController hc = new HomeController(avatarChosen);
-	               		HomeView hv = new HomeView(hc);
-	               		hv.initHomeView(fxPanel);
-	               		
-	                }
-	        });
+	            	Platform.runLater(() -> {
+	            		HomeView.showHomeView(avatarChosen);
+	        		});
+
 		});
 
 		backButton.addActionListener(e -> {
