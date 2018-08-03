@@ -242,7 +242,7 @@ public class HomeView extends Application{
 		stage.show();
 	}
 
-	public static final void showHomeView(final Javagotchi javagotchi) {
+	public static final void show(final Javagotchi javagotchi) {
 			HomeView homeview = new HomeView(javagotchi);
 			Stage stage = new Stage();
 			homeview.start(stage);
