@@ -73,8 +73,8 @@ public class JavagotchiImpl implements Javagotchi, Serializable {
 		this.information.setName(name);
 		this.information.setGender(gender);
 		this.information.setAvatar(avatar);
-		System.out.println("JAVAGOTCHIIMPL saved" + "\n\tNAME : " + this.information.getName() + "\n\tGENDER : "
-				+ this.information.getGender() + "\n\tAVATAR : " + this.information.getAvatar());
+		/*System.out.println("JAVAGOTCHIIMPL saved" + "\n\tNAME : " + this.information.getName() + "\n\tGENDER : "
+				+ this.information.getGender() + "\n\tAVATAR : " + this.information.getAvatar());*/
 	}
 
 
@@ -141,4 +141,5 @@ public class JavagotchiImpl implements Javagotchi, Serializable {
 		this.hunger.decLevel();
 		this.happiness.incLevel();
 	}
+
 }

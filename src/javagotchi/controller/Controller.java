@@ -16,15 +16,17 @@ public interface Controller {
 
 	void registerView(View v);
 
-	public void addAvatarToList(final Javagotchi javagotchi);
+	void addAvatarToList(final Javagotchi javagotchi);
 
-	public List<Javagotchi> getListJavagotchi();
+	List<Javagotchi> getListJavagotchi();
 
-	public List<String> getListUnavatarAvailable();
+	List<String> getListUnavatarAvailable();
 
-	public void deleteAvatar(String element);
+	void deleteAvatar(String element);
 
 	void resumeFile();
 	
-	public ActionListener getGetOlder();
+	ActionListener getGetOlder();
+
+	void writeOnFile();
 }

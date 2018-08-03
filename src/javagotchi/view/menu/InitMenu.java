@@ -127,16 +127,14 @@ public class InitMenu implements Menu {
 		};
 
 		// save button
-		saveButton.addActionListener(new ActionListener() {
-			public void actionPerformed(final ActionEvent e) {
-				if (checkName(textField.getText())) {
-					name = textField.getText();
-					InitMenu.this.frame.setVisible(false);
-					InitMenu.this.controller.setUserAvatarChoices(InitMenu.this.name, InitMenu.this.selectedAvatar, InitMenu.this.selectedGender);
-					view.getMenuManager().showMainMenu();
-				} else {
-					JOptionPane.showMessageDialog(frame, "This not a name, \n if you want to create a new avatar \n you must write a name, \n please ..");
-				}
+		saveButton.addActionListener(e-> {
+			if (Javagotchi.checkName(textField.getText())) {
+				name = textField.getText();
+				InitMenu.this.frame.setVisible(false);
+				InitMenu.this.controller.setUserAvatarChoices(InitMenu.this.name, InitMenu.this.selectedAvatar, InitMenu.this.selectedGender);
+				view.getMenuManager().showMainMenu();
+			} else {
+				JOptionPane.showMessageDialog(frame, "This not a name, \n if you want to create a new avatar \n you must write a name, \n please ..");
 			}
 		});
 				
@@ -177,7 +175,7 @@ public class InitMenu implements Menu {
 			avatarPanel.add(e, constraint);
 			constraint.gridx++;
 		});
-
+		
 		mainPanel.add(genderPanel, BorderLayout.WEST);
 		mainPanel.add(avatarPanel, BorderLayout.CENTER);
 		mainPanel.add(namePanel, BorderLayout.NORTH);
@@ -200,12 +198,6 @@ public class InitMenu implements Menu {
 		this.frame.setVisible(true);
 		System.out.println("Showing New Game menu...");
 		return;
-	}
-
-	final boolean checkName(final String name) { // controlla se il textField del nome del avatar è vuoto o contiene caratteri diversi da lettere
-		String firstName = "";
-		firstName = name;
-		return ((firstName.equals("")  ? false : true) && firstName.chars().allMatch(Character::isLetter));
 	}
 
 	class JTextFieldLimit extends PlainDocument { // limita il numero di carattere che è possibile inserire nel

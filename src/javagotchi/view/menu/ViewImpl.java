@@ -24,16 +24,16 @@ public class ViewImpl<JRadioButtons, Constraint> implements View {
 	private final Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();
 	private static final double WIDTH_PERC = 0.5;
 	private static final double HEIGHT_PERC = 0.8;
-	private static final int DELAY = 500000;
+	private static final int DELAY = 20000;
 	private Timer foxTimer;
 	private Timer catTimer;
 	private Timer pandaTimer;
 	private final Controller controller;
 	private Javagotchi model;
 	private MenuManager menu;
-	private List<JLabel> imagesLabel = new ArrayList<JLabel>();
+	private List<JLabel> imagesLabelList = new ArrayList<JLabel>();
 	private List<String> avatarNameList = new ArrayList<>();
-	private List<Javagotchi> listInformation = new ArrayList<>();
+	private List<Javagotchi> informationList = new ArrayList<>();
 	
 	public ViewImpl(final Controller controller) {
 		this.controller =  controller;
@@ -44,11 +44,11 @@ public class ViewImpl<JRadioButtons, Constraint> implements View {
 		catTimer = new Timer(DELAY, controller.getGetOlder());
 		pandaTimer = new Timer(DELAY, controller.getGetOlder());
 		
-		final String catURL = "res/javagotchi/lovelyCat.gif";
+		final String catURL = "res/javagotchi/cat.gif";
 		final ImageIcon cat = new ImageIcon(catURL);
-		final String pandaURL = "res/javagotchi/lovelyPanda.gif";
+		final String pandaURL = "res/javagotchi/panda.gif";
 		final ImageIcon panda = new ImageIcon(pandaURL);
-		final String foxURL = "res/javagotchi/lovelyFox.gif";
+		final String foxURL = "res/javagotchi/fox.gif";
 		final ImageIcon fox = new ImageIcon(foxURL);
 		JLabel imageFox = new JLabel();
 		imageFox.setIcon(fox);
@@ -56,9 +56,9 @@ public class ViewImpl<JRadioButtons, Constraint> implements View {
 		imagePanda.setIcon(panda);
 		JLabel imageCat = new JLabel();
 		imageCat.setIcon(cat);
-		imagesLabel.add(imageFox);
-		imagesLabel.add(imagePanda);
-		imagesLabel.add(imageCat);
+		imagesLabelList.add(imageFox);
+		imagesLabelList.add(imagePanda);
+		imagesLabelList.add(imageCat);
 
 		avatarNameList.add(Avatar.FOX.toString());
 		avatarNameList.add(Avatar.PANDA.toString());
@@ -67,7 +67,7 @@ public class ViewImpl<JRadioButtons, Constraint> implements View {
 
 	@Override
 	public List<JLabel> getImagesList() {
-		return this.imagesLabel;
+		return this.imagesLabelList;
 	}
 
 	@Override
@@ -89,10 +89,10 @@ public class ViewImpl<JRadioButtons, Constraint> implements View {
 		return this;
 	}
 	
-	public void startTimer(Avatar avatar) {
-		if(avatar== Avatar.FOX) {
+	public void startTimer(final Avatar avatar) {
+		if(avatar == Avatar.FOX) {
 			foxTimer.restart();
-		}else if(avatar== Avatar.PANDA) {
+		}else if(avatar == Avatar.PANDA) {
 			pandaTimer.restart();
 		}else {
 			catTimer.restart();
