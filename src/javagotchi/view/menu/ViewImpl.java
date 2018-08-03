@@ -24,7 +24,7 @@ public class ViewImpl<JRadioButtons, Constraint> implements View {
 	private final Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();
 	private static final double WIDTH_PERC = 0.5;
 	private static final double HEIGHT_PERC = 0.8;
-	private static final int DELAY = 1000;
+	private static final int DELAY = 20000;
 	private Timer foxTimer;
 	private Timer catTimer;
 	private Timer pandaTimer;

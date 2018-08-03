@@ -26,6 +26,7 @@ public class InfoManagerImpl implements InfoManager {
 		this.listJavagotchi = new ArrayList<>(); 
 		this.o = null;
 	}
+	
 
 	// RECUPERARE AVATAR SALVATI PRECEDENTEMENTE
 	public List<Javagotchi> resumeFile() {
