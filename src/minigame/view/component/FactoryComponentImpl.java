@@ -29,4 +29,9 @@ public class FactoryComponentImpl implements FactoryComponent {
 		return new TimeProgress(width);
 	}
 
+	@Override
+	public final MusicButton createMusicButton() {
+		return new MusicButton();
+	}
+
 }

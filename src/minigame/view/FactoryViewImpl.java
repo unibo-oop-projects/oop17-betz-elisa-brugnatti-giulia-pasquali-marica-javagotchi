@@ -34,4 +34,14 @@ public class FactoryViewImpl implements FactoryView {
 		return new ViewGame();
 	}
 
+	@Override
+	public final OptionsView createViewOptions() {
+		return new OptionsView();
+	}
+
+	@Override
+	public final MenuMiniGame createMenu() {
+		return new MenuMiniGame();
+	}
+
 }

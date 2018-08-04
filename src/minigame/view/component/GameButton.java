@@ -6,8 +6,8 @@ import java.awt.event.ActionListener;
 
 import javax.swing.Icon;
 import javax.swing.JButton;
-
 import org.apache.commons.lang3.Pair;
+
 
 import javagotchi.model.information.Avatar;
 import minigame.controller.ControllerMini;
@@ -29,16 +29,17 @@ public class GameButton extends JButton implements ActionListener {
 	private static final ControllerMini CONTROLLER = MiniGame.getControllerMiniGame();
 	private static final String START_LAB = "START!";
 	private Pair<Integer, Integer> coord;
-	private boolean isButtonTime = false;
+	private boolean isButtonTime;
 	private static final Icon ICONTIME = GameButtonIcon.createTimeIcon();
-	private static final Icon ICONAVATAR = null; // = GameButtonIcon.createAvatarIcon(Avatar.PANDA);
+	private static final Icon ICONAVATAR = GameButtonIcon.createAvatarIcon(Avatar.PANDA);
 	/**
 	 * @param p
 	 *            coord
 	 */
 	public GameButton(final Pair<Integer, Integer> p) {
+		super();
 		this.setBackground(Color.WHITE);
-		this.setCoord(p);
+		this.coord = p;
 		this.addActionListener(this);
 	}
 	
@@ -113,10 +114,6 @@ public class GameButton extends JButton implements ActionListener {
 
 	/**
 	 * 
-<<<<<<< HEAD
-	 * @return Time String
-=======
->>>>>>> refs/remotes/origin/master
 	 */
 	public void setIcon() {
 		if (this.isButtonTime) {
@@ -153,7 +150,7 @@ public class GameButton extends JButton implements ActionListener {
 		/**
 		 * 
 		 */
-		private static final String PATH_TIME = "res/minigame/time.gif";
+		private static final String PATH_TIME = "/minigame/time.gif";
 		private static final int HEIGHT_TIME = 100;
 		private static final int WIDTH_TIME = 100;
 
@@ -187,13 +184,13 @@ public class GameButton extends JButton implements ActionListener {
 		private static void selectedAvatar(final Avatar avatar) {
 			switch (avatar) {
 			case FOX:
-				pathAvatar = "res/home/fox.gif";
+				pathAvatar = "/javagotchi/fox.gif";
 				break;
 			case CAT:
-				pathAvatar = "res/home/cat.gif";
+				pathAvatar = "/javagotchi/cat.gif";
 				break;
 			case PANDA:
-				pathAvatar = "res/home/panda.gif";
+				pathAvatar = "/javagotchi/panda.gif";
 				break;
 			default:
 				break;

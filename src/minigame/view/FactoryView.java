@@ -33,4 +33,16 @@ public interface FactoryView {
 	 * @return View Game
 	 */
 	ViewGame createViewGame();
+
+	/**
+	 * 
+	 * @return
+	 */
+	OptionsView createViewOptions();
+
+	/**
+	 * 
+	 * @return
+	 */
+	MenuMiniGame createMenu();
 }

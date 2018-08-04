@@ -20,7 +20,6 @@ import minigame.controller.ControllerMini;
 import minigame.controller.ControllerMiniGame;
 import minigame.main.MiniGame;
 import minigame.utility.Utility;
-import minigame.view.component.FrameDefault;
 import minigame.view.component.GameButton;
 import minigame.view.component.PauseButton;
 import minigame.view.component.TimeProgress;
@@ -44,13 +43,13 @@ public final class ViewGame extends FrameDefault {
 	private static final ControllerMini CONTROLLER = MiniGame.getControllerMiniGame();
 
 	private static final String TITLEFRAME = "MiniGame";
-	private Pair<Integer, Integer> dimensionGame = CONTROLLER.getGameTable().getDimensionGamew();
+	private final Pair<Integer, Integer> dimensionGame = CONTROLLER.getGameTable().getDimensionGamew();
 
 	private final JPanel panelGame = new JPanel(new GridLayout(dimensionGame.left, dimensionGame.right));
 	private final TimeProgress progressTime = ControllerMiniGame.getFactoryComponent()
 			.createTimeProgress(this.getWidth() / 4);
 	private final JLabel scoreLabel = new JLabel(CONTROLLER.getScore().textScore());
-	private PauseButton pauseButton;
+	private static PauseButton pauseButton;
 	private final List<GameButton> buttons = new ArrayList<>();
 
 	/**
@@ -178,4 +177,9 @@ public final class ViewGame extends FrameDefault {
 		progressTime.setValue(sec);
 		progressTime.setString(String.valueOf(sec));
 	}
+
+	@Override
+	protected void setEvent() {
+	}
 }
+

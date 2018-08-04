@@ -28,4 +28,10 @@ public interface FactoryComponent {
 	 * @return TimeProgress
 	 */
 	TimeProgress createTimeProgress(int width);
+
+	/**
+	 * 
+	 * @return Music Button
+	 */
+	MusicButton createMusicButton();
 }

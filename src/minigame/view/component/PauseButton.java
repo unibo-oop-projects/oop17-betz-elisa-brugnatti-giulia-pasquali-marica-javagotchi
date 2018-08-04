@@ -25,13 +25,14 @@ public class PauseButton extends JButton implements ActionListener {
 	private static final ControllerMini CONTROLLER = MiniGame.getControllerMiniGame();
 	private static final int WIDTH = 50;
 	private static final int HEIGHT = 50;
-	private static final String PATHICON = "res/minigame/pause.png";
+	private static final String PATHICON = "/minigame/pause.png";
 
 	/**
 	 * 
 	 * @param colourBack
 	 */
 	public PauseButton(final Color colourBack) {
+		super();
 		this.setPreferredSize(new Dimension(WIDTH, HEIGHT));
 		this.setBackground(colourBack);
 		this.setFocusable(false);
