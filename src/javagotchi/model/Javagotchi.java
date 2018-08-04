@@ -9,6 +9,7 @@ import javagotchi.model.needs.Energy;
 import javagotchi.model.needs.Happiness;
 import javagotchi.model.needs.Health;
 import javagotchi.model.needs.Hunger;
+import javagotchi.model.needs.Needs;
 
 /**
  * Javagotchi interface.
@@ -16,21 +17,11 @@ import javagotchi.model.needs.Hunger;
  */
 public interface Javagotchi {
 
-	void setInfo(String name, Gender gender, Avatar avatar);
-
 	Information getInformation();
-
-	Cleanliness getCleanliness();
-
-	Discipline getDiscipline();
-
-	Energy getEnergy();
-
-	Happiness getHappiness();
-
-	Health getHealth();
-
-	Hunger getHunger();
+	
+	Needs getNeeds();
+	
+	void setInfo(String name, Gender gender, Avatar avatar);
 
 	/**
 	 * Method to play with the javagotchi. It increases the Happiness but makes the
@@ -67,6 +58,8 @@ public interface Javagotchi {
 	 * Happiness drop.
 	 */
 	void scold();
+	
+	boolean isAlive();
 
 	static boolean checkName(String name) {// controlla se il textField del nome del avatar è vuoto o contiene caratteri diversi da lettere
 		String firstName = "";

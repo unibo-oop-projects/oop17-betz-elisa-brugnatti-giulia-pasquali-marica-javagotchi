@@ -4,7 +4,7 @@ import java.util.List;
 
 import javax.swing.JLabel;
 
-import javagotchi.controller.Controller;
+import javagotchi.controller.menu.Controller;
 import javagotchi.model.Javagotchi;
 
 public class MenuManagerImpl implements MenuManager {

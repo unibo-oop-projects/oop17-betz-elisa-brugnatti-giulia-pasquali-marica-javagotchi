@@ -19,8 +19,8 @@ import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.Timer;
 
-import javagotchi.controller.Controller;
-import javagotchi.controller.ControllerImpl;
+import javagotchi.controller.menu.Controller;
+import javagotchi.controller.menu.ControllerImpl;
 import javagotchi.model.Javagotchi;
 import javagotchi.model.JavagotchiImpl;
 import javagotchi.model.information.Avatar;
