@@ -14,7 +14,7 @@ import javax.swing.JFrame;
 import javax.swing.JPanel;
 import javax.swing.border.TitledBorder;
 
-import javagotchi.controller.Controller;
+import javagotchi.controller.menu.Controller;
 
 public class MainMenu implements Menu {
 

@@ -18,9 +18,9 @@ import javax.swing.JTable;
 import javax.swing.WindowConstants;
 import javax.swing.border.TitledBorder;
 
-import javagotchi.controller.Controller;
-import javagotchi.controller.InfoManager;
-import javagotchi.controller.InfoManagerImpl;
+import javagotchi.controller.menu.Controller;
+import javagotchi.controller.menu.InfoManager;
+import javagotchi.controller.menu.InfoManagerImpl;
 import javagotchi.model.Javagotchi;
 import javagotchi.model.information.Avatar;
 import javagotchi.model.information.Information;

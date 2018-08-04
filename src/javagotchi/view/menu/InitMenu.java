@@ -39,7 +39,7 @@ import javax.swing.text.AttributeSet;
 import javax.swing.text.BadLocationException;
 import javax.swing.text.PlainDocument;
 
-import javagotchi.controller.Controller;
+import javagotchi.controller.menu.Controller;
 import javagotchi.model.Javagotchi;
 import javagotchi.model.information.Avatar;
 import javagotchi.model.information.Gender;
