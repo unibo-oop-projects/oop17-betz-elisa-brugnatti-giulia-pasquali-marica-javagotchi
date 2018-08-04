@@ -15,6 +15,7 @@ import minigame.model.Score;
 import minigame.model.Time;
 import minigame.view.FactoryView;
 import minigame.view.FactoryViewImpl;
+import minigame.view.MenuMiniGame;
 import minigame.view.ViewGame;
 import minigame.view.component.FactoryComponent;
 import minigame.view.component.FactoryComponentImpl;
@@ -30,6 +31,7 @@ public final class ControllerMiniGame implements ControllerMini {
 	 * 
 	 */
 	private static MiniGame minigame;
+	private MenuMiniGame menu;
 	private static final FactoryComponent FACTORYCOMPONENT = new FactoryComponentImpl();
 	private static final FactoryView FACTORYVIEW = new FactoryViewImpl();
 	private static final FactoryModel FACTORYMODEL = new FactoryModelImpl();
@@ -38,7 +40,7 @@ public final class ControllerMiniGame implements ControllerMini {
 	private static Time time = FACTORYMODEL.createTime();
 	private static Score score = FACTORYMODEL.createScore();
 	private static GameTable gameTable = FACTORYMODEL.createGameTable();
-	private static ViewGame actualGame = null;
+	private static ViewGame actualGame;
 
 	private static class LazyController {
 		private static final ControllerMiniGame CONTROLLER = new ControllerMiniGame();
@@ -212,6 +214,16 @@ public final class ControllerMiniGame implements ControllerMini {
 
 	private static void checkGameState() {
 		ControllerMini.log("Game State: " + gameState);
+	}
+
+	@Override
+	public MenuMiniGame getMenu() {
+
+		if (menu == null) {
+			menu = FACTORYVIEW.createMenu();
+		}
+		return menu;
+
 	}
 
 }

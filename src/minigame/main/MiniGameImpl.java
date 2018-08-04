@@ -18,7 +18,8 @@ public class MiniGameImpl implements MiniGame {
 	@Override
 	public final void startGame() {
 		// ControllerMiniGame.getFactoryView().createMiniTutorial();
-		CONTROLLER.getViewGame().display();
+		//CONTROLLER.getViewGame().display();
+		CONTROLLER.getMenu().display();
 		CONTROLLER.setMiniGame(this);
 
 		synchronized (this) {
@@ -29,7 +30,7 @@ public class MiniGameImpl implements MiniGame {
 				e.printStackTrace();
 			}
 		}
-		CONTROLLER.getViewGame().dispose();
+		//CONTROLLER.getViewGame().dispose();
 	}
 
 	@Override

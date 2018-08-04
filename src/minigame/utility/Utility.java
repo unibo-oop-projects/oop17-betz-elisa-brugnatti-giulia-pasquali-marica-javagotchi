@@ -13,14 +13,25 @@ import javax.swing.ImageIcon;
  *
  */
 public final class Utility {
+	
+	/**
+	 * 
+	 */
+	private static final int NOTHING = -1;
 
 	private Utility() {
 	}
 
 	/**
 	 * 
+	 * Debugging.
+	 * 
+	 * @param string
+	 *            msg
 	 */
-	private static final int NOTHING = -1;
+	public static void log(final Object string) {
+		System.out.println(string);
+	}	
 
 	/**
 	 * @return Color random
@@ -45,17 +56,29 @@ public final class Utility {
 	 * @return Float if isFloatNum is true otherwise Integer
 	 */
 	public static Number generateRandom(final int max, final boolean isFloatNum) {
-		return isFloatNum ? new Random().nextFloat() : new Random().nextInt(max - 1);
+		return isFloatNum ? new Random().nextFloat() : new Random().nextInt(max);
 	}
 	
 	/**
 	 * 
-	 * @param path 
-	 * @param width 
-	 * @param height 
+	 * @param path
+	 * @param width
+	 * @param height
 	 * @return Icon
 	 */
 	public static Icon createIcon(final String path, final int width, final int height) {
-		return new ImageIcon(new ImageIcon(path).getImage().getScaledInstance(width, height, Image.SCALE_DEFAULT));
+		return new ImageIcon(createImage(path, width, height));
+	}
+
+	/**
+	 * 
+	 * @param path
+	 * @param width
+	 * @param height
+	 * @return Image
+	 */
+	public static Image createImage(final String path, final int width, final int height) {
+		return new ImageIcon(Utility.class.getResource(path)).getImage().getScaledInstance(width, height,
+				Image.SCALE_DEFAULT);
 	}
 }

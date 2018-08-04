@@ -3,6 +3,9 @@ package minigame.view;
 import java.awt.BorderLayout;
 import java.awt.Color;
 import java.awt.FlowLayout;
+import java.awt.GridBagConstraints;
+import java.awt.GridBagLayout;
+
 import javax.swing.JButton;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
@@ -11,93 +14,82 @@ import minigame.controller.ControllerMini;
 import minigame.controller.ControllerMiniGame;
 import minigame.main.MiniGame;
 import minigame.model.GameState;
-import minigame.view.component.FrameDefault;
+import minigame.utility.Utility;
 
 /**
  * 
  * @author maric
  *
  */
-public final class ViewPause extends FrameDefault {
+public final class ViewPause extends MenuDefault {
 
 	/**
 	 * 
 	 */
 	private static final long serialVersionUID = 1268905697508565448L;
-	private static final double RATE_WIDTH = 300.0 / FrameDefault.DIMENSION_DEFAULT_SCREEN.width;
-	private static final double RATE_HEIGHT = 300.0 / FrameDefault.DIMENSION_DEFAULT_SCREEN.height;
-	private static final ControllerMini CONTROLLER = MiniGame.getControllerMiniGame();
+	private static final double RATE_HEIGHT = 700.0 / FrameDefault.getDimensionDefaultScreen().height;
+	private final JLabel paused = new JLabel("Pause");
+	private final JButton salve = new JButton("Salved");
 
-	private final JLabel paused = new JLabel(GameState.PAUSE.toString());
-	private final JButton sound = new JButton("Sound");
-	private final JButton music = new JButton("Music");
-	private final JButton minitut = new JButton("Tutorial");
 	private final JButton reset = new JButton("Reset");
 	private final JButton resume = new JButton("Resume");
+	private final JButton back = new JButton("Back");
+	
+	private static final String PATHIMAGE = "/minigame/PauseImage.jpg";
 
 	/**
 	 * 
 	 */
 	public ViewPause() {
-		super(RATE_WIDTH, RATE_HEIGHT);
-		setPanels();
-	}
-
-	/**
-	 * 
-	 */
-	private void setPanels() {
-
-		// north panel
-		final JPanel northPanel = new JPanel(new FlowLayout());
-		this.getContentPane().add(northPanel, BorderLayout.NORTH);
-
-		paused.setForeground(Color.red);
-		northPanel.add(paused);
-
-		// sound panel
-		final JPanel soundPanel = new JPanel(new FlowLayout(FlowLayout.CENTER));
-		this.getContentPane().add(soundPanel, BorderLayout.CENTER);
-
-		soundPanel.add(sound);
-		soundPanel.add(music);
-		soundPanel.add(minitut);
-
-		// south panel
-		final JPanel southPanel = new JPanel(new FlowLayout());
-		this.getContentPane().add(southPanel, BorderLayout.SOUTH);
-		southPanel.add(reset);
-		southPanel.add(resume);
-
+		super(RATE_HEIGHT);
+		this.setTitle(paused.getText());
+		final JPanel pane = super.imagePanel(PATHIMAGE);
+		pane.add(super.northPanel(paused), BorderLayout.NORTH);
+		pane.add(centerPanel(), BorderLayout.CENTER);
 		this.setEvent();
-
 	}
 
-	private void setEvent() {
+	@Override
+	protected JPanel centerPanel() {
+		final JPanel panel = new JPanel(new GridBagLayout());
+		super.setCenterPanel(panel);
+		final GridBagConstraints constraints  = super.containerCenterPanel();
+		constraints.gridy = 0; 
+		panel.add(super.getMusic(), constraints);
+		constraints.gridy++; 
+		panel.add(salve, constraints);
+		constraints.gridy++; 
+		panel.add(resume, constraints);
+		constraints.gridy++;
+		panel.add(reset, constraints);
+		constraints.gridy++;
+		panel.add(back, constraints);
+		return panel;
+	}
 
-		music.addActionListener(e -> {
-			ControllerMini.log("Click Music ...");
-		});
+	@Override
+	protected void setEvent() {
 
-		sound.addActionListener(e -> {
-			ControllerMini.log("Click Sound ...");
-		});
-
-		minitut.addActionListener(e -> {
-			ControllerMini.log("Click Tutorial ...");
-			ControllerMiniGame.getFactoryView().createMiniTutorial();
-		});
-
-		reset.addActionListener(e -> {
-			ControllerMini.log("Click Reset ...");
-			this.dispose();
-			CONTROLLER.reset();
+		salve.addActionListener(e -> {
+			Utility.log("Click Salve ...");
+			this.hideWindow();
 		});
 
 		resume.addActionListener(e -> {
-			ControllerMini.log("Click Resume ...");
-			this.dispose();
-			CONTROLLER.resumeGame();
+			Utility.log("Click Resume ...");
+			this.hideWindow();
+			MiniGame.getControllerMiniGame().resumeGame();
+		});
+
+		reset.addActionListener(e -> {
+			Utility.log("Click Reset");
+			this.hideWindow();
+			MiniGame.getControllerMiniGame().reset();
+		});
+
+		back.addActionListener(e -> {
+			Utility.log("Click Back ...");
+			this.hideWindow();
 		});
 	}
 

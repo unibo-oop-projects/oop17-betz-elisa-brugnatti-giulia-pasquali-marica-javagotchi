@@ -5,6 +5,8 @@ import minigame.model.GameState;
 import minigame.model.GameTable;
 import minigame.model.Score;
 import minigame.model.Time;
+import minigame.view.FrameDefault;
+import minigame.view.MenuMiniGame;
 import minigame.view.ViewGame;
 
 /**
@@ -105,4 +107,10 @@ public interface ControllerMini {
 	static void log(final String string) {
 		System.out.println(string);
 	}
+
+	/**
+	 * 
+	 * @return
+	 */
+	MenuMiniGame getMenu();
 }
