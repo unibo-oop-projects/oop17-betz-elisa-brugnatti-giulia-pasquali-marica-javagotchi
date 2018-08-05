@@ -30,7 +30,7 @@ public class HomeView extends Application{
 
 		//loading the fxml file
 		final FXMLLoader loader = new FXMLLoader();
-		loader.setLocation(getClass().getResource("home.fxml"));
+		loader.setLocation(getClass().getResource("/home.fxml"));
 		loader.setController(this.homecontroller);
 		this.homecontroller.setRoot(loader);
 

@@ -164,7 +164,7 @@ public class HomeControllerImpl implements HomeController {
 			alert.setContentText("\nIt seems you didn't manage to take care of " 
 								+ this.javagotchi.getInformation().getName().toString().toUpperCase() 
 								+ ".\n\nWhat do you want to do now?\n\n");
-			alert.setGraphic(new ImageView(this.getClass().getResource("rip.png").toString()));
+			alert.setGraphic(new ImageView(this.getClass().getResource("/rip.png").toString()));
 
 			final ButtonType exit = new ButtonType("Exit");
 			final ButtonType menu = new ButtonType("Back to Menu");
@@ -215,15 +215,15 @@ public class HomeControllerImpl implements HomeController {
 	private void setAvatarAppearance() {
 		String file = "";
 		if (this.javagotchi.getInformation().getAvatar() == Avatar.CAT) {
-			file = "cat.gif";
+			file = "/cat.gif";
 			defaultColour = "-fx-accent: #d367a4;";
 			root.setStyle("-fx-background-color: #fbf2f7;");
 		} else if (this.javagotchi.getInformation().getAvatar() == Avatar.PANDA) {
-			file = "panda.gif";
+			file = "/panda.gif";
 			defaultColour = "-fx-accent: #5863b5;";
 			root.setStyle("-fx-background-color: #edf2ff;");
 		} else if (this.javagotchi.getInformation().getAvatar() == Avatar.FOX) {
-			file = "fox.gif";
+			file = "/fox.gif";
 			defaultColour = "-fx-accent: #eaa83d;";
 			root.setStyle("-fx-background-color: #fff8ee;");
 		}
@@ -234,9 +234,9 @@ public class HomeControllerImpl implements HomeController {
 	private void setGenderImage() {
 		String file = "";
 		if (this.javagotchi.getInformation().getGender() == Gender.FEMALE) {
-			file = "female.png";
+			file = "/female.png";
 		} else if (this.javagotchi.getInformation().getGender() == Gender.MALE) {
-			file = "male.png";
+			file = "/male.png";
 		}
 		Image genderImage = new Image(getClass().getResource(file).toExternalForm());
 		this.gender.setImage(genderImage);
