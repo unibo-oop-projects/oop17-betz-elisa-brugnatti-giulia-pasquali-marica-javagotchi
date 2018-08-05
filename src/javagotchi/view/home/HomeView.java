@@ -8,6 +8,7 @@ import javafx.stage.Stage;
 import javafx.stage.WindowEvent;
 import javagotchi.JVApplication;
 import javagotchi.controller.home.HomeController;
+import javagotchi.controller.home.HomeControllerImpl;
 import javagotchi.model.Javagotchi;
 
 public class HomeView extends Application{
@@ -16,17 +17,6 @@ public class HomeView extends Application{
 	
 	public HomeView(HomeController homecontroller) {
 		this.homecontroller = homecontroller;
-	}
-
-	@Override
-	public void init() {
-		homecontroller.setName();
-		homecontroller.setGenderImage();
-		homecontroller.setAvatarAppearance();
-		homecontroller.updateBars();
-		homecontroller.updateAge();
-		homecontroller.setTimers();
-		homecontroller.startTimers();
 	}
 	
 	public final void start(Stage stage) {
@@ -46,12 +36,12 @@ public class HomeView extends Application{
 		//starting the GUI
 		Scene scene = new Scene(homecontroller.getRoot());
 		stage.setScene(scene);
-		this.init();
+		homecontroller.init();
 		stage.show();
 	}
 
 	public static final void show(final Javagotchi javagotchi) {
-			HomeController homecontroller = new HomeController(javagotchi);
+			HomeController homecontroller = new HomeControllerImpl(javagotchi);
 			HomeView homeview = new HomeView(homecontroller);
 			Stage stage = new Stage();
 			homeview.start(stage);
