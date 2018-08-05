@@ -48,32 +48,32 @@
             <Font name="Ayuthaya" size="11.0" />
          </font>
       </Label>
-      <Button fx:id="feed" layoutX="11.0" layoutY="150.0" mnemonicParsing="false" onAction="#feed" prefHeight="70.0" prefWidth="70.0" text="FEED">
+      <Button fx:id="feedBtn" layoutX="11.0" layoutY="150.0" mnemonicParsing="false" onAction="#feed" prefHeight="70.0" prefWidth="70.0" text="FEED">
          <font>
             <Font size="14.0" />
          </font>
       </Button>
-      <Button fx:id="clean" layoutX="11.0" layoutY="74.0" mnemonicParsing="false" onAction="#clean" prefHeight="70.0" prefWidth="70.0" text="CLEAN">
+      <Button fx:id="cleanBtn" layoutX="11.0" layoutY="74.0" mnemonicParsing="false" onAction="#clean" prefHeight="70.0" prefWidth="70.0" text="CLEAN">
          <font>
             <Font size="14.0" />
          </font>
       </Button>
-      <Button fx:id="scold" layoutX="391.0" layoutY="150.0" mnemonicParsing="false" onAction="#scold" prefHeight="70.0" prefWidth="70.0" text="SCOLD">
+      <Button fx:id="scoldBtn" layoutX="391.0" layoutY="150.0" mnemonicParsing="false" onAction="#scold" prefHeight="70.0" prefWidth="70.0" text="SCOLD">
          <font>
             <Font size="14.0" />
          </font>
       </Button>
-      <Button fx:id="play" layoutX="391.0" layoutY="227.0" mnemonicParsing="false" onAction="#play" prefHeight="70.0" prefWidth="70.0" text="PLAY ">
+      <Button fx:id="playBtn" layoutX="391.0" layoutY="227.0" mnemonicParsing="false" onAction="#play" prefHeight="70.0" prefWidth="70.0" text="PLAY ">
          <font>
             <Font size="14.0" />
          </font>
       </Button>
-      <Button fx:id="sleep" layoutX="11.0" layoutY="227.0" mnemonicParsing="false" onAction="#sleep" prefHeight="70.0" prefWidth="70.0" text="SLEEP">
+      <Button fx:id="sleepBtn" layoutX="11.0" layoutY="227.0" mnemonicParsing="false" onAction="#sleep" prefHeight="70.0" prefWidth="70.0" text="SLEEP">
          <font>
             <Font size="14.0" />
          </font>
       </Button>
-      <Button fx:id="cure" layoutX="391.0" layoutY="74.0" mnemonicParsing="false" onAction="#cure" prefHeight="70.0" prefWidth="70.0" text="CURE">
+      <Button fx:id="cureBtn" layoutX="391.0" layoutY="74.0" mnemonicParsing="false" onAction="#cure" prefHeight="70.0" prefWidth="70.0" text="CURE">
          <font>
             <Font size="14.0" />
          </font>
@@ -103,6 +103,6 @@
             <Image url="@male.png" />
          </image>
       </ImageView>
-      <Button fx:id="back" layoutX="5.0" layoutY="3.0" mnemonicParsing="false" text="BACK" />
+      <Button fx:id="backBtn" layoutX="5.0" layoutY="3.0" mnemonicParsing="false" onAction="#back" text="BACK" />
    </children>
 </Pane>

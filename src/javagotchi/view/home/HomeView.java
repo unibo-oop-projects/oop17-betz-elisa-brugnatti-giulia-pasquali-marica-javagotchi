@@ -10,42 +10,40 @@ import javagotchi.JVApplication;
 import javagotchi.controller.home.HomeController;
 import javagotchi.controller.home.HomeControllerImpl;
 import javagotchi.model.Javagotchi;
+import javagotchi.view.menu.SavedAvatarMenu;
 
 public class HomeView extends Application{
 
 	private final HomeController homecontroller;
 	
-	public HomeView(HomeController homecontroller) {
+	public HomeView(final HomeController homecontroller) {
 		this.homecontroller = homecontroller;
 	}
 	
-	public final void start(Stage stage) {
+	public final void start(final Stage stage) {
 		//setting default close operations
-		EventHandler<WindowEvent> close = e -> {
+		final EventHandler<WindowEvent> close = e -> {
 			homecontroller.stopTimers();
 			JVApplication.stop();
 		};
 		stage.setOnCloseRequest(close);
 
 		//loading the fxml file
-		FXMLLoader loader = new FXMLLoader();
+		final FXMLLoader loader = new FXMLLoader();
 		loader.setLocation(getClass().getResource("home.fxml"));
 		loader.setController(this.homecontroller);
 		this.homecontroller.setRoot(loader);
 
 		//starting the GUI
-		Scene scene = new Scene(homecontroller.getRoot());
+		final Scene scene = new Scene(homecontroller.getRoot());
 		stage.setScene(scene);
 		homecontroller.init();
 		stage.show();
 	}
 
-	public static final void show(final Javagotchi javagotchi) {
-			HomeController homecontroller = new HomeControllerImpl(javagotchi);
-			HomeView homeview = new HomeView(homecontroller);
-			Stage stage = new Stage();
-			homeview.start(stage);
+	public static final void show(final Javagotchi javagotchi, final SavedAvatarMenu<?> previousPage) {
+			final HomeController homecontroller = new HomeControllerImpl(javagotchi, previousPage);
+			final HomeView homeview = new HomeView(homecontroller);
+			homeview.start(homecontroller.getStage());
 	}
-	
-	
 }

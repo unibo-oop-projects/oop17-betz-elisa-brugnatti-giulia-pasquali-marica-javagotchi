@@ -15,20 +15,22 @@ import javafx.scene.control.ProgressBar;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.Pane;
+import javafx.stage.Stage;
 import javagotchi.JVApplication;
 import javagotchi.model.Javagotchi;
 import javagotchi.model.information.Avatar;
 import javagotchi.model.information.Gender;
 import javagotchi.model.needs.AbstractNeed;
+import javagotchi.view.menu.SavedAvatarMenu;
 
 public class HomeControllerImpl implements HomeController {
 
 	private static final int DROP_CLEANLINESS_DELAY = 9000; // milliseconds
-	private static final int DROP_ENERGY_DELAY = 1000; // milliseconds
+	private static final int DROP_ENERGY_DELAY = 10000; // milliseconds
 	private static final int DROP_HUNGER_DELAY = 7000; // milliseconds
 	private static final int UPDATE_AGE_DELAY = 200000; // milliseconds
 	
-	private Javagotchi javagotchi;
+	private final Javagotchi javagotchi;
 	@FXML
 	private Pane root;
 	@FXML
@@ -36,19 +38,19 @@ public class HomeControllerImpl implements HomeController {
 	@FXML
 	private ImageView avatar;
 	@FXML
-	private Button play;
+	private Button playBtn;
 	@FXML
-	private Button cure;
+	private Button cureBtn;
 	@FXML
-	private Button clean;
+	private Button cleanBtn;
 	@FXML
-	private Button sleep;
+	private Button sleepBtn;
 	@FXML
-	private Button feed;
+	private Button feedBtn;
 	@FXML
-	private Button scold;
+	private Button scoldBtn;
 	@FXML
-	private Button back;
+	private Button backBtn;
 	@FXML
 	private ProgressBar cleanlinessBar;
 	@FXML
@@ -65,7 +67,10 @@ public class HomeControllerImpl implements HomeController {
 	private Label name;
 	@FXML
 	private Label age;
-
+	
+	private final Stage stage; 
+	private final SavedAvatarMenu<?> previousPage;
+	
 	private Timer dropCleanlinessTimer;
 	private Timer dropEnergyTimer;
 	private Timer dropHungerTimer;
@@ -79,8 +84,14 @@ public class HomeControllerImpl implements HomeController {
 	 * 
 	 * @param javagotchi
 	 */
-	public HomeControllerImpl(final Javagotchi javagotchi) {
+	public HomeControllerImpl(final Javagotchi javagotchi, final SavedAvatarMenu<?> previousPage) {
 		this.javagotchi = javagotchi;
+		this.previousPage = previousPage;
+		this.stage = new Stage();
+	}
+	
+	public final Stage getStage() {
+		return this.stage;
 	}
 	
 	public final Pane getRoot() {
@@ -137,9 +148,16 @@ public class HomeControllerImpl implements HomeController {
 		this.checkLiveness();
 	}
 	
+	@FXML
+	private void back() {
+		stage.close();
+		stopTimers();
+		this.previousPage.show();
+	}
+	
 	private void deadJavagotchiAlert() {
 		Platform.runLater(() -> {
-			Alert alert = new Alert(AlertType.CONFIRMATION);
+			final Alert alert = new Alert(AlertType.CONFIRMATION);
 
 			alert.setHeaderText(null);
 			alert.setTitle(this.javagotchi.getInformation().getName().toString().toUpperCase() + " IS DEAD!");
@@ -148,13 +166,13 @@ public class HomeControllerImpl implements HomeController {
 								+ ".\n\nWhat do you want to do now?\n\n");
 			alert.setGraphic(new ImageView(this.getClass().getResource("rip.png").toString()));
 
-			ButtonType exit = new ButtonType("Exit");
-			ButtonType menu = new ButtonType("Back to Menu");
+			final ButtonType exit = new ButtonType("Exit");
+			final ButtonType menu = new ButtonType("Back to Menu");
 			alert.getButtonTypes().setAll(exit, menu);
 
-			Optional<ButtonType> result = alert.showAndWait();
+			final Optional<ButtonType> result = alert.showAndWait();
 			if (result.get() == menu) {
-
+				back();
 			} else if (result.get() == exit) {
 				JVApplication.stop();
 			}

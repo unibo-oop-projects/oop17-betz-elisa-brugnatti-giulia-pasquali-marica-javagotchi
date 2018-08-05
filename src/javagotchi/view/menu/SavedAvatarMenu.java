@@ -107,30 +107,27 @@ public class SavedAvatarMenu<JRadioButtons> implements Menu {
 		settingPanel.add(deleteButton);
 		settingPanel.add(backButton);
 		mainPanel.add(settingPanel, BorderLayout.SOUTH);
-		ActionListener ac = (src)->{
+		ActionListener ac = (src) -> {
 			JRadioButton b = (JRadioButton) src.getSource();
-			pos =buttons.indexOf(b);		
+			pos = buttons.indexOf(b);
 		};
-		buttons.stream().forEach( jb->jb.addActionListener(ac));
-		
+		buttons.stream().forEach(jb->jb.addActionListener(ac));
+
 		playButton.addActionListener(e -> {
 			if (buttons.get(pos).isSelected() && listInformation.get(pos).getInformation().getAlive()) {
 				this.avatarChosen = this.listInformation.get(pos);
-			}else {
+			} else {
 				JOptionPane.showMessageDialog(frame, "This Javagotchi is dead, \n you have to choose another one");
 			}
 	
 			SavedAvatarMenu.this.frame.setVisible(false);
 			System.out.println("Avatar scelto:" + avatarChosen.getInformation().getName());
 
-			// ELi da qui devi chiamare la tua roba AvatarChosen contiene una copia
-			// dell'avatar
-
-	            	JFXPanel fxPanel = new JFXPanel();
-	            	this.frame.add(fxPanel);
-	            	Platform.runLater(() -> {
-	            		HomeView.show(avatarChosen);
-	        		});
+	        JFXPanel fxPanel = new JFXPanel();
+	        this.frame.add(fxPanel);
+	        Platform.runLater(() -> {
+	        	HomeView.show(avatarChosen, this);
+	        });
 		});
 
 		backButton.addActionListener(e -> {
@@ -141,9 +138,9 @@ public class SavedAvatarMenu<JRadioButtons> implements Menu {
 		newAvatarButton.addActionListener(new ActionListener() {
 			@Override
 			public void actionPerformed(final ActionEvent e) {
-				if(listInformation.size()== MAX_AVATAR) {
+				if (listInformation.size() == MAX_AVATAR) {
 					JOptionPane.showMessageDialog(frame, "There is no more space, \nif you want do create a new Javagotchi, \nyou have to delete one");
-				}else {
+				} else {
 					SavedAvatarMenu.this.frame.setVisible(false);
 					System.out.println("Selcting NEW avatar...");
 					view.getMenuManager().showInitMenu();
@@ -198,4 +195,5 @@ public class SavedAvatarMenu<JRadioButtons> implements Menu {
 		this.frame.setVisible(true);
 		System.out.println("Showing SavedAvatar menu...");
 	}
+
 }
