@@ -7,8 +7,6 @@ public interface Information {
 	Avatar getAvatar();
 
 	Gender getGender();
-	
-	Boolean getAlive();
 
 	Integer getAge();
 
@@ -19,7 +17,5 @@ public interface Information {
 	void setAvatar(Avatar avatar);
 
 	void setGender(Gender gender);
-	
-	void setAlive(Boolean alive);
 
 }

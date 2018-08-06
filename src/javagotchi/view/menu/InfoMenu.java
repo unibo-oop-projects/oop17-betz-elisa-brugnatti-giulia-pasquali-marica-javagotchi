@@ -56,7 +56,7 @@ public class InfoMenu implements Menu {
 		List<InfoTableLine> lines = new ArrayList<>();
 		infoList.forEach(e -> {
 			lines.add(new InfoTableLine(e.getInformation().getName(), e.getInformation().getAvatar().toString(),
-					e.getInformation().getGender().toString(), e.getInformation().getAge(), e.getInformation().getAlive()));
+					e.getInformation().getGender().toString(), e.getInformation().getAge(), e.isAlive()));
 		});
 		
 		InfoTableModel tableModel = new InfoTableModel(lines, controller);

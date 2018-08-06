@@ -50,12 +50,4 @@ public class InformationImpl implements Information, Serializable {
 	public void getOlder() {
 		this.age++;
 	}
-	
-	public void setAlive(Boolean bool) {
-		this.alive = bool;
-	}
-
-	public Boolean getAlive() {
-		return alive;
-	}
 }
