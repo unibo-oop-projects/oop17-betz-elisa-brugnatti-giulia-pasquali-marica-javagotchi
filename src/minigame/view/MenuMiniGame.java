@@ -8,7 +8,6 @@ import javax.swing.JButton;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 
-import minigame.controller.ControllerMiniGame;
 import minigame.main.MiniGame;
 import minigame.utility.Utility;
 
@@ -41,9 +40,17 @@ public class MenuMiniGame extends  MenuDefault  {
 		final JPanel pane = super.imagePanel(PATHIMAGE);
 		pane.add(super.northPanel(menu), BorderLayout.NORTH);
 		pane.add(centerPanel(), BorderLayout.CENTER);
+		this.isGameSaved();
 		this.setEvent();
 	}
 	
+	private void isGameSaved() {
+		if (MiniGame.getFactoryController().getControllerMiniGame().existFileSaveGame()) {
+			CONT.setEnabled(true);
+		} else {
+			CONT.setEnabled(false);
+		}
+	}
 	
 	@Override
 	protected final JPanel centerPanel() {
@@ -67,23 +74,24 @@ public class MenuMiniGame extends  MenuDefault  {
 		NEWGAME.addActionListener(e -> {
 			Utility.log("Click New Game ...");
 			this.hideWindow();
-			MiniGame.getControllerMiniGame().getViewGame().display();
+			MiniGame.getFactoryController().getControllerMiniGame().newGame();
 		});
 
 		CONT.addActionListener(e -> {
 			Utility.log("Click Continue ...");
 			this.hideWindow();
+			MiniGame.getFactoryController().getControllerMiniGame().continueGame();
 		});
 
 		OPTIONS.addActionListener(e -> {
 			Utility.log("Click Options ...");
 			this.hideWindow();
-			ControllerMiniGame.getFactoryView().createViewOptions().display();
+			MiniGame.getFactoryController().getFactoryView().createViewOptions().display();
 		});
 
 		EXIT.addActionListener(e -> {
 			Utility.log("Click Exit ...");
-			
+			MiniGame.getFactoryController().getControllerMiniGame().exit();
 			this.dispose();
 		});
 	}

@@ -13,54 +13,66 @@ import java.util.stream.Collectors;
 import javax.swing.JComponent;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
+import javax.swing.JProgressBar;
 
 import org.apache.commons.lang3.Pair;
 
-import minigame.controller.ControllerMini;
-import minigame.controller.ControllerMiniGame;
 import minigame.main.MiniGame;
 import minigame.utility.Utility;
 import minigame.view.component.GameButton;
 import minigame.view.component.PauseButton;
-import minigame.view.component.TimeProgress;
 
 /**
  * 
  * @author maric
  *
  */
-public final class ViewGame extends FrameDefault {
+public final class ViewMiniGame extends FrameDefault implements ViewMiniGameInterface {
 
 	/**
 	 * 
 	 */
 	private static final long serialVersionUID = 7089303176083988074L;
-	private static final double RATE_WIDTH = 850.0 / FrameDefault.DIMENSION_DEFAULT_SCREEN.getWidth();
-	private static final double RATE_HEIGHT = 850.0 / FrameDefault.DIMENSION_DEFAULT_SCREEN.getHeight();
+	private static final double RATE_WIDTH = 850.0 / FrameDefault.getDimensionDefaultScreen().getWidth();
+	private static final double RATE_HEIGHT = 850.0 / FrameDefault.getDimensionDefaultScreen().getHeight();
 	private static final double RATE_HEIGHT_GAME = 800.0 / 850.0;
 	private final int heightPanelGame = (int) (this.getHeight() * RATE_HEIGHT_GAME);
 
-	private static final ControllerMini CONTROLLER = MiniGame.getControllerMiniGame();
-
 	private static final String TITLEFRAME = "MiniGame";
-	private final Pair<Integer, Integer> dimensionGame = CONTROLLER.getGameTable().getDimensionGamew();
+	private static final Pair<Integer, Integer> DIMENSIONGAME = MiniGame.getFactoryController().getControllerMiniGame()
+			.getGameTable().getDimensionGame();
 
-	private final JPanel panelGame = new JPanel(new GridLayout(dimensionGame.left, dimensionGame.right));
-	private final TimeProgress progressTime = ControllerMiniGame.getFactoryComponent()
+	private final JPanel panelGame = new JPanel(new GridLayout(DIMENSIONGAME.left, DIMENSIONGAME.right));
+	private final JProgressBar progressTime = MiniGame.getFactoryController().getFactoryComponent()
 			.createTimeProgress(this.getWidth() / 4);
-	private final JLabel scoreLabel = new JLabel(CONTROLLER.getScore().textScore());
-	private static PauseButton pauseButton;
+	private final JLabel scoreLabel = new JLabel(
+			MiniGame.getFactoryController().getControllerMiniGame().getScore().textScore());
+	private final PauseButton pauseButton = MiniGame.getFactoryController().getFactoryComponent().createPauseButton();
 	private final List<GameButton> buttons = new ArrayList<>();
-
+	
 	/**
 	 * 
+	 * @param list
 	 */
-	public ViewGame() {
+	public ViewMiniGame(final List<GameButton> list) {
 		super(RATE_WIDTH, RATE_HEIGHT);
+		if (isGameSalved(list)) {
+			list.sort((b1, b2) -> b1.getCoord().left - b2.getCoord().left);
+			this.buttons.addAll(list);
+		}
+		this.startSetting(list);
+	}
+
+	private boolean isGameSalved(final List<GameButton> list) {
+		return list != null;
+	}
+
+	private void startSetting(final List<GameButton> list) {
 		super.setTitle(TITLEFRAME);
 		this.setPanelState();
 		this.setPanelGame();
-		this.setWorldGame();
+		this.setEvent();
+		this.setWorld(list);
 	}
 
 	private void setPanelState() {
@@ -70,13 +82,12 @@ public final class ViewGame extends FrameDefault {
 		panelNorth.setSize(new Dimension(this.getWidth(), this.getHeight() - heightPanelGame));
 		this.getContentPane().add(panelNorth, BorderLayout.NORTH);
 
-		pauseButton = ControllerMiniGame.getFactoryComponent().createPauseButton(panelNorth.getBackground());
-		this.addInPanel(panelNorth, pauseButton, BorderLayout.WEST, new BorderLayout());
+		this.addInPanel(panelNorth, pauseButton, BorderLayout.WEST, new FlowLayout());
 		final FlowLayout layout = new FlowLayout(FlowLayout.CENTER, 0, 20);
 		this.addInPanel(panelNorth, progressTime, BorderLayout.CENTER, layout);
 		this.addInPanel(panelNorth, scoreLabel, BorderLayout.EAST, layout);
 	}
-	
+
 	private void addInPanel(final JPanel panel, final JComponent comp, final Object layoutPosition,
 			final LayoutManager layout) {
 		final JPanel pane = new JPanel(layout);
@@ -91,52 +102,69 @@ public final class ViewGame extends FrameDefault {
 		this.getContentPane().add(panelGame);
 	}
 
-	private void setWorldGame() {
-		ControllerMini.log("Set WorldGame ...");
-		for (int i = 0; i < dimensionGame.left; i++) {
-			for (int j = 0; j < dimensionGame.right; j++) {
+	private void setWorld(final List<GameButton> list) {
+		for (int i = 0; i < DIMENSIONGAME.left; i++) {
+			for (int j = 0; j < DIMENSIONGAME.right; j++) {
 				final Pair<Integer, Integer> p = Pair.of(i, j);
-				final GameButton button = new GameButton(p);
-				this.buttons.add(button);
-				this.panelGame.add(button);
-				CONTROLLER.getGameTable().add(p);
+				GameButton but;
+				if (isGameSalved(list)) {
+					but = getGameButton(p);
+				} else {
+					but = MiniGame.getFactoryController().getFactoryComponent().createGameButton(p);
+					this.buttons.add(but);
+				}
+				// setTextButton(but, Pair.of(i, j));
+				this.panelGame.add(but);
+				MiniGame.getFactoryController().getControllerMiniGame().getGameTable().add(Pair.of(i, j));
 			}
-			if (i != dimensionGame.left - 1) {
-				this.paintRandomButton(i);
+			if (!isGameSalved(list) && i != DIMENSIONGAME.left - 1) {
+				this.paintRandomRow(i);
 			}
 		}
-		ControllerMini.log(CONTROLLER.toString());
+		if (!isGameSalved(list)) {
+			this.disableLastRow();
+		}
 	}
 
-	private void paintRandomButton(final int i) {
-		final GameButton b = getGameButton(Pair.of(i, Utility.generateRandom(dimensionGame.right, false).intValue()));
+	private void disableLastRow() {
+		this.buttons.stream().filter(e -> e.getCoord().left == DIMENSIONGAME.left - 1)
+				.forEach(e -> e.setEnabled(false));
+	}
+
+	private GameButton getGameButton(final Pair<Integer, Integer> pair) {
+		return this.buttons.stream().filter(e -> e.getCoord().equals(pair)).findFirst().get();
+	}
+
+	private List<GameButton> getListGameButton(final int row) {
+		return this.buttons.stream().filter(e -> e.getCoord().left == row).collect(Collectors.toList());
+	}
+
+	private void paintRandomRow(final int i) {
+		this.getListGameButton(i).forEach(GameButton::reset);
+		final GameButton b = getRandomGameButton(i);
+		if (i == MiniGame.getFactoryController().getControllerMiniGame().getGameTable().getInitialRow()) {
+			b.setTextStart();
+		} else if (MiniGame.getFactoryController().getControllerMiniGame().getTime().isTimeToAddTime()) {
+			b.setAsButtonTime(true);
+		}
 		b.setBackground(Utility.generateRandomColor());
 		b.setIcon();
-		if (i == CONTROLLER.getGameTable().getInitialRow()) {
-			b.setTextStart();
-		}
 	}
 
-	/**
-	 * 
-	 * @return list of button
-	 */
-	public List<GameButton> getButtons() {
-		return buttons;
+	private GameButton getRandomGameButton(final int row) {
+		return getGameButton(Pair.of(row, Utility.generateRandom(DIMENSIONGAME.right, false).intValue()));
 	}
 
-	/**
-	 * 
-	 */
-	public void setWorld() {
-		ControllerMini.log("Repaint ...");
-		this.scoreLabel.setText(CONTROLLER.getScore().textScore());
-		this.repaint(this.getListGameButton(0));
-		this.panelGame.removeAll();
+	@Override
+	public void repaintWorld() {
+		Utility.log("Move ...");
+		this.paintRandomRow(0);
 
-		for (int i = 0; i < dimensionGame.left; i++) {
-			for (int j = 0; j < dimensionGame.right; j++) {
-				final GameButton bt = getGameButton(Pair.of(i, j));
+		for (int i = 0; i < DIMENSIONGAME.left; i++) {
+			for (int j = 0; j < DIMENSIONGAME.right; j++) {
+				final Pair<Integer, Integer> p = Pair.of(i, j);
+				final GameButton bt = getGameButton(p);
+				// setTextButton(bt, p);
 				this.panelGame.add(bt);
 				if (bt.isGameButtonStart()) {
 					bt.setText("");
@@ -144,42 +172,40 @@ public final class ViewGame extends FrameDefault {
 			}
 		}
 		this.disableLastRow();
-		this.getContentPane().add(this.panelGame);
 	}
 
-	private void repaint(final List<GameButton> list) {
-		list.forEach(GameButton::reset);
-
-		final GameButton but = list.get(Utility.generateRandom(dimensionGame.right, false).intValue());
-		if (CONTROLLER.getTime().isTimeToAddTime()) {
-			but.setAsButtonTime(true);
-		}
-		but.setIcon();
-		but.setBackground(Utility.generateRandomColor());
+	@Override
+	public List<GameButton> getButtons() {
+		return buttons;
 	}
 
-	private GameButton getGameButton(final Pair<Integer, Integer> coord) {
-		return this.buttons.stream().filter(e -> e.getCoord().equals(coord)).findFirst().get();
-	}
-
-	private List<GameButton> getListGameButton(final int row) {
-		return this.buttons.stream().filter(e -> e.getCoord().left == row).collect(Collectors.toList());
-	}
-
-	private void disableLastRow() {
-		this.buttons.stream().filter(e -> e.getCoord().left == dimensionGame.left - 1).forEach(e -> e.setEnabled(false));
-	}
-	
-	/**
-	 * @param sec
-	 */
+	@Override
 	public void setTime(final int sec) {
 		progressTime.setValue(sec);
 		progressTime.setString(String.valueOf(sec));
 	}
 
 	@Override
+	public void setScore(final String score) {
+		this.scoreLabel.setText(score);
+	}
+
+	@Override
+	public void reActive(final boolean cond) {
+		this.pauseButton.setEnabled(cond);
+		this.buttons.stream().filter(b -> b.getCoord().left.intValue() != DIMENSIONGAME.left - 1)
+				.forEach(b -> b.setEnabled(cond));
+		this.setFocusableWindowState(cond);
+	}
+
+	@Override
 	protected void setEvent() {
 	}
+	
+//	// Debugging
+//	private void setTextButton(final GameButton b,  final Pair<Integer, Integer> point) {
+//		b.setText(String.valueOf(point));
+//	}
+
 }
 

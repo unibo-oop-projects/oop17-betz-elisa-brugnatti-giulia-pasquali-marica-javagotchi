@@ -21,8 +21,8 @@ public class FactoryModelImpl implements FactoryModel {
 	}
 
 	@Override
-	public final Time createTime() {
-		return new TimeImpl();
+	public final Time createTime(final Integer sec) {
+		return new TimeImpl(sec);
 	}
 
 }

@@ -1,8 +1,6 @@
 package minigame.view;
 
 import java.awt.BorderLayout;
-import java.awt.Color;
-import java.awt.FlowLayout;
 import java.awt.GridBagConstraints;
 import java.awt.GridBagLayout;
 
@@ -10,10 +8,7 @@ import javax.swing.JButton;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 
-import minigame.controller.ControllerMini;
-import minigame.controller.ControllerMiniGame;
 import minigame.main.MiniGame;
-import minigame.model.GameState;
 import minigame.utility.Utility;
 
 /**
@@ -72,24 +67,26 @@ public final class ViewPause extends MenuDefault {
 
 		salve.addActionListener(e -> {
 			Utility.log("Click Salve ...");
+			MiniGame.getFactoryController().getControllerMiniGame().salveGame();
 			this.hideWindow();
 		});
 
 		resume.addActionListener(e -> {
 			Utility.log("Click Resume ...");
 			this.hideWindow();
-			MiniGame.getControllerMiniGame().resumeGame();
+			MiniGame.getFactoryController().getControllerMiniGame().resumeGame();
 		});
 
 		reset.addActionListener(e -> {
 			Utility.log("Click Reset");
 			this.hideWindow();
-			MiniGame.getControllerMiniGame().reset();
+			MiniGame.getFactoryController().getControllerMiniGame().resetGame();
 		});
 
 		back.addActionListener(e -> {
 			Utility.log("Click Back ...");
 			this.hideWindow();
+			MiniGame.getFactoryController().getControllerMiniGame().backToMenu();
 		});
 	}
 

@@ -1,42 +1,47 @@
 package minigame.controller;
 
-import minigame.main.MiniGame;
+import javagotchi.model.Javagotchi;
 import minigame.model.GameState;
 import minigame.model.GameTable;
 import minigame.model.Score;
 import minigame.model.Time;
-import minigame.view.FrameDefault;
 import minigame.view.MenuMiniGame;
-import minigame.view.ViewGame;
+import minigame.view.ViewMiniGame;
 
 /**
  * @author maric
  *
  */
-public interface ControllerMini {
-	/**
-	 * 
-	 * @return minigame 
-	 */
-	MiniGame getMiniGame();
+public interface ControllerMiniGame {
 
 	/**
 	 * 
-	 * @param mini
+	 * @return javagotchi chosen
 	 */
-	void setMiniGame(MiniGame mini);
+	Javagotchi getGotchi();
 
 	/**
 	 * 
-	 * @return View Game
+	 * @param java
+	 *            javagotchi chosen
 	 */
-	ViewGame getViewGame();
+	void setGotchi(Javagotchi java);
+	
+	/**
+	 * 
+	 */
+	void newGame();
 
 	/**
 	 * 
 	 */
 	void startGame();
 
+	/**
+	 * 
+	 */
+	void playGame();
+	
 	/**
 	 * 
 	 */
@@ -55,8 +60,57 @@ public interface ControllerMini {
 	/**
 	 * 
 	 */
-	void reset();
+	void resetGame();
 
+	/**
+	 * 
+	 */
+	void salveGame();
+	
+	/**
+	 * 
+	 */
+	void continueGame();
+	
+	/**
+	 * 
+	 */
+	void backToMenu();
+	
+	/**
+	 * 
+	 */
+	void exit();
+	
+	/**
+	 * @return MENU
+	 */
+	MenuMiniGame getMenu();
+
+	/**
+	 * 
+	 * @return View Game
+	 */
+	ViewMiniGame getViewMiniGame();
+	
+	/**
+	 * 
+	 * @return path of file Best Score
+	 */
+	String getFileBestScore();
+
+	/**
+	 * 
+	 * @return true if file SaveGame exist
+	 */
+	boolean existFileSaveGame();
+
+	/**
+	 * 
+	 * @return true if file BestScore exist
+	 */
+	boolean existFileBestScore();
+	
 	/**
 	 * 
 	 * @return model
@@ -73,13 +127,7 @@ public interface ControllerMini {
 	 * @return score
 	 */
 	Score getScore();
-	
-	/**
-	 * 
-	 * @return game state
-	 */
-	GameState getGameState();
-	
+
 	/**
 	 * 
 	 * @param state
@@ -88,29 +136,14 @@ public interface ControllerMini {
 
 	/**
 	 * 
+	 * @param state
+	 * @return true
 	 */
-	void move();
+	boolean isGameState(GameState state);
 
 	/**
 	 * 
 	 * @param sec
 	 */
 	void updateTimeGui(int sec);
-
-	/**
-	 * 
-	 * Debugging.
-	 * 
-	 * @param string
-	 *            msg
-	 */
-	static void log(final String string) {
-		System.out.println(string);
-	}
-
-	/**
-	 * 
-	 * @return
-	 */
-	MenuMiniGame getMenu();
 }
