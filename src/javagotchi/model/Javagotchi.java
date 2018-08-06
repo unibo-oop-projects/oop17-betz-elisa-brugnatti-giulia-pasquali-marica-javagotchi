@@ -61,10 +61,4 @@ public interface Javagotchi {
 	
 	boolean isAlive();
 
-	static boolean checkName(String name) {// controlla se il textField del nome del avatar è vuoto o contiene caratteri diversi da lettere
-		String firstName = "";
-		firstName = name;
-		return ((firstName.equals("")  ? false : true) && firstName.chars().allMatch(Character::isLetter));
-	}
-
 }

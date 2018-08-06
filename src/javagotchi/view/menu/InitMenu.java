@@ -127,7 +127,7 @@ public class InitMenu implements Menu {
 
 		// save button
 		saveButton.addActionListener(e-> {
-			if (Javagotchi.checkName(textField.getText())) {
+			if (controller.checkName(textField.getText())) {
 				name = textField.getText();
 				InitMenu.this.frame.setVisible(false);
 				InitMenu.this.controller.setUserAvatarChoices(InitMenu.this.name, InitMenu.this.selectedAvatar, InitMenu.this.selectedGender);

@@ -105,6 +105,11 @@ public class ControllerImpl implements Controller {
 		}	
 	};
 	
+	public boolean checkName(String name) {// controlla se il textField del nome del avatar è vuoto o contiene caratteri diversi da lettere
+		String firstName = "";
+		firstName = name;
+		return ((firstName.equals("")  ? false : true) && firstName.chars().allMatch(Character::isLetter));
+	}
 	@Override
 	public final ActionListener getGetOlder() {
 		return getOlder;
