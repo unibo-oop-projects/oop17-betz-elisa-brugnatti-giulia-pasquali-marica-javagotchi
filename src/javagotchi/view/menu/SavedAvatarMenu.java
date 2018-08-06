@@ -114,7 +114,7 @@ public class SavedAvatarMenu<JRadioButtons> implements Menu {
 		buttons.stream().forEach(jb->jb.addActionListener(ac));
 
 		playButton.addActionListener(e -> {
-			if (buttons.get(pos).isSelected() && listInformation.get(pos).getInformation().getAlive()) {
+			if (buttons.get(pos).isSelected() && listInformation.get(pos).isAlive()) {
 				this.avatarChosen = this.listInformation.get(pos);
 			} else {
 				JOptionPane.showMessageDialog(frame, "This Javagotchi is dead, \n you have to choose another one");
