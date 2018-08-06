@@ -29,4 +29,6 @@ public interface Controller {
 	ActionListener getGetOlder();
 
 	void writeOnFile();
+	
+	boolean checkName(String name);
 }

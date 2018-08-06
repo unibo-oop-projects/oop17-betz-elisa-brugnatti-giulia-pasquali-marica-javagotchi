@@ -51,28 +51,18 @@ public class ViewImpl<JRadioButtons, Constraint> implements View {
 		catTimer = new Timer(DELAY, controller.getGetOlder());
 		pandaTimer = new Timer(DELAY, controller.getGetOlder());
 		
-		//final String catURL = "src/javagotchi/view/home/cat.gif";
 		final String catURL = "res/javagotchi/cat.gif";
 		final ImageIcon cat = new ImageIcon(catURL);
-		ImageIcon im2 = new ImageIcon(cat.getImage().getScaledInstance(3, 3, Image.SCALE_DEFAULT));
-
-		//final String pandaURL = "src/javagotchi/view/home/panda.gif";
 		final String pandaURL = "res/javagotchi/panda.gif";
 		final ImageIcon panda = new ImageIcon(pandaURL);
-		ImageIcon im = new ImageIcon(panda.getImage().getScaledInstance(3, 3, Image.SCALE_DEFAULT));
-		//final String foxURL = "src/javagotchi/view/home/fox.gif";
 		final String foxURL = "res/javagotchi/fox.gif";
 		final ImageIcon fox = new ImageIcon(foxURL);
-		ImageIcon im1 = new ImageIcon(fox.getImage().getScaledInstance(3, 3, Image.SCALE_DEFAULT));
 		
 		JLabel imageFox = new JLabel();
 		imageFox.setIcon(fox);
-		//imageFox.setIcon(im);
 		JLabel imagePanda = new JLabel();
 		imagePanda.setIcon(panda);
-		//imageFox.setIcon(im2);
 		JLabel imageCat = new JLabel();
-		//imageFox.setIcon(im1);
 		imageCat.setIcon(cat);
 		imagesAvatarLabelList.add(imageFox);
 		imagesAvatarLabelList.add(imagePanda);
