@@ -28,7 +28,7 @@ public class HomeControllerImpl implements HomeController {
 	private static final int DROP_CLEANLINESS_DELAY = 9000; // milliseconds
 	private static final int DROP_ENERGY_DELAY = 10000; // milliseconds
 	private static final int DROP_HUNGER_DELAY = 7000; // milliseconds
-	private static final int UPDATE_AGE_DELAY = 200000; // milliseconds
+	private static final int UPDATE_AGE_DELAY = 100000; // milliseconds
 	
 	private final Javagotchi javagotchi;
 	@FXML
