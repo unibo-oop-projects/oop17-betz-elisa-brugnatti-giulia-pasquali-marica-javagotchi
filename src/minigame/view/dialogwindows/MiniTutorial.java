@@ -1,4 +1,4 @@
-package minigame.view.DialogWindows;
+package minigame.view.dialogwindows;
 
 import java.util.Arrays;
 
@@ -19,7 +19,7 @@ public class MiniTutorial extends OptionPane {
 	private static final String TUTORIALS = "TUTORIAL";
 	private static final String DETAILS_1 = "Toccare i pulsanti colorati per avere punti. Non toccare quelli bianchi!";
 	private static final String DETAILS_2 = "Se si tocca i pulsanti con la clessidra, si aumenta di 3 secondi il tempo!";
-	private static final String IMAGETUTORIAL = "res/minigame/Tutorial.jpg";
+	private static final String IMAGETUTORIAL = "/minigame/Tutorial.jpg";
 
 
 	/**

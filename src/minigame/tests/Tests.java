@@ -4,35 +4,37 @@ import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertTrue;
 
 import java.util.Arrays;
-
 import org.apache.commons.lang3.Pair;
-
-import minigame.controller.ControllerMini;
+import org.junit.Test;
 import minigame.controller.ControllerMiniGame;
 import minigame.main.MiniGame;
 import minigame.model.GameTable;
-import minigame.model.TimeImpl;
 import minigame.model.Time;
-
 /**
  * 
  * @author maric
  *
  */
-public class Test {
+public class Tests {
+	/**
+	 * 
+	 */
+	private static final ControllerMiniGame CONTROLLER = MiniGame.getFactoryController().getControllerMiniGame();
 
 	/**
 	 * 
 	 */
-	@org.junit.Test
+	@Test
 	public void testAddCoord() {
 		final int numberCoord = 20;
-		final ControllerMini con = MiniGame.getControllerMiniGame();
-		con.getViewGame();
-		final GameTable model = con.getGameTable();
-
-		assertEquals(model.getCoords().size(), numberCoord);
-		assertTrue(model.getCoords()
+		final GameTable model = CONTROLLER.getGameTable();
+		for (int i = 0; i < model.getDimensionGame().left; i++) {
+			for (int j = 0; j < model.getDimensionGame().right; j++) {
+				model.add(Pair.of(i, j));
+			}
+		}
+		assertEquals("", model.getCoords().size(), numberCoord);
+		assertTrue("", model.getCoords()
 				.containsAll(Arrays.asList(Pair.of(0, 0), Pair.of(0, 1), Pair.of(0, 2), Pair.of(0, 3), Pair.of(1, 0),
 						Pair.of(1, 1), Pair.of(1, 2), Pair.of(1, 3), Pair.of(2, 0), Pair.of(2, 1), Pair.of(2, 2),
 						Pair.of(2, 3), Pair.of(3, 0), Pair.of(3, 1), Pair.of(3, 2), Pair.of(3, 3), Pair.of(4, 0),
@@ -42,13 +44,13 @@ public class Test {
 	/**
 	* 
 	*/
-	@org.junit.Test
+	@Test
 	public void testTimeThread() {
 
 		final int oneSecond = 1000;
 		final int startTime = 5;
-		final int timeAfterAdd = 13;
-		Time time = MiniGame.getControllerMiniGame().getTime();
+		final int timeAfterAdd = 12;
+		Time time = CONTROLLER.getTime();
 
 		time.start();
 		try {
@@ -56,7 +58,7 @@ public class Test {
 		} catch (InterruptedException e) {
 		}
 		time.addTime();
-		assertEquals(time.getSeconds(), timeAfterAdd);
+		assertEquals("", time.getSeconds(), timeAfterAdd);
 
 		time.stopTimer();
 		time = time.restart();
@@ -65,6 +67,6 @@ public class Test {
 			Thread.sleep((timeAfterAdd - startTime) * oneSecond);
 		} catch (InterruptedException e) {
 		}
-		assertEquals(time.getSeconds(), startTime);
+		assertEquals("", time.getSeconds(), startTime);
 	}
 }

@@ -48,47 +48,47 @@
             <Font name="Ayuthaya" size="11.0" />
          </font>
       </Label>
-      <Button fx:id="feed" layoutX="11.0" layoutY="150.0" mnemonicParsing="false" onAction="#feed" prefHeight="70.0" prefWidth="70.0" text="FEED">
+      <Button fx:id="feedBtn" layoutX="11.0" layoutY="150.0" mnemonicParsing="false" onAction="#feed" prefHeight="70.0" prefWidth="70.0" text="FEED">
          <font>
             <Font size="14.0" />
          </font>
       </Button>
-      <Button fx:id="clean" layoutX="11.0" layoutY="74.0" mnemonicParsing="false" onAction="#clean" prefHeight="70.0" prefWidth="70.0" text="CLEAN">
+      <Button fx:id="cleanBtn" layoutX="11.0" layoutY="74.0" mnemonicParsing="false" onAction="#clean" prefHeight="70.0" prefWidth="70.0" text="CLEAN">
          <font>
             <Font size="14.0" />
          </font>
       </Button>
-      <Button fx:id="scold" layoutX="391.0" layoutY="150.0" mnemonicParsing="false" onAction="#scold" prefHeight="70.0" prefWidth="70.0" text="SCOLD">
+      <Button fx:id="scoldBtn" layoutX="391.0" layoutY="150.0" mnemonicParsing="false" onAction="#scold" prefHeight="70.0" prefWidth="70.0" text="SCOLD">
          <font>
             <Font size="14.0" />
          </font>
       </Button>
-      <Button fx:id="play" layoutX="391.0" layoutY="227.0" mnemonicParsing="false" onAction="#play" prefHeight="70.0" prefWidth="70.0" text="PLAY ">
+      <Button fx:id="playBtn" layoutX="391.0" layoutY="227.0" mnemonicParsing="false" onAction="#play" prefHeight="70.0" prefWidth="70.0" text="PLAY ">
          <font>
             <Font size="14.0" />
          </font>
       </Button>
-      <Button fx:id="sleep" layoutX="11.0" layoutY="227.0" mnemonicParsing="false" onAction="#sleep" prefHeight="70.0" prefWidth="70.0" text="SLEEP">
+      <Button fx:id="sleepBtn" layoutX="11.0" layoutY="227.0" mnemonicParsing="false" onAction="#sleep" prefHeight="70.0" prefWidth="70.0" text="SLEEP">
          <font>
             <Font size="14.0" />
          </font>
       </Button>
-      <Button fx:id="cure" layoutX="391.0" layoutY="74.0" mnemonicParsing="false" onAction="#cure" prefHeight="70.0" prefWidth="70.0" text="CURE">
+      <Button fx:id="cureBtn" layoutX="391.0" layoutY="74.0" mnemonicParsing="false" onAction="#cure" prefHeight="70.0" prefWidth="70.0" text="CURE">
          <font>
             <Font size="14.0" />
          </font>
       </Button>
-      <ImageView fx:id="avatar" fitHeight="251.0" fitWidth="279.0" layoutX="110.0" layoutY="60.0" pickOnBounds="true" preserveRatio="true">
+      <ImageView fx:id="avatarImg" fitHeight="230.0" fitWidth="250.0" layoutX="120.0" layoutY="70.0" pickOnBounds="true" preserveRatio="true">
          <image>
             <Image url="@panda.gif" />
          </image>
       </ImageView>
-      <Label fx:id="name" alignment="CENTER" contentDisplay="CENTER" layoutX="178.0" layoutY="20.0" text="PANDA">
+      <Label fx:id="nameLabel" alignment="CENTER" contentDisplay="CENTER" layoutX="178.0" layoutY="20.0" text="PANDA">
          <font>
             <Font size="30.0" />
          </font>
       </Label>
-      <Label fx:id="age" layoutX="428.0" layoutY="5.0" prefHeight="23.0" prefWidth="43.0" text="100" textAlignment="CENTER">
+      <Label fx:id="ageLabel" layoutX="428.0" layoutY="5.0" prefHeight="23.0" prefWidth="43.0" text="100" textAlignment="CENTER">
          <font>
             <Font size="18.0" />
          </font>
@@ -98,11 +98,12 @@
             <Font size="18.0" />
          </font>
       </Label>
-      <ImageView fx:id="gender" fitHeight="27.0" fitWidth="32.0" layoutX="296.0" layoutY="25.0" pickOnBounds="true" preserveRatio="true">
+      <ImageView fx:id="genderImg" fitHeight="27.0" fitWidth="32.0" layoutX="296.0" layoutY="25.0" pickOnBounds="true" preserveRatio="true">
          <image>
             <Image url="@male.png" />
          </image>
       </ImageView>
-      <Button fx:id="back" layoutX="5.0" layoutY="3.0" mnemonicParsing="false" text="BACK" />
+      <Button fx:id="backBtn" layoutX="5.0" layoutY="3.0" mnemonicParsing="false" onAction="#back" text="BACK" />
    </children>
 </Pane>
+

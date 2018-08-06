@@ -5,7 +5,7 @@ import java.util.List;
 
 import javax.swing.table.AbstractTableModel;
 
-import javagotchi.controller.Controller;
+import javagotchi.controller.menu.Controller;
 
 public class InfoTableModel extends AbstractTableModel {
 

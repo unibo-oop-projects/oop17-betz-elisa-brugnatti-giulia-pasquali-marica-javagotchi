@@ -1,4 +1,4 @@
-package javagotchi.controller;
+package javagotchi.controller.menu;
 
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
@@ -28,7 +28,7 @@ public class ControllerImpl implements Controller {
 	private InfoManager infoManager;
 	private MenuManager menuManager;
 	private View view;
-	private List<String> avatarUnavailable;		
+	private List<String> avatarUnavailable;
 	private List<Javagotchi> listJavagotchi;
 	
 	public ControllerImpl() {	

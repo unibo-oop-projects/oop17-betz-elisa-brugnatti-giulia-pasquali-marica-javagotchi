@@ -9,7 +9,8 @@ import java.io.IOException;
 import java.util.HashMap;
 import java.util.Map;
 
-import minigame.controller.ControllerMini;
+import minigame.main.MiniGame;
+import minigame.utility.Utility;
 
 /**
  * 
@@ -17,7 +18,10 @@ import minigame.controller.ControllerMini;
  *
  */
 public class ScoreImpl implements Score {
-
+	/**
+	 * 
+	 */
+	private static final long serialVersionUID = 7268372234257742898L;
 	/**
 	 * 
 	 */
@@ -27,10 +31,10 @@ public class ScoreImpl implements Score {
 	private int score;
 	private static final int INC = 5;
 
-	private final String fileBestScore = System.getProperty("user.home") + System.getProperty("file.separator")
-			+ "BestScore.txt";
-	private static final String NAME = "";
+	private static final String NAME = MiniGame.getFactoryController().getControllerMiniGame().getGotchi().getInformation().getName();
 	private final Map<String, Integer> bestScoreMap = new HashMap<>();
+
+	private final String pathFileBest = MiniGame.getFactoryController().getControllerMiniGame().getFileBestScore();
 
 	/**
 	 * 
@@ -62,7 +66,7 @@ public class ScoreImpl implements Score {
 	}
 
 	private void createOrReadFile() {
-		final File f = new File(fileBestScore);
+		final File f = new File(pathFileBest);
 		if (!f.exists()) {
 			try {
 				f.createNewFile();
@@ -70,25 +74,13 @@ public class ScoreImpl implements Score {
 				e.printStackTrace();
 			}
 		} else {
-			this.readFile();
+			bestScoreMap.putAll(Utility.readBestScore(pathFileBest));
 		}
-	}
-
-	private void readFile() {
-		try (DataInputStream dstream = new DataInputStream(new FileInputStream(fileBestScore))) {
-			while (dstream.available() > 0) {
-				this.bestScoreMap.put(dstream.readUTF(), dstream.readInt());
-			}
-		} catch (IOException e) {
-			e.printStackTrace();
-		}
-		ControllerMini.log("BEST SCORE OF ALL AVATAR:");
-		bestScoreMap.entrySet().forEach(System.out::println);
 	}
 
 	private void writeBestScore() {
 
-		try (DataOutputStream dstream = new DataOutputStream(new FileOutputStream(fileBestScore))) {
+		try (DataOutputStream dstream = new DataOutputStream(new FileOutputStream(pathFileBest))) {
 
 			this.setBestScore();
 
@@ -96,11 +88,11 @@ public class ScoreImpl implements Score {
 				try {
 					dstream.writeUTF(e.getKey());
 					dstream.writeInt(e.getValue());
-				} catch (IOException e1) {
-					e1.printStackTrace();
+				} catch (IOException ex) {
+					ex.printStackTrace();
 				}
 			});
-
+			dstream.close();
 		} catch (IOException e) {
 			e.printStackTrace();
 		}

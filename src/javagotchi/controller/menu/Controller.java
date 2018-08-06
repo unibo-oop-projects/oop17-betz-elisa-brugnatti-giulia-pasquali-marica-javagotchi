@@ -1,4 +1,4 @@
-package javagotchi.controller;
+package javagotchi.controller.menu;
 
 import java.awt.event.ActionListener;
 import java.util.List;

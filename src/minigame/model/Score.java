@@ -5,7 +5,7 @@ package minigame.model;
  * @author maric
  *
  */
-public interface Score {
+public interface Score extends java.io.Serializable {
 
 	/**
 	 * 

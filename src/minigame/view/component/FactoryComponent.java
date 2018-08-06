@@ -1,6 +1,6 @@
 package minigame.view.component;
 
-import java.awt.Color;
+import javax.swing.JProgressBar;
 
 import org.apache.commons.lang3.Pair;
 
@@ -12,10 +12,10 @@ import org.apache.commons.lang3.Pair;
 public interface FactoryComponent {
 
 	/**
-	 * @param colourBack 
+	 * 
 	 * @return instance of PauseButton
 	 */
-	PauseButton createPauseButton(Color colourBack);
+	PauseButton createPauseButton();
 
 	/**
 	 * @param coord 
@@ -27,5 +27,11 @@ public interface FactoryComponent {
 	 * @param width 
 	 * @return TimeProgress
 	 */
-	TimeProgress createTimeProgress(int width);
+	JProgressBar createTimeProgress(int width);
+
+	/**
+	 * 
+	 * @return Music Button
+	 */
+	MusicButton createMusicButton();
 }

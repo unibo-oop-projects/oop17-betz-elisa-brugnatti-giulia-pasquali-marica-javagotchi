@@ -1,7 +1,9 @@
 package minigame.view;
 
-import minigame.view.DialogWindows.GameOver;
-import minigame.view.DialogWindows.MiniTutorial;
+import java.util.List;
+
+import minigame.view.dialogwindows.GameOver;
+import minigame.view.dialogwindows.MiniTutorial;
 
 /**
  * 
@@ -10,6 +12,32 @@ import minigame.view.DialogWindows.MiniTutorial;
  */
 public interface FactoryView {
 
+	/**
+	 * 
+	 * @return Menu view
+	 */
+	MenuMiniGame createMenu();
+	
+	/**
+	 * 
+	 * @return View Options
+	 */
+	OptionsView createViewOptions();
+
+	/**
+	 * 
+	 * @return View Pause
+	 */
+	ViewPause createViewPause();
+
+	/**
+	 * 
+	 * @param list of GameButton 
+	 * @return View Game
+	 */
+	ViewMiniGame createViewMiniGame(List<minigame.view.component.GameButton> list);
+
+	
 	/**
 	 * 
 	 * @return Minitutorial
@@ -24,13 +52,7 @@ public interface FactoryView {
 
 	/**
 	 * 
-	 * @return View Pause
+	 * @return Best score view
 	 */
-	ViewPause createViewPause();
-
-	/**
-	 * 
-	 * @return View Game
-	 */
-	ViewGame createViewGame();
+	BestView createBestView();
 }
