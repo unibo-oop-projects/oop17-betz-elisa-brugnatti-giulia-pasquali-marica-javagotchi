@@ -9,7 +9,7 @@ import java.io.IOException;
 import java.util.HashMap;
 import java.util.Map;
 
-import minigame.controller.ControllerMini;
+import minigame.utility.Utility;
 
 /**
  * 
@@ -17,6 +17,10 @@ import minigame.controller.ControllerMini;
  *
  */
 public class ScoreImpl implements Score {
+	/**
+	 * 
+	 */
+	private static final long serialVersionUID = 7268372234257742898L;
 
 	/**
 	 * 
@@ -82,7 +86,7 @@ public class ScoreImpl implements Score {
 		} catch (IOException e) {
 			e.printStackTrace();
 		}
-		ControllerMini.log("BEST SCORE OF ALL AVATAR:");
+		Utility.log("BEST SCORE OF ALL AVATAR:");
 		bestScoreMap.entrySet().forEach(System.out::println);
 	}
 

@@ -4,33 +4,38 @@ import java.util.Random;
 import java.util.Timer;
 import java.util.TimerTask;
 
-import minigame.controller.ControllerMini;
 import minigame.main.MiniGame;
+import minigame.utility.Utility;
 
 /**
  * 
  */
 public class TimeImpl implements Time {
 
+
+	/**
+	 * 
+	 */
+	private static final long serialVersionUID = -4217914589505361237L;
 	/**
 	 * 
 	 */
 	private static final int TIME_START = 15;
 	private static final int INC = 3;
-	private static int seconds;
-
-	private static final ControllerMini CONTROLLER = MiniGame.getControllerMiniGame();
+	
+	private int seconds;
 	private final Timer timer = new Timer();
 
 	/**
 	 * 
+	 * @param secondsStart 
 	 */
-	public TimeImpl() {
-		seconds = TIME_START;
-	}
-
-	private TimeImpl(final int secondsStart) {
-		seconds = secondsStart;	
+	public TimeImpl(final Integer secondsStart) {
+		if (secondsStart == null) {
+			seconds = TIME_START;
+		} else {
+			seconds = secondsStart.intValue();	
+		}
 	}
 	
 	private final TimerTask timeTask = new TimerTask() {
@@ -38,12 +43,12 @@ public class TimeImpl implements Time {
 		public void run() {
 			if (!isStop()) {
 				seconds--;
-				ControllerMini.log("Sec: " + seconds);
+				Utility.log("Sec: " + seconds);
 
-				CONTROLLER.updateTimeGui(seconds);
+				MiniGame.getFactoryController().getControllerMiniGame().updateTimeGui(seconds);
 
 			} else {
-				CONTROLLER.endGame();
+				MiniGame.getFactoryController().getControllerMiniGame().endGame();
 			}
 		};
 	};
@@ -55,7 +60,7 @@ public class TimeImpl implements Time {
 	@Override
 	public final void start() {
 		try {
-			timer.scheduleAtFixedRate(timeTask, 1000, 1000);
+			timer.scheduleAtFixedRate(timeTask, 0, 1000);
 		} catch (IllegalStateException ex) {
 			ex.printStackTrace();
 		}
@@ -98,12 +103,13 @@ public class TimeImpl implements Time {
 		if (seconds > TIME_START) {
 			seconds = TIME_START;
 		}
-		CONTROLLER.updateTimeGui(seconds);
+		MiniGame.getFactoryController().getControllerMiniGame().updateTimeGui(seconds);
 	}
 
 	@Override
 	public final boolean isTimeToAddTime() {
 		return new Random().nextInt(TIME_START - 1) + 1 == seconds;
 	}
+
 }
 

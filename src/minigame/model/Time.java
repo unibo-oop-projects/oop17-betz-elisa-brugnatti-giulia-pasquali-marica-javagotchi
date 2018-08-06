@@ -4,7 +4,7 @@ package minigame.model;
  * @author maric
  *
  */
-public interface Time {
+public interface Time extends java.io.Serializable {
 
 	/**
 	 * Beginning of the actual game.
