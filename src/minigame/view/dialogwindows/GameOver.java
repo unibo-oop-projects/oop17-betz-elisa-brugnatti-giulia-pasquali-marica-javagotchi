@@ -1,11 +1,11 @@
-package minigame.view.DialogWindows;
+package minigame.view.dialogwindows;
 
 import java.util.Arrays;
 import javax.swing.AbstractButton;
 import javax.swing.JButton;
 
-import minigame.controller.ControllerMini;
 import minigame.main.MiniGame;
+import minigame.utility.Utility;
 /**
  * 
  * @author maric
@@ -18,17 +18,19 @@ public class GameOver extends OptionPane {
 	 */
 	private static final long serialVersionUID = 1383305323764828150L;
 
-	private static final ControllerMini CONTROLLER = MiniGame.getControllerMiniGame();
-	private static final String GAMEOVER = "Game Over";
-	private static final String BACK = "BACK";
+	//private static final ControllerMini CONTROLLER = MiniGame.getFactoryController().getControllerMiniGame();
+	private static final String GAMEOVERNAME = "Game Over";
+	private static final String BACK = "Back";
 	private static final String REPLAY = "Replay";
 
 	/**
 	 * 
 	 */
 	public GameOver() {
-		super(CONTROLLER.getViewGame(),
-				CONTROLLER.getScore().textBestScore() + "\n" + CONTROLLER.getScore().textScore(), GAMEOVER);
+		super(MiniGame.getFactoryController().getControllerMiniGame().getViewMiniGame(),
+				MiniGame.getFactoryController().getControllerMiniGame().getScore().textBestScore() + "\n"
+						+ MiniGame.getFactoryController().getControllerMiniGame().getScore().textScore(),
+				GAMEOVERNAME);
 	}
 
 	@Override
@@ -43,18 +45,13 @@ public class GameOver extends OptionPane {
 	@Override
 	public final void setEvent() {
 		((AbstractButton) super.getMyOptions().get(0)).addActionListener(e -> {
-			ControllerMini.log("Click Back");
-			ControllerMini.log("GameState: " + CONTROLLER.getGameState());
-			synchronized (CONTROLLER.getMiniGame()) {
-				ControllerMini.log("Notify ...");
-				CONTROLLER.getMiniGame().notify();
-			}
+			Utility.log("Click Back ...");
+			MiniGame.getFactoryController().getControllerMiniGame().backToMenu();
 		});
 
 		((AbstractButton) super.getMyOptions().get(1)).addActionListener(e -> {
-			ControllerMini.log("Click Replay");
-			CONTROLLER.getViewGame().dispose();
-			CONTROLLER.reset();
+			Utility.log("Click Replay");
+			MiniGame.getFactoryController().getControllerMiniGame().resetGame();
 		});
 	}
 

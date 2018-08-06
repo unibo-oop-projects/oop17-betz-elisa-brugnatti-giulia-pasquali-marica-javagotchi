@@ -1,4 +1,4 @@
-package minigame.view.DialogWindows;
+package minigame.view.dialogwindows;
 
 import java.util.Arrays;
 

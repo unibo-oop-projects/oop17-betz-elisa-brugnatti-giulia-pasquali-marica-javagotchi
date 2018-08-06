@@ -14,7 +14,7 @@ public interface GameTable {
 	 * 
 	 * @return Dimension of MiniGame 
 	 */
-	Pair<Integer, Integer> getDimensionGamew();
+	Pair<Integer, Integer> getDimensionGame();
 	
 	/**
 	 * 

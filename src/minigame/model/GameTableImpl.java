@@ -22,7 +22,7 @@ public class GameTableImpl implements GameTable {
 	 * 
 	 */
 	@Override
-	public Pair<Integer, Integer> getDimensionGamew() {
+	public Pair<Integer, Integer> getDimensionGame() {
 		return Pair.of(ROW, COL);
 	}
 
@@ -50,7 +50,7 @@ public class GameTableImpl implements GameTable {
 	public List<Pair<Integer, Integer>> move() {
 		for (int i = 0; i < this.coords.size(); i++) {
 			int riga = this.coords.get(i).left;
-			int colonna = this.coords.get(i).right;
+			final int colonna = this.coords.get(i).right;
 			riga++;
 			this.coords.remove(i);
 			this.coords.add(i, Pair.of(riga >= ROW ? 0 : riga, colonna));

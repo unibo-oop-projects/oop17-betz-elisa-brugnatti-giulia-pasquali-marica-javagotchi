@@ -1,7 +1,8 @@
 package minigame.main;
 
-import minigame.controller.ControllerMini;
-import minigame.controller.ControllerMiniGame;
+import javagotchi.model.Javagotchi;
+import minigame.controller.FactoryController;
+import minigame.controller.FactoryControllerImpl;
 
 /**
  * 
@@ -11,21 +12,15 @@ import minigame.controller.ControllerMiniGame;
 public interface MiniGame {
 
 	/**
-	 * 
+	 * @param java javagotchi chosen 
 	 */
-    void startGame();
-
-    /**
-	 * 
-	 * @return Controller MiniGame
-	 */
-	static ControllerMini getControllerMiniGame() {
-		return ControllerMiniGame.getInstance();
-	}
+	void startGame(Javagotchi java);
 
 	/**
 	 * 
-	 * @return true if minigame is over
+	 * @return Controller MiniGame
 	 */
-	boolean isOver();
+	static FactoryController getFactoryController() {
+		return new FactoryControllerImpl();
+	}
 }
