@@ -2,7 +2,9 @@ package javagotchi.controller.home;
 
 import java.io.IOException;
 import java.util.Optional;
-import javax.swing.Timer;
+
+import javax.swing.SwingUtilities;
+
 import javafx.application.Platform;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -17,26 +19,38 @@ import javafx.scene.image.ImageView;
 import javafx.scene.layout.Pane;
 import javafx.stage.Stage;
 import javagotchi.JVApplication;
+import javagotchi.controller.menu.Controller;
+import javagotchi.controller.menu.ControllerImpl;
 import javagotchi.model.Javagotchi;
 import javagotchi.model.information.Avatar;
 import javagotchi.model.information.Gender;
 import javagotchi.model.needs.AbstractNeed;
+import javagotchi.view.home.HomeView;
 import javagotchi.view.menu.SavedAvatarMenu;
+import javagotchi.view.menu.View;
+import javagotchi.view.menu.ViewImpl;
 
 public class HomeControllerImpl implements HomeController {
 
-	private static final int DROP_CLEANLINESS_DELAY = 9000; // milliseconds
-	private static final int DROP_ENERGY_DELAY = 10000; // milliseconds
-	private static final int DROP_HUNGER_DELAY = 7000; // milliseconds
-	private static final int UPDATE_AGE_DELAY = 100000; // milliseconds
+	private static final String RED = "-fx-accent: #e42929;";
+	private static final String PINK = "-fx-accent: #d367a4;";
+	private static final String BLUE = "-fx-accent: #5863b5;";
+	private static final String ORANGE = "-fx-accent: #eaa83d;";
+	private static final String PINK_BACKGROUND = "-fx-background-color: #fbf2f7;";
+	private static final String BLUE_BACKGROUND = "-fx-background-color: #edf2ff;";
+	private static final String ORANGE_BACKGROUND = "-fx-background-color: #fff8ee;";
 	
 	private final Javagotchi javagotchi;
+	private final Stage stage; 
+	private final SavedAvatarMenu<?> previousPage;
+	private final Timers timers;
+	private String defaultColour;
 	@FXML
 	private Pane root;
 	@FXML
-	private ImageView gender;
+	private ImageView genderImg;
 	@FXML
-	private ImageView avatar;
+	private ImageView avatarImg;
 	@FXML
 	private Button playBtn;
 	@FXML
@@ -64,20 +78,9 @@ public class HomeControllerImpl implements HomeController {
 	@FXML
 	private ProgressBar disciplineBar;
 	@FXML
-	private Label name;
+	private Label nameLabel;
 	@FXML
-	private Label age;
-	
-	private final Stage stage; 
-	private final SavedAvatarMenu<?> previousPage;
-	
-	private Timer dropCleanlinessTimer;
-	private Timer dropEnergyTimer;
-	private Timer dropHungerTimer;
-	private Timer updateAgeTimer;
-
-	private String defaultColour;
-	private String red = "-fx-accent: #e42929;";
+	private Label ageLabel;
 	
 	/**
 	 * Constructor for the HomeController.
@@ -88,6 +91,7 @@ public class HomeControllerImpl implements HomeController {
 		this.javagotchi = javagotchi;
 		this.previousPage = previousPage;
 		this.stage = new Stage();
+		this.timers = new TimersImpl(javagotchi, this);
 	}
 	
 	public final Stage getStage() {
@@ -98,7 +102,11 @@ public class HomeControllerImpl implements HomeController {
 		return this.root;
 	}
 	
-	public final void setRoot(FXMLLoader loader) {
+	public final Timers getTimers() {
+		return this.timers;
+	}
+	
+	public final void setRoot(final FXMLLoader loader) {
 		try {
 			this.root = loader.load();
 		} catch (IOException e) {
@@ -151,18 +159,16 @@ public class HomeControllerImpl implements HomeController {
 	@FXML
 	private void back() {
 		stage.close();
-		stopTimers();
+		timers.stop();
 		this.previousPage.show();
 	}
 	
 	private void deadJavagotchiAlert() {
 		Platform.runLater(() -> {
 			final Alert alert = new Alert(AlertType.CONFIRMATION);
-
 			alert.setHeaderText(null);
-			alert.setTitle(this.javagotchi.getInformation().getName().toString().toUpperCase() + " IS DEAD!");
-			alert.setContentText("\nIt seems you didn't manage to take care of " 
-								+ this.javagotchi.getInformation().getName().toString().toUpperCase() 
+			alert.setTitle(this.javagotchi.getInformation().getName().toString() + " IS DEAD!");
+			alert.setContentText("\nIt seems you didn't manage to take care of " + this.javagotchi.getInformation().getName().toString()
 								+ ".\n\nWhat do you want to do now?\n\n");
 			alert.setGraphic(new ImageView(this.getClass().getResource("/rip.png").toString()));
 
@@ -179,9 +185,9 @@ public class HomeControllerImpl implements HomeController {
 		});
 	}
 	
-	private void checkLiveness() {
+	public final void checkLiveness() {
 		if (!this.javagotchi.isAlive()) {
-			this.stopTimers();
+			timers.stop();
 			deadJavagotchiAlert();
 		}
 	}
@@ -189,13 +195,13 @@ public class HomeControllerImpl implements HomeController {
 	private void updateBar(final ProgressBar bar, final double level) {
 		bar.setProgress(level);
 		if (level <= AbstractNeed.MIN_LEVEL) {
-			bar.setStyle(red);
+			bar.setStyle(RED);
 		} else {
 			bar.setStyle(defaultColour);
 		}
 	}
 
-	private void updateBars() {
+	public final void updateBars() {
 		updateBar(cleanlinessBar, this.javagotchi.getNeeds().getCleanliness().getLevel());
 		updateBar(disciplineBar, this.javagotchi.getNeeds().getDiscipline().getLevel());
 		updateBar(energyBar, this.javagotchi.getNeeds().getEnergy().getLevel());
@@ -204,31 +210,31 @@ public class HomeControllerImpl implements HomeController {
 		updateBar(hungerBar, this.javagotchi.getNeeds().getHunger().getLevel());
 	}
 	
-	private void updateAge() {
-		age.setText(this.javagotchi.getInformation().getAge().toString());
+	public void updateAge() {
+		ageLabel.setText(this.javagotchi.getInformation().getAge().toString());
 	}
 	
 	private void setName() {
-		name.setText(this.javagotchi.getInformation().getName().toUpperCase().toString());
+		nameLabel.setText(this.javagotchi.getInformation().getName().toString().toUpperCase());
 	}
 
 	private void setAvatarAppearance() {
 		String file = "";
 		if (this.javagotchi.getInformation().getAvatar() == Avatar.CAT) {
 			file = "/cat.gif";
-			defaultColour = "-fx-accent: #d367a4;";
-			root.setStyle("-fx-background-color: #fbf2f7;");
+			defaultColour = PINK;
+			root.setStyle(PINK_BACKGROUND);
 		} else if (this.javagotchi.getInformation().getAvatar() == Avatar.PANDA) {
 			file = "/panda.gif";
-			defaultColour = "-fx-accent: #5863b5;";
-			root.setStyle("-fx-background-color: #edf2ff;");
+			defaultColour = BLUE;
+			root.setStyle(BLUE_BACKGROUND);
 		} else if (this.javagotchi.getInformation().getAvatar() == Avatar.FOX) {
 			file = "/fox.gif";
-			defaultColour = "-fx-accent: #eaa83d;";
-			root.setStyle("-fx-background-color: #fff8ee;");
+			defaultColour = ORANGE;
+			root.setStyle(ORANGE_BACKGROUND);
 		}
-		Image avatarImage = new Image(getClass().getResource(file).toExternalForm());
-		this.avatar.setImage(avatarImage);
+		final Image avatarImage = new Image(getClass().getResource(file).toExternalForm());
+		this.avatarImg.setImage(avatarImage);
 	}
 	
 	private void setGenderImage() {
@@ -238,41 +244,8 @@ public class HomeControllerImpl implements HomeController {
 		} else if (this.javagotchi.getInformation().getGender() == Gender.MALE) {
 			file = "/male.png";
 		}
-		Image genderImage = new Image(getClass().getResource(file).toExternalForm());
-		this.gender.setImage(genderImage);
-	}
-	
-	private void setTimers() {
-		dropCleanlinessTimer = new Timer(DROP_CLEANLINESS_DELAY, e -> { 
-			this.javagotchi.getNeeds().getCleanliness().reduce();
-			this.updateBars();
-			this.checkLiveness();
-		});
-		dropEnergyTimer = new Timer(DROP_ENERGY_DELAY, e -> {
-			this.javagotchi.getNeeds().getEnergy().reduce();
-			this.updateBars();
-			this.checkLiveness();
-		});
-		dropHungerTimer = new Timer(DROP_HUNGER_DELAY, e -> {
-			this.javagotchi.getNeeds().getHunger().reduce();
-			this.updateBars();
-			this.checkLiveness();
-		});
-		updateAgeTimer = new Timer(UPDATE_AGE_DELAY, e -> updateAge());
-	}
-	
-	public void startTimers() {
-		dropCleanlinessTimer.start();
-		dropEnergyTimer.start();
-		dropHungerTimer.start();
-		updateAgeTimer.start();
-	}
-	
-	public void stopTimers() {
-		dropCleanlinessTimer.stop();
-		dropEnergyTimer.stop();
-		dropHungerTimer.stop();
-		updateAgeTimer.stop();
+		final Image genderImage = new Image(getClass().getResource(file).toExternalForm());
+		this.genderImg.setImage(genderImage);
 	}
 
 	public void init() {
@@ -280,12 +253,12 @@ public class HomeControllerImpl implements HomeController {
 		setGenderImage();
 		setAvatarAppearance();
 		updateBars();
-		updateAge();
-		setTimers();
-		startTimers();
+		timers.start();
 	}
 
 }
+
+
 
 
 

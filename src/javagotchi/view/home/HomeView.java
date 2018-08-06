@@ -17,13 +17,14 @@ public class HomeView extends Application{
 	private final HomeController homecontroller;
 	
 	public HomeView(final HomeController homecontroller) {
+		super();
 		this.homecontroller = homecontroller;
 	}
 	
 	public final void start(final Stage stage) {
 		//setting default close operations
 		final EventHandler<WindowEvent> close = e -> {
-			homecontroller.stopTimers();
+			homecontroller.getTimers().stop();
 			JVApplication.stop();
 		};
 		stage.setOnCloseRequest(close);

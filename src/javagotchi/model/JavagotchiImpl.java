@@ -5,17 +5,11 @@ import javagotchi.model.information.Avatar;
 import javagotchi.model.information.Gender;
 import javagotchi.model.information.Information;
 import javagotchi.model.information.InformationImpl;
-import javagotchi.model.needs.Cleanliness;
-import javagotchi.model.needs.Discipline;
-import javagotchi.model.needs.Energy;
-import javagotchi.model.needs.Happiness;
-import javagotchi.model.needs.Health;
-import javagotchi.model.needs.Hunger;
 import javagotchi.model.needs.Needs;
 import javagotchi.model.needs.NeedsImpl;
 
 /**
- * Class that implements the Javagotchi interface. It includes and manages
+ * Class that implements the Javagotchi interface. It manages the liveness,
  * information and needs of a pet.
  *
  */
@@ -42,7 +36,7 @@ public class JavagotchiImpl implements Javagotchi, Serializable {
 		return this.needs;
 	}
 
-	public void setInfo(String name, Gender gender, Avatar avatar) {
+	public void setInfo(final String name, final Gender gender, final Avatar avatar) {
 		this.information.setName(name);
 		this.information.setGender(gender);
 		this.information.setAvatar(avatar);
@@ -51,8 +45,8 @@ public class JavagotchiImpl implements Javagotchi, Serializable {
 	}
 
 	/**
-	 * Method to feed the javagotchi. It increases the Hunger and the Happiness but
-	 * makes the Cleanliness drop.
+	 * Method to feed the javagotchi. It increases the Hunger and the Happiness 
+	 * but makes the Cleanliness drop.
 	 */
 	@Override
 	public void feed() {
@@ -62,8 +56,8 @@ public class JavagotchiImpl implements Javagotchi, Serializable {
 	}
 
 	/**
-	 * Method to cure the javagotchi. It increases the Health but makes the
-	 * Happiness drop.
+	 * Method to cure the javagotchi. It increases the Health 
+	 * but makes the Happiness drop.
 	 */
 	@Override
 	public void cure() {
@@ -72,8 +66,8 @@ public class JavagotchiImpl implements Javagotchi, Serializable {
 	}
 
 	/**
-	 * Method to clean the javagotchi. It increases the Cleanliness but makes the
-	 * Happiness drop.
+	 * Method to clean the javagotchi. It increases the Cleanliness 
+	 * but makes the Happiness drop.
 	 */
 	@Override
 	public void clean() {
@@ -82,8 +76,8 @@ public class JavagotchiImpl implements Javagotchi, Serializable {
 	}
 
 	/**
-	 * Method to make the javagotchi sleep. It increases the Energy but makes the
-	 * Hunger drop
+	 * Method to make the javagotchi sleep. It increases the Energy 
+	 * but makes the Hunger drop
 	 */
 	@Override
 	public void sleep() {
@@ -92,8 +86,8 @@ public class JavagotchiImpl implements Javagotchi, Serializable {
 	}
 
 	/**
-	 * Method to scold the javagotchi. It increases the Discipline but makes the
-	 * Happiness drop.
+	 * Method to scold the javagotchi. It increases the Discipline 
+	 * but makes the Happiness drop.
 	 */
 	@Override
 	public void scold() {
@@ -102,8 +96,8 @@ public class JavagotchiImpl implements Javagotchi, Serializable {
 	}
 
 	/**
-	 * Method to play with the javagotchi. It increases the Happiness but makes the
-	 * Energy, the Cleanliness, the Discipline and the Hunger drop.
+	 * Method to play with the javagotchi. It increases the Happiness 
+	 * but makes the Energy, the Cleanliness, the Discipline and the Hunger drop.
 	 */
 	@Override
 	public void play() {
@@ -114,7 +108,7 @@ public class JavagotchiImpl implements Javagotchi, Serializable {
 		needs.getHappiness().raise();
 	}
 
-	private void checkLiveness() {
+	private void checkNeedsLevels() {
 		if (this.needs.somethingHasReachedTheDeathLevel()) {
 			this.alive = false;
 		} else {
@@ -123,7 +117,7 @@ public class JavagotchiImpl implements Javagotchi, Serializable {
 	}
 	
 	public boolean isAlive() {
-		checkLiveness();
+		checkNeedsLevels();
 		return this.alive;
 	}
 }

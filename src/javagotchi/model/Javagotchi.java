@@ -3,12 +3,6 @@ package javagotchi.model;
 import javagotchi.model.information.Avatar;
 import javagotchi.model.information.Gender;
 import javagotchi.model.information.Information;
-import javagotchi.model.needs.Cleanliness;
-import javagotchi.model.needs.Discipline;
-import javagotchi.model.needs.Energy;
-import javagotchi.model.needs.Happiness;
-import javagotchi.model.needs.Health;
-import javagotchi.model.needs.Hunger;
 import javagotchi.model.needs.Needs;
 
 /**
@@ -62,3 +56,4 @@ public interface Javagotchi {
 	boolean isAlive();
 
 }
+

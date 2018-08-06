@@ -16,6 +16,10 @@ public class InformationImpl implements Information, Serializable {
 	private Avatar avatar;
 	private boolean alive = true;
 	
+	public InformationImpl() {
+		this.age = 0;
+	}
+	
 	public String getName() {
 		return name;
 	}
