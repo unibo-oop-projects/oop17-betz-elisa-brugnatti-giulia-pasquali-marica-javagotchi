@@ -1,0 +1,75 @@
+package minigame.audio;
+
+import java.io.IOException;
+
+import javax.sound.sampled.AudioInputStream;
+import javax.sound.sampled.AudioSystem;
+import javax.sound.sampled.Clip;
+import javax.sound.sampled.LineUnavailableException;
+import javax.sound.sampled.UnsupportedAudioFileException;
+
+/**
+ * 
+ * @author maric
+ *
+ */
+public final class MusicImpl implements Music  {
+
+	/**
+	 * 
+	 */
+	private static final String PATHSOUND = "/minigame/audio/musicMiniGame.wav";
+	private static Clip aClip;
+	
+
+	private static class LazyMusic {
+		private static final Music MUSIC = new MusicImpl();
+	}
+
+	private MusicImpl() {
+		this.loadAudio();
+	}
+
+	/**
+	 * 
+	 * @return instance of this class Music
+	 */
+	public static Music getInstance() {
+		return LazyMusic.MUSIC;
+	}
+
+	private void loadAudio() {
+
+		try {
+			final AudioInputStream aStream = AudioSystem.getAudioInputStream(MusicImpl.class.getResourceAsStream(PATHSOUND));
+			aClip = AudioSystem.getClip();
+			aClip.open(aStream);
+		} catch (UnsupportedAudioFileException | IOException | LineUnavailableException e) {
+			e.printStackTrace();
+		}
+
+	}
+	
+	@Override
+	public void startAudio() {
+		aClip.start();
+		aClip.loop(Clip.LOOP_CONTINUOUSLY);
+	}
+	
+	@Override
+	public void stopAudio() {
+		aClip.stop();
+	}
+
+	@Override
+	public boolean isOn() {
+		return aClip.isRunning();
+	}
+	
+	@Override
+	public void closeAudio() {
+		if (aClip.isOpen()) {
+			aClip.close();
+		}
+	}
+}

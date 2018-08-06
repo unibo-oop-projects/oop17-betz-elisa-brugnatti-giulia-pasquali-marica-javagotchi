@@ -8,7 +8,7 @@ import javax.swing.JButton;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 
-import minigame.controller.ControllerMiniGame;
+import minigame.main.MiniGame;
 import minigame.utility.Utility;
 
 /**
@@ -55,8 +55,16 @@ public class OptionsView   extends MenuDefault {
 		panel.add(classification, constraints);
 		constraints.gridy++; 
 		panel.add(back, constraints);
-
+		this.isGamePlayed();
 		return panel;
+	}
+	
+	private void isGamePlayed() {
+		if (MiniGame.getFactoryController().getControllerMiniGame().existFileBestScore()) {
+			classification.setEnabled(true);
+		} else {
+			classification.setEnabled(false);
+		}
 	}
 
 	@Override
@@ -64,16 +72,18 @@ public class OptionsView   extends MenuDefault {
 
 		minitut.addActionListener(e -> {
 			Utility.log("Click Tutorial ...");
-			ControllerMiniGame.getFactoryView().createMiniTutorial();
+			MiniGame.getFactoryController().getFactoryView().createMiniTutorial();
 		});
 
 		classification.addActionListener(e -> {
 			Utility.log("Click Classification ...");
+			MiniGame.getFactoryController().getFactoryView().createBestView().display();
 		});
 
 		back.addActionListener(e -> {
 			Utility.log("Click Back ...");
 			this.hideWindow();
+			MiniGame.getFactoryController().getControllerMiniGame().getMenu().display();
 		});
 	}	
 }
