@@ -3,10 +3,10 @@ package minigame.controller;
 import minigame.model.GameTable;
 import minigame.model.Score;
 import minigame.model.Time;
-import minigame.view.ViewGame;
+import minigame.view.ViewMiniGame;
 import minigame.view.ViewPause;
-import minigame.view.DialogWindows.GameOver;
-import minigame.view.DialogWindows.MiniTutorial;
+import minigame.view.dialogwindows.GameOver;
+import minigame.view.dialogwindows.MiniTutorial;
 
 /**
  * @author maric
@@ -36,7 +36,7 @@ public interface Controller {
 	 * 
 	 * @return View Game
 	 */
-	ViewGame createViewGame();
+	ViewMiniGame createViewGame();
 
 	/**
 	 * 

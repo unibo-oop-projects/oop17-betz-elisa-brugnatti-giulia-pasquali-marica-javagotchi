@@ -67,24 +67,26 @@ public final class ViewPause extends MenuDefault {
 
 		salve.addActionListener(e -> {
 			Utility.log("Click Salve ...");
+			MiniGame.getFactoryController().getControllerMiniGame().salveGame();
 			this.hideWindow();
 		});
 
 		resume.addActionListener(e -> {
 			Utility.log("Click Resume ...");
 			this.hideWindow();
-			MiniGame.getControllerMiniGame().resumeGame();
+			MiniGame.getFactoryController().getControllerMiniGame().resumeGame();
 		});
 
 		reset.addActionListener(e -> {
 			Utility.log("Click Reset");
 			this.hideWindow();
-			MiniGame.getControllerMiniGame().reset();
+			MiniGame.getFactoryController().getControllerMiniGame().resetGame();
 		});
 
 		back.addActionListener(e -> {
 			Utility.log("Click Back ...");
 			this.hideWindow();
+			MiniGame.getFactoryController().getControllerMiniGame().backToMenu();
 		});
 
 	}

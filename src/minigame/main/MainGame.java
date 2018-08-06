@@ -1,5 +1,10 @@
 package minigame.main;
 
+import javagotchi.model.Javagotchi;
+import javagotchi.model.JavagotchiImpl;
+import javagotchi.model.information.Avatar;
+import javagotchi.model.information.Gender;
+
 /**
  * 
  * @author maric
@@ -15,8 +20,11 @@ public final class MainGame {
 	 * @param args
 	 */
 	public static void main(final String[] args) {
+		final Javagotchi java = new JavagotchiImpl();
+		java.setInfo("Marica", Gender.FEMALE, Avatar.PANDA);
 		final MiniGame minigame = new MiniGameImpl();
-		minigame.startGame();
+		minigame.startGame(java);
 
 	}
 }
+

@@ -21,7 +21,8 @@ public interface FactoryModel {
 	
 	/**
 	 * 
-	 * @return Time
+	 * @param sec 
+	 * @return Time 
 	 */
-	Time createTime();
+	Time createTime(Integer sec);
 }
