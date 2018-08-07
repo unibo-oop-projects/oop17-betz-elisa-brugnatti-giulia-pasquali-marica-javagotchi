@@ -26,7 +26,6 @@ import javagotchi.model.information.Avatar;
 import javagotchi.model.information.Information;
 
 public class InfoMenu implements Menu {
-
 	private static final double MENU_PERC_WIDTH = 0.32;
 	private static final double MENU_PERC_HEIGHT = 0.30;
 	private static final int TABLES_NUM = 1;

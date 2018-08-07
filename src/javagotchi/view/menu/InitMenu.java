@@ -53,18 +53,17 @@ public class InitMenu implements Menu {
 	private JFrame frame;
 	private Gender selectedGender;
 	private Avatar selectedAvatar;
-	private String name;
-	private List<String> listAvatarUnavailable;
 	private final List<JRadioButton> buttons;
-	private final JTextField textField;
-	private List<JLabel> imagesLabel;
+	private String name;
+	private List<String> listAvatarUnavailable;	
 
 	public InitMenu(final Controller controller, final View view) {
 		System.out.println("Creating Init menu...");
 		this.controller = controller;
 		this.view = view;
 		this.listAvatarUnavailable = this.controller.getListUnavatarAvailable();
-		this.imagesLabel = view.getImagesAvatarList();
+		List<JLabel> imagesLabel = view.getImagesAvatarList();
+		JTextField textField;
 		Iterator<String> avatarNameList = view.getListAvatarName().iterator();
 		
 		textField = new JTextField(30);

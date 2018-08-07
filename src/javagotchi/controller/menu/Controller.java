@@ -31,4 +31,6 @@ public interface Controller {
 	void writeOnFile();
 	
 	boolean checkName(String name);
+
+	void setInfoManager(InfoManager infoManager);
 }

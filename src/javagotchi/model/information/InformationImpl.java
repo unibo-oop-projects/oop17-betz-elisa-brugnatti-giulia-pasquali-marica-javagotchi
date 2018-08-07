@@ -6,6 +6,8 @@ import java.io.Serializable;
 
 import javax.swing.Timer;
 
+import org.graalvm.compiler.virtual.phases.ea.PartialEscapeBlockState.Final;
+
 
 public class InformationImpl implements Information, Serializable {
 
@@ -15,10 +17,17 @@ public class InformationImpl implements Information, Serializable {
 	private Gender gender;
 	private Avatar avatar;
 	
-	public InformationImpl() {
+	/**
+     * Constructor; it sets the initial field of the Javagotchi.
+     */
+	public InformationImpl(String name, Gender gender, Avatar avatar) {
+		this.name = name;
+		this.gender = gender;
+		this.avatar = avatar;
 		this.age = 0;
 	}
-	
+
+
 	public String getName() {
 		return name;
 	}

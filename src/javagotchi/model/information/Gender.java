@@ -1,5 +1,12 @@
 package javagotchi.model.information;
 
 public enum Gender {
-	FEMALE, MALE
+	/**
+	 * Javagotchi's gender is female
+	 */
+	FEMALE, 
+	/**
+	 * Javagotchi's gender is male
+	 */
+	MALE
 }

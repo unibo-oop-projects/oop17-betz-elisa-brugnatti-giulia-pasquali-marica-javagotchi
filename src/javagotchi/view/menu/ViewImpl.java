@@ -35,7 +35,6 @@ public class ViewImpl<JRadioButtons, Constraint> implements View {
 	private Timer catTimer;
 	private Timer pandaTimer;
 	private final Controller controller;
-	private Javagotchi model;
 	private MenuManager menu;
 	private List<JLabel> imagesAvatarLabelList = new ArrayList<JLabel>();
 	private List<JLabel> imagesGenderLabelList = new ArrayList<JLabel>();
@@ -44,8 +43,7 @@ public class ViewImpl<JRadioButtons, Constraint> implements View {
 	
 	public ViewImpl(final Controller controller) {
 		this.controller =  controller;
-		this.model = new JavagotchiImpl();
-		menu = new MenuManagerImpl(controller, model, this);
+		menu = new MenuManagerImpl(controller, this);
 		this.setMenu(menu);
 		foxTimer = new Timer(DELAY, controller.getGetOlder());
 		catTimer = new Timer(DELAY, controller.getGetOlder());

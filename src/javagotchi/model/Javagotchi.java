@@ -15,7 +15,7 @@ public interface Javagotchi {
 	
 	Needs getNeeds();
 	
-	void setInfo(String name, Gender gender, Avatar avatar);
+	//void setInfo(String name, Gender gender, Avatar avatar);
 
 	/**
 	 * Method to play with the javagotchi. It increases the Happiness but makes the
