@@ -35,7 +35,7 @@ import javafx.application.Platform;
 import javafx.embed.swing.JFXPanel;
 import javafx.stage.Stage;
 import javagotchi.controller.home.HomeController;
-import javagotchi.controller.menu.Controller;
+import javagotchi.controller.menu.MenuController;
 import javagotchi.model.Javagotchi;
 import javagotchi.model.JavagotchiImpl;
 import javagotchi.model.information.Avatar;
@@ -49,7 +49,7 @@ public class SavedAvatarMenu<JRadioButtons> implements Menu {
 	private static final double PERC_HEIGHT = 0.49;
 	private final Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();
 	private JFrame frame;
-	private Controller controller;
+	private MenuController controller;
 	private View view;
 	private List<JRadioButton> buttons;
 	private Javagotchi avatarChosen;
@@ -60,7 +60,7 @@ public class SavedAvatarMenu<JRadioButtons> implements Menu {
 	private List<Javagotchi> listInformation;
 	private int pos;
 	
-	public SavedAvatarMenu(final Controller controller, final View view) {
+	public SavedAvatarMenu(final MenuController controller, final View view) {
 		this.view = view;
 		this.controller = controller;
 		this.imagesLabel = view.getImagesAvatarList();
@@ -123,14 +123,13 @@ public class SavedAvatarMenu<JRadioButtons> implements Menu {
 		        this.frame.add(fxPanel);
 		        Platform.runLater(() -> {
 		        	HomeView.show(avatarChosen, this);
-		        	SavedAvatarMenu.this.frame.setVisible(false);
 		        });
+		        SavedAvatarMenu.this.frame.setVisible(false);
 			} else if(!buttons.get(pos).isSelected()){
 				JOptionPane.showMessageDialog(frame, "You haven't choose any Javagotchi");
 			}else {
 				JOptionPane.showMessageDialog(frame, "This Javagotchi is dead, \n you have to choose another one");
-			}
-			
+			}  
 		});
 
 		backButton.addActionListener(e -> {

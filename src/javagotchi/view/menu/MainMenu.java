@@ -14,7 +14,7 @@ import javax.swing.JFrame;
 import javax.swing.JPanel;
 import javax.swing.border.TitledBorder;
 
-import javagotchi.controller.menu.Controller;
+import javagotchi.controller.menu.MenuController;
 
 public class MainMenu implements Menu {
 
@@ -24,7 +24,7 @@ public class MainMenu implements Menu {
 	private Optional<JFrame> frame;
 	private View view;
 
-	public MainMenu(final Controller controller, final View view) {
+	public MainMenu(final MenuController controller, final View view) {
 		this.view = view;
 		System.out.println("Creating MainMenu..."); // log for testing
 		this.frame = Optional.of(new JFrame("Menu"));

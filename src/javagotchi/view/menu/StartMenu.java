@@ -16,7 +16,7 @@ import javax.swing.JFrame;
 import javax.swing.JPanel;
 import javax.swing.border.TitledBorder;
 
-import javagotchi.controller.menu.Controller;
+import javagotchi.controller.menu.MenuController;
 import minigame.utility.Utility;
 
 public class StartMenu implements Menu {
@@ -26,7 +26,7 @@ public class StartMenu implements Menu {
 	private Optional<JFrame> frame;
 	private View view;
 
-	public StartMenu(Controller controller, View view) {
+	public StartMenu(MenuController controller, View view) {
 		System.out.println("Creating StartMenu...");
 		this.frame = Optional.of(new JFrame("Tamagotchi"));
 		this.frame.get().setSize((int) (screenSize.getWidth() * MENU_PERC_WIDTH), (int) (screenSize.getHeight() * MENU_PERC_HEIGHT));

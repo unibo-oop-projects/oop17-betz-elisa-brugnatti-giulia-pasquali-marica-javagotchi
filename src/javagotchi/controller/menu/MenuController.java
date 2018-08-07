@@ -9,7 +9,7 @@ import javagotchi.model.information.Gender;
 import javagotchi.view.menu.MenuManager;
 import javagotchi.view.menu.View;
 
-public interface Controller {
+public interface MenuController {
 	
 	void setUserAvatarChoices(String name, Avatar avatar, Gender gender);
 

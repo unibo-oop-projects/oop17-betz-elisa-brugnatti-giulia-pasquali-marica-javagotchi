@@ -5,16 +5,16 @@ import java.util.List;
 
 import javax.swing.table.AbstractTableModel;
 
-import javagotchi.controller.menu.Controller;
+import javagotchi.controller.menu.MenuController;
 
 public class InfoTableModel extends AbstractTableModel {
 
 	private static final long serialVersionUID = 434851830275214191L;
 	private static final int COLUMNS_NUM = 5;
 	private List<InfoTableLine> values = new ArrayList<>();
-	private Controller controller;
+	private MenuController controller;
 
-	public InfoTableModel(final List<InfoTableLine> list, Controller controller) {
+	public InfoTableModel(final List<InfoTableLine> list, MenuController controller) {
 		this.controller = controller;
 		this.values = list;
 	}

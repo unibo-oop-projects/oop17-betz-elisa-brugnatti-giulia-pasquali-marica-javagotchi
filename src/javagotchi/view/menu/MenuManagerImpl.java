@@ -4,11 +4,11 @@ import java.util.List;
 
 import javax.swing.JLabel;
 
-import javagotchi.controller.menu.Controller;
+import javagotchi.controller.menu.MenuController;
 import javagotchi.model.Javagotchi;
 
 public class MenuManagerImpl implements MenuManager {
-	private final Controller controller;
+	private final MenuController controller;
 	private final View view;
 	private StartMenu startMenu;
 	private InitMenu initMenu;
@@ -16,7 +16,7 @@ public class MenuManagerImpl implements MenuManager {
 	private InfoMenu info;
 	private SavedAvatarMenu savedAvatarMenu;
 
-	public MenuManagerImpl(final Controller controller, final View view) {
+	public MenuManagerImpl(final MenuController controller, final View view) {
 		this.view = view;
 		this.controller = controller;
 		this.startMenu = new StartMenu(this.controller, view);
