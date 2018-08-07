@@ -2,9 +2,6 @@ package javagotchi.controller.home;
 
 import java.io.IOException;
 import java.util.Optional;
-
-import javax.swing.SwingUtilities;
-
 import javafx.application.Platform;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -14,21 +11,18 @@ import javafx.scene.control.Button;
 import javafx.scene.control.ButtonType;
 import javafx.scene.control.Label;
 import javafx.scene.control.ProgressBar;
+import javafx.scene.control.Tooltip;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.Pane;
 import javafx.stage.Stage;
 import javagotchi.JVApplication;
-import javagotchi.controller.menu.MenuController;
-import javagotchi.controller.menu.MenuControllerImpl;
 import javagotchi.model.Javagotchi;
 import javagotchi.model.information.Avatar;
 import javagotchi.model.information.Gender;
 import javagotchi.model.needs.AbstractNeed;
-import javagotchi.view.home.HomeView;
 import javagotchi.view.menu.SavedAvatarMenu;
-import javagotchi.view.menu.View;
-import javagotchi.view.menu.ViewImpl;
+
 
 public class HomeControllerImpl implements HomeController {
 
@@ -106,6 +100,10 @@ public class HomeControllerImpl implements HomeController {
 		return this.timers;
 	}
 	
+	public final SavedAvatarMenu getPreviousPage() {
+		return this.previousPage;
+	}
+	
 	public final void setRoot(final FXMLLoader loader) {
 		try {
 			this.root = loader.load();
@@ -158,6 +156,7 @@ public class HomeControllerImpl implements HomeController {
 	
 	@FXML
 	private void back() {
+		this.previousPage.getController().writeOnFile();
 		stage.close();
 		timers.stop();
 		this.previousPage.show();
@@ -180,6 +179,7 @@ public class HomeControllerImpl implements HomeController {
 			if (result.get() == menu) {
 				back();
 			} else if (result.get() == exit) {
+				this.previousPage.getController().writeOnFile();
 				JVApplication.stop();
 			}
 		});
@@ -211,7 +211,12 @@ public class HomeControllerImpl implements HomeController {
 	}
 	
 	public void updateAge() {
-		ageLabel.setText(this.javagotchi.getInformation().getAge().toString());
+		Platform.runLater(new Runnable() {
+	        @Override
+	        public void run() {
+	        	ageLabel.setText(javagotchi.getInformation().getAge().toString());
+	        }
+	    });
 	}
 	
 	private void setName() {
@@ -247,18 +252,29 @@ public class HomeControllerImpl implements HomeController {
 		final Image genderImage = new Image(getClass().getResource(file).toExternalForm());
 		this.genderImg.setImage(genderImage);
 	}
+	
+	private void setButtonsGraphic() {
+		this.feedBtn.setGraphic(new ImageView(this.getClass().getResource("/feed.png").toString()));
+		this.feedBtn.setTooltip(new Tooltip("Feed"));
+		this.scoldBtn.setGraphic(new ImageView(this.getClass().getResource("/scold.png").toString()));
+		this.scoldBtn.setTooltip(new Tooltip("Scold"));
+		this.playBtn.setGraphic(new ImageView(this.getClass().getResource("/play.png").toString()));
+		this.playBtn.setTooltip(new Tooltip("Play"));
+		this.cleanBtn.setGraphic(new ImageView(this.getClass().getResource("/clean.png").toString()));
+		this.cleanBtn.setTooltip(new Tooltip("Clean"));
+		this.cureBtn.setGraphic(new ImageView(this.getClass().getResource("/cure.png").toString()));
+		this.cureBtn.setTooltip(new Tooltip("Cure"));
+		this.sleepBtn.setGraphic(new ImageView(this.getClass().getResource("/sleep.png").toString()));
+		this.sleepBtn.setTooltip(new Tooltip("Sleep"));
+	}
 
 	public void init() {
 		setName();
 		setGenderImage();
 		setAvatarAppearance();
+		setButtonsGraphic();
 		updateBars();
+		updateAge();
 		timers.start();
 	}
-
 }
-
-
-
-
-

@@ -25,6 +25,7 @@ public class HomeView extends Application{
 		//setting default close operations
 		final EventHandler<WindowEvent> close = e -> {
 			homecontroller.getTimers().stop();
+			homecontroller.getPreviousPage().getController().writeOnFile();
 			JVApplication.stop();
 		};
 		stage.setOnCloseRequest(close);
@@ -38,6 +39,7 @@ public class HomeView extends Application{
 		//starting the GUI
 		final Scene scene = new Scene(homecontroller.getRoot());
 		stage.setScene(scene);
+		stage.setResizable(false);
 		homecontroller.init();
 		stage.show();
 	}
@@ -48,3 +50,4 @@ public class HomeView extends Application{
 			homeview.start(homecontroller.getStage());
 	}
 }
+

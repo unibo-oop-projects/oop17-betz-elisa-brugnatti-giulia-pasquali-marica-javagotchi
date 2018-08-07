@@ -60,6 +60,11 @@ public class SavedAvatarMenu<JRadioButtons> implements Menu {
 	private List<Javagotchi> listInformation;
 	private int pos;
 	
+	public MenuController getController() {
+		return this.controller;
+	}
+
+	
 	public SavedAvatarMenu(final MenuController controller, final View view) {
 		this.view = view;
 		this.controller = controller;

@@ -3,6 +3,7 @@ package javagotchi.controller.home;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.layout.Pane;
 import javafx.stage.Stage;
+import javagotchi.view.menu.SavedAvatarMenu;
 
 public interface HomeController {
 
@@ -21,5 +22,7 @@ public interface HomeController {
 	void checkLiveness();
 	
 	void init();
+
+	SavedAvatarMenu<?> getPreviousPage();
 	
 }
