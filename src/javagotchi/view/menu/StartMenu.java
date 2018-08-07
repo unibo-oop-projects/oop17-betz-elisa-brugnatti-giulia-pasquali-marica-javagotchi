@@ -1,8 +1,10 @@
 package javagotchi.view.menu;
 
+import java.awt.BorderLayout;
 import java.awt.Dimension;
 import java.awt.GridBagConstraints;
 import java.awt.GridBagLayout;
+import java.awt.Image;
 import java.awt.Insets;
 import java.awt.Toolkit;
 import java.awt.event.ActionEvent;
@@ -15,6 +17,7 @@ import javax.swing.JPanel;
 import javax.swing.border.TitledBorder;
 
 import javagotchi.controller.menu.Controller;
+import minigame.utility.Utility;
 
 public class StartMenu implements Menu {
 	private static final double MENU_PERC_WIDTH = 0.30;
@@ -28,8 +31,9 @@ public class StartMenu implements Menu {
 		this.frame = Optional.of(new JFrame("Tamagotchi"));
 		this.frame.get().setSize((int) (screenSize.getWidth() * MENU_PERC_WIDTH), (int) (screenSize.getHeight() * MENU_PERC_HEIGHT));
 		this.frame.get().setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-		final JPanel panel = new JPanel();
 
+		final JPanel panel = new JPanel();
+		
 		final JButton startButton = new JButton("NEW GAME ");
 		final JButton exitButton = new JButton("EXIT");
 		final JButton resume = new JButton("RESUME");

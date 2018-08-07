@@ -40,7 +40,6 @@ public class ControllerImpl implements Controller {
     @Override
 	public void setUserAvatarChoices(String name, Avatar avatar, Gender gender) {
 		model = new JavagotchiImpl(name, gender, avatar);
-		//model.setInfo(name, gender, avatar);
 		view.startTimer(avatar);
 		this.addAvatarToList(model);
 		this.model.getInformation().getOlder();
@@ -119,4 +118,5 @@ public class ControllerImpl implements Controller {
 	public final ActionListener getGetOlder() {
 		return getOlder;
 	}
+
 }

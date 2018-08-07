@@ -4,6 +4,7 @@ import java.awt.BorderLayout;
 import java.awt.Dimension;
 import java.awt.GridBagConstraints;
 import java.awt.GridBagLayout;
+import java.awt.Image;
 import java.awt.Insets;
 import java.awt.Toolkit;
 import java.awt.event.ActionEvent;
@@ -106,27 +107,30 @@ public class SavedAvatarMenu<JRadioButtons> implements Menu {
 		settingPanel.add(deleteButton);
 		settingPanel.add(backButton);
 		mainPanel.add(settingPanel, BorderLayout.SOUTH);
+		
 		ActionListener ac = (src) -> {
 			JRadioButton b = (JRadioButton) src.getSource();
 			pos = buttons.indexOf(b);
 		};
+		
 		buttons.stream().forEach(jb->jb.addActionListener(ac));
 
 		playButton.addActionListener(e -> {
 			if (buttons.get(pos).isSelected() && listInformation.get(pos).isAlive()) {
 				this.avatarChosen = this.listInformation.get(pos);
-			} else {
+				System.out.println("Avatar scelto:" + this.avatarChosen.getInformation().getName());
+				JFXPanel fxPanel = new JFXPanel();
+		        this.frame.add(fxPanel);
+		        Platform.runLater(() -> {
+		        	HomeView.show(avatarChosen, this);
+		        	SavedAvatarMenu.this.frame.setVisible(false);
+		        });
+			} else if(!buttons.get(pos).isSelected()){
+				JOptionPane.showMessageDialog(frame, "You haven't choose any Javagotchi");
+			}else {
 				JOptionPane.showMessageDialog(frame, "This Javagotchi is dead, \n you have to choose another one");
 			}
-	
-			SavedAvatarMenu.this.frame.setVisible(false);
-			System.out.println("Avatar scelto:" + avatarChosen.getInformation().getName());
-
-	        JFXPanel fxPanel = new JFXPanel();
-	        this.frame.add(fxPanel);
-	        Platform.runLater(() -> {
-	        	HomeView.show(avatarChosen, this);
-	        });
+			
 		});
 
 		backButton.addActionListener(e -> {
@@ -187,12 +191,16 @@ public class SavedAvatarMenu<JRadioButtons> implements Menu {
 			constraint.gridx++;
 		});
 	}
-
+	
 	@Override
 	public void show() {
 		this.setAvatarPanel();
 		this.frame.setVisible(true);
 		System.out.println("Showing SavedAvatar menu...");
+	}
+	
+	private void selection(){
+		
 	}
 
 }

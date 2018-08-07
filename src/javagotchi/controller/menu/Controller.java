@@ -65,4 +65,5 @@ public interface Controller {
 	 * @param infoManager
 	 */
 	void setInfoManager(InfoManager infoManager);
+
 }

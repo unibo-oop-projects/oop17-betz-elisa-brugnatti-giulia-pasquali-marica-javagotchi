@@ -185,7 +185,8 @@ public class InitMenu implements Menu {
 		maleButton.doClick();
 
 		this.selectedGender = Gender.MALE;
-		
+		frame.getContentPane().setBackground(Color.YELLOW);
+
 		this.frame.setResizable(false);
 		this.frame.getContentPane().add(mainPanel);
 		this.frame.setLocationRelativeTo(null);
