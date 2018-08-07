@@ -10,27 +10,59 @@ import javagotchi.view.menu.MenuManager;
 import javagotchi.view.menu.View;
 
 public interface Controller {
+	
 	void setUserAvatarChoices(String name, Avatar avatar, Gender gender);
 
-	InfoManager getInfoManager();
-
 	void registerView(View v);
-
-	void addAvatarToList(final Javagotchi javagotchi);
 
 	List<Javagotchi> getListJavagotchi();
 
 	List<String> getListUnavatarAvailable();
-
-	void deleteAvatar(String element);
-
+	
+	/**
+	 * 
+	 * @return
+	 */
+	ActionListener getGetOlder();
+	
+	/**
+	 * 
+	 * @param name
+	 * @return
+	 */
+	boolean checkName(String name);
+	
+	/**
+	 * 
+	 * @param javagotchi
+	 */
+	void addAvatarToList(final Javagotchi javagotchi);
+	
+	/**
+	 *
+	 * @param name
+	 */
+	void deleteAvatar(String name);
+	
+	/**
+	 * 
+	 */
 	void resumeFile();
 	
-	ActionListener getGetOlder();
-
+	/**
+	 * 
+	 */
 	void writeOnFile();
 	
-	boolean checkName(String name);
-
+	/**
+	 * 
+	 * @return InfoManager
+	 */
+	InfoManager getInfoManager();
+	
+	/**
+	 * 
+	 * @param infoManager
+	 */
 	void setInfoManager(InfoManager infoManager);
 }

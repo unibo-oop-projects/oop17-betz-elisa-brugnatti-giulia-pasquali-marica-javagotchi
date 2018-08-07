@@ -98,7 +98,6 @@ public class SavedAvatarMenu<JRadioButtons> implements Menu {
 			constraint.gridx++;
 		});
 
-		this.avatarChosen = new JavagotchiImpl();
 		mainPanel.add(avatarPanel, BorderLayout.CENTER);
 
 		JPanel settingPanel = new JPanel();
