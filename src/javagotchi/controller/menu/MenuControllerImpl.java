@@ -21,9 +21,9 @@ import javagotchi.view.menu.MenuManagerImpl;
 import javagotchi.view.menu.View;
 import javagotchi.view.menu.ViewImpl;
 
-public class ControllerImpl implements Controller {
+public class MenuControllerImpl implements MenuController {
 
-	private static final ControllerImpl SINGLETON = new ControllerImpl();
+	private static final MenuControllerImpl SINGLETON = new MenuControllerImpl();
 	private Javagotchi model;
 	private InfoManager infoManager;
 	private MenuManager menuManager;
@@ -31,7 +31,7 @@ public class ControllerImpl implements Controller {
 	private List<String> avatarUnavailable;
 	private List<Javagotchi> listJavagotchi;
 	
-	public ControllerImpl() {	
+	public MenuControllerImpl() {	
 		this.listJavagotchi = new ArrayList<>();
 		this.avatarUnavailable = new ArrayList<>();
 		infoManager = new InfoManagerImpl();
@@ -39,14 +39,13 @@ public class ControllerImpl implements Controller {
 	
     @Override
 	public void setUserAvatarChoices(String name, Avatar avatar, Gender gender) {
-		model = new JavagotchiImpl();
-		model.setInfo(name, gender, avatar);
+		model = new JavagotchiImpl(name, gender, avatar);
 		view.startTimer(avatar);
 		this.addAvatarToList(model);
 		this.model.getInformation().getOlder();
 	}
     
-    public static ControllerImpl getControllerImpl() {
+    public static MenuControllerImpl getControllerImpl() {
         return SINGLETON;
     }
 
@@ -54,10 +53,14 @@ public class ControllerImpl implements Controller {
     public InfoManager getInfoManager() {
         return this.infoManager;
     }
+    
+    @Override
+    public void setInfoManager(InfoManager infoManager) {
+        this.infoManager = infoManager;
+    }
 
     @Override
     public void registerView(final View v) {
-       //views.add(v);
     	view=v;
     }
     
@@ -110,8 +113,10 @@ public class ControllerImpl implements Controller {
 		firstName = name;
 		return ((firstName.equals("")  ? false : true) && firstName.chars().allMatch(Character::isLetter));
 	}
+	
 	@Override
 	public final ActionListener getGetOlder() {
 		return getOlder;
 	}
+
 }

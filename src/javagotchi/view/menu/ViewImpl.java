@@ -19,8 +19,8 @@ import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.Timer;
 
-import javagotchi.controller.menu.Controller;
-import javagotchi.controller.menu.ControllerImpl;
+import javagotchi.controller.menu.MenuController;
+import javagotchi.controller.menu.MenuControllerImpl;
 import javagotchi.model.Javagotchi;
 import javagotchi.model.JavagotchiImpl;
 import javagotchi.model.information.Avatar;
@@ -34,18 +34,16 @@ public class ViewImpl<JRadioButtons, Constraint> implements View {
 	private Timer foxTimer;
 	private Timer catTimer;
 	private Timer pandaTimer;
-	private final Controller controller;
-	private Javagotchi model;
+	private final MenuController controller;
 	private MenuManager menu;
 	private List<JLabel> imagesAvatarLabelList = new ArrayList<JLabel>();
 	private List<JLabel> imagesGenderLabelList = new ArrayList<JLabel>();
 	private List<String> avatarNameList = new ArrayList<>();
 	private List<Javagotchi> informationList = new ArrayList<>();
 	
-	public ViewImpl(final Controller controller) {
+	public ViewImpl(final MenuController controller) {
 		this.controller =  controller;
-		this.model = new JavagotchiImpl();
-		menu = new MenuManagerImpl(controller, model, this);
+		menu = new MenuManagerImpl(controller, this);
 		this.setMenu(menu);
 		foxTimer = new Timer(DELAY, controller.getGetOlder());
 		catTimer = new Timer(DELAY, controller.getGetOlder());

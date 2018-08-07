@@ -39,7 +39,7 @@ import javax.swing.text.AttributeSet;
 import javax.swing.text.BadLocationException;
 import javax.swing.text.PlainDocument;
 
-import javagotchi.controller.menu.Controller;
+import javagotchi.controller.menu.MenuController;
 import javagotchi.model.Javagotchi;
 import javagotchi.model.information.Avatar;
 import javagotchi.model.information.Gender;
@@ -49,22 +49,21 @@ public class InitMenu implements Menu {
 	private static final double NEWGAME_PERC_HEIGHT = 0.58;
 	private final Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();
 	private final View view;
-	private final Controller controller;
+	private final MenuController controller;
 	private JFrame frame;
 	private Gender selectedGender;
 	private Avatar selectedAvatar;
-	private String name;
-	private List<String> listAvatarUnavailable;
 	private final List<JRadioButton> buttons;
-	private final JTextField textField;
-	private List<JLabel> imagesLabel;
+	private String name;
+	private List<String> listAvatarUnavailable;	
 
-	public InitMenu(final Controller controller, final View view) {
+	public InitMenu(final MenuController controller, final View view) {
 		System.out.println("Creating Init menu...");
 		this.controller = controller;
 		this.view = view;
 		this.listAvatarUnavailable = this.controller.getListUnavatarAvailable();
-		this.imagesLabel = view.getImagesAvatarList();
+		List<JLabel> imagesLabel = view.getImagesAvatarList();
+		JTextField textField;
 		Iterator<String> avatarNameList = view.getListAvatarName().iterator();
 		
 		textField = new JTextField(30);
@@ -186,7 +185,8 @@ public class InitMenu implements Menu {
 		maleButton.doClick();
 
 		this.selectedGender = Gender.MALE;
-		
+		frame.getContentPane().setBackground(Color.YELLOW);
+
 		this.frame.setResizable(false);
 		this.frame.getContentPane().add(mainPanel);
 		this.frame.setLocationRelativeTo(null);

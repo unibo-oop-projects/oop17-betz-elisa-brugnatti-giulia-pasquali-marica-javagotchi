@@ -20,8 +20,8 @@ public final class MainGame {
 	 * @param args
 	 */
 	public static void main(final String[] args) {
-		final Javagotchi java = new JavagotchiImpl();
-		java.setInfo("Marica", Gender.FEMALE, Avatar.PANDA);
+		final Javagotchi java = new JavagotchiImpl("Marica", Gender.FEMALE, Avatar.PANDA);
+		//java.setInfo("Marica", Gender.FEMALE, Avatar.PANDA);
 		final MiniGame minigame = new MiniGameImpl();
 		minigame.startGame(java);
 

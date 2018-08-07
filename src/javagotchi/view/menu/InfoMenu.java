@@ -18,7 +18,7 @@ import javax.swing.JTable;
 import javax.swing.WindowConstants;
 import javax.swing.border.TitledBorder;
 
-import javagotchi.controller.menu.Controller;
+import javagotchi.controller.menu.MenuController;
 import javagotchi.controller.menu.InfoManager;
 import javagotchi.controller.menu.InfoManagerImpl;
 import javagotchi.model.Javagotchi;
@@ -26,17 +26,16 @@ import javagotchi.model.information.Avatar;
 import javagotchi.model.information.Information;
 
 public class InfoMenu implements Menu {
-
 	private static final double MENU_PERC_WIDTH = 0.32;
 	private static final double MENU_PERC_HEIGHT = 0.30;
 	private static final int TABLES_NUM = 1;
 
 	private final Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();
 	private Optional<JFrame> frame;
-	private Controller controller;
+	private MenuController controller;
 	private View view;
 
-	public InfoMenu(final Controller controller, final View view) {
+	public InfoMenu(final MenuController controller, final View view) {
 		this.view = view;
 		this.controller = controller;
 		JPanel mainPanel = new JPanel();
