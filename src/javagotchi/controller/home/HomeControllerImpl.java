@@ -22,7 +22,6 @@ import javagotchi.model.information.Avatar;
 import javagotchi.model.information.Gender;
 import javagotchi.model.needs.AbstractNeed;
 import javagotchi.view.home.Tutorial;
-import javagotchi.view.home.TutorialView;
 import javagotchi.view.menu.SavedAvatarMenu;
 
 
