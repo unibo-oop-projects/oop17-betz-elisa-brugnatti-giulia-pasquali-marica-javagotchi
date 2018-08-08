@@ -1,11 +1,15 @@
 package minigame.tests;
 
 import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertTrue;
 
 import java.util.Arrays;
 import org.apache.commons.lang3.Pair;
 import org.junit.Test;
+
+import minigame.audio.Music;
+import minigame.audio.MusicImpl;
 import minigame.controller.ControllerMiniGame;
 import minigame.main.MiniGame;
 import minigame.model.GameTable;
@@ -52,20 +56,39 @@ public class Tests {
 		Time time = CONTROLLER.getTime();
 
 		time.start();
-		try {
-			Thread.sleep(startTime * oneSecond);
-		} catch (InterruptedException e) {
-		}
+		sleepThread(startTime * oneSecond);
+
 		time.addTime();
 		assertEquals("", time.getSeconds(), timeAfterAdd);
 
 		time.stopTimer();
 		time = time.restart();
 		time.start();
+		sleepThread((timeAfterAdd - startTime) * oneSecond);
+
+		assertEquals("", time.getSeconds(), startTime);
+	}
+	
+	/**
+	* 
+	*/
+	@Test
+	public void testMusic() {
+		final int secondMusic = 5000;
+		final Music music = MiniGame.getFactoryController().getMusic();
+		music.startAudio();
+		sleepThread(secondMusic);
+		assertTrue("Music is active", music.isOn());
+		music.stopAudio();
+		sleepThread(1);
+		assertFalse("Music is deactivated", music.isOn());
+		music.closeAudio();
+	}
+
+	private void sleepThread(final int millsec) {
 		try {
-			Thread.sleep((timeAfterAdd - startTime) * oneSecond);
+			Thread.sleep(millsec);
 		} catch (InterruptedException e) {
 		}
-		assertEquals("", time.getSeconds(), startTime);
 	}
 }
