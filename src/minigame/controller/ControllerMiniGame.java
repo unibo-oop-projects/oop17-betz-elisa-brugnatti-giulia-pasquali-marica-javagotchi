@@ -1,7 +1,7 @@
 package minigame.controller;
 
 import javagotchi.model.Javagotchi;
-import minigame.model.GameState;
+import minigame.model.FactoryModel.GameState;
 import minigame.model.GameTable;
 import minigame.model.Score;
 import minigame.model.Time;

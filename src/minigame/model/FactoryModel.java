@@ -6,6 +6,14 @@ package minigame.model;
  *
  */
 public interface FactoryModel {
+	/**
+	 * 
+	 * @author maric
+	 *
+	 */
+	enum GameState {
+		NULL, STARTED, OVER, PAUSE;
+	}
 
 	/**
 	 * 
