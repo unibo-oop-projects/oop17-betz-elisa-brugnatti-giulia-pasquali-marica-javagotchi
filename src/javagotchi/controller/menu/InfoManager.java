@@ -14,13 +14,13 @@ public interface InfoManager {
      * Writes the list of Javgotchi passed as argument to user home directory.
      * @param javagotchiList to write on the file
      */
-	public void writeOnFile(List<Javagotchi> javagotchiList);
+	void writeOnFile(List<Javagotchi> javagotchiList);
 	
 	 /**
      * This method simply returns the list of the Javagotchi saved.
      * @return the list of Javagotchi
      * */
-	public List<Javagotchi> resumeFile();
+	List<Javagotchi> resumeFile();
 	
 	 /**
      * This method create a new file, if it not exist, or override it, if it exists

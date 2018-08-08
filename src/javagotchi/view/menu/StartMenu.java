@@ -25,7 +25,11 @@ public class StartMenu implements Menu {
 	private final Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();
 	private Optional<JFrame> frame;
 	private View view;
-
+	/**
+	 * this is the constructor for this class
+	 * @param controller
+	 * @param view
+	 */
 	public StartMenu(MenuController controller, View view) {
 		System.out.println("Creating StartMenu...");
 		this.frame = Optional.of(new JFrame("Tamagotchi"));
@@ -90,7 +94,7 @@ public class StartMenu implements Menu {
 	}
 
 	@Override
-	public void show() {
+	public final void show() {
 		if (this.frame.isPresent()) {
 			this.frame.get().setVisible(true);
 			System.out.println("Showing StartMenu...");

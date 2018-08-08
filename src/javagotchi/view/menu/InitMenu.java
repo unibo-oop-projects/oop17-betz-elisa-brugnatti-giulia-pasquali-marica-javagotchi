@@ -61,7 +61,7 @@ public class InitMenu implements Menu {
 		System.out.println("Creating Init menu...");
 		this.controller = controller;
 		this.view = view;
-		this.listAvatarUnavailable = this.controller.getListUnavatarAvailable();
+		this.listAvatarUnavailable = this.controller.getListAvatarUnavailable();
 		List<JLabel> imagesLabel = view.getImagesAvatarList();
 		JTextField textField;
 		Iterator<String> avatarNameList = view.getListAvatarName().iterator();

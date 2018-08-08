@@ -83,41 +83,32 @@ public class ViewImpl<JRadioButtons, Constraint> implements View {
 	}
 
 	@Override
-	public List<JLabel> getImagesAvatarList() {
+	public final List<JLabel> getImagesAvatarList() {
 		return this.imagesAvatarLabelList;
 	}
 	
 	@Override
-	public List<JLabel> getImagesGenderList() {
+	public final List<JLabel> getImagesGenderList() {
 		return this.imagesAvatarLabelList;
 	}
 
 	@Override
-	public List<String> getListAvatarName() {
+	public final List<String> getListAvatarName() {
 		return avatarNameList;
 	}
 
 	@Override
-	public MenuManager getMenuManager() {
+	public final MenuManager getMenuManager() {
 		return this.menu;
 	}
 
 	@Override
-	public void setMenu(final MenuManager menu) {
+	public final void setMenu(final MenuManager menu) {
 		this.menu = menu;
 	}
-
+	@SuppressWarnings("rawtypes") 
 	public ViewImpl getView() {
 		return this;
 	}
 	
-	public void startTimer(final Avatar avatar) {
-		if(avatar == Avatar.FOX) {
-			foxTimer.restart();
-		}else if(avatar == Avatar.PANDA) {
-			pandaTimer.restart();
-		}else {
-			catTimer.restart();
-		}
-	}
 }

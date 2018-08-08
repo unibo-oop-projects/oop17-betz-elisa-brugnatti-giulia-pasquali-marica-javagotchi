@@ -1,16 +1,8 @@
 package javagotchi.model.information;
 
-import java.awt.event.ActionEvent;
-import java.awt.event.ActionListener;
 import java.io.Serializable;
 
-import javax.swing.Timer;
-
-import org.graalvm.compiler.virtual.phases.ea.PartialEscapeBlockState.Final;
-
-
 public class InformationImpl implements Information, Serializable {
-
 	private static final long serialVersionUID = 6317661835084379622L;
 	private String name;
 	private int age;
@@ -20,42 +12,52 @@ public class InformationImpl implements Information, Serializable {
 	/**
      * Constructor; it sets the initial field of the Javagotchi.
      */
-	public InformationImpl(String name, Gender gender, Avatar avatar) {
+	public InformationImpl(final String name, final Gender gender, final Avatar avatar) {
 		this.name = name;
 		this.gender = gender;
 		this.avatar = avatar;
 		this.age = 0;
 	}
 
-
+	/**
+	 * this method return the name of the Javagotchi
+	 * @return name
+	 */
 	public String getName() {
 		return name;
 	}
-
+	/**
+	 * this method set the name for the Javagotchi
+	 * @param name
+	 */
 	public void setName(String name) {
 		this.name = name;
 	}
-
-	public void setGender(Gender gender) {
-		this.gender = gender;
-	}
-
+	/**
+	 * this method return the gender of the Javagotchi
+	 * @return name
+	 */
 	public Gender getGender() {
 		return gender;
 	}
-
+	/**
+	 * this method return the avatar of the Javagotchi
+	 * @return avatar
+	 */
 	public Avatar getAvatar() {
 		return avatar;
 	}
-
-	public void setAvatar(Avatar avatar) {
-		this.avatar = avatar;
-	}
-
+	/**
+	 * this method return the age of the Javagotchi
+	 * @return name
+	 */
 	public Integer getAge() {
 		return age;
 	}
-
+	/**
+	 * this method make the Javagotchi get older
+	 * @return name
+	 */
 	public void getOlder() {
 		this.age++;
 	}

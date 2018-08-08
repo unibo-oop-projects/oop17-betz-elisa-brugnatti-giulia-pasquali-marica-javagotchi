@@ -59,7 +59,12 @@ public class SavedAvatarMenu<JRadioButtons> implements Menu {
 	private String avatarToDelete;
 	private List<Javagotchi> listInformation;
 	private int pos;
-	
+	 
+	/**this is the constructor for this class
+	 * 
+	 * @param controller
+	 * @param view
+	 */
 	public SavedAvatarMenu(final MenuController controller, final View view) {
 		this.view = view;
 		this.controller = controller;
@@ -113,23 +118,25 @@ public class SavedAvatarMenu<JRadioButtons> implements Menu {
 			pos = buttons.indexOf(b);
 		};
 		
-		buttons.stream().forEach(jb->jb.addActionListener(ac));
+		buttons.stream().forEach(jb -> jb.addActionListener(ac));
 
 		playButton.addActionListener(e -> {
-			if (buttons.get(pos).isSelected() && listInformation.get(pos).isAlive()) {
-				this.avatarChosen = this.listInformation.get(pos);
-				System.out.println("Avatar scelto:" + this.avatarChosen.getInformation().getName());
-				JFXPanel fxPanel = new JFXPanel();
-		        this.frame.add(fxPanel);
-		        Platform.runLater(() -> {
-		        	HomeView.show(avatarChosen, this);
-		        });
-		        SavedAvatarMenu.this.frame.setVisible(false);
-			} else if(!buttons.get(pos).isSelected()){
-				JOptionPane.showMessageDialog(frame, "You haven't choose any Javagotchi");
-			}else {
-				JOptionPane.showMessageDialog(frame, "This Javagotchi is dead, \n you have to choose another one");
-			}  
+			if(selection()) {
+				if (buttons.get(pos).isSelected() && listInformation.get(pos).isAlive()) {
+					this.avatarChosen = this.listInformation.get(pos);
+					System.out.println("Avatar scelto:" + this.avatarChosen.getInformation().getName());
+					JFXPanel fxPanel = new JFXPanel();
+			        this.frame.add(fxPanel);
+			        Platform.runLater(() -> {
+			        	HomeView.show(avatarChosen, this);
+			        });
+			        SavedAvatarMenu.this.frame.setVisible(false);
+				} else if (!buttons.get(pos).isSelected()){
+					JOptionPane.showMessageDialog(frame, "You haven't choose any Javagotchi");
+				} else {
+					JOptionPane.showMessageDialog(frame, "This Javagotchi is dead, \n you have to choose another one");
+				}
+			}
 		});
 
 		backButton.addActionListener(e -> {
@@ -149,21 +156,23 @@ public class SavedAvatarMenu<JRadioButtons> implements Menu {
 				}
 			}
 		});
-
+		
 		deleteButton.addActionListener(e -> {
-			int n = JOptionPane.showConfirmDialog(frame, "Are you sure?", "delete avatar question",
-					JOptionPane.YES_NO_OPTION);
-			if (n == JOptionPane.YES_OPTION) {
-				buttons.forEach(j -> {
-					if (j.isSelected()) {
-						int index = this.buttons.indexOf(j);
-						avatarToDelete = this.listInformation.get(index).getInformation().getName();
-						SavedAvatarMenu.this.frame.setVisible(false);
-						SavedAvatarMenu.this.view.getMenuManager().showMainMenu();
-						controller.deleteAvatar(this.avatarToDelete);
-					}
-				});
-			} 
+			if(selection()) {
+				int n = JOptionPane.showConfirmDialog(frame, "Are you sure?", "Question",
+						JOptionPane.YES_NO_OPTION);
+				if (n == JOptionPane.YES_OPTION) {
+					buttons.forEach(j -> {
+						if (j.isSelected()) {
+							int index = this.buttons.indexOf(j);
+							avatarToDelete = this.listInformation.get(index).getInformation().getName();
+							controller.deleteAvatar(this.avatarToDelete);
+							SavedAvatarMenu.this.frame.setVisible(false);
+							SavedAvatarMenu.this.view.getMenuManager().showMainMenu();
+						}
+					});
+				} 
+			}
 		});
 
 		this.frame.setResizable(false);
@@ -174,7 +183,7 @@ public class SavedAvatarMenu<JRadioButtons> implements Menu {
 	private void setAvatarPanel() {
 		constraint.gridy = 0;
 		constraint.gridx = 0;
-		listInformation.forEach(e -> {		
+		listInformation.forEach(e-> {		
 			buttons.get(listInformation.indexOf(e)).setText(listInformation.get(listInformation.indexOf(e)).getInformation().getName().toUpperCase());
 			buttons.get(listInformation.indexOf(e)).setEnabled(true);
 			if (listInformation.get(listInformation.indexOf(e)).getInformation().getAvatar().toString().equals(Avatar.FOX.toString())) {
@@ -192,14 +201,18 @@ public class SavedAvatarMenu<JRadioButtons> implements Menu {
 	}
 	
 	@Override
-	public void show() {
+	public final void show() {
 		this.setAvatarPanel();
 		this.frame.setVisible(true);
 		System.out.println("Showing SavedAvatar menu...");
 	}
 	
-	private void selection(){
-		
+	final boolean selection() {
+		for (JRadioButton b: buttons) {
+			if(b.isSelected()) {
+					return true;
+			}
+		}
+		return false;
 	}
-
 }

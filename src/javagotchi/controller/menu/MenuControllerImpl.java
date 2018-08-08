@@ -22,7 +22,6 @@ import javagotchi.view.menu.View;
 import javagotchi.view.menu.ViewImpl;
 
 public class MenuControllerImpl implements MenuController {
-
 	private static final MenuControllerImpl SINGLETON = new MenuControllerImpl();
 	private Javagotchi model;
 	private InfoManager infoManager;
@@ -31,6 +30,9 @@ public class MenuControllerImpl implements MenuController {
 	private List<String> avatarUnavailable;
 	private List<Javagotchi> listJavagotchi;
 	
+	/**
+	 * this is the constructor for this class
+	 */
 	public MenuControllerImpl() {	
 		this.listJavagotchi = new ArrayList<>();
 		this.avatarUnavailable = new ArrayList<>();
@@ -38,43 +40,41 @@ public class MenuControllerImpl implements MenuController {
 	}
 	
     @Override
-	public void setUserAvatarChoices(String name, Avatar avatar, Gender gender) {
+	public final void setUserAvatarChoices(final String name, final Avatar avatar, final Gender gender) {
 		model = new JavagotchiImpl(name, gender, avatar);
 		view.startTimer(avatar);
 		this.addAvatarToList(model);
 		this.model.getInformation().getOlder();
 	}
     
+    /**
+     * it returns a single instance of this class
+     * @return MenuController
+     */
     public static MenuControllerImpl getControllerImpl() {
         return SINGLETON;
     }
 
     @Override
-    public InfoManager getInfoManager() {
+	public final InfoManager getInfoManager() {
         return this.infoManager;
     }
     
     @Override
-    public void setInfoManager(InfoManager infoManager) {
+	public final void setInfoManager(final InfoManager infoManager) {
         this.infoManager = infoManager;
     }
 
     @Override
-    public void registerView(final View v) {
-    	view=v;
+	public final void registerView(final View v) {
+    	view = v;
     }
     
     @Override
     public final List<Javagotchi> getListJavagotchi() {
   		return listJavagotchi;
   	}
-    
-    @Override
-  	 public final List<String> getListUnavatarAvailable(){
-     	return this.avatarUnavailable;
-     }
-  	 
-  	//AGGIUNTA DI UN AVATAR ALLA LISTA 
+
     @Override
      public final void addAvatarToList(final Javagotchi javagotchi) {
      	this.listJavagotchi.add(javagotchi);
@@ -82,9 +82,8 @@ public class MenuControllerImpl implements MenuController {
      	writeOnFile();
      }
     
-     //ELIMINAZIONE DI UN AVATAR DALLA LISTA
     @Override
-     public void deleteAvatar(String element) {
+	public final void deleteAvatar(final String element) {
     	IntStream.range(0, listJavagotchi.size()).filter(i -> listJavagotchi.get(i).getInformation().getName().equalsIgnoreCase(element)).boxed().findFirst().map(i -> listJavagotchi.remove((int)i));
     	writeOnFile();
     }
@@ -95,20 +94,24 @@ public class MenuControllerImpl implements MenuController {
     }
 
 	@Override
-	public void resumeFile() {
+	public final void resumeFile() {
 		this.listJavagotchi = this.infoManager.resumeFile();
-		this.listJavagotchi.stream().forEach(l->this.avatarUnavailable.add(l.getInformation().getAvatar().toString()));
-		this.listJavagotchi.stream().forEach(l->this.view.startTimer(l.getInformation().getAvatar()));
+		this.listJavagotchi.stream().forEach(l -> this.avatarUnavailable.add(l.getInformation().getAvatar().toString()));
+		//this.listJavagotchi.stream().forEach(l -> this.view.startTimer(l.getInformation().getAvatar()));
 	}
 	
 	private final ActionListener getOlder = new ActionListener() {
 		@Override
-		public void actionPerformed(ActionEvent evt) {
+		public void actionPerformed(final ActionEvent evt) {
 			listJavagotchi.stream().forEach(e -> e.getInformation().getOlder());
 		}	
 	};
-	
-	public boolean checkName(String name) {// controlla se il textField del nome del avatar è vuoto o contiene caratteri diversi da lettere
+	/**
+	 * this method check if the naame's textfield is empty, or if it contains anything but not letters
+	 * @param name , is the string to check
+	 * @return true if it does or false if it doesn't 
+	 */
+	public boolean checkName(final String name) {
 		String firstName = "";
 		firstName = name;
 		return ((firstName.equals("")  ? false : true) && firstName.chars().allMatch(Character::isLetter));
@@ -117,6 +120,11 @@ public class MenuControllerImpl implements MenuController {
 	@Override
 	public final ActionListener getGetOlder() {
 		return getOlder;
+	}
+
+	@Override
+	public final List<String> getListAvatarUnavailable() {
+		return this.avatarUnavailable;
 	}
 
 }

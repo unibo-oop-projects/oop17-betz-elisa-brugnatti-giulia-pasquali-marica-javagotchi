@@ -26,13 +26,17 @@ public class InfoManagerImpl implements InfoManager {
 	private String fileName = "infoTamagotchi.dat";
 	private List<Javagotchi> listJavagotchi;
 	private Object o; 
-
+	/**
+	 * it the constructor without argument for this class
+	 */
 	public InfoManagerImpl() {
 		this.listJavagotchi = new ArrayList<>(); 
 		this.o = null;
 		JAVAGOTCHI_FILE = System.getProperty("user.home") + System.getProperty("file.separator") + fileName;
 	}
-	
+	/**
+	 * it the constructor with argument for this class
+	 */
 	public InfoManagerImpl(String string) {
 		super();
 		fileName = string;
