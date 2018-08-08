@@ -10,11 +10,20 @@ import javagotchi.model.Javagotchi;
 public class MiniGameImpl implements MiniGame {
 
 	/**
-	 * 
+	 *
+	 * @param java
+	 *            javagotchi chosen
 	 */
-	@Override
-	public final void startGame(final Javagotchi java) {
+	public MiniGameImpl(final Javagotchi java) {
 		MiniGame.getFactoryController().getControllerMiniGame().setGotchi(java);
+	}
+
+	@Override
+	public final void run() {
+		startGame();
+	}
+
+	private void startGame() {
 		MiniGame.getFactoryController().getControllerMiniGame().getMenu().display();
 		MiniGame.getFactoryController().getMusic().startAudio();
 	}

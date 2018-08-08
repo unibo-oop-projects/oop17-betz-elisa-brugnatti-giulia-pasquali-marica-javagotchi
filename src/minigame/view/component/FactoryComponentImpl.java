@@ -3,12 +3,14 @@ package minigame.view.component;
 import java.awt.Color;
 import java.awt.Dimension;
 
+import javax.swing.JButton;
 import javax.swing.JProgressBar;
 import javax.swing.plaf.basic.BasicProgressBarUI;
 
 import org.apache.commons.lang3.Pair;
 
 import minigame.main.MiniGame;
+import minigame.utility.Utility;
 
 /**
  * 
@@ -21,8 +23,24 @@ public class FactoryComponentImpl implements FactoryComponent {
 	 * 
 	 */
 	@Override
-	public final PauseButton createPauseButton() {
-		return new PauseButton();
+	public final JButton createPauseButton() {
+		final int width = 50;
+		final int height = 50;
+		final String pathIcon = "/minigame/pause.png";
+		final JButton pauseButton = new JButton(Utility.createIcon(pathIcon, width, height));
+
+		pauseButton.setPreferredSize(new Dimension(width, height));
+		pauseButton.setFocusable(false);
+		pauseButton.setBorderPainted(false);
+		pauseButton.setFocusPainted(false);
+		pauseButton.setContentAreaFilled(false);
+
+		pauseButton.addActionListener(e -> {
+			Utility.log("Click Pause ...");
+			MiniGame.getFactoryController().getControllerMiniGame().pauseGame();
+		});
+
+		return pauseButton;
 	}
 
 	@Override

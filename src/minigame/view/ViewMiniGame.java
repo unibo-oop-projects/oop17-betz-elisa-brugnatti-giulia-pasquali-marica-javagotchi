@@ -8,8 +8,10 @@ import java.awt.GridLayout;
 import java.awt.LayoutManager;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Random;
 import java.util.stream.Collectors;
 
+import javax.swing.JButton;
 import javax.swing.JComponent;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
@@ -20,8 +22,6 @@ import org.apache.commons.lang3.Pair;
 import minigame.main.MiniGame;
 import minigame.utility.Utility;
 import minigame.view.component.GameButton;
-import minigame.view.component.PauseButton;
-
 /**
  * 
  * @author maric
@@ -47,7 +47,7 @@ public final class ViewMiniGame extends FrameDefault implements ViewMiniGameInte
 			.createTimeProgress(this.getWidth() / 4);
 	private final JLabel scoreLabel = new JLabel(
 			MiniGame.getFactoryController().getControllerMiniGame().getScore().textScore());
-	private final PauseButton pauseButton = MiniGame.getFactoryController().getFactoryComponent().createPauseButton();
+	private final JButton pauseButton = MiniGame.getFactoryController().getFactoryComponent().createPauseButton();
 	private final List<GameButton> buttons = new ArrayList<>();
 	
 	/**
@@ -147,12 +147,28 @@ public final class ViewMiniGame extends FrameDefault implements ViewMiniGameInte
 		} else if (MiniGame.getFactoryController().getControllerMiniGame().getTime().isTimeToAddTime()) {
 			b.setAsButtonTime(true);
 		}
-		b.setBackground(Utility.generateRandomColor());
+		b.setBackground(generateRandomColor());
 		b.setIcon();
 	}
 
 	private GameButton getRandomGameButton(final int row) {
-		return getGameButton(Pair.of(row, Utility.generateRandom(DIMENSIONGAME.right, false).intValue()));
+		return getGameButton(Pair.of(row, generateRandom(DIMENSIONGAME.right, false).intValue()));
+	}
+	
+	private static Color generateRandomColor() {
+		final int nothing = -1;
+		final float red = generateRandom(nothing, true).floatValue();
+		final float green = generateRandom(nothing, true).floatValue();
+		final float blue = generateRandom(nothing, true).floatValue();
+		Color colour = new Color(red, green, blue).brighter();
+		while (colour.equals(Color.WHITE)) {
+			colour = generateRandomColor();
+		}
+		return colour;
+	}
+
+	private static Number generateRandom(final int max, final boolean isFloatNum) {
+		return isFloatNum ? new Random().nextFloat() : new Random().nextInt(max);
 	}
 
 	@Override

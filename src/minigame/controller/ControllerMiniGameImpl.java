@@ -110,7 +110,7 @@ public final class ControllerMiniGameImpl implements ControllerMiniGame {
 		initModel();
 		actualGame = MiniGame.getFactoryController().getFactoryView().createViewMiniGame(null);
 		actualGame.display();
-		this.deleteGameSalved();
+		this.deleteGameSaved();
 	}
 
 	private void initModel() {
@@ -119,7 +119,7 @@ public final class ControllerMiniGameImpl implements ControllerMiniGame {
 		time = MiniGame.getFactoryController().getFactoryModel().createTime(null);
 	}
 	
-	private void deleteGameSalved() {
+	private void deleteGameSaved() {
 		if (existFileSaveGame()) {
 			Utility.createFile(getSaveGame()).delete();
 		}
@@ -197,7 +197,7 @@ public final class ControllerMiniGameImpl implements ControllerMiniGame {
 	}
 
 	@Override
-	public void salveGame() {
+	public void saveGame() {
 		this.writeGame();
 		actualGame.dispose();
 		menu.setEnableContinueGame(true);
@@ -220,7 +220,7 @@ public final class ControllerMiniGameImpl implements ControllerMiniGame {
 
 	@Override
 	public void continueGame() {
-		this.setGame(readGameSalved());
+		this.setGame(readGameSaved());
 		actualGame.reActive(true);
 		actualGame.display();
 		time.start();
@@ -228,7 +228,7 @@ public final class ControllerMiniGameImpl implements ControllerMiniGame {
 		check();
 	}
 
-	private List<Object> readGameSalved() {
+	private List<Object> readGameSaved() {
 
 		final List<Object> list = new ArrayList<>();
 		boolean check = true;
@@ -265,7 +265,7 @@ public final class ControllerMiniGameImpl implements ControllerMiniGame {
 	public void backToMenu() {
 		check();
 		if (this.isGameState(GameState.OVER)) {
-			this.deleteGameSalved();
+			this.deleteGameSaved();
 			menu.setEnableContinueGame(false);
 		}
 		actualGame.dispose();

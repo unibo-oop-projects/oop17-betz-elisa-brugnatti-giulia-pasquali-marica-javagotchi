@@ -65,7 +65,7 @@ public interface ControllerMiniGame {
 	/**
 	 * 
 	 */
-	void salveGame();
+	void saveGame();
 	
 	/**
 	 * 

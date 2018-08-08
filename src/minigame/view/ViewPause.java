@@ -25,7 +25,7 @@ public final class ViewPause extends MenuDefault {
 
 	private static final double RATE_HEIGHT = 700.0 / FrameDefault.getDimensionDefaultScreen().height;
 	private final JLabel paused = new JLabel("Pause");
-	private final JButton salve = new JButton("Salved");
+	private final JButton save = new JButton("Saved");
 
 	private final JButton reset = new JButton("Reset");
 	private final JButton resume = new JButton("Resume");
@@ -51,7 +51,7 @@ public final class ViewPause extends MenuDefault {
 		constraints.gridy = 0; 
 		panel.add(super.getMusic(), constraints);
 		constraints.gridy++; 
-		panel.add(salve, constraints);
+		panel.add(save, constraints);
 		constraints.gridy++; 
 		panel.add(resume, constraints);
 		constraints.gridy++;
@@ -65,9 +65,9 @@ public final class ViewPause extends MenuDefault {
 	@Override
 	protected void setEvent() {
 
-		salve.addActionListener(e -> {
-			Utility.log("Click Salve ...");
-			MiniGame.getFactoryController().getControllerMiniGame().salveGame();
+		save.addActionListener(e -> {
+			Utility.log("Click Save ...");
+			MiniGame.getFactoryController().getControllerMiniGame().saveGame();
 			this.hideWindow();
 		});
 
