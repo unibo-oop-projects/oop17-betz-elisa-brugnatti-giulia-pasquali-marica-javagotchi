@@ -9,10 +9,9 @@ import org.apache.commons.lang3.Pair;
 import org.junit.Test;
 
 import minigame.audio.Music;
-import minigame.audio.MusicImpl;
-import minigame.controller.ControllerMiniGame;
 import minigame.main.MiniGame;
 import minigame.model.GameTable;
+import minigame.model.Model;
 import minigame.model.Time;
 /**
  * 
@@ -23,7 +22,7 @@ public class Tests {
 	/**
 	 * 
 	 */
-	private static final ControllerMiniGame CONTROLLER = MiniGame.getFactoryController().getControllerMiniGame();
+	private static final Model CONTROLLER = MiniGame.getFactoryController().getControllerMiniGame().getModel();
 
 	/**
 	 * 

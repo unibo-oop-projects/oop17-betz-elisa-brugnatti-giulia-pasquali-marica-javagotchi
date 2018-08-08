@@ -30,7 +30,7 @@ public class GameButton extends JButton implements ActionListener {
 	private boolean isButtonTime;
 	private static final Icon ICONTIME = GameButtonIcon.createTimeIcon();
 	private static final Icon ICONAVATAR = GameButtonIcon.createAvatarIcon(
-			MiniGame.getFactoryController().getControllerMiniGame().getGotchi().getInformation().getAvatar());
+			MiniGame.getFactoryController().getControllerMiniGame().getModel().getGotchi().getInformation().getAvatar());
 
 	/**
 	 * @param p
@@ -53,7 +53,7 @@ public class GameButton extends JButton implements ActionListener {
 			}
 
 			if (this.isButtonTime) {
-				MiniGame.getFactoryController().getControllerMiniGame().getTime().addTime();
+				MiniGame.getFactoryController().getControllerMiniGame().getModel().getTime().addTime();
 				Utility.log("Add Time");
 			}
 
@@ -67,7 +67,7 @@ public class GameButton extends JButton implements ActionListener {
 	}
 
 	private boolean isRowOfGame() {
-		return this.coord.left == MiniGame.getFactoryController().getControllerMiniGame().getGameTable()
+		return this.coord.left == MiniGame.getFactoryController().getControllerMiniGame().getModel().getGameTable()
 				.getInitialRow();
 	}
 

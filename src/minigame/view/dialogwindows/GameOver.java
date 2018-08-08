@@ -18,7 +18,6 @@ public class GameOver extends OptionPane {
 	 */
 	private static final long serialVersionUID = 1383305323764828150L;
 
-	//private static final ControllerMini CONTROLLER = MiniGame.getFactoryController().getControllerMiniGame();
 	private static final String GAMEOVERNAME = "Game Over";
 	private static final String BACK = "Back";
 	private static final String REPLAY = "Replay";
@@ -27,9 +26,9 @@ public class GameOver extends OptionPane {
 	 * 
 	 */
 	public GameOver() {
-		super(MiniGame.getFactoryController().getControllerMiniGame().getViewMiniGame(),
-				MiniGame.getFactoryController().getControllerMiniGame().getScore().textBestScore() + "\n"
-						+ MiniGame.getFactoryController().getControllerMiniGame().getScore().textScore(),
+		super(MiniGame.getFactoryController().getControllerMiniGame().getView().getViewMiniGame(),
+				MiniGame.getFactoryController().getControllerMiniGame().getModel().getScore().textBestScore() + "\n"
+						+ MiniGame.getFactoryController().getControllerMiniGame().getModel().getScore().textScore(),
 				GAMEOVERNAME);
 	}
 

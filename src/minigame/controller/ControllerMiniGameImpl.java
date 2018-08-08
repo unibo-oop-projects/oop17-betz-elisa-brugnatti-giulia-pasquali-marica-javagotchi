@@ -13,21 +13,18 @@ import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
 
-import javax.swing.SwingUtilities;
-
 import org.apache.commons.lang3.Pair;
 
-import javagotchi.model.Javagotchi;
 import minigame.main.MiniGame;
 
-import minigame.model.FactoryModel.GameState;
-import minigame.model.GameTable;
+import minigame.model.Model;
+import minigame.model.ModelImpl;
 import minigame.model.Score;
-import minigame.model.Time;
+import minigame.model.TimeImpl;
 import minigame.utility.Utility;
 
-import minigame.view.MenuMiniGame;
-import minigame.view.ViewMiniGame;
+import minigame.view.View;
+import minigame.view.ViewImpl;
 /**
  * 
  * @author maric
@@ -38,15 +35,8 @@ public final class ControllerMiniGameImpl implements ControllerMiniGame {
 	/**
 	 * 
 	 */
-	private static Javagotchi javagotchi;
-
-	private GameState gameState = GameState.NULL;
-	private MenuMiniGame menu;
-
-	private GameTable gameTable = MiniGame.getFactoryController().getFactoryModel().createGameTable();
-	private Time time;
-	private Score score;
-	private ViewMiniGame actualGame;
+	private final View view = new ViewImpl();
+	private final Model model = new ModelImpl();
 
 	private static class LazyController {
 		private static final ControllerMiniGame CONTROLLER = new ControllerMiniGameImpl();
@@ -63,62 +53,16 @@ public final class ControllerMiniGameImpl implements ControllerMiniGame {
 		return LazyController.CONTROLLER;
 	}
 
-	/**
-	 * 
-	 * @return javagotchi chosen
-	 */
-	public Javagotchi getGotchi() {
-		return javagotchi;
-	}
 
-	/**
-	 * 
-	 * @param java
-	 *            javagotchi chosen
-	 */
-	public void setGotchi(final Javagotchi java) {
-		Utility.log("Set Javagotchi");
-		javagotchi = java;
-	}
 
-	@Override
-	public String getFileBestScore() {
-		return System.getProperty("user.home") + System.getProperty("file.separator") + "BestScore.txt";
-	}
-
-	private String getSaveGame() {
-		return System.getProperty("user.home") + System.getProperty("file.separator") + "SaveGame"
-				+ javagotchi.getInformation().getName() + ".txt";
-	}
-
-	@Override
-	public boolean existFileSaveGame() {
-		return existFile(getSaveGame());
-	}
-
-	@Override
-	public boolean existFileBestScore() {
-		return existFile(getFileBestScore());
-	}
-
-	private boolean existFile(final String path) {
-		return Utility.createFile(path).exists();
-	}
-	
 	@Override
 	public void newGame() {
-		initModel();
-		actualGame = MiniGame.getFactoryController().getFactoryView().createViewMiniGame(null);
-		actualGame.display();
+		model.initModel();
+		view.setViewMiniGame(MiniGame.getFactoryController().getFactoryView().createViewMiniGame(null));
+		view.getViewMiniGame().display();
 		this.deleteGameSaved();
 	}
 
-	private void initModel() {
-		score = MiniGame.getFactoryController().getFactoryModel().createScore();
-		gameTable = MiniGame.getFactoryController().getFactoryModel().createGameTable();
-		time = MiniGame.getFactoryController().getFactoryModel().createTime(null);
-	}
-	
 	private void deleteGameSaved() {
 		if (existFileSaveGame()) {
 			Utility.createFile(getSaveGame()).delete();
@@ -127,91 +71,81 @@ public final class ControllerMiniGameImpl implements ControllerMiniGame {
 
 	@Override
 	public void startGame() {
-		this.setGameState(GameState.STARTED);
-		time.start();
+		model.setGameState(Model.GameState.STARTED);
+		model.getTime().start();
 		check();
 	}
 
 	@Override
 	public void playGame() {
 		this.move();
-		score.setScore();
-		updateScoreGui();
-		actualGame.repaintWorld();
+		model.getScore().setScore();
+		view.updateScoreGui(model.getScore().textScore());
+		view.getViewMiniGame().repaintWorld();
 	}
 
 	private void move() {
-		gameTable.move();
-		final Iterator<Pair<Integer, Integer>> it = gameTable.getCoords().iterator();
-		actualGame.getButtons().forEach(b -> b.setCoord(it.next()));
+		final Iterator<Pair<Integer, Integer>> it = model.getGameTable().move().iterator();
+		view.getViewMiniGame().getButtons().forEach(b -> b.setCoord(it.next()));
 	}
 
-	private void updateScoreGui() {
-		if (this.isInUseViewGame()) {
-			SwingUtilities.invokeLater(() -> actualGame.setScore(score.textScore()));
-		}
-	}
-
-	private boolean isInUseViewGame() {
-		return actualGame != null;
-	}
 
 	@Override
 	public void pauseGame() {
-		actualGame.reActive(false);
-		if (this.isGameState(GameState.STARTED)) {
-			time.stopTimer();
+		view.getViewMiniGame().reActive(false);
+		if (model.isGameState(Model.GameState.STARTED)) {
+			model.getTime().stopTimer();
 		}
-		this.setGameState(GameState.PAUSE);
+		model.setGameState(Model.GameState.PAUSE);
 		MiniGame.getFactoryController().getFactoryView().createViewPause().display();
 		check();
 	}
 
 	@Override
 	public void resumeGame() {
-		actualGame.reActive(true);
-		if (time.isTimeGame()) {
-			this.setTime(time.restart());
-			time.start();
-			this.setGameState(GameState.STARTED);
-		} else if (time.isTimeStart()) {
-			this.setGameState(GameState.NULL);
+		view.getViewMiniGame().reActive(true);
+		if (model.getTime().isTimeGame()) {
+			model.setTime(model.getTime().restart());
+			model.getTime().start();
+			model.setGameState(Model.GameState.STARTED);
+		} else if (model.getTime().isTimeStart()) {
+			model.setGameState(Model.GameState.NULL);
 		} else {
 			MiniGame.getFactoryController().getFactoryView().createViewGameOver();
-			this.setGameState(GameState.OVER);
+			model.setGameState(Model.GameState.OVER);
 		}
 		check();
 	}
 
 	@Override
 	public void endGame() {
-		this.setGameState(GameState.OVER);
+		model.setGameState(Model.GameState.OVER);
 		check();
-		time.stopTimer();
+		model.getTime().stopTimer();
 		MiniGame.getFactoryController().getFactoryView().createViewGameOver();
 	}
 
 	@Override
 	public void resetGame() {
-		actualGame.dispose();
+		view.getViewMiniGame().dispose();
 		this.newGame();
 	}
 
 	@Override
 	public void saveGame() {
 		this.writeGame();
-		actualGame.dispose();
-		menu.setEnableContinueGame(true);
-		menu.display();
+		view.getViewMiniGame().dispose();
+		view.getMenu().setEnableContinueGame(true);
+		view.getMenu().display();
 	}
 
 	private void writeGame() {
 		try (ObjectOutputStream objectOutputStream = new ObjectOutputStream(
 				new BufferedOutputStream(new FileOutputStream(getSaveGame())))) {
 
-			objectOutputStream.writeObject(score);
-			objectOutputStream.writeObject(actualGame.getButtons());
-			objectOutputStream.writeObject(time.getSeconds());
+			objectOutputStream.writeObject(model.getScore());
+			objectOutputStream.writeObject(view.getViewMiniGame().getButtons());
+			objectOutputStream.writeObject(model.getTime().getSeconds());
 
 			objectOutputStream.close();
 		} catch (IOException e1) {
@@ -222,10 +156,10 @@ public final class ControllerMiniGameImpl implements ControllerMiniGame {
 	@Override
 	public void continueGame() {
 		this.setGame(readGameSaved());
-		actualGame.reActive(true);
-		actualGame.display();
-		time.start();
-		this.setGameState(GameState.STARTED);
+		view.getViewMiniGame().reActive(true);
+		view.getViewMiniGame().display();
+		model.getTime().start();
+		model.setGameState(Model.GameState.STARTED);
 		check();
 	}
 
@@ -255,101 +189,56 @@ public final class ControllerMiniGameImpl implements ControllerMiniGame {
 
 	@SuppressWarnings("unchecked")
 	private void setGame(final List<Object> readObject) {
-		score = (Score) readObject.get(0);
-		actualGame = MiniGame.getFactoryController().getFactoryView()
-				.createViewMiniGame(((List<minigame.view.component.GameButton>) readObject.get(1)));
-		this.setTime(MiniGame.getFactoryController().getFactoryModel().createTime((int) readObject.get(2)));
-		actualGame.setTime(time.getSeconds());
+		model.setScore((Score) readObject.get(0));
+		view.setViewMiniGame(MiniGame.getFactoryController().getFactoryView()
+				.createViewMiniGame(((List<minigame.view.component.GameButton>) readObject.get(1))));
+		model.setTime(new TimeImpl((int) readObject.get(2)));
+		view.getViewMiniGame().setTime(model.getTime().getSeconds());
 	}
 
 	@Override
 	public void backToMenu() {
 		check();
-		if (this.isGameState(GameState.OVER)) {
+		if (model.isGameState(Model.GameState.OVER)) {
 			this.deleteGameSaved();
-			menu.setEnableContinueGame(false);
+			view.getMenu().setEnableContinueGame(false);
 		}
-		actualGame.dispose();
-		menu.display();
+		view.getViewMiniGame().dispose();
+		view.getMenu().display();
 	}
 
 	@Override
 	public void exit() {
 		MiniGame.getFactoryController().getMusic().closeAudio();
-
-		Utility.log("Before: " + javagotchi.getHappiness().getLevel() + "," + javagotchi.getEnergy().getLevel() + ","
-				+ javagotchi.getCleanliness().getLevel() + "," + javagotchi.getDiscipline().getLevel() + ","
-				+ javagotchi.getHunger().getLevel());
-		if (this.isGameState(GameState.OVER)) { // Se ha giocato
-			// System.out.println("ELI DEVE AGGIORNARE HAPPINESS O ALTRO ");
-			javagotchi.play();
-			Utility.log("After: " + javagotchi.getHappiness().getLevel() + "," + javagotchi.getEnergy().getLevel() + ","
-					+ javagotchi.getCleanliness().getLevel() + "," + javagotchi.getDiscipline().getLevel() + ","
-					+ javagotchi.getHunger().getLevel());
+	
+		if (model.isGameState(Model.GameState.OVER)) { // Se ha giocato
+			System.out.println("ELI DEVE AGGIORNARE HAPPINESS O ALTRO ");
 		}
 		System.exit(0);
 	}
-
+	
 	@Override
-	public MenuMiniGame getMenu() {
-		if (menu == null) {
-			menu = MiniGame.getFactoryController().getFactoryView().createMenu();
-		}
-		return menu;
+	public Model getModel() {
+		return model;
+	}
+	
+	@Override
+	public View getView() {
+		return view;
 	}
 
-	@Override
-	public ViewMiniGame getViewMiniGame() {
-		return actualGame;
-	}
-
-	@Override
-	public GameTable getGameTable() {
-		return gameTable;
+	private String getSaveGame() {
+		return System.getProperty("user.home") + System.getProperty("file.separator") + "SaveGame"
+				+ model.getGotchi().getInformation().getName() + ".txt";
 	}
 
 	@Override
-	public Time getTime() {
-		if (time == null) {
-			time = MiniGame.getFactoryController().getFactoryModel().createTime(null);
-		}
-		return time;
+	public boolean existFileSaveGame() {
+		return Utility.existFile(getSaveGame());
 	}
 
-	private void setTime(final Time time) {
-		this.time = time;
-	}
-
-	@Override
-	public Score getScore() {
-		return score;
-	}
-
-	@Override
-	public void setGameState(final GameState state) {
-		gameState = state;
-	}
-
-	@Override
-	public boolean isGameState(final GameState state) {
-		return gameState.equals(state);
-	}
-
-	@Override
-	public void updateTimeGui(final int sec) {
-		if (this.isInUseViewGame()) {
-			SwingUtilities.invokeLater(() -> actualGame.setTime(sec));
-		}
-	}
-
-	// DEBUGGING
-	@Override
-	public String toString() {
-		return "GameState: " + gameState + ", Time: " + time.getSeconds() + ", Score : " + score.getScore();
-	}
 
 	private void check() {
-		Utility.log("Controller: " + this.toString());
+		Utility.log("Controller: " + model.toString());
 	}
-
 }

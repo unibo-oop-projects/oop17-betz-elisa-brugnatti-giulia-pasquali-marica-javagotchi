@@ -1,14 +1,12 @@
 package minigame.model;
 
-import java.io.DataInputStream;
 import java.io.DataOutputStream;
-import java.io.File;
-import java.io.FileInputStream;
 import java.io.FileOutputStream;
 import java.io.IOException;
 import java.util.HashMap;
 import java.util.Map;
 
+import minigame.controller.ControllerMiniGame;
 import minigame.main.MiniGame;
 import minigame.utility.Utility;
 
@@ -31,10 +29,7 @@ public class ScoreImpl implements Score {
 	private int score;
 	private static final int INC = 5;
 
-	private static final String NAME = MiniGame.getFactoryController().getControllerMiniGame().getGotchi().getInformation().getName();
 	private final Map<String, Integer> bestScoreMap = new HashMap<>();
-
-	private final String pathFileBest = MiniGame.getFactoryController().getControllerMiniGame().getFileBestScore();
 
 	/**
 	 * 
@@ -62,25 +57,19 @@ public class ScoreImpl implements Score {
 	public final int getBestScore() {
 		this.createOrReadFile();
 		this.writeBestScore();
-		return bestScoreMap.get(NAME);
+		return bestScoreMap
+				.get(MiniGame.getFactoryController().getControllerMiniGame().getModel().getGotchi().getInformation().getName());
 	}
 
 	private void createOrReadFile() {
-		final File f = new File(pathFileBest);
-		if (!f.exists()) {
-			try {
-				f.createNewFile();
-			} catch (IOException e) {
-				e.printStackTrace();
-			}
-		} else {
-			bestScoreMap.putAll(Utility.readBestScore(pathFileBest));
+		if (ControllerMiniGame.existFileBestScore()) {
+			bestScoreMap.putAll(Utility.readBestScore(ControllerMiniGame.getFileBestScore()));
 		}
 	}
 
 	private void writeBestScore() {
 
-		try (DataOutputStream dstream = new DataOutputStream(new FileOutputStream(pathFileBest))) {
+		try (DataOutputStream dstream = new DataOutputStream(new FileOutputStream(ControllerMiniGame.getFileBestScore()))) {
 
 			this.setBestScore();
 
@@ -99,9 +88,11 @@ public class ScoreImpl implements Score {
 	}
 
 	private void setBestScore() {
-		final boolean isRegistered = this.bestScoreMap.containsKey(NAME);
-		if (!isRegistered || (isRegistered && this.bestScoreMap.get(NAME) < score)) {
-			this.bestScoreMap.put(NAME, score);
+		final String name = MiniGame.getFactoryController().getControllerMiniGame().getModel().getGotchi().getInformation()
+				.getName();
+		final boolean isRegistered = this.bestScoreMap.containsKey(name);
+		if (!isRegistered || (isRegistered && this.bestScoreMap.get(name) < score)) {
+			this.bestScoreMap.put(name, score);
 		}
 	}
 

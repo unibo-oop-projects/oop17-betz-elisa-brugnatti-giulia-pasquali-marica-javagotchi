@@ -14,7 +14,7 @@ import javax.swing.border.TitledBorder;
 import javax.swing.table.AbstractTableModel;
 import javax.swing.table.DefaultTableCellRenderer;
 
-import minigame.main.MiniGame;
+import minigame.controller.ControllerMiniGame;
 import minigame.utility.Utility;
 
 /**
@@ -83,7 +83,7 @@ public class BestView extends FrameDefault {
 		 */
 		private static final long serialVersionUID = -2638359166260334698L;
 
-		private final Map<String, Integer> classification = Utility.readBestScore(MiniGame.getFactoryController().getControllerMiniGame().getFileBestScore());
+		private final Map<String, Integer> classification = Utility.readBestScore(ControllerMiniGame.getFileBestScore());
 
 		private static final int COLUMNS_NUM = 2;
 

@@ -15,7 +15,7 @@ public class MiniGameImpl implements MiniGame {
 	 *            javagotchi chosen
 	 */
 	public MiniGameImpl(final Javagotchi java) {
-		MiniGame.getFactoryController().getControllerMiniGame().setGotchi(java);
+		MiniGame.getFactoryController().getControllerMiniGame().getModel().setGotchi(java);
 	}
 
 	@Override
@@ -24,7 +24,7 @@ public class MiniGameImpl implements MiniGame {
 	}
 
 	private void startGame() {
-		MiniGame.getFactoryController().getControllerMiniGame().getMenu().display();
+		MiniGame.getFactoryController().getControllerMiniGame().getView().getMenu().display();
 		MiniGame.getFactoryController().getMusic().startAudio();
 	}
 

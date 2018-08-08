@@ -52,7 +52,7 @@ public class FactoryComponentImpl implements FactoryComponent {
 	public final JProgressBar createTimeProgress(final int width) {
 
 		final int min = 0;
-		final int max = MiniGame.getFactoryController().getControllerMiniGame().getTime().getTimeStart();
+		final int max = MiniGame.getFactoryController().getControllerMiniGame().getModel().getTime().getTimeStart();
 		final int height = 25;
 		final JProgressBar progress = new JProgressBar();
 
