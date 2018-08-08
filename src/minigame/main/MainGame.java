@@ -22,8 +22,8 @@ public final class MainGame {
 	public static void main(final String[] args) {
 		final Javagotchi java = new JavagotchiImpl();
 		java.setInfo("Marica", Gender.FEMALE, Avatar.PANDA);
-		final MiniGame minigame = new MiniGameImpl();
-		minigame.startGame(java);
-
+		final MiniGame minigame = new MiniGameImpl(java);
+		final Thread threadMini = new Thread(minigame);
+		threadMini.start();
 	}
 }
