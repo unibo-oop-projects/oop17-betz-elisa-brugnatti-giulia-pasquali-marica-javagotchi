@@ -40,13 +40,13 @@ public final class ViewMiniGame extends FrameDefault implements ViewMiniGameInte
 
 	private static final String TITLEFRAME = "MiniGame";
 	private static final Pair<Integer, Integer> DIMENSIONGAME = MiniGame.getFactoryController().getControllerMiniGame()
-			.getGameTable().getDimensionGame();
+			.getModel().getGameTable().getDimensionGame();
 
 	private final JPanel panelGame = new JPanel(new GridLayout(DIMENSIONGAME.left, DIMENSIONGAME.right));
 	private final JProgressBar progressTime = MiniGame.getFactoryController().getFactoryComponent()
 			.createTimeProgress(this.getWidth() / 4);
 	private final JLabel scoreLabel = new JLabel(
-			MiniGame.getFactoryController().getControllerMiniGame().getScore().textScore());
+			MiniGame.getFactoryController().getControllerMiniGame().getModel().getScore().textScore());
 	private final JButton pauseButton = MiniGame.getFactoryController().getFactoryComponent().createPauseButton();
 	private final List<GameButton> buttons = new ArrayList<>();
 	
@@ -115,7 +115,7 @@ public final class ViewMiniGame extends FrameDefault implements ViewMiniGameInte
 				}
 				// setTextButton(but, Pair.of(i, j));
 				this.panelGame.add(but);
-				MiniGame.getFactoryController().getControllerMiniGame().getGameTable().add(Pair.of(i, j));
+				MiniGame.getFactoryController().getControllerMiniGame().getModel().getGameTable().add(Pair.of(i, j));
 			}
 			if (!isGameSalved(list) && i != DIMENSIONGAME.left - 1) {
 				this.paintRandomRow(i);
@@ -142,9 +142,9 @@ public final class ViewMiniGame extends FrameDefault implements ViewMiniGameInte
 	private void paintRandomRow(final int i) {
 		this.getListGameButton(i).forEach(GameButton::reset);
 		final GameButton b = getRandomGameButton(i);
-		if (i == MiniGame.getFactoryController().getControllerMiniGame().getGameTable().getInitialRow()) {
+		if (i == MiniGame.getFactoryController().getControllerMiniGame().getModel().getGameTable().getInitialRow()) {
 			b.setTextStart();
-		} else if (MiniGame.getFactoryController().getControllerMiniGame().getTime().isTimeToAddTime()) {
+		} else if (MiniGame.getFactoryController().getControllerMiniGame().getModel().getTime().isTimeToAddTime()) {
 			b.setAsButtonTime(true);
 		}
 		b.setBackground(generateRandomColor());

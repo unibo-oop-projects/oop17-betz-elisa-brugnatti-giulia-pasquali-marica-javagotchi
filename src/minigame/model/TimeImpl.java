@@ -45,7 +45,7 @@ public class TimeImpl implements Time {
 				seconds--;
 				Utility.log("Sec: " + seconds);
 
-				MiniGame.getFactoryController().getControllerMiniGame().updateTimeGui(seconds);
+				MiniGame.getFactoryController().getControllerMiniGame().getView().updateTimeGui(seconds);
 
 			} else {
 				MiniGame.getFactoryController().getControllerMiniGame().endGame();
@@ -103,7 +103,7 @@ public class TimeImpl implements Time {
 		if (seconds > TIME_START) {
 			seconds = TIME_START;
 		}
-		MiniGame.getFactoryController().getControllerMiniGame().updateTimeGui(seconds);
+		MiniGame.getFactoryController().getControllerMiniGame().getView().updateTimeGui(seconds);
 	}
 
 	@Override

@@ -1,6 +1,5 @@
 package minigame.utility;
 
-import java.awt.Color;
 import java.awt.Image;
 import java.io.DataInputStream;
 import java.io.File;
@@ -9,7 +8,6 @@ import java.io.IOException;
 import java.util.Comparator;
 import java.util.LinkedHashMap;
 import java.util.Map;
-import java.util.Random;
 import java.util.stream.Collectors;
 
 import javax.swing.Icon;
@@ -90,5 +88,14 @@ public final class Utility {
 	 */
 	public static File createFile(final String path) {
 		return new File(path);
+	}
+	
+	/**
+	 * 
+	 * @param path 
+	 * @return true if file path exist
+	 */
+	public static boolean existFile(final String path) {
+		return Utility.createFile(path).exists();
 	}
 }

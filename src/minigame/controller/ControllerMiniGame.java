@@ -1,12 +1,9 @@
 package minigame.controller;
 
-import javagotchi.model.Javagotchi;
-import minigame.model.FactoryModel.GameState;
-import minigame.model.GameTable;
-import minigame.model.Score;
-import minigame.model.Time;
-import minigame.view.MenuMiniGame;
-import minigame.view.ViewMiniGame;
+
+import minigame.model.Model;
+import minigame.utility.Utility;
+import minigame.view.View;
 
 /**
  * @author maric
@@ -14,19 +11,6 @@ import minigame.view.ViewMiniGame;
  */
 public interface ControllerMiniGame {
 
-	/**
-	 * 
-	 * @return javagotchi chosen
-	 */
-	Javagotchi getGotchi();
-
-	/**
-	 * 
-	 * @param java
-	 *            javagotchi chosen
-	 */
-	void setGotchi(Javagotchi java);
-	
 	/**
 	 * 
 	 */
@@ -83,21 +67,16 @@ public interface ControllerMiniGame {
 	void exit();
 	
 	/**
-	 * @return MENU
-	 */
-	MenuMiniGame getMenu();
-
-	/**
 	 * 
-	 * @return View Game
+	 * @return model
 	 */
-	ViewMiniGame getViewMiniGame();
+	Model getModel();
 	
 	/**
 	 * 
-	 * @return path of file Best Score
+	 * @return view
 	 */
-	String getFileBestScore();
+	View getView();
 
 	/**
 	 * 
@@ -107,45 +86,19 @@ public interface ControllerMiniGame {
 
 	/**
 	 * 
-	 * @return true if file BestScore exist
+	 * @return path of file best score
 	 */
-	boolean existFileBestScore();
+	static String getFileBestScore() {
+		return System.getProperty("user.home") + System.getProperty("file.separator") + "BestScore.txt";
+	}
 	
 	/**
 	 * 
-	 * @return model
+	 * @return true if file of best score exist
 	 */
-	GameTable getGameTable();
-
-	/**
-	 * 
-	 * @return time
-	 */
-	Time getTime();
-
-	/**
-	 * @return score
-	 */
-	Score getScore();
-
-	/**
-	 * 
-	 * @param state
-	 */
-	void setGameState(GameState state);
-
-	/**
-	 * 
-	 * @param state
-	 * @return true
-	 */
-	boolean isGameState(GameState state);
-
-	/**
-	 * 
-	 * @param sec
-	 */
-	void updateTimeGui(int sec);
+	static boolean existFileBestScore() {
+		return Utility.existFile(getFileBestScore());
+	}
 
 }
 
