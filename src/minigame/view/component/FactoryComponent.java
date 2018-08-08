@@ -1,5 +1,6 @@
 package minigame.view.component;
 
+import javax.swing.JButton;
 import javax.swing.JProgressBar;
 
 import org.apache.commons.lang3.Pair;
@@ -15,7 +16,7 @@ public interface FactoryComponent {
 	 * 
 	 * @return instance of PauseButton
 	 */
-	PauseButton createPauseButton();
+	JButton createPauseButton();
 
 	/**
 	 * @param coord 

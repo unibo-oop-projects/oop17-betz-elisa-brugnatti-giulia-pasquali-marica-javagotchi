@@ -10,6 +10,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Collectors;
 
+import javax.swing.JButton;
 import javax.swing.JComponent;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
@@ -20,8 +21,6 @@ import org.apache.commons.lang3.Pair;
 import minigame.main.MiniGame;
 import minigame.utility.Utility;
 import minigame.view.component.GameButton;
-import minigame.view.component.PauseButton;
-
 /**
  * 
  * @author maric
@@ -47,7 +46,7 @@ public final class ViewMiniGame extends FrameDefault implements ViewMiniGameInte
 			.createTimeProgress(this.getWidth() / 4);
 	private final JLabel scoreLabel = new JLabel(
 			MiniGame.getFactoryController().getControllerMiniGame().getScore().textScore());
-	private final PauseButton pauseButton = MiniGame.getFactoryController().getFactoryComponent().createPauseButton();
+	private final JButton pauseButton = MiniGame.getFactoryController().getFactoryComponent().createPauseButton();
 	private final List<GameButton> buttons = new ArrayList<>();
 	
 	/**
