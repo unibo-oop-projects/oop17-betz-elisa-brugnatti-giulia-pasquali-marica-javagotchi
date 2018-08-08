@@ -20,7 +20,7 @@ import org.apache.commons.lang3.Pair;
 import javagotchi.model.Javagotchi;
 import minigame.main.MiniGame;
 
-import minigame.model.GameState;
+import minigame.model.FactoryModel.GameState;
 import minigame.model.GameTable;
 import minigame.model.Score;
 import minigame.model.Time;
