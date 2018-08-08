@@ -1,0 +1,46 @@
+package javagotchi.controller.home;
+
+import java.util.Optional;
+
+import javafx.application.Platform;
+import javafx.scene.control.Alert;
+import javafx.scene.control.ButtonType;
+import javafx.scene.control.Alert.AlertType;
+import javafx.scene.image.ImageView;
+import javagotchi.JVApplication;
+
+public class DeathException extends Exception {
+	/**
+	 * 
+	 */
+	private static final long serialVersionUID = -1748978802885044516L;
+	private final HomeController hc;
+
+	public DeathException(final HomeController hc) {
+		this.hc = hc;
+	}
+	
+	public void manage() {
+		Platform.runLater(() -> {
+			final Alert alert = new Alert(AlertType.CONFIRMATION);
+			alert.setHeaderText(null);
+			alert.setTitle(this.hc.getJavagotchi().getInformation().getName().toString() + " IS DEAD!");
+			alert.setContentText("\nIt seems you didn't manage to take care of " + this.hc.getJavagotchi().getInformation().getName().toString()
+								+ ".\n\nWhat do you want to do now?\n\n");
+			alert.setGraphic(new ImageView(this.getClass().getResource("/rip.png").toString()));
+
+			final ButtonType exit = new ButtonType("Exit");
+			final ButtonType menu = new ButtonType("Back to Menu");
+			alert.getButtonTypes().setAll(exit, menu);
+
+			final Optional<ButtonType> result = alert.showAndWait();
+			if (result.get() == menu) {
+				hc.back();
+			} else if (result.get() == exit) {
+				this.hc.getPreviousPage().getController().writeOnFile();
+				JVApplication.stop();
+			}
+		});
+	}
+	
+}

@@ -1,13 +1,6 @@
 package javagotchi.model.information;
 
-import java.awt.event.ActionEvent;
-import java.awt.event.ActionListener;
 import java.io.Serializable;
-
-import javax.swing.Timer;
-
-import org.graalvm.compiler.virtual.phases.ea.PartialEscapeBlockState.Final;
-
 
 public class InformationImpl implements Information, Serializable {
 

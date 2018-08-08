@@ -5,7 +5,7 @@ import javagotchi.controller.home.Timers;
 import javagotchi.model.Javagotchi;
 
 public class TimersImpl implements Timers {
-	
+
 	private static final int DROP_CLEANLINESS_DELAY = 9000; // milliseconds
 	private static final int DROP_ENERGY_DELAY = 10000; // milliseconds
 	private static final int DROP_HUNGER_DELAY = 7000; // milliseconds
@@ -25,17 +25,29 @@ public class TimersImpl implements Timers {
 		dropCleanlinessTimer = new Timer(DROP_CLEANLINESS_DELAY, e -> { 
 			javagotchi.getNeeds().getCleanliness().reduce();
 			homecontroller.updateBars();
-			homecontroller.checkLiveness();
+			try {
+				homecontroller.checkLiveness();
+			} catch (DeathException deathExc) {
+				deathExc.manage();
+			}
 		});
 		dropEnergyTimer = new Timer(DROP_ENERGY_DELAY, e -> {
 			javagotchi.getNeeds().getEnergy().reduce();
 			homecontroller.updateBars();
-			homecontroller.checkLiveness();
+			try {
+				homecontroller.checkLiveness();
+			} catch (DeathException deathExc) {
+				deathExc.manage();
+			}
 		});
 		dropHungerTimer = new Timer(DROP_HUNGER_DELAY, e -> {
 			javagotchi.getNeeds().getHunger().reduce();
 			homecontroller.updateBars();
-			homecontroller.checkLiveness();
+			try {
+				homecontroller.checkLiveness();
+			} catch (DeathException deathExc) {
+				deathExc.manage();
+			}
 		});
 		updateAgeTimer = new Timer(UPDATE_AGE_DELAY, e -> {
 			javagotchi.getInformation().getOlder();	

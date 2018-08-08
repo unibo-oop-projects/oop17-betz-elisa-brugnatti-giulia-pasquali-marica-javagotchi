@@ -1,7 +1,5 @@
 package javagotchi.model;
 
-import javagotchi.model.information.Avatar;
-import javagotchi.model.information.Gender;
 import javagotchi.model.information.Information;
 import javagotchi.model.needs.Needs;
 

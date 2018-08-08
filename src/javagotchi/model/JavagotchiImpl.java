@@ -51,7 +51,6 @@ public class JavagotchiImpl implements Javagotchi, Serializable {
 	public void feed() {
 		needs.getHunger().raise();
 		needs.getHappiness().raise();
-		needs.getCleanliness().reduce();
 	}
 
 	/**
@@ -65,13 +64,12 @@ public class JavagotchiImpl implements Javagotchi, Serializable {
 	}
 
 	/**
-	 * Method to clean the javagotchi. It increases the Cleanliness 
-	 * but makes the Happiness drop.
+	 * Method to clean the javagotchi. It increases the Cleanliness and the Happiness.
 	 */
 	@Override
 	public void clean() {
 		needs.getCleanliness().raise();
-		needs.getHunger().reduce();
+		needs.getHappiness().raise();
 	}
 
 	/**

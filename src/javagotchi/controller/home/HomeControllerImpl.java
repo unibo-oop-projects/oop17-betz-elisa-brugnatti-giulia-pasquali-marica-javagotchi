@@ -24,7 +24,6 @@ import javagotchi.model.needs.AbstractNeed;
 import javagotchi.view.home.Tutorial;
 import javagotchi.view.menu.SavedAvatarMenu;
 
-
 public class HomeControllerImpl implements HomeController {
 
 	private static final String RED = "-fx-accent: #e42929;";
@@ -103,6 +102,10 @@ public class HomeControllerImpl implements HomeController {
 		return this.timers;
 	}
 	
+	public final Javagotchi getJavagotchi() {
+		return this.javagotchi;
+	}
+	
 	public final SavedAvatarMenu getPreviousPage() {
 		return this.previousPage;
 	}
@@ -119,46 +122,70 @@ public class HomeControllerImpl implements HomeController {
 	private void play() {
 		this.javagotchi.play();
 		this.updateBars();
-		this.checkLiveness();
+		try {
+			checkLiveness();
+		} catch (DeathException deathExc) {
+			deathExc.manage();
+		}
 	}
 	
 	@FXML
 	private void cure() {
 		this.javagotchi.cure();
 		this.updateBars();
-		this.checkLiveness();
+		try {
+			checkLiveness();
+		} catch (DeathException deathExc) {
+			deathExc.manage();
+		}
 	}
 	
 	@FXML
 	private void clean() {
 		this.javagotchi.clean();
 		this.updateBars();
-		this.checkLiveness();
+		try {
+			checkLiveness();
+		} catch (DeathException deathExc) {
+			deathExc.manage();
+		}
 	}
 	
 	@FXML
 	private void sleep() {
 		this.javagotchi.sleep();
 		this.updateBars();
-		this.checkLiveness();
+		try {
+			checkLiveness();
+		} catch (DeathException deathExc) {
+			deathExc.manage();
+		}
 	}
 	
 	@FXML
 	private void feed() {
 		this.javagotchi.feed();
 		this.updateBars();
-		this.checkLiveness();
+		try {
+			checkLiveness();
+		} catch (DeathException deathExc) {
+			deathExc.manage();
+		}
 	}
 	
 	@FXML
 	private void scold() {
 		this.javagotchi.scold();
 		this.updateBars();
-		this.checkLiveness();
+		try {
+			checkLiveness();
+		} catch (DeathException deathExc) {
+			deathExc.manage();
+		}
 	}
 	
 	@FXML
-	private void back() {
+	public void back() {
 		stage.close();
 		timers.stop();
 		this.previousPage.getController().writeOnFile();
@@ -170,34 +197,12 @@ public class HomeControllerImpl implements HomeController {
 		Tutorial tutorial = new Tutorial(this.timers);
 		tutorial.start();
 	}
-	
-	private void deadJavagotchiAlert() {
-		Platform.runLater(() -> {
-			final Alert alert = new Alert(AlertType.CONFIRMATION);
-			alert.setHeaderText(null);
-			alert.setTitle(this.javagotchi.getInformation().getName().toString() + " IS DEAD!");
-			alert.setContentText("\nIt seems you didn't manage to take care of " + this.javagotchi.getInformation().getName().toString()
-								+ ".\n\nWhat do you want to do now?\n\n");
-			alert.setGraphic(new ImageView(this.getClass().getResource("/rip.png").toString()));
 
-			final ButtonType exit = new ButtonType("Exit");
-			final ButtonType menu = new ButtonType("Back to Menu");
-			alert.getButtonTypes().setAll(exit, menu);
-
-			final Optional<ButtonType> result = alert.showAndWait();
-			if (result.get() == menu) {
-				back();
-			} else if (result.get() == exit) {
-				this.previousPage.getController().writeOnFile();
-				JVApplication.stop();
-			}
-		});
-	}
 	
-	public final void checkLiveness() {
+	public final void checkLiveness() throws DeathException {
 		if (!this.javagotchi.isAlive()) {
 			timers.stop();
-			deadJavagotchiAlert();
+			throw new DeathException(this);
 		}
 	}
 	

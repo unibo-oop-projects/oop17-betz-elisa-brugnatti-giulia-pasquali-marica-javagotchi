@@ -5,5 +5,4 @@ public interface Timers {
 	void start();
 	
 	void stop();
-
 }
