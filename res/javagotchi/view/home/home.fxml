@@ -103,7 +103,7 @@
             <Image url="@male.png" />
          </image>
       </ImageView>
-      <Button fx:id="backBtn" layoutX="5.0" layoutY="3.0" mnemonicParsing="false" onAction="#back" text="BACK" />
+      <Button fx:id="backBtn" layoutX="6.0" layoutY="3.0" mnemonicParsing="false" onAction="#back" text="BACK" />
+      <Button fx:id="tutorialBtn" layoutX="74.0" layoutY="2.0" mnemonicParsing="false" onAction="#showTutorial" prefHeight="37.0" prefWidth="40.0" />
    </children>
 </Pane>
-

@@ -28,7 +28,6 @@ public class HomeView extends Application{
 			homecontroller.getPreviousPage().getController().writeOnFile();
 			JVApplication.stop();
 		};
-		stage.setOnCloseRequest(close);
 
 		//loading the fxml file
 		final FXMLLoader loader = new FXMLLoader();
@@ -38,6 +37,7 @@ public class HomeView extends Application{
 
 		//starting the GUI
 		final Scene scene = new Scene(homecontroller.getRoot());
+		stage.setOnCloseRequest(close);
 		stage.setScene(scene);
 		stage.setResizable(false);
 		homecontroller.init();

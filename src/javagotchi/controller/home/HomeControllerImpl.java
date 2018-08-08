@@ -21,6 +21,8 @@ import javagotchi.model.Javagotchi;
 import javagotchi.model.information.Avatar;
 import javagotchi.model.information.Gender;
 import javagotchi.model.needs.AbstractNeed;
+import javagotchi.view.home.Tutorial;
+import javagotchi.view.home.TutorialView;
 import javagotchi.view.menu.SavedAvatarMenu;
 
 
@@ -59,6 +61,8 @@ public class HomeControllerImpl implements HomeController {
 	private Button scoldBtn;
 	@FXML
 	private Button backBtn;
+	@FXML
+	private Button tutorialBtn;
 	@FXML
 	private ProgressBar cleanlinessBar;
 	@FXML
@@ -156,10 +160,16 @@ public class HomeControllerImpl implements HomeController {
 	
 	@FXML
 	private void back() {
-		this.previousPage.getController().writeOnFile();
 		stage.close();
 		timers.stop();
+		this.previousPage.getController().writeOnFile();
 		this.previousPage.show();
+	}
+	
+	@FXML
+	private void showTutorial() {
+		Tutorial tutorial = new Tutorial(this.timers);
+		tutorial.start();
 	}
 	
 	private void deadJavagotchiAlert() {
@@ -266,6 +276,8 @@ public class HomeControllerImpl implements HomeController {
 		this.cureBtn.setTooltip(new Tooltip("Cure"));
 		this.sleepBtn.setGraphic(new ImageView(this.getClass().getResource("/sleep.png").toString()));
 		this.sleepBtn.setTooltip(new Tooltip("Sleep"));
+		this.tutorialBtn.setGraphic(new ImageView(this.getClass().getResource("/tutorial.gif").toString()));
+		this.tutorialBtn.setTooltip(new Tooltip("Tutorial"));
 	}
 
 	public void init() {
