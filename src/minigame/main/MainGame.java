@@ -1,5 +1,6 @@
 package minigame.main;
 
+import javagotchi.controller.home.HomeController;
 import javagotchi.model.Javagotchi;
 import javagotchi.model.JavagotchiImpl;
 import javagotchi.model.information.Avatar;
@@ -12,18 +13,21 @@ import javagotchi.model.information.Gender;
  */
 public final class MainGame {
 
-	private MainGame() {
+	private final HomeController hc;
+	private final MiniGame minigame;
+	private final Thread threadMini;
+	
+	public MainGame(HomeController hc) {
+		this.hc = hc;
+		this.minigame = new MiniGameImpl(hc.getJavagotchi());
+		this.threadMini = new Thread(minigame);
 	}
 
 	/**
 	 * 
 	 * @param args
 	 */
-	public static void main(final String[] args) {
-		final Javagotchi java = new JavagotchiImpl("Marica", Gender.FEMALE, Avatar.PANDA);
-		//java.setInfo("Marica", Gender.FEMALE, Avatar.PANDA);
-		final MiniGame minigame = new MiniGameImpl(java);
-		final Thread threadMini = new Thread(minigame);
+	public void start() {
 		threadMini.start();
 	}
 }

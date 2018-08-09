@@ -20,6 +20,7 @@ public class Tutorial {
 	private final Timers timers;
 	private final Stage stage;
 	private Scene scene;
+	
 	@FXML
 	private Pane pane;
 	@FXML

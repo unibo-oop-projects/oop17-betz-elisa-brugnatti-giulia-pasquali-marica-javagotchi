@@ -2,6 +2,9 @@ package javagotchi.controller.home;
 
 import java.io.IOException;
 import java.util.Optional;
+
+import javax.swing.SwingUtilities;
+
 import javafx.application.Platform;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -23,6 +26,7 @@ import javagotchi.model.information.Gender;
 import javagotchi.model.needs.AbstractNeed;
 import javagotchi.view.home.Tutorial;
 import javagotchi.view.menu.SavedAvatarMenu;
+import minigame.main.MainGame;
 
 public class HomeControllerImpl implements HomeController {
 
@@ -121,6 +125,16 @@ public class HomeControllerImpl implements HomeController {
 	@FXML
 	private void play() {
 		this.javagotchi.play();
+		this.timers.stop();
+
+		MainGame mg = new MainGame(this);
+		SwingUtilities.invokeLater(new Runnable() {
+            @Override
+            public void run() {
+    			mg.start();
+            }
+		});
+
 		this.updateBars();
 		try {
 			checkLiveness();
