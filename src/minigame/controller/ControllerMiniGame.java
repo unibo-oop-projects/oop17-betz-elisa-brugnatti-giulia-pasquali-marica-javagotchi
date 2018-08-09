@@ -1,6 +1,7 @@
 package minigame.controller;
 
 
+import javagotchi.controller.home.HomeController;
 import minigame.model.Model;
 import minigame.utility.Utility;
 import minigame.view.View;
@@ -99,6 +100,12 @@ public interface ControllerMiniGame {
 	static boolean existFileBestScore() {
 		return Utility.existFile(getFileBestScore());
 	}
+
+	/**
+	 * 
+	 * @param hc 
+	 */
+	void setHomeController(HomeController hc);
 
 }
 

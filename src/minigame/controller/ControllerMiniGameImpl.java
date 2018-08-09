@@ -15,6 +15,7 @@ import java.util.List;
 
 import org.apache.commons.lang3.Pair;
 
+import javagotchi.controller.home.HomeController;
 import minigame.main.MiniGame;
 
 import minigame.model.Model;
@@ -37,6 +38,7 @@ public final class ControllerMiniGameImpl implements ControllerMiniGame {
 	 */
 	private final View view = new ViewImpl();
 	private final Model model = new ModelImpl();
+	private HomeController hc;
 
 	private static class LazyController {
 		private static final ControllerMiniGame CONTROLLER = new ControllerMiniGameImpl();
@@ -52,8 +54,6 @@ public final class ControllerMiniGameImpl implements ControllerMiniGame {
 	public static ControllerMiniGame getInstance() {
 		return LazyController.CONTROLLER;
 	}
-
-
 
 	@Override
 	public void newGame() {
@@ -210,11 +210,7 @@ public final class ControllerMiniGameImpl implements ControllerMiniGame {
 	@Override
 	public void exit() {
 		MiniGame.getFactoryController().getMusic().closeAudio();
-	
-		if (model.isGameState(Model.GameState.OVER)) { // Se ha giocato
-			System.out.println("ELI DEVE AGGIORNARE HAPPINESS O ALTRO ");
-		}
-		System.exit(0);
+		this.hc.getTimers().start();
 	}
 	
 	@Override
@@ -240,5 +236,10 @@ public final class ControllerMiniGameImpl implements ControllerMiniGame {
 
 	private void check() {
 		Utility.log("Controller: " + model.toString());
+	}
+
+	@Override
+	public void setHomeController(final HomeController hc) {
+		this.hc = hc;
 	}
 }

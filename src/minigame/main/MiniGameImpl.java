@@ -1,6 +1,6 @@
 package minigame.main;
 
-import javagotchi.model.Javagotchi;
+import javagotchi.controller.home.HomeController;
 
 /**
  * 
@@ -8,14 +8,13 @@ import javagotchi.model.Javagotchi;
  *
  */
 public class MiniGameImpl implements MiniGame {
-
 	/**
-	 *
-	 * @param java
-	 *            javagotchi chosen
+	 * 
+	 * @param hc
 	 */
-	public MiniGameImpl(final Javagotchi java) {
-		MiniGame.getFactoryController().getControllerMiniGame().getModel().setGotchi(java);
+	public MiniGameImpl(final HomeController hc) {
+		MiniGame.getFactoryController().getControllerMiniGame().setHomeController(hc);
+		MiniGame.getFactoryController().getControllerMiniGame().getModel().setGotchi(hc.getJavagotchi());
 	}
 
 	@Override
