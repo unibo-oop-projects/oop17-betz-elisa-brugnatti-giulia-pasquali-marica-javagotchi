@@ -19,14 +19,8 @@ public abstract class FrameDefault extends JFrame {
 	 * 
 	 */
 	private static final long serialVersionUID = 8481707000166074215L;
-	/**
-	 * 
-	 */
-	protected static final Dimension DIMENSION_DEFAULT_SCREEN = new Dimension(1920, 1080);
-	/**
-	 * 
-	 */
-	protected static final Dimension SCREENDIMENSION = Toolkit.getDefaultToolkit().getScreenSize();
+	private static final Dimension DIMENSION_DEFAULT_SCREEN = new Dimension(1920, 1080);
+	private static final Dimension SCREENDIMENSION = Toolkit.getDefaultToolkit().getScreenSize();
 
 	private static final String EXIT_MESSAGE = "Vuoi veramente uscire ?";
 
@@ -74,8 +68,16 @@ public abstract class FrameDefault extends JFrame {
 	 * 
 	 * @return dimension of FrameDefault
 	 */
-	public static Dimension getDimensionDefaultScreen() {
+	protected static Dimension getDimensionDefaultScreen() {
 		return DIMENSION_DEFAULT_SCREEN;
+	}
+
+	/**
+	 * 
+	 * @return dimension of screen
+	 */
+	protected static Dimension getScreendimension() {
+		return SCREENDIMENSION;
 	}
 
 	/**
