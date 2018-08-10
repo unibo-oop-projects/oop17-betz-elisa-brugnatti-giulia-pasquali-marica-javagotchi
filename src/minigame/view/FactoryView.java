@@ -2,7 +2,6 @@ package minigame.view;
 
 import java.util.List;
 
-import minigame.view.dialogwindows.GameOver;
 import minigame.view.dialogwindows.MiniTutorial;
 
 /**
@@ -46,13 +45,13 @@ public interface FactoryView {
 
 	/**
 	 * 
-	 * @return View GameOver
-	 */
-	GameOver createViewGameOver();
-
-	/**
-	 * 
 	 * @return Best score view
 	 */
 	BestView createBestView();
+	
+	/**
+	 * 
+	 * @return View GameOver
+	 */
+	void createViewGameOver();
 }
