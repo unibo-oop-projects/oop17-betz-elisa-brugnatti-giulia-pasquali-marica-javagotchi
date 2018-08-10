@@ -17,13 +17,27 @@ import minigame.utility.Utility;
  * @author maric
  *
  */
-public class FactoryComponentImpl implements FactoryComponent {
+public final class Components {
 
 	/**
 	 * 
 	 */
-	@Override
-	public final JButton createPauseButton() {
+	private Components() {
+	}
+
+	/**
+	 * @param coord
+	 * @return instance of GameButton
+	 */
+	public static GameButton createGameButton(final Pair<Integer, Integer> coord) {
+		return new GameButton(coord);
+	}
+
+	/**
+	 * 
+	 * @return instance of PauseButton
+	 */
+	public static JButton createPauseButton() {
 		final int width = 50;
 		final int height = 50;
 		final String pathIcon = "/minigame/pause.png";
@@ -43,13 +57,11 @@ public class FactoryComponentImpl implements FactoryComponent {
 		return pauseButton;
 	}
 
-	@Override
-	public final GameButton createGameButton(final Pair<Integer, Integer> coord) {
-		return new GameButton(coord);
-	}
-
-	@Override
-	public final JProgressBar createTimeProgress(final int width) {
+	/**
+	 * @param width
+	 * @return TimeProgress
+	 */
+	public static JProgressBar createTimeProgress(final int width) {
 
 		final int min = 0;
 		final int max = MiniGame.getFactoryController().getControllerMiniGame().getModel().getTime().getTimeStart();
@@ -78,8 +90,11 @@ public class FactoryComponentImpl implements FactoryComponent {
 		return progress;
 	}
 
-	@Override
-	public final MusicButton createMusicButton() {
+	/**
+	 * 
+	 * @return Music Button
+	 */
+	public static MusicButton createMusicButton() {
 		return new MusicButton();
 	}
 

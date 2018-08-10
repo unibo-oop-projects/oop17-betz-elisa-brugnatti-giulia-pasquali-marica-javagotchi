@@ -21,6 +21,7 @@ import org.apache.commons.lang3.Pair;
 
 import minigame.main.MiniGame;
 import minigame.utility.Utility;
+import minigame.view.component.Components;
 import minigame.view.component.GameButton;
 /**
  * 
@@ -43,11 +44,10 @@ public final class ViewMiniGame extends FrameDefault implements ViewMiniGameInte
 			.getModel().getGameTable().getDimensionGame();
 
 	private final JPanel panelGame = new JPanel(new GridLayout(DIMENSIONGAME.left, DIMENSIONGAME.right));
-	private final JProgressBar progressTime = MiniGame.getFactoryController().getFactoryComponent()
-			.createTimeProgress(this.getWidth() / 4);
+	private final JProgressBar progressTime = Components.createTimeProgress(this.getWidth() / 4);
 	private final JLabel scoreLabel = new JLabel(
 			MiniGame.getFactoryController().getControllerMiniGame().getModel().getScore().textScore());
-	private final JButton pauseButton = MiniGame.getFactoryController().getFactoryComponent().createPauseButton();
+	private final JButton pauseButton = Components.createPauseButton();
 	private final List<GameButton> buttons = new ArrayList<>();
 	
 	/**
@@ -110,7 +110,7 @@ public final class ViewMiniGame extends FrameDefault implements ViewMiniGameInte
 				if (isGameSalved(list)) {
 					but = getGameButton(p);
 				} else {
-					but = MiniGame.getFactoryController().getFactoryComponent().createGameButton(p);
+					but = Components.createGameButton(p);
 					this.buttons.add(but);
 				}
 				// setTextButton(but, Pair.of(i, j));

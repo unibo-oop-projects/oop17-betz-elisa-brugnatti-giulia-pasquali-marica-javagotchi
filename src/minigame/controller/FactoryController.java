@@ -2,7 +2,6 @@ package minigame.controller;
 
 import minigame.audio.Music;
 import minigame.view.FactoryView;
-import minigame.view.component.FactoryComponent;
 
 /**
  * 
@@ -15,14 +14,7 @@ public interface FactoryController {
 	 * 
 	 * @return FactoryComponent
 	 */
-	FactoryComponent getFactoryComponent();
-
-	/**
-	 * 
-	 * @return FactoryComponent
-	 */
 	FactoryView getFactoryView();
-
 
 	/**
 	 * 

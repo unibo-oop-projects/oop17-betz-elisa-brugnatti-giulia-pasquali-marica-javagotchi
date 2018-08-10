@@ -18,6 +18,7 @@ import javax.swing.JPanel;
 
 import minigame.main.MiniGame;
 import minigame.utility.Utility;
+import minigame.view.component.Components;
 import minigame.view.component.MusicButton;
 
 /**
@@ -42,7 +43,7 @@ public abstract class MenuDefault extends FrameDefault {
 	/**
 	 * 
 	 */
-	private final MusicButton music = MiniGame.getFactoryController().getFactoryComponent().createMusicButton();
+	private final MusicButton music = Components.createMusicButton();
 
 	/**
 	 * 
