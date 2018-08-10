@@ -13,7 +13,7 @@ public class InformationImpl implements Information, Serializable {
 	/**
      * Constructor; it sets the initial field of the Javagotchi.
      */
-	public InformationImpl(String name, Gender gender, Avatar avatar) {
+	public InformationImpl(final String name, final Gender gender, final Avatar avatar) {
 		this.name = name;
 		this.gender = gender;
 		this.avatar = avatar;
@@ -25,11 +25,11 @@ public class InformationImpl implements Information, Serializable {
 		return name;
 	}
 
-	public void setName(String name) {
+	public void setName(final String name) {
 		this.name = name;
 	}
 
-	public void setGender(Gender gender) {
+	public void setGender(final Gender gender) {
 		this.gender = gender;
 	}
 
@@ -41,7 +41,7 @@ public class InformationImpl implements Information, Serializable {
 		return avatar;
 	}
 
-	public void setAvatar(Avatar avatar) {
+	public void setAvatar(final Avatar avatar) {
 		this.avatar = avatar;
 	}
 

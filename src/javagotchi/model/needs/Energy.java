@@ -6,28 +6,36 @@ package javagotchi.model.needs;
  * @author elisabetz
  */
 public class Energy extends AbstractNeed {
-	/**
-	 * 
-	 */
-	private static final long serialVersionUID = 194853816908502252L;
-	private static final double INC = 0.3;
-	private static final double DEC = 0.15;
+    /**
+     * 
+     */
+    private static final long serialVersionUID = 194853816908502252L;
+    private static final double INC = 0.3;
+    private static final double DEC = 0.15;
 
-	/**
-	 * Constructor; it sets the initial value of the level.
-	 */
-	public Energy() {
-		this.setLevel(MAX_LEVEL);
-	}
+    /**
+     * Constructor; it sets the initial value of the level.
+     */
+    public Energy() {
+        super();
+        this.setLevel(MAX_LEVEL);
+    }
 
-	@Override
-	public void incLevel() {
-		this.setLevel(getLevel() + INC);
-	}
+    /**
+     * Method to increase the level.
+     */
 
-	@Override
-	public void decLevel() {
-		this.setLevel(getLevel() - DEC);
-	}
+    @Override
+    public void incLevel() {
+        this.setLevel(getLevel() + INC);
+    }
+
+    /**
+     * Method to decrease the level.
+     */
+    @Override
+    public void decLevel() {
+        this.setLevel(getLevel() - DEC);
+    }
 
 }

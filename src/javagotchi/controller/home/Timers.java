@@ -1,8 +1,18 @@
 package javagotchi.controller.home;
-
+/**
+ * 
+ * @author elisa
+ *
+ */
 public interface Timers {
-	
-	void start();
-	
-	void stop();
+
+    /**
+     * Method to start the timers.
+     */
+    void start();
+
+    /**
+     * Method to stop the timers.
+     */
+    void stop();
 }

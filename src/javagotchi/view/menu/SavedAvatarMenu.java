@@ -41,7 +41,7 @@ import javagotchi.model.JavagotchiImpl;
 import javagotchi.model.information.Avatar;
 import javagotchi.model.information.Gender;
 import javagotchi.model.information.Information;
-import javagotchi.view.home.HomeView;
+import javagotchi.view.home.Home;
 
 public class SavedAvatarMenu<JRadioButtons> implements Menu {
 	private static final Integer MAX_AVATAR=3;
@@ -127,7 +127,10 @@ public class SavedAvatarMenu<JRadioButtons> implements Menu {
 				JFXPanel fxPanel = new JFXPanel();
 		        this.frame.add(fxPanel);
 		        Platform.runLater(() -> {
-		        	HomeView.show(avatarChosen, this);
+		        	final HomeController homecontroller = new HomeController(avatarChosen, this);
+		        	final Home homeview = new Home(homecontroller);
+		        	homeview.show();
+		       
 		        });
 		        SavedAvatarMenu.this.frame.setVisible(false);
 			} else if(!buttons.get(pos).isSelected()){

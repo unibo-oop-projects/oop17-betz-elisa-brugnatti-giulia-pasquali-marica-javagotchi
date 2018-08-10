@@ -1,7 +1,5 @@
 package javagotchi.model.needs;
 
-import java.io.Serializable;
-
 /**
  * Class that defines the cleanliness of the animal.
  * 
@@ -9,28 +7,35 @@ import java.io.Serializable;
  */
 public class Cleanliness extends AbstractNeed {
 
-	/**
-	 * 
-	 */
-	private static final long serialVersionUID = 444385910981678831L;
-	private static final double INC = 0.3;
-	private static final double DEC = 0.1;
+    /**
+     * 
+     */
+    private static final long serialVersionUID = 444385910981678831L;
+    private static final double INC = 0.3;
+    private static final double DEC = 0.1;
 
-	/**
-	 * Constructor; it sets the initial value of the level.
-	 */
-	public Cleanliness() {
-		this.setLevel(MAX_LEVEL);
-	}
+    /**
+     * Constructor; it sets the initial value of the level.
+     */
+    public Cleanliness() {
+        super();
+        this.setLevel(MAX_LEVEL);
+    }
 
-	@Override
-	public void incLevel() {
-		this.setLevel(getLevel() + INC);
-	}
+    /**
+     * Method to increase the level.
+     */
+    @Override
+    public final void incLevel() {
+        this.setLevel(getLevel() + INC);
+    }
 
-	@Override
-	public void decLevel() {
-		this.setLevel(getLevel() - DEC);
-	}
+    /**
+     * Method to decrease the level.
+     */
+    @Override
+    public void decLevel() {
+        this.setLevel(getLevel() - DEC);
+    }
 
 }
