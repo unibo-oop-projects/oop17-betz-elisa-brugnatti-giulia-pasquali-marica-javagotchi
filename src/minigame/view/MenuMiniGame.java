@@ -45,7 +45,7 @@ public class MenuMiniGame extends  MenuDefault  {
 	}
 	
 	private void isGameSaved() {
-		if (MiniGame.getFactoryController().getControllerMiniGame().existFileSaveGame()) {
+		if (MiniGame.getFactoryController().getControllerMiniGame().getSavedData().existFileSaveGame()) {
 			CONT.setEnabled(true);
 		} else {
 			CONT.setEnabled(false);

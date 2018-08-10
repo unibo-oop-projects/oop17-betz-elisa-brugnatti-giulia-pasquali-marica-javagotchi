@@ -61,7 +61,7 @@ public class OptionsView   extends MenuDefault {
 	}
 	
 	private void isGamePlayed() {
-		if (ControllerMiniGame.existFileBestScore()) {
+		if (MiniGame.getFactoryController().getControllerMiniGame().getSavedData().existFileBestScore()) {
 			classification.setEnabled(true);
 		} else {
 			classification.setEnabled(false);

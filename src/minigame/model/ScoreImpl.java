@@ -62,14 +62,15 @@ public class ScoreImpl implements Score {
 	}
 
 	private void createOrReadFile() {
-		if (ControllerMiniGame.existFileBestScore()) {
-			bestScoreMap.putAll(Utility.readBestScore(ControllerMiniGame.getFileBestScore()));
+		if (MiniGame.getFactoryController().getControllerMiniGame().getSavedData().existFileBestScore()) {
+			bestScoreMap.putAll(MiniGame.getFactoryController().getControllerMiniGame().getSavedData().readBestScore());
 		}
 	}
 
 	private void writeBestScore() {
 
-		try (DataOutputStream dstream = new DataOutputStream(new FileOutputStream(ControllerMiniGame.getFileBestScore()))) {
+		try (DataOutputStream dstream = new DataOutputStream(new FileOutputStream(
+				MiniGame.getFactoryController().getControllerMiniGame().getSavedData().getFileBestScore()))) {
 
 			this.setBestScore();
 
@@ -88,14 +89,14 @@ public class ScoreImpl implements Score {
 	}
 
 	private void setBestScore() {
-		final String name = MiniGame.getFactoryController().getControllerMiniGame().getModel().getGotchi().getInformation()
-				.getName();
+		final String name = MiniGame.getFactoryController().getControllerMiniGame().getModel().getGotchi()
+				.getInformation().getName();
 		final boolean isRegistered = this.bestScoreMap.containsKey(name);
 		if (!isRegistered || (isRegistered && this.bestScoreMap.get(name) < score)) {
 			this.bestScoreMap.put(name, score);
 		}
 	}
-
+	
 	@Override
 	public final String textBestScore() {
 		return BESTSCORELAB + this.getBestScore();

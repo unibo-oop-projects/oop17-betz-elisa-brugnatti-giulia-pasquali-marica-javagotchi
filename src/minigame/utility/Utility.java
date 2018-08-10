@@ -60,42 +60,4 @@ public final class Utility {
 				Image.SCALE_DEFAULT);
 	}
 
-	/**
-	 * 
-	 * @param filePath
-	 * @return map
-	 */
-	public static Map<String, Integer> readBestScore(final String filePath) {
-		final Map<String, Integer> map = new LinkedHashMap<>();
-		try (DataInputStream dstream = new DataInputStream(new FileInputStream(filePath))) {
-			while (dstream.available() > 0) {
-				map.put(dstream.readUTF(), dstream.readInt());
-			}
-		} catch (IOException e) {
-			e.printStackTrace();
-		}
-
-//		map.entrySet().stream().sorted(Map.Entry.comparingByValue(Comparator.reverseOrder())).forEach(System.out::println);
-
-		return map.entrySet().stream().sorted(Map.Entry.comparingByValue(Comparator.reverseOrder()))
-				.collect(Collectors.toMap(Map.Entry::getKey, Map.Entry::getValue, (e1, e2) -> e1, LinkedHashMap::new));
-	}
-
-	/**
-	 * 
-	 * @param path 
-	 * @return file
-	 */
-	public static File createFile(final String path) {
-		return new File(path);
-	}
-	
-	/**
-	 * 
-	 * @param path 
-	 * @return true if file path exist
-	 */
-	public static boolean existFile(final String path) {
-		return Utility.createFile(path).exists();
-	}
 }

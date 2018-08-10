@@ -1,21 +1,13 @@
 package minigame.controller;
 
-import java.io.BufferedInputStream;
-import java.io.BufferedOutputStream;
-import java.io.EOFException;
-import java.io.FileInputStream;
-import java.io.FileNotFoundException;
-import java.io.FileOutputStream;
-import java.io.IOException;
-import java.io.ObjectInputStream;
-import java.io.ObjectOutputStream;
-import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
 
 import org.apache.commons.lang3.Pair;
 
 import javagotchi.controller.home.HomeController;
+import minigame.controller.file.SavedData;
+import minigame.controller.file.SavedDataImpl;
 import minigame.main.MiniGame;
 
 import minigame.model.Model;
@@ -26,6 +18,7 @@ import minigame.utility.Utility;
 
 import minigame.view.View;
 import minigame.view.ViewImpl;
+
 /**
  * 
  * @author maric
@@ -38,6 +31,7 @@ public final class ControllerMiniGameImpl implements ControllerMiniGame {
 	 */
 	private final View view = new ViewImpl();
 	private final Model model = new ModelImpl();
+	private SavedData savedData;
 	private HomeController hc;
 
 	private static class LazyController {
@@ -60,13 +54,7 @@ public final class ControllerMiniGameImpl implements ControllerMiniGame {
 		model.initModel();
 		view.setViewMiniGame(MiniGame.getFactoryController().getFactoryView().createViewMiniGame(null));
 		view.getViewMiniGame().display();
-		this.deleteGameSaved();
-	}
-
-	private void deleteGameSaved() {
-		if (existFileSaveGame()) {
-			Utility.createFile(getSaveGame()).delete();
-		}
+		this.savedData.deleteGameSaved();
 	}
 
 	@Override
@@ -88,7 +76,6 @@ public final class ControllerMiniGameImpl implements ControllerMiniGame {
 		final Iterator<Pair<Integer, Integer>> it = model.getGameTable().move().iterator();
 		view.getViewMiniGame().getButtons().forEach(b -> b.setCoord(it.next()));
 	}
-
 
 	@Override
 	public void pauseGame() {
@@ -133,58 +120,20 @@ public final class ControllerMiniGameImpl implements ControllerMiniGame {
 
 	@Override
 	public void saveGame() {
-		this.writeGame();
+		this.savedData.writeGame(model.getScore(), view.getViewMiniGame().getButtons(), model.getTime().getSeconds());
 		view.getViewMiniGame().dispose();
 		view.getMenu().setEnableContinueGame(true);
 		view.getMenu().display();
 	}
 
-	private void writeGame() {
-		try (ObjectOutputStream objectOutputStream = new ObjectOutputStream(
-				new BufferedOutputStream(new FileOutputStream(getSaveGame())))) {
-
-			objectOutputStream.writeObject(model.getScore());
-			objectOutputStream.writeObject(view.getViewMiniGame().getButtons());
-			objectOutputStream.writeObject(model.getTime().getSeconds());
-
-			objectOutputStream.close();
-		} catch (IOException e1) {
-			e1.printStackTrace();
-		}
-	}
-
 	@Override
 	public void continueGame() {
-		this.setGame(readGameSaved());
+		this.setGame(this.savedData.readGameSaved());
 		view.getViewMiniGame().reActive(true);
 		view.getViewMiniGame().display();
 		model.getTime().start();
 		model.setGameState(Model.GameState.STARTED);
 		check();
-	}
-
-	private List<Object> readGameSaved() {
-
-		final List<Object> list = new ArrayList<>();
-		boolean check = true;
-		try (ObjectInputStream objectInputStream = new ObjectInputStream(
-				new BufferedInputStream(new FileInputStream(getSaveGame())))) {
-			while (check) {
-				try {
-					list.add(objectInputStream.readObject());
-				} catch (EOFException e) {
-					check = false;
-				}
-			}
-			objectInputStream.close();
-		} catch (FileNotFoundException e) {
-			e.printStackTrace();
-		} catch (IOException e) {
-			e.printStackTrace();
-		} catch (ClassNotFoundException e) {
-			e.printStackTrace();
-		} 
-		return list;
 	}
 
 	@SuppressWarnings("unchecked")
@@ -200,7 +149,7 @@ public final class ControllerMiniGameImpl implements ControllerMiniGame {
 	public void backToMenu() {
 		check();
 		if (model.isGameState(Model.GameState.OVER)) {
-			this.deleteGameSaved();
+			this.savedData.deleteGameSaved();
 			view.getMenu().setEnableContinueGame(false);
 		}
 		view.getViewMiniGame().dispose();
@@ -212,34 +161,31 @@ public final class ControllerMiniGameImpl implements ControllerMiniGame {
 		MiniGame.getFactoryController().getMusic().closeAudio();
 		this.hc.getTimers().start();
 	}
-	
+
 	@Override
 	public Model getModel() {
 		return model;
 	}
-	
+
 	@Override
 	public View getView() {
 		return view;
 	}
 
-	private String getSaveGame() {
-		return System.getProperty("user.home") + System.getProperty("file.separator") + "SaveGame"
-				+ model.getGotchi().getInformation().getName() + ".txt";
-	}
-
 	@Override
-	public boolean existFileSaveGame() {
-		return Utility.existFile(getSaveGame());
-	}
-
-
-	private void check() {
-		Utility.log("Controller: " + model.toString());
+	public SavedData getSavedData() {
+		if (savedData == null) {
+			savedData = new SavedDataImpl(model.getGotchi().getInformation().getName());
+		}
+		return savedData;
 	}
 
 	@Override
 	public void setHomeController(final HomeController hc) {
 		this.hc = hc;
+	}
+
+	private void check() {
+		Utility.log("Controller: " + model.toString());
 	}
 }

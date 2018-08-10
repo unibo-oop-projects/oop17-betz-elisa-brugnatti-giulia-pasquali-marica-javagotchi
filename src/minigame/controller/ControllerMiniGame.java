@@ -1,9 +1,8 @@
 package minigame.controller;
 
-
 import javagotchi.controller.home.HomeController;
+import minigame.controller.file.SavedData;
 import minigame.model.Model;
-import minigame.utility.Utility;
 import minigame.view.View;
 
 /**
@@ -26,7 +25,7 @@ public interface ControllerMiniGame {
 	 * 
 	 */
 	void playGame();
-	
+
 	/**
 	 * 
 	 */
@@ -36,7 +35,7 @@ public interface ControllerMiniGame {
 	 * 
 	 */
 	void resumeGame();
-	
+
 	/**
 	 * 
 	 */
@@ -51,28 +50,28 @@ public interface ControllerMiniGame {
 	 * 
 	 */
 	void saveGame();
-	
+
 	/**
 	 * 
 	 */
 	void continueGame();
-	
+
 	/**
 	 * 
 	 */
 	void backToMenu();
-	
+
 	/**
 	 * 
 	 */
 	void exit();
-	
+
 	/**
 	 * 
 	 * @return model
 	 */
 	Model getModel();
-	
+
 	/**
 	 * 
 	 * @return view
@@ -81,29 +80,13 @@ public interface ControllerMiniGame {
 
 	/**
 	 * 
-	 * @return true if file SaveGame exist
+	 * @return saved data
 	 */
-	boolean existFileSaveGame();
+	SavedData getSavedData();
 
 	/**
 	 * 
-	 * @return path of file best score
-	 */
-	static String getFileBestScore() {
-		return System.getProperty("user.home") + System.getProperty("file.separator") + "BestScore.txt";
-	}
-	
-	/**
-	 * 
-	 * @return true if file of best score exist
-	 */
-	static boolean existFileBestScore() {
-		return Utility.existFile(getFileBestScore());
-	}
-
-	/**
-	 * 
-	 * @param hc 
+	 * @param hc
 	 */
 	void setHomeController(HomeController hc);
 
