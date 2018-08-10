@@ -24,7 +24,7 @@ import javagotchi.view.menu.SavedAvatarMenu;
 import minigame.main.MainGame;
 
 /**
- * 
+ * Class that implements the controller to manage the home view.
  * @author elisa
  *
  */
@@ -141,8 +141,11 @@ public class HomeController implements MyController {
         }
     }
 
+    /**
+     * Method linked to the play button.
+     */
     @FXML
-    private void play() {
+    protected void play() {
         this.javagotchi.play();
         this.timers.stop();
 
@@ -162,8 +165,11 @@ public class HomeController implements MyController {
         }
     }
 
+    /**
+     * Method linked to the cure button.
+     */
     @FXML
-    private void cure() {
+    protected void cure() {
         this.javagotchi.cure();
         this.updateBars();
         try {
@@ -173,8 +179,11 @@ public class HomeController implements MyController {
         }
     }
 
+    /**
+     * Method linked to the clean button.
+     */
     @FXML
-    private void clean() {
+    protected void clean() {
         this.javagotchi.clean();
         this.updateBars();
         try {
@@ -184,8 +193,11 @@ public class HomeController implements MyController {
         }
     }
 
+    /**
+     * Method linked to the sleep button.
+     */
     @FXML
-    private void sleep() {
+    protected void sleep() {
         this.javagotchi.sleep();
         this.updateBars();
         try {
@@ -195,8 +207,11 @@ public class HomeController implements MyController {
         }
     }
 
+    /**
+     * Method linked to the feed button.
+     */
     @FXML
-    private void feed() {
+    protected void feed() {
         this.javagotchi.feed();
         this.updateBars();
         try {
@@ -206,8 +221,11 @@ public class HomeController implements MyController {
         }
     }
 
+    /**
+     * Method linked to the scold button.
+     */
     @FXML
-    private void scold() {
+    protected void scold() {
         this.javagotchi.scold();
         this.updateBars();
         try {
@@ -228,8 +246,11 @@ public class HomeController implements MyController {
         this.previousPage.show();
     }
 
+    /**
+     * Method linked to the tutorial button.
+     */
     @FXML
-    private void showTutorial() {
+    protected void showTutorial() {
         final Tutorial tutorial = new Tutorial(new TutorialController(this.timers));
         tutorial.show();
     }
@@ -238,7 +259,7 @@ public class HomeController implements MyController {
      * Method to check if the javagotchi is alive. 
      * @throws DeathException if the javagotchi is dead.
      */
-    public final void checkLiveness() throws DeathException {
+    protected final void checkLiveness() throws DeathException {
         if (!this.javagotchi.isAlive()) {
             timers.stop();
             throw new DeathException(this);
@@ -257,7 +278,7 @@ public class HomeController implements MyController {
     /**
      * Method to update the needs progress bars. 
      */
-    public final void updateBars() {
+    protected final void updateBars() {
         updateBar(cleanlinessBar, this.javagotchi.getNeeds().getCleanliness().getLevel());
         updateBar(disciplineBar, this.javagotchi.getNeeds().getDiscipline().getLevel());
         updateBar(energyBar, this.javagotchi.getNeeds().getEnergy().getLevel());
@@ -269,7 +290,7 @@ public class HomeController implements MyController {
     /**
      * Method to update the javagotchi's age.
      */
-    public void updateAge() {
+    protected void updateAge() {
         Platform.runLater(new Runnable() {
             @Override
             public void run() {
@@ -278,7 +299,10 @@ public class HomeController implements MyController {
         });
     }
 
-    private void setName() {
+    /**
+     * Method set the javagotchi's name on the view.
+     */
+    protected final void setName() {
         nameLabel.setText(this.javagotchi.getInformation().getName().toString().toUpperCase(Locale.ROOT));
     }
 

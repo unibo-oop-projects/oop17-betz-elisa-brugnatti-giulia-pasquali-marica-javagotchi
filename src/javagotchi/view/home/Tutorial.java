@@ -4,7 +4,7 @@ import javafx.fxml.FXMLLoader;
 import javagotchi.controller.home.TutorialController;
 
 /**
- * 
+ * Class that implements the tutorial view.
  * @author elisa
  *
  */

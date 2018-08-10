@@ -12,7 +12,7 @@ import javafx.scene.layout.Pane;
 import javafx.stage.Stage;
 
 /**
- * 
+ * Class that implements the controller to manage the tutorial view.
  * @author elisa
  *
  */
@@ -40,7 +40,6 @@ public class TutorialController implements MyController {
      public TutorialController(final Timers timers) {
          this.timers = timers;
          this.currentPage = FIRST_PAGE;
-         //provare con lo stesso stage di home.....
          this.stage = new Stage();
          }
 
@@ -61,8 +60,11 @@ public class TutorialController implements MyController {
          timers.start();
          }
 
+    /**
+     * Method linked to the nextpage button.
+     */
      @FXML
-     private void nextPage() {
+     protected void nextPage() {
          currentPage++;
          if (currentPage < LAST_PAGE) {
              final Image image = new Image(getClass().getResource("/tutorial" + currentPage + ".png").toExternalForm());

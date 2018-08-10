@@ -4,7 +4,7 @@ import javafx.fxml.FXMLLoader;
 import javagotchi.controller.home.HomeController;
 
 /**
- * 
+ * Class that implements the home view.
  * @author elisa
  *
  */

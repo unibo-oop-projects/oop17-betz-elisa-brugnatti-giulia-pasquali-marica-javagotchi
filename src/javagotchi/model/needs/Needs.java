@@ -1,7 +1,7 @@
 package javagotchi.model.needs;
 
 /**
- * 
+ * Needs interface. It includes getter of each need.
  * @author elisa
  *
  */

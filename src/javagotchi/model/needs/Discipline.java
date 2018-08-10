@@ -1,9 +1,9 @@
 package javagotchi.model.needs;
 
 /**
- * Class that defines the discipline of the animal.
+ * Class that defines the discipline of the javagotchi.
  * 
- * @author elisabetz
+ * @author elisa
  */
 public class Discipline extends AbstractNeed {
     /**
@@ -26,7 +26,7 @@ public class Discipline extends AbstractNeed {
      */
 
     @Override
-    public void incLevel() {
+    protected void incLevel() {
         this.setLevel(getLevel() + INC);
     }
 
@@ -34,7 +34,7 @@ public class Discipline extends AbstractNeed {
      * Method to decrease the level.
      */
     @Override
-    public void decLevel() {
+    protected void decLevel() {
         this.setLevel(getLevel() - DEC);
     }
 

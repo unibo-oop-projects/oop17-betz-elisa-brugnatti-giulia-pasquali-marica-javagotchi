@@ -11,6 +11,8 @@ import javagotchi.model.needs.NeedsImpl;
 /**
  * Class that implements the Javagotchi interface. It manages the liveness,
  * information and needs of a pet.
+ * 
+ * @author elisa,giulia
  *
  */
 public class JavagotchiImpl implements Javagotchi, Serializable {

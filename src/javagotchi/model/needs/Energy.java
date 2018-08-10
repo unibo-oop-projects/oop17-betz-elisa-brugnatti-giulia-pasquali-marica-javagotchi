@@ -1,9 +1,9 @@
 package javagotchi.model.needs;
 
 /**
- * Class that defines the energy of the animal.
+ * Class that defines the energy of the javagotchi.
  * 
- * @author elisabetz
+ * @author elisa
  */
 public class Energy extends AbstractNeed {
     /**
@@ -26,7 +26,7 @@ public class Energy extends AbstractNeed {
      */
 
     @Override
-    public void incLevel() {
+    protected void incLevel() {
         this.setLevel(getLevel() + INC);
     }
 
@@ -34,7 +34,7 @@ public class Energy extends AbstractNeed {
      * Method to decrease the level.
      */
     @Override
-    public void decLevel() {
+    protected void decLevel() {
         this.setLevel(getLevel() - DEC);
     }
 

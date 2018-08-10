@@ -6,7 +6,7 @@ import java.io.Serializable;
  * This abstract class models a template for the several 
  * needs the javagotchi has.
  * 
- * @author elisabetz
+ * @author elisa
  *
  */
 public abstract class AbstractNeed implements Serializable {
@@ -50,7 +50,7 @@ public abstract class AbstractNeed implements Serializable {
      * 
      * @return True if the level is fatal; false otherwise
      */
-    public boolean hasReachedTheDeathLevel() {
+    protected boolean hasReachedTheDeathLevel() {
         return (this.level <= DEATH_LEVEL);
     }
 
@@ -66,12 +66,12 @@ public abstract class AbstractNeed implements Serializable {
     /**
      * Abstract method that indicates how much the level of the need increases.
      */
-    public abstract void incLevel();
+    protected abstract void incLevel();
 
     /**
      * Abstract method that indicates how much the level of the need decreases.
      */
-    public abstract void decLevel();
+    protected abstract void decLevel();
 
     /**
      * Method to raise the need (this is a Template Method).

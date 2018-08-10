@@ -3,7 +3,8 @@ package javagotchi.controller.home;
 import javax.swing.Timer;
 
 /**
- * 
+ * Class that implements a group of timers. 
+ * It includes methods to start and stop them.
  * @author elisa
  *
  */

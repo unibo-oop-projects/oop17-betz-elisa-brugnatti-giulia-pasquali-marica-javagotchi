@@ -2,7 +2,7 @@ package javagotchi.model.needs;
 
 import java.io.Serializable;
 /**
- * 
+ * Class that implements a group of needs. It includes a method to check if levels are ok.
  * @author elisa
  *
  */

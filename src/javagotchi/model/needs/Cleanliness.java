@@ -1,9 +1,9 @@
 package javagotchi.model.needs;
 
 /**
- * Class that defines the cleanliness of the animal.
+ * Class that defines the cleanliness of the javagotchi.
  * 
- * @author elisabetz
+ * @author elisa
  */
 public class Cleanliness extends AbstractNeed {
 
@@ -26,7 +26,7 @@ public class Cleanliness extends AbstractNeed {
      * Method to increase the level.
      */
     @Override
-    public final void incLevel() {
+    protected final void incLevel() {
         this.setLevel(getLevel() + INC);
     }
 
@@ -34,7 +34,7 @@ public class Cleanliness extends AbstractNeed {
      * Method to decrease the level.
      */
     @Override
-    public void decLevel() {
+    protected void decLevel() {
         this.setLevel(getLevel() - DEC);
     }
 

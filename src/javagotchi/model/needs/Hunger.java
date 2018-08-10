@@ -1,9 +1,9 @@
 package javagotchi.model.needs;
 
 /**
- * Class that defines the hunger need.
+ * Class that defines the hunger of the javagotchi.
  * 
- * @author elisabetz
+ * @author elisa
  *
  */
 public class Hunger extends AbstractNeed {
@@ -28,7 +28,7 @@ public class Hunger extends AbstractNeed {
      */
 
     @Override
-    public void incLevel() {
+    protected void incLevel() {
         this.setLevel(getLevel() + INC);
     }
 
@@ -36,7 +36,7 @@ public class Hunger extends AbstractNeed {
      * Method to decrease the level.
      */
     @Override
-    public void decLevel() {
+    protected void decLevel() {
         this.setLevel(getLevel() - DEC);
     }
 

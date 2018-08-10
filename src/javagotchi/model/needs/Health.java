@@ -1,8 +1,8 @@
 package javagotchi.model.needs;
 /**
- * Class that defines the health of the animal.
+ * Class that defines the health of the javagotchi.
  * 
- * @author elisabetz
+ * @author elisa
  */
 public class Health extends AbstractNeed {
     /**
@@ -25,7 +25,7 @@ public class Health extends AbstractNeed {
      */
 
     @Override
-    public void incLevel() {
+    protected void incLevel() {
         this.setLevel(getLevel() + INC);
     }
 
@@ -33,7 +33,7 @@ public class Health extends AbstractNeed {
      * Method to decrease the level.
      */
     @Override
-    public void decLevel() {
+    protected void decLevel() {
        this.setLevel(getLevel() - DEC);
     }
 }
