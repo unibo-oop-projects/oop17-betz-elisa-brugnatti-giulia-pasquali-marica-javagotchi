@@ -6,89 +6,93 @@ import minigame.model.Model;
 import minigame.view.View;
 
 /**
- * @author maric
+ * @author marica
  *
  */
 public interface ControllerMiniGame {
 
-	/**
-	 * 
-	 */
-	void newGame();
+    /**
+     * Loads a new game.
+     */
+    void newGame();
 
-	/**
-	 * 
-	 */
-	void startGame();
+    /**
+     * Activates the game. Starts timer and sets the game state to START.
+     */
+    void startGame();
 
-	/**
-	 * 
-	 */
-	void playGame();
+    /**
+     * Plays the game.
+     */
+    void playGame();
 
-	/**
-	 * 
-	 */
-	void pauseGame();
+    /**
+     * Pauses the game, actually pauses the timer.
+     */
+    void pauseGame();
 
-	/**
-	 * 
-	 */
-	void resumeGame();
+    /**
+     * Resumes the game from the pause.
+     */
+    void resumeGame();
 
-	/**
-	 * 
-	 */
-	void endGame();
+    /**
+     * The game is over if timer is over or the player press white button.
+     */
+    void endGame();
 
-	/**
-	 * 
-	 */
-	void resetGame();
+    /**
+     * Resets the game.
+     */
+    void resetGame();
 
-	/**
-	 * 
-	 */
-	void saveGame();
+    /**
+     * Saves the game.
+     */
+    void saveGame();
 
-	/**
-	 * 
-	 */
-	void continueGame();
+    /**
+     * Continues the saved game.
+     */
+    void continueGame();
 
-	/**
-	 * 
-	 */
-	void backToMenu();
+    /**
+     * Goes back to main menu, without saving the game.
+     */
+    void backToMenu();
 
-	/**
-	 * 
-	 */
-	void exit();
+    /**
+     * Closes the Mini Game and reactives the timers of javagotchi.
+     */
+    void exit();
 
-	/**
-	 * 
-	 * @return model
-	 */
-	Model getModel();
+    /**
+     * Gets Model instance.
+     * 
+     * @return Model istance
+     */
+    Model getModel();
 
-	/**
-	 * 
-	 * @return view
-	 */
-	View getView();
+    /**
+     * Gets View instance.
+     * 
+     * @return View istance
+     */
+    View getView();
 
-	/**
-	 * 
-	 * @return saved data
-	 */
-	SavedData getSavedData();
+    /**
+     * Gets SavedData instance.
+     * 
+     * @return saved data
+     */
+    SavedData getSavedData();
 
-	/**
-	 * 
-	 * @param hc
-	 */
-	void setHomeController(HomeController hc);
+    /**
+     * Sets Home Controller.
+     * 
+     * @param hc
+     *            Home Controller instance
+     */
+    void setHomeController(HomeController hc);
 
 }
-

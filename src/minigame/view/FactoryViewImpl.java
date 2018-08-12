@@ -15,67 +15,63 @@ import minigame.view.dialogwindows.MiniTutorial;
 
 /**
  * 
- * @author maric
+ * @author marica
  *
  */
 public class FactoryViewImpl implements FactoryView {
 
-	/**
-	 * 
-	 */
-	@Override
-	public final MenuMiniGame createMenu() {
-		return new MenuMiniGame();
-	}
+    @Override
+    public final MenuMiniGame createMenu() {
+        return new MenuMiniGame();
+    }
 
-	@Override
-	public final OptionsView createViewOptions() {
-		return new OptionsView();
-	}
+    @Override
+    public final OptionsMenu createViewOptions() {
+        return new OptionsMenu();
+    }
 
-	@Override
-	public final ViewPause createViewPause() {
-		return new ViewPause();
-	}
-	
-	@Override
-	public final ViewMiniGame createViewMiniGame(final List<GameButton> list) {
-		return new ViewMiniGame(list);
-	}
+    @Override
+    public final PauseMenu createViewPause() {
+        return new PauseMenu();
+    }
 
-	@Override
-	public final MiniTutorial createMiniTutorial() {
-		return new MiniTutorial();
-	}
+    @Override
+    public final ViewMiniGame createViewMiniGame(final List<GameButton> list) {
+        return new ViewMiniGame(list);
+    }
 
-	@Override
-	public final BestView createBestView() {
-		return new BestView();
-	}
+    @Override
+    public final MiniTutorial createMiniTutorial() {
+        return new MiniTutorial();
+    }
 
-	@Override
-	public final void createViewGameOver() {
-		final String mex = MiniGame.getFactoryController().getControllerMiniGame().getModel().getScore().textBestScore() + "\n"
-				+ MiniGame.getFactoryController().getControllerMiniGame().getModel().getScore().textScore();
-		final List<Object> options = new ArrayList<>();
-		final JButton back = new JButton("Back");
-		final JButton replay = new JButton("Replay");
-		options.addAll(Arrays.asList(back, replay));
-		((AbstractButton) options.get(0)).addActionListener(e -> {
-			Utility.log("Click Back ...");
-			MiniGame.getFactoryController().getControllerMiniGame().backToMenu();
-		});
+    @Override
+    public final BestView createBestView() {
+        return new BestView();
+    }
 
-		((AbstractButton) options.get(1)).addActionListener(e -> {
-			Utility.log("Click Replay");
-			MiniGame.getFactoryController().getControllerMiniGame().resetGame();
-		});
+    @Override
+    public final void createViewGameOver() {
+        final String mex = MiniGame.getFactoryController().getControllerMiniGame().getModel().getScore().getStringBestScore()
+                + "\n" + MiniGame.getFactoryController().getControllerMiniGame().getModel().getScore().getStringScore();
+        final List<Object> options = new ArrayList<>();
+        final JButton back = new JButton("Back");
+        final JButton replay = new JButton("Replay");
+        options.addAll(Arrays.asList(back, replay));
+        ((AbstractButton) options.get(0)).addActionListener(e -> {
+            Utility.log("Click Back ...");
+            MiniGame.getFactoryController().getControllerMiniGame().backToMenu();
+        });
 
-		JOptionPane.showOptionDialog(
-				MiniGame.getFactoryController().getControllerMiniGame().getView().getViewMiniGame(),
-				mex,
-				"Game Over", JOptionPane.DEFAULT_OPTION, JOptionPane.INFORMATION_MESSAGE, null, options.toArray(),
-				options.stream().findFirst().get());
-	}
+        ((AbstractButton) options.get(1)).addActionListener(e -> {
+            Utility.log("Click Replay ...");
+            MiniGame.getFactoryController().getControllerMiniGame().resetGame();
+        });
+
+        JOptionPane.showOptionDialog(
+                MiniGame.getFactoryController().getControllerMiniGame().getView().getViewMiniGame(), mex, "Game Over",
+                JOptionPane.DEFAULT_OPTION, JOptionPane.INFORMATION_MESSAGE, null, options.toArray(),
+                options.stream().findFirst().get());
+    }
 
 }

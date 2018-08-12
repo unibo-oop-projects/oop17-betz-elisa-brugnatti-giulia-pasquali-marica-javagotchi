@@ -2,36 +2,41 @@ package minigame.model;
 
 /**
  * 
- * @author maric
+ * @author marica
  *
  */
 public interface Score extends java.io.Serializable {
 
-	/**
-	 * 
-	 * @return score
-	 */
-	int getScore();
+    /**
+     * Gets CurrentScore of current javagotchi.
+     * 
+     * @return current score of current javagotchi
+     */
+    int getCurrentScore();
 
-	/**
-	 * 
-	 */
-	void setScore();
-	
-	/**
-	 * @return string score
-	 */
-	String textScore();
+    /**
+     * Sets current score.
+     */
+    void setCurrentScore();
 
-	/**
-	 * 
-	 * @return best score
-	 */
-	int getBestScore();
-	
-	/**
-	 * 
-	 * @return string best score
-	 */
-	String textBestScore();
+    /**
+     * Gets BestScore of current javagotchi.
+     * 
+     * @return best score of current javagotchi
+     */
+    int getBestScore();
+
+    /**
+     * Gets the string of score.
+     * 
+     * @return a string of score
+     */
+    String getStringScore();
+
+    /**
+     * Gets the string of best score.
+     * 
+     * @return a string of best score
+     */
+    String getStringBestScore();
 }

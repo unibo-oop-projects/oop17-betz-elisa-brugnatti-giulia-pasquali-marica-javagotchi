@@ -2,62 +2,50 @@ package minigame.model;
 
 /**
  * 
- * @author maric
+ * @author marica
  *
  */
 public interface Time extends java.io.Serializable {
 
-	/**
-	 * Beginning of the actual game.
-	 */
-	void start();
+    /**
+     * Default start second.
+     */
+    int TIME_START = 15;
 
-	/**
-	 * 
-	 * @return seconds passed
-	 */
-	int getSeconds();
+    /**
+     * Starts the timer.
+     */
+    void start();
 
-	/**
-	 * 
-	 */
-	void stopTimer();
+    /**
+     * Gets Seconds.
+     * 
+     * @return seconds passed
+     */
+    int getSeconds();
 
-	/**
-	 * 
-	 * @return Time
-	 */
+    /**
+     * Stops timer.
+     */
+    void stopTimer();
 
-	Time restart();
+    /**
+     * Creates a new timer with the seconds of a previous timer.
+     * 
+     * @return timer with the seconds of a previous timer
+     */
+    Time restart();
 
-	/**
-	 * 
-	 * @return time start
-	 */
-	int getTimeStart();
+    /**
+     * Indicates if passed second is in in range [0, TIME_START].
+     * 
+     * @return true if the seconds is in range [0, TIME_START]
+     */
+    boolean isTimeGame();
 
-	/**
-	 * 
-	 * @return
-	 */
-	boolean isTimeGame();
-
-	/**
-	 * 
-	 * @return
-	 */
-	boolean isTimeStart();
-
-	/**
-	 * 
-	 */
-	void addTime();
-
-	/**
-	 * 
-	 * @return
-	 */
-	boolean isTimeToAddTime();
+    /**
+     * Add a Bonus of 3 seconds.
+     */
+    void addTime();
 
 }
-

@@ -1,74 +1,82 @@
 package minigame.controller.file;
 
-import java.io.BufferedInputStream;
-import java.io.EOFException;
-import java.io.File;
-import java.io.FileInputStream;
-import java.io.FileNotFoundException;
-import java.io.IOException;
-import java.io.ObjectInputStream;
-import java.io.ObjectOutputStream;
-import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
-import minigame.model.Score;
 import minigame.view.component.GameButton;
 
 /**
  * 
- * @author maric
+ * @author marica
  *
  */
 public interface SavedData {
 
-	/**
-	 * 
-	 * @return
-	 */
-	String getSaveGame();
+    /**
+     * Gets SaveGame.
+     * 
+     * @return path of saved game file
+     */
+    String getSaveGame();
 
-	/**
-	 * 
-	 * @return
-	 */
-	boolean existFileSaveGame();
-	
-	/**
-	 * 
-	 * @param score 
-	 * @param gameButtons 
-	 * @param sec 
-	 */
-	void writeGame(Score score, List<GameButton> gameButtons, int sec);
-	
-	/**
-	 * 
-	 * @return 
-	 */
-	List<Object> readGameSaved();
+    /**
+     * Indicates if a saved game exists.
+     * 
+     * @return true if exists the file of saved game
+     */
+    boolean existFileSaveGame();
 
-	/**
-	 * 
-	 */
-	void deleteGameSaved();
-	
-	/**
-	 * 
-	 * @return path of file best score
-	 */
-	String getFileBestScore();
+    /**
+     * Saves some elements of the game into a file.
+     * 
+     * @param score
+     *            current score
+     * @param gameButtons
+     *            current button layout
+     * @param sec
+     *            current timer
+     */
+    void writeGame(Integer score, List<GameButton> gameButtons, Integer sec);
 
-	/**
-	 * 
-	 * @return true if file of best score exist
-	 */
-	boolean existFileBestScore();
+    /**
+     * Reads the saved game from file.
+     * 
+     * @return list of object read from file
+     */
+    List<Object> readGameSaved();
 
-	/**
-	 * 
-	 * @return map
-	 */
-	Map<String, Integer> readBestScore();
-	
+    /**
+     * Deletes saved game file if it exists.
+     */
+    void deleteGameSaved();
+
+    /**
+     * Getter for FileBestScore.
+     * 
+     * @return path of best score file
+     */
+    String getFileBestScore();
+
+    /**
+     * Indicates if file of best score exists.
+     * 
+     * @return true if file of best score exist
+     */
+    boolean existFileBestScore();
+
+    /**
+     * Reads the best scores of all the javagotchi and sorts them in descending
+     * order.
+     * 
+     * @return ordered map of best scores of all the javagotchi
+     */
+    Map<String, Integer> readBestScore();
+
+    /**
+     * Writes the best scores of all the javagotchi.
+     * 
+     * @param bestScoreMap
+     *            map of best scores of all the javagotchi
+     */
+    void writeBestScore(Map<String, Integer> bestScoreMap);
 }

@@ -14,131 +14,124 @@ import javax.swing.border.TitledBorder;
 import javax.swing.table.AbstractTableModel;
 import javax.swing.table.DefaultTableCellRenderer;
 
-import minigame.controller.ControllerMiniGame;
 import minigame.main.MiniGame;
 import minigame.utility.Utility;
 
 /**
  * 
- * @author maric
+ * @author marica
  *
  */
 public class BestView extends FrameDefault {
 
-	/**
-	 * 
-	 */
-	private static final long serialVersionUID = 4129537195224209315L;
-	private static final double RATEWIDTH = 650.0 / FrameDefault.getDimensionDefaultScreen().getWidth();
-	private static final double RATEHEIGHT = 300.0 / FrameDefault.getDimensionDefaultScreen().getHeight();
+    private static final long serialVersionUID = 4129537195224209315L;
+    private static final int WIDTH = 650;
+    private static final int HEIGHT = 300;
 
-	private final JButton ok = new JButton("Ok");
+    private final JButton ok = new JButton("Ok");
 
-	/**
-	 * 
-	 */
-	public BestView() {
-		super(RATEWIDTH, RATEHEIGHT);
-		this.setTitle("Best Score");
-		this.setLayout(new BorderLayout());
+    /**
+     * Constructor for BestView.
+     */
+    public BestView() {
+        super(WIDTH, HEIGHT);
+        this.setTitle("Best Score");
+        this.setLayout(new BorderLayout());
 
-		this.add(tablePanel(), BorderLayout.CENTER);
-		this.add(southPanel(), BorderLayout.SOUTH);
-		this.setEvent();
-	}
+        this.add(tablePanel(), BorderLayout.CENTER);
+        this.add(southPanel(), BorderLayout.SOUTH);
+        this.setEvent();
+    }
 
-	private JScrollPane tablePanel() {
+    private JScrollPane tablePanel() {
 
-		final JTable table = new JTable(new TableBestScore());
-		final DefaultTableCellRenderer centerRenderer = new DefaultTableCellRenderer();
-		final JScrollPane scrollPane = new JScrollPane(table);
+        final JTable table = new JTable(new TableBestScore());
+        final DefaultTableCellRenderer centerRenderer = new DefaultTableCellRenderer();
+        final JScrollPane scrollPane = new JScrollPane(table);
 
-		centerRenderer.setHorizontalAlignment(JLabel.CENTER);
-		for (int i = 0; i < table.getColumnCount(); i++) {
-			table.getColumnModel().getColumn(i).setCellRenderer(centerRenderer);
-		}
-		scrollPane.setBorder(new TitledBorder("Avatar - Best Score"));
+        centerRenderer.setHorizontalAlignment(JLabel.CENTER);
+        for (int i = 0; i < table.getColumnCount(); i++) {
+            table.getColumnModel().getColumn(i).setCellRenderer(centerRenderer);
+        }
+        scrollPane.setBorder(new TitledBorder("Avatar - Best Score"));
 
-		return scrollPane;
+        return scrollPane;
 
-	}
+    }
 
-	private JPanel southPanel() {
-		final JPanel south = new JPanel(new FlowLayout());
-		south.add(ok, BorderLayout.CENTER);
-		return south;
-	}
+    private JPanel southPanel() {
+        final JPanel south = new JPanel(new FlowLayout());
+        south.add(ok, BorderLayout.CENTER);
+        return south;
+    }
 
-	@Override
-	protected final void setEvent() {
-		ok.addActionListener(e -> {
-			Utility.log("Click Ok ...");
-			this.dispose();
-		});
-	}
-	
-	private static class TableBestScore extends AbstractTableModel {
+    @Override
+    protected final void setEvent() {
+        ok.addActionListener(e -> {
+            Utility.log("Click Ok ...");
+            this.dispose();
+        });
+    }
 
-		/**
-		 * 
-		 */
-		private static final long serialVersionUID = -2638359166260334698L;
+    private static class TableBestScore extends AbstractTableModel {
 
-		private final Map<String, Integer> classification = MiniGame.getFactoryController().getControllerMiniGame()
-				.getSavedData().readBestScore();
+        private static final long serialVersionUID = -2638359166260334698L;
 
-		private static final int COLUMNS_NUM = 2;
+        private final Map<String, Integer> classification = MiniGame.getFactoryController().getControllerMiniGame()
+                .getSavedData().readBestScore();
 
-		@Override
-		public final int getRowCount() {
-			return classification.keySet().size();
-		}
+        private static final int COLUMNS_NUM = 2;
 
-		@Override
-		public final int getColumnCount() {
-			return COLUMNS_NUM;
-		}
+        @Override
+        public final int getRowCount() {
+            return classification.keySet().size();
+        }
 
-		@Override
-		public final Object getValueAt(final int rowIndex, final int columnIndex) {
+        @Override
+        public final int getColumnCount() {
+            return COLUMNS_NUM;
+        }
 
-			final String name = new ArrayList<>(classification.keySet()).get(rowIndex);
-			final int bestscore = new ArrayList<>(classification.values()).get(rowIndex);
-			switch (columnIndex) {
-			case 0:
-				return name;
-			case 1:
-				return bestscore;
-			default:
-				break;
-			}
-			return 0;
-		}
+        @Override
+        public final Object getValueAt(final int rowIndex, final int columnIndex) {
 
-		@Override
-		public final String getColumnName(final int column) {
+            final String name = new ArrayList<>(classification.keySet()).get(rowIndex);
+            final int bestscore = new ArrayList<>(classification.values()).get(rowIndex);
+            switch (columnIndex) {
+            case 0:
+                return name;
+            case 1:
+                return bestscore;
+            default:
+                break;
+            }
+            return 0;
+        }
 
-			switch (column) {
-			case 0:
-				return "Name";
-			case 1:
-				return "Best Score";
-			default:
-			}
-			return "";
-		}
+        @Override
+        public final String getColumnName(final int column) {
 
-		@Override
-		public final Class<?> getColumnClass(final int column) {
+            switch (column) {
+            case 0:
+                return "Name";
+            case 1:
+                return "Best Score";
+            default:
+            }
+            return "";
+        }
 
-			switch (column) {
-			case 0:
-				return String.class;
-			case 1:
-				return Integer.class;
-			default:
-			}
-			return Object.class;
-		}
-	}
+        @Override
+        public final Class<?> getColumnClass(final int column) {
+
+            switch (column) {
+            case 0:
+                return String.class;
+            case 1:
+                return Integer.class;
+            default:
+            }
+            return Object.class;
+        }
+    }
 }

@@ -10,66 +10,58 @@ import javax.sound.sampled.UnsupportedAudioFileException;
 
 /**
  * 
- * @author maric
+ * @author marica
  *
  */
-public final class MusicImpl implements Music  {
+public final class MusicImpl implements Music {
 
-	/**
-	 * 
-	 */
-	private static final String PATHSOUND = "/minigame/audio/musicMiniGame.wav";
-	private static Clip aClip;
-	
+    private static final String PATHSOUND = "/minigame/audio/musicMiniGame.wav";
+    private static Clip aClip;
 
-	private static class LazyMusic {
-		private static final Music MUSIC = new MusicImpl();
-	}
+    private static class LazyMusic {
+        private static final Music MUSIC = new MusicImpl();
+    }
 
-	private MusicImpl() {
-		this.loadAudio();
-	}
+    private MusicImpl() {
+        this.loadAudio();
+    }
 
-	/**
-	 * 
-	 * @return instance of this class Music
-	 */
-	public static Music getInstance() {
-		return LazyMusic.MUSIC;
-	}
+    /**
+     * Gets Music instance.
+     * 
+     * @return the Music instance
+     */
+    public static Music getInstance() {
+        return LazyMusic.MUSIC;
+    }
 
-	private void loadAudio() {
+    private void loadAudio() {
 
-		try {
-			final AudioInputStream aStream = AudioSystem.getAudioInputStream(MusicImpl.class.getResourceAsStream(PATHSOUND));
-			aClip = AudioSystem.getClip();
-			aClip.open(aStream);
-		} catch (UnsupportedAudioFileException | IOException | LineUnavailableException e) {
-			e.printStackTrace();
-		}
+        try {
+            final AudioInputStream aStream = AudioSystem
+                    .getAudioInputStream(MusicImpl.class.getResourceAsStream(PATHSOUND));
+            aClip = AudioSystem.getClip();
+            aClip.open(aStream);
+        } catch (UnsupportedAudioFileException | IOException | LineUnavailableException e) {
+            e.printStackTrace();
+        }
 
-	}
-	
-	@Override
-	public void startAudio() {
-		aClip.start();
-		aClip.loop(Clip.LOOP_CONTINUOUSLY);
-	}
-	
-	@Override
-	public void stopAudio() {
-		aClip.stop();
-	}
+    }
 
-	@Override
-	public boolean isOn() {
-		return aClip.isRunning();
-	}
-	
-	@Override
-	public void closeAudio() {
-		if (aClip.isOpen()) {
-			aClip.close();
-		}
-	}
+    @Override
+    public void startAudio() {
+        aClip.start();
+        aClip.loop(Clip.LOOP_CONTINUOUSLY);
+    }
+
+    @Override
+    public void stopAudio() {
+        aClip.stop();
+    }
+
+    @Override
+    public boolean isOn() {
+        return aClip.isRunning();
+    }
+
 }

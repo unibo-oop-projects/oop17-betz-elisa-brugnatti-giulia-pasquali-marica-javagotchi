@@ -4,30 +4,28 @@ import javagotchi.controller.home.HomeController;
 
 /**
  * 
- * @author maric
+ * @author marica
  *
  */
 public final class MainGame {
 
-	/**
-	 * 
-	 */
-	private final Thread threadMini;
+    private final Thread threadMini;
 
-	/**
-	 * 
-	 * @param hc
-	 */
-	public MainGame(final HomeController hc) {
-		this.threadMini = new Thread(new MiniGameImpl(hc));
-	}
+    /**
+     * Constructor for the MainGame.
+     * 
+     * @param hc
+     *            Home Controller
+     */
+    public MainGame(final HomeController hc) {
+        this.threadMini = new Thread(new MiniGameImpl(hc));
+    }
 
-	/**
-	 * 
-	 * @param args
-	 */
-	public void start() {
-		threadMini.start();
-	}
+    /**
+     * Starts minigame thread.
+     */
+    public void start() {
+        threadMini.start();
+    }
 }
 

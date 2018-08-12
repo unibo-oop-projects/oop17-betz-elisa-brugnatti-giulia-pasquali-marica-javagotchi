@@ -8,193 +8,177 @@ import javax.swing.Icon;
 import javax.swing.JButton;
 import org.apache.commons.lang3.Pair;
 
-
-import javagotchi.model.information.Avatar;
 import minigame.main.MiniGame;
 import minigame.utility.Utility;
 
 /**
  * 
- * @author maric
+ * @author marica
  *
  */
 public class GameButton extends JButton implements ActionListener {
 
-	/**
-	 * 
-	 */
-	private static final long serialVersionUID = 5145531697585249604L;
+    private static final long serialVersionUID = 5145531697585249604L;
 
-	private static final String START_LAB = "START!";
-	private Pair<Integer, Integer> coord;
-	private boolean isButtonTime;
-	private static final Icon ICONTIME = GameButtonIcon.createTimeIcon();
-	private static final Icon ICONAVATAR = GameButtonIcon.createAvatarIcon(
-			MiniGame.getFactoryController().getControllerMiniGame().getModel().getGotchi().getInformation().getAvatar());
+    private static final String START_LAB = "START!";
+    private Pair<Integer, Integer> coord;
+    private boolean isButtonTime;
+    private static final Icon ICONTIME = GameButtonIcon.createTimeIcon();
+    private static final Icon ICONAVATAR = GameButtonIcon.createAvatarIcon();
 
-	/**
-	 * @param p
-	 *            coord
-	 */
-	public GameButton(final Pair<Integer, Integer> p) {
-		super();
-		this.setBackground(Color.WHITE);
-		this.coord = p;
-		this.addActionListener(this);
-	}
+    /**
+     * Constructor for GameButton.
+     * 
+     * @param coord
+     *            coordinates identifying {@link GameButton}.
+     */
+    public GameButton(final Pair<Integer, Integer> coord) {
+        super();
+        this.setBackground(Color.WHITE);
+        this.coord = coord;
+        this.addActionListener(this);
+    }
 
-	@Override
-	public final void actionPerformed(final ActionEvent e) {
-		Utility.log(this.toString());
+    @Override
+    public final void actionPerformed(final ActionEvent e) {
+        Utility.log(this.toString());
 
-		if (this.isRowOfGame()) {
-			if (this.getText() == START_LAB) {
-				MiniGame.getFactoryController().getControllerMiniGame().startGame();
-			}
+        if (this.isRowOfGame()) {
+            if (this.getText() == START_LAB) {
+                MiniGame.getFactoryController().getControllerMiniGame().startGame();
+            }
 
-			if (this.isButtonTime) {
-				MiniGame.getFactoryController().getControllerMiniGame().getModel().getTime().addTime();
-				Utility.log("Add Time");
-			}
+            if (this.isButtonTime) {
+                MiniGame.getFactoryController().getControllerMiniGame().getModel().getTime().addTime();
+                Utility.log("Add Time");
+            }
 
-			if (this.getBackground().equals(Color.WHITE)) {
-				this.setBackground(Color.RED);
-				MiniGame.getFactoryController().getControllerMiniGame().endGame();
-			} else {
-				MiniGame.getFactoryController().getControllerMiniGame().playGame();
-			}
-		}
-	}
+            if (this.getBackground().equals(Color.WHITE)) {
+                this.setBackground(Color.RED);
+                MiniGame.getFactoryController().getControllerMiniGame().endGame();
+            } else {
+                MiniGame.getFactoryController().getControllerMiniGame().playGame();
+            }
+        }
+    }
 
-	private boolean isRowOfGame() {
-		return this.coord.left == MiniGame.getFactoryController().getControllerMiniGame().getModel().getGameTable()
-				.getInitialRow();
-	}
+    private boolean isRowOfGame() {
+        return this.coord.left == MiniGame.getFactoryController().getControllerMiniGame().getModel().getGameTable()
+                .getInitialRow();
+    }
 
-	/**
-	 * 
-	 * @return Button's coordinates
-	 */
-	public Pair<Integer, Integer> getCoord() {
-		return this.coord;
-	}
+    /**
+     * Gets the coordinates of GameButton.
+     * 
+     * @return Button's coordinates
+     */
+    public Pair<Integer, Integer> getCoord() {
+        return this.coord;
+    }
 
-	/**
-	 * 
-	 * @param coord
-	 */
-	public void setCoord(final Pair<Integer, Integer> coord) {
-		this.coord = coord;
-	}
+    /**
+     * Sets {@link GameButton#coord}.
+     * 
+     * @param coord
+     *            coordinates for {@link GameButton}
+     */
+    public void setCoord(final Pair<Integer, Integer> coord) {
+        this.coord = coord;
+    }
 
-	/**
-	 * 
-	 * @param cond
-	 *            if is true add time
-	 */
-	public void setAsButtonTime(final boolean cond) {
-		isButtonTime = cond;
-	}
+    /**
+     * Sets {@link GameButton#isButtonTime}.
+     */
+    public void setAsButtonTime() {
+        isButtonTime = true;
+    }
 
-	/**
-	 * 
-	 */
-	public void setTextStart() {
-		this.setText(START_LAB);
-	}
+    /**
+     * Sets the start button text.
+     */
+    public void setTextStart() {
+        this.setText(START_LAB);
+    }
 
-	/**
-	 * 
-	 * @return Start String
-	 */
-	public boolean isGameButtonStart() {
-		return this.getText() == START_LAB;
-	}
+    /**
+     * Indicates if the pressed button is the start one.
+     * 
+     * @return true if the pressed game button is the start button
+     */
+    public boolean isGameButtonStart() {
+        return this.getText() == START_LAB;
+    }
 
-	/**
-	 * 
-	 */
-	public void setIcon() {
-		if (this.isButtonTime) {
-			this.setIcon(ICONTIME);
-		} else {
-			this.setIcon(ICONAVATAR);
-		}
-	}
+    /**
+     * Sets a different icon depending on the pressed button.
+     */
+    public void setIcon() {
+        if (this.isButtonTime) {
+            this.setIcon(ICONTIME);
+        } else {
+            this.setIcon(ICONAVATAR);
+        }
+    }
 
-	/**
-	 */
-	public void reset() {
-		this.setBackground(Color.WHITE);
-		this.setIcon(null);
-		this.setEnabled(true);
-		this.setAsButtonTime(false);
-	}
+    /**
+     * Resets the {@link GameButton} to default state.
+     */
+    public void reset() {
+        this.setBackground(Color.WHITE);
+        this.setIcon(null);
+        this.setEnabled(true);
+        this.isButtonTime = false;
+    }
 
-	/**
-	 * 
-	 */
-	@Override
-	public String toString() {
-		return "Button: [ coord: " + this.getCoord() + ", color: " + this.getBackground() + " ]";
-	}
+    @Override
+    public final String toString() {
+        return "Button: [ coord: " + this.getCoord() + ", color: " + this.getBackground() + " ]";
+    }
 
-	/**
-	 * 
-	 * @author maric
-	 *
-	 */
-	private static final class GameButtonIcon {
+    /**
+     * 
+     * Class that loads the icons of GameButton.
+     * 
+     * @author marica
+     *
+     */
+    private static final class GameButtonIcon {
 
-		/**
-		 * 
-		 */
-		private static final String PATH_TIME = "/minigame/time.gif";
-		private static final int HEIGHT_TIME = 100;
-		private static final int WIDTH_TIME = 100;
+        private static final String PATH_TIME = "/minigame/time.gif";
+        private static final int HEIGHT_TIME = 100;
+        private static final int WIDTH_TIME = 100;
 
-		/**
-		 * 
-		 */
-		private static String pathAvatar;
-		private static final int HEIGHT_AVATAR = 80;
-		private static final int WIDTH_AVATAR = 80;
+        private static String pathAvatar;
+        private static final int HEIGHT_AVATAR = 80;
+        private static final int WIDTH_AVATAR = 80;
 
-		private GameButtonIcon() {
-		}
+        private GameButtonIcon() {
+        }
 
-		/**
-		 * 
-		 * @return icon time
-		 */
-		public static Icon createTimeIcon() {
-			return Utility.createIcon(PATH_TIME, WIDTH_TIME, HEIGHT_TIME);
-		}
+        private static Icon createTimeIcon() {
+            return Utility.createIcon(PATH_TIME, WIDTH_TIME, HEIGHT_TIME);
+        }
 
-		/**
-		 * @param avatar
-		 * @return icon avatar
-		 */
-		public static Icon createAvatarIcon(final Avatar avatar) {
-			selectedAvatar(avatar);
-			return Utility.createIcon(pathAvatar, WIDTH_AVATAR, HEIGHT_AVATAR);
-		}
+        private static Icon createAvatarIcon() {
+            return Utility.createIcon(getPathAvatar(), WIDTH_AVATAR, HEIGHT_AVATAR);
+        }
 
-		private static void selectedAvatar(final Avatar avatar) {
-			switch (avatar) {
-			case FOX:
-				pathAvatar = "/javagotchi/fox.gif";
-				break;
-			case CAT:
-				pathAvatar = "/javagotchi/cat.gif";
-				break;
-			case PANDA:
-				pathAvatar = "/javagotchi/panda.gif";
-				break;
-			default:
-				break;
-			}
-		}
-	}
-
+        private static String getPathAvatar() {
+            switch (MiniGame.getFactoryController().getControllerMiniGame().getModel().getGotchi().getInformation()
+                    .getAvatar()) {
+            case FOX:
+                pathAvatar = "/javagotchi/fox.gif";
+                break;
+            case CAT:
+                pathAvatar = "/javagotchi/cat.gif";
+                break;
+            case PANDA:
+                pathAvatar = "/javagotchi/panda.gif";
+                break;
+            default:
+                break;
+            }
+            return pathAvatar;
+        }
+    }
 }

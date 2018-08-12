@@ -6,35 +6,45 @@ import minigame.view.component.GameButton;
 
 /**
  * 
- * @author maric
+ * @author marica
  *
  */
 public interface ViewMiniGameInterface {
 
-	/**
-	 * 
-	 */
-	void repaintWorld();
+    /**
+     * Repaints the game view.
+     */
+    void repaintGameView();
 
-	/**
-	 * 
-	 * @return list of button
-	 */
-	List<GameButton> getButtons();
+    /**
+     * Gets the {@link GameButton} list of game view.
+     * 
+     * @return list of button
+     */
+    List<GameButton> getButtons();
 
-	/**
-	 * 
-	 * @param sec
-	 */
-	void setTime(int sec);
+    /**
+     * Sets the time progress.
+     * 
+     * @param sec
+     *            new seconds
+     */
+    void setTime(int sec);
 
-	/**
-	 * @param score
-	 */
-	void setScore(String score);
+    /**
+     * Sets the score text.
+     * 
+     * @param score
+     *            new score text
+     *
+     */
+    void setScore(String score);
 
-	/**
-	 * @param cond
-	 */
-	void reActive(boolean cond);
+    /**
+     * Active the game view.
+     * 
+     * @param cond
+     *            if it is true, the game view is active, otherwise it is disabled.
+     */
+    void reActive(boolean cond);
 }

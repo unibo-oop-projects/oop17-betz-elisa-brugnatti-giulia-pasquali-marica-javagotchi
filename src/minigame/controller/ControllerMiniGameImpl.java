@@ -12,7 +12,8 @@ import minigame.main.MiniGame;
 
 import minigame.model.Model;
 import minigame.model.ModelImpl;
-import minigame.model.Score;
+import minigame.model.ScoreImpl;
+import minigame.model.Time;
 import minigame.model.TimeImpl;
 import minigame.utility.Utility;
 
@@ -21,171 +22,170 @@ import minigame.view.ViewImpl;
 
 /**
  * 
- * @author maric
+ * @author marica
  *
  */
 public final class ControllerMiniGameImpl implements ControllerMiniGame {
 
-	/**
-	 * 
-	 */
-	private final View view = new ViewImpl();
-	private final Model model = new ModelImpl();
-	private SavedData savedData;
-	private HomeController hc;
+    private final View view = new ViewImpl();
+    private final Model model = new ModelImpl();
+    private SavedData savedData;
+    private HomeController hc;
 
-	private static class LazyController {
-		private static final ControllerMiniGame CONTROLLER = new ControllerMiniGameImpl();
-	}
+    private static class LazyController {
+        private static final ControllerMiniGame CONTROLLER = new ControllerMiniGameImpl();
+    }
 
-	private ControllerMiniGameImpl() {
-	}
+    private ControllerMiniGameImpl() {
+    }
 
-	/**
-	 * 
-	 * @return Controller instance
-	 */
-	public static ControllerMiniGame getInstance() {
-		return LazyController.CONTROLLER;
-	}
+    /**
+     * Gets Controller of MiniGame instance.
+     * 
+     * @return Controller instance
+     */
+    public static ControllerMiniGame getInstance() {
+        return LazyController.CONTROLLER;
+    }
 
-	@Override
-	public void newGame() {
-		model.initModel();
-		view.setViewMiniGame(MiniGame.getFactoryController().getFactoryView().createViewMiniGame(null));
-		view.getViewMiniGame().display();
-		this.savedData.deleteGameSaved();
-	}
+    @Override
+    public void newGame() {
+        model.initModel();
+        view.setViewMiniGame(MiniGame.getFactoryController().getFactoryView().createViewMiniGame(null));
+        view.getViewMiniGame().display();
+        this.savedData.deleteGameSaved();
+    }
 
-	@Override
-	public void startGame() {
-		model.setGameState(Model.GameState.STARTED);
-		model.getTime().start();
-		check();
-	}
+    @Override
+    public void startGame() {
+        model.setGameState(Model.GameState.START);
+        model.getTime().start();
+        check();
+    }
 
-	@Override
-	public void playGame() {
-		this.move();
-		model.getScore().setScore();
-		view.updateScoreGui(model.getScore().textScore());
-		view.getViewMiniGame().repaintWorld();
-	}
+    @Override
+    public void playGame() {
+        this.move();
+        model.getScore().setCurrentScore();
+        view.updateScoreGui(model.getScore().getStringScore());
+        view.getViewMiniGame().repaintGameView();
+    }
 
-	private void move() {
-		final Iterator<Pair<Integer, Integer>> it = model.getGameTable().move().iterator();
-		view.getViewMiniGame().getButtons().forEach(b -> b.setCoord(it.next()));
-	}
+    private void move() {
+        final Iterator<Pair<Integer, Integer>> it = model.getGameTable().move().iterator();
+        view.getViewMiniGame().getButtons().forEach(b -> b.setCoord(it.next()));
+    }
 
-	@Override
-	public void pauseGame() {
-		view.getViewMiniGame().reActive(false);
-		if (model.isGameState(Model.GameState.STARTED)) {
-			model.getTime().stopTimer();
-		}
-		model.setGameState(Model.GameState.PAUSE);
-		MiniGame.getFactoryController().getFactoryView().createViewPause().display();
-		check();
-	}
+    @Override
+    public void pauseGame() {
+        view.getViewMiniGame().reActive(false);
+        if (model.isGameState(Model.GameState.START)) {
+            model.getTime().stopTimer();
+        }
+        model.setGameState(Model.GameState.PAUSE);
+        MiniGame.getFactoryController().getFactoryView().createViewPause().display();
+        check();
+    }
 
-	@Override
-	public void resumeGame() {
-		view.getViewMiniGame().reActive(true);
-		if (model.getTime().isTimeGame()) {
-			model.setTime(model.getTime().restart());
-			model.getTime().start();
-			model.setGameState(Model.GameState.STARTED);
-		} else if (model.getTime().isTimeStart()) {
-			model.setGameState(Model.GameState.NULL);
-		} else {
-			MiniGame.getFactoryController().getFactoryView().createViewGameOver();
-			model.setGameState(Model.GameState.OVER);
-		}
-		check();
-	}
+    @Override
+    public void resumeGame() {
+        view.getViewMiniGame().reActive(true);
+        if (model.getTime().isTimeGame()) {
+            model.setTime(model.getTime().restart());
+            model.getTime().start();
+            model.setGameState(Model.GameState.START);
+        } else if (model.getTime().getSeconds() == Time.TIME_START) {
+            model.setGameState(Model.GameState.NULL);
+        } else {
+            MiniGame.getFactoryController().getFactoryView().createViewGameOver();
+            model.setGameState(Model.GameState.OVER);
+        }
+        check();
+    }
 
-	@Override
-	public void endGame() {
-		model.setGameState(Model.GameState.OVER);
-		check();
-		model.getTime().stopTimer();
-		MiniGame.getFactoryController().getFactoryView().createViewGameOver();
-	}
+    @Override
+    public void endGame() {
+        model.setGameState(Model.GameState.OVER);
+        check();
+        model.getTime().stopTimer();
+        MiniGame.getFactoryController().getFactoryView().createViewGameOver();
+    }
 
-	@Override
-	public void resetGame() {
-		view.getViewMiniGame().dispose();
-		this.newGame();
-	}
+    @Override
+    public void resetGame() {
+        view.getViewMiniGame().dispose();
+        this.newGame();
+    }
 
-	@Override
-	public void saveGame() {
-		this.savedData.writeGame(model.getScore(), view.getViewMiniGame().getButtons(), model.getTime().getSeconds());
-		view.getViewMiniGame().dispose();
-		view.getMenu().setEnableContinueGame(true);
-		view.getMenu().display();
-	}
+    @Override
+    public void saveGame() {
+        this.savedData.writeGame(model.getScore().getCurrentScore(), view.getViewMiniGame().getButtons(),
+                model.getTime().getSeconds());
+        view.getViewMiniGame().dispose();
+        view.getMainMenu().setEnableContinueGame(true);
+        view.getMainMenu().display();
+    }
 
-	@Override
-	public void continueGame() {
-		this.setGame(this.savedData.readGameSaved());
-		view.getViewMiniGame().reActive(true);
-		view.getViewMiniGame().display();
-		model.getTime().start();
-		model.setGameState(Model.GameState.STARTED);
-		check();
-	}
+    @Override
+    public void continueGame() {
+        this.setGame(this.savedData.readGameSaved());
+        view.getViewMiniGame().reActive(true);
+        view.getViewMiniGame().display();
+        model.getTime().start();
+        model.setGameState(Model.GameState.START);
+        check();
+    }
 
-	@SuppressWarnings("unchecked")
-	private void setGame(final List<Object> readObject) {
-		model.setScore((Score) readObject.get(0));
-		view.setViewMiniGame(MiniGame.getFactoryController().getFactoryView()
-				.createViewMiniGame(((List<minigame.view.component.GameButton>) readObject.get(1))));
-		model.setTime(new TimeImpl((int) readObject.get(2)));
-		view.getViewMiniGame().setTime(model.getTime().getSeconds());
-	}
+    @SuppressWarnings("unchecked")
+    private void setGame(final List<Object> readObject) {
+        model.setScore(new ScoreImpl((Integer) readObject.get(0)));
+        view.setViewMiniGame(MiniGame.getFactoryController().getFactoryView()
+                .createViewMiniGame(((List<minigame.view.component.GameButton>) readObject.get(1))));
+        model.setTime(new TimeImpl((Integer) readObject.get(2)));
+        view.getViewMiniGame().setTime(model.getTime().getSeconds());
+    }
 
-	@Override
-	public void backToMenu() {
-		check();
-		if (model.isGameState(Model.GameState.OVER)) {
-			this.savedData.deleteGameSaved();
-			view.getMenu().setEnableContinueGame(false);
-		}
-		view.getViewMiniGame().dispose();
-		view.getMenu().display();
-	}
+    @Override
+    public void backToMenu() {
+        check();
+        if (model.isGameState(Model.GameState.OVER)) {
+            this.savedData.deleteGameSaved();
+            view.getMainMenu().setEnableContinueGame(false);
+        }
+        view.getViewMiniGame().dispose();
+        view.getMainMenu().display();
+    }
 
-	@Override
-	public void exit() {
-		MiniGame.getFactoryController().getMusic().closeAudio();
-		this.hc.getTimers().start();
-	}
+    @Override
+    public void exit() {
+        MiniGame.getFactoryController().getMusic().stopAudio();
+        this.hc.getTimers().start();
+    }
 
-	@Override
-	public Model getModel() {
-		return model;
-	}
+    @Override
+    public Model getModel() {
+        return model;
+    }
 
-	@Override
-	public View getView() {
-		return view;
-	}
+    @Override
+    public View getView() {
+        return view;
+    }
 
-	@Override
-	public SavedData getSavedData() {
-		if (savedData == null) {
-			savedData = new SavedDataImpl(model.getGotchi().getInformation().getName());
-		}
-		return savedData;
-	}
+    @Override
+    public SavedData getSavedData() {
+        if (savedData == null) {
+            savedData = new SavedDataImpl(model.getGotchi().getInformation().getName());
+        }
+        return savedData;
+    }
 
-	@Override
-	public void setHomeController(final HomeController hc) {
-		this.hc = hc;
-	}
+    @Override
+    public void setHomeController(final HomeController hc) {
+        this.hc = hc;
+    }
 
-	private void check() {
-		Utility.log("Controller: " + model.toString());
-	}
+    private void check() {
+        Utility.log("Controller: " + model.toString());
+    }
 }

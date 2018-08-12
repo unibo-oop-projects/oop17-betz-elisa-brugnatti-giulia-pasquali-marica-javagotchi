@@ -5,17 +5,17 @@ import minigame.controller.FactoryControllerImpl;
 
 /**
  * 
- * @author maric
+ * @author marica
  *
  */
 public interface MiniGame extends Runnable {
 
-	/**
-	 * 
-	 * @return Controller MiniGame
-	 */
-	static FactoryController getFactoryController() {
-		return new FactoryControllerImpl();
-	}
+    /**
+     * Gets Factory Controller instance.
+     * 
+     * @return Factory Controller instance
+     */
+    static FactoryController getFactoryController() {
+        return new FactoryControllerImpl();
+    }
 }
-

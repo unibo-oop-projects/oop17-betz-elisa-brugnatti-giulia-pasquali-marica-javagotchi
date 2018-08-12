@@ -2,56 +2,61 @@ package minigame.view;
 
 import java.util.List;
 
+import minigame.view.component.GameButton;
 import minigame.view.dialogwindows.MiniTutorial;
 
 /**
  * 
- * @author maric
+ * @author marica
  *
  */
 public interface FactoryView {
 
-	/**
-	 * 
-	 * @return Menu view
-	 */
-	MenuMiniGame createMenu();
-	
-	/**
-	 * 
-	 * @return View Options
-	 */
-	OptionsView createViewOptions();
+    /**
+     * Create a main menu.
+     * 
+     * @return {@link MenuMiniGame}
+     */
+    MenuMiniGame createMenu();
 
-	/**
-	 * 
-	 * @return View Pause
-	 */
-	ViewPause createViewPause();
+    /**
+     * Create a options menu.
+     * 
+     * @return {@link OptionsMenu}
+     */
+    OptionsMenu createViewOptions();
 
-	/**
-	 * 
-	 * @param list of GameButton 
-	 * @return View Game
-	 */
-	ViewMiniGame createViewMiniGame(List<minigame.view.component.GameButton> list);
+    /**
+     * Create pause menu.
+     * 
+     * @return {@link PauseMenu}
+     */
+    PauseMenu createViewPause();
 
-	
-	/**
-	 * 
-	 * @return Minitutorial
-	 */
-	MiniTutorial createMiniTutorial();
+    /**
+     * Create a game view with a list of game button.
+     * 
+     * @param list
+     *            {@link ViewMiniGame#getButtons()} 
+     * @return {@link ViewMiniGame}
+     */
+    ViewMiniGame createViewMiniGame(List<GameButton> list);
 
-	/**
-	 * 
-	 * @return Best score view
-	 */
-	BestView createBestView();
-	
-	/**
-	 * 
-	 * @return View GameOver
-	 */
-	void createViewGameOver();
+    /**
+     * 
+     * @return {@link MiniTutorial}
+     */
+    MiniTutorial createMiniTutorial();
+
+    /**
+     * Create a view for classification of best score.
+     * 
+     * @return {@link BestView}
+     */
+    BestView createBestView();
+
+    /**
+     * Create a windows dialog to indicate the game is over.
+     */
+    void createViewGameOver();
 }

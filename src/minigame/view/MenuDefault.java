@@ -4,152 +4,124 @@ import java.awt.BorderLayout;
 import java.awt.Color;
 import java.awt.FlowLayout;
 import java.awt.Font;
-import java.awt.Graphics;
 import java.awt.GridBagConstraints;
-import java.awt.Image;
+import java.awt.GridBagLayout;
 import java.awt.Insets;
-import java.awt.MediaTracker;
-
-import javax.swing.JButton;
-import javax.swing.JComponent;
-import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 
-import minigame.main.MiniGame;
-import minigame.utility.Utility;
 import minigame.view.component.Components;
 import minigame.view.component.MusicButton;
 
 /**
  * 
- * @author maric
+ * @author marica
  *
  */
 public abstract class MenuDefault extends FrameDefault {
 
-	/**
-	 * 
-	 */
-	private static final long serialVersionUID = 514423340787686491L;
-	private static final double RATE_WIDTH = 800.0 / FrameDefault.getDimensionDefaultScreen().width;
-	private static final double RATE_HEIGHT = 600.0 / FrameDefault.getDimensionDefaultScreen().height;
+    private static final long serialVersionUID = 514423340787686491L;
+    private static final int WIDTH = 800;
+    private static final int HEIGHT = 600;
 
-	private static final int GAPTOP = 5;
-	private static final int GAPLEFT = 5;
-	private static final int GAPBETWEENBUTTON = 20;
-	private static final int GAPRIGHT = 5;
-	private static final int SIZEFONT = 30;
-	/**
-	 * 
-	 */
-	private final MusicButton music = Components.createMusicButton();
+    private static final int GAPTOP = 5;
+    private static final int GAPLEFT = 5;
+    private static final int GAPBETWEENBUTTON = 20;
+    private static final int GAPRIGHT = 5;
+    private static final int SIZEFONT = 30;
 
-	/**
-	 * 
-	 */
-	public MenuDefault() {
-		super(RATE_WIDTH, RATE_HEIGHT);
-	}
+    private final JPanel centerPanel = new JPanel(new GridBagLayout());
+    private final MusicButton music = Components.createMusicButton();
 
-	/**
-	 * @param rateHeight 
-	 */
-	public MenuDefault(final double rateHeight) {
-		super(RATE_WIDTH, rateHeight);
-	}
+    /**
+     * Constructor for MenuDefault.
+     */
+    public MenuDefault() {
+        super(WIDTH, HEIGHT);
+        setCenterPanel();
+    }
 
-	/**
-	 * 
-	 * @param path 
-	 * @return pane image
-	 */
-	protected JPanel imagePanel(final String path) {
-		final JPanel panelImage = new BackgroundSwing(path, this); // Utility.createPanelImage(path, this);
-		this.add(panelImage, BorderLayout.CENTER);
-		return panelImage;
-	}
+    /**
+     * Constructor for MenuDefault with fixed width and variable height.
+     * 
+     * @param height
+     *            height of windows
+     */
+    public MenuDefault(final int height) {
+        super(WIDTH, height);
+        setCenterPanel();
+    }
 
-	/**
-	 * 
-	 * @param name
-	 *            menu
-	 * @return panel north
-	 */
-	protected JPanel northPanel(final JLabel name) {
-		final JPanel panNorth = new JPanel(new FlowLayout());
-		panNorth.setOpaque(false);
-		panNorth.add(name, BorderLayout.CENTER);
-		name.setForeground(Color.yellow);
-		name.setFont(new Font(Font.SANS_SERIF, Font.ITALIC, SIZEFONT));
-		return panNorth;
-	}
+    /**
+     * Gets a instance of {@link FrameDefault.BackgroundImage}.
+     * 
+     * @param path
+     *            path of image
+     * @return {@link FrameDefault.BackgroundImage}.
+     */
+    protected JPanel getImagePanel(final String path) {
+        final JPanel panelImage = new FrameDefault.BackgroundImage(path, this);
+        this.add(panelImage, BorderLayout.CENTER);
+        return panelImage;
+    }
 
-	/**
-	 * 
-	 * @return GridBagConstraints
-	 */
-	protected GridBagConstraints containerCenterPanel() {
-		final GridBagConstraints constraints = new GridBagConstraints();
-		constraints.insets = new Insets(GAPTOP, GAPLEFT, GAPBETWEENBUTTON, GAPRIGHT);
-		constraints.fill = GridBagConstraints.HORIZONTAL;
-		return constraints;
-	}
+    /**
+     * Gets the north panel.
+     * 
+     * @param name
+     *            name of menu
+     * @return panel north
+     */
+    protected JPanel getNorthPanel(final JLabel name) {
+        final JPanel panNorth = new JPanel(new FlowLayout());
+        panNorth.setOpaque(false);
+        panNorth.add(name, BorderLayout.CENTER);
+        name.setForeground(Color.yellow);
+        name.setFont(new Font(Font.SANS_SERIF, Font.ITALIC, SIZEFONT));
+        return panNorth;
+    }
 
-	/**
-	 * @param panel
-	 *            center panel
-	 */
-	protected void setCenterPanel(final JPanel panel) {
-		panel.setPreferredSize(this.getSize());
-		panel.setOpaque(false);
-	}
-	/**
-	 * 
-	 * @return center panel
-	 */
-	protected abstract JPanel centerPanel();
+    /**
+     * Gets the center panel.
+     * 
+     * @return center panel
+     */
+    protected JPanel getCenterPanel() {
+        return this.centerPanel;
+    }
 
-	/**
-	 * 
-	 * @return music button
-	 */
-	protected JButton getMusic() {
-		music.setIconMusic();
-		return music;
-	}
-	
-	private static class BackgroundSwing extends JPanel {
+    private void setCenterPanel() {
+        centerPanel.setPreferredSize(this.getSize());
+        centerPanel.setOpaque(false);
+    }
 
-		/**
-		 * 
-		 */
-		private static final long serialVersionUID = -6817719321353816406L;
-		private final Image img;
+    /**
+     * Gets the {@link GridBagConstraints}.
+     * 
+     * @return {@link GridBagConstraints}
+     */
+    protected GridBagConstraints getContainerCenterPanel() {
+        final GridBagConstraints constraints = new GridBagConstraints();
+        constraints.insets = new Insets(GAPTOP, GAPLEFT, GAPBETWEENBUTTON, GAPRIGHT);
+        constraints.fill = GridBagConstraints.HORIZONTAL;
+        return constraints;
+    }
 
-		BackgroundSwing(final String path, final JFrame frame) {
-			super();
-			img = Utility.createImage(path,
-					FrameDefault.getDimensionDefaultScreen().width, FrameDefault.getDimensionDefaultScreen().height);
-			this.setPreferredSize(frame.getSize());
-			this.setLayout(new BorderLayout());
-			loadImage(this, img);
-		}
+    /**
+     * Adds buttons in the center panel.
+     * 
+     * @param constraints
+     *            {@link MenuDefault#getContainerCenterPanel()}
+     */
+    protected abstract void addButtonsInCenterPanel(GridBagConstraints constraints);
 
-		protected void paintComponent(final Graphics g) {
-			this.setOpaque(false);
-			g.drawImage(img, 0, 0, null);
-			super.paintComponent(g);
-		}
-
-		private static void loadImage(final JComponent comp, final Image img) {
-			try {
-				final MediaTracker track = new MediaTracker(comp);
-				track.addImage(img, 0);
-				track.waitForID(0);
-			} catch (InterruptedException e) {
-				e.printStackTrace();
-			}
-		}
-	}
+    /**
+     * Gets {@link MenuDefault#music}, and sets icon.
+     * 
+     * @return {@link MenuDefault#music}
+     */
+    protected MusicButton getMusic() {
+        music.setIconMusic();
+        return music;
+    }
 }

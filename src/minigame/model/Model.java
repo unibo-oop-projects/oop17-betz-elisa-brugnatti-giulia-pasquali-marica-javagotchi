@@ -4,84 +4,91 @@ import javagotchi.model.Javagotchi;
 
 /**
  * 
- * @author maric
+ * @author marica
  *
  */
 public interface Model {
 
-	/**
-	 * 
-	 * @author maric
-	 *
-	 */
-	enum GameState {
-		NULL, STARTED, OVER, PAUSE;
-	}
-	
-	/**
-	 * 
-	 * @return javagotchi chosen
-	 */
-	Javagotchi getGotchi();
+    /**
+     * 
+     * @author marica
+     *
+     */
+    enum GameState {
+        NULL, START, OVER, PAUSE;
+    }
 
-	/**
-	 * 
-	 * @param java
-	 *            javagotchi chosen
-	 */
-	void setGotchi(Javagotchi java);
-	
-	/**
-	 * 
-	 * @return gameTable
-	 */
-	GameTable getGameTable();
+    /**
+     * Gets Javagotchi chosen.
+     * 
+     * @return {@link javagotchi.model.Javagotchi}
+     */
+    Javagotchi getGotchi();
 
-	/**
-	 * 
-	 * @return time
-	 */
-	Time getTime();
+    /**
+     * Sets the javagotchi chosen.
+     * 
+     * @param java
+     *            {@link javagotchi.model.Javagotchi}
+     */
+    void setGotchi(Javagotchi java);
 
-	/**
-	 * 
-	 * @return score
-	 */
-	Score getScore();
+    /**
+     * Gets GameTable.
+     * 
+     * @return {@link GameTable}
+     */
+    GameTable getGameTable();
 
-	/**
-	 * 
-	 * @param gameTable
-	 */
-	void setGameTable(GameTable gameTable);
+    /**
+     * Gets Time.
+     * 
+     * @return {@link Time}
+     */
+    Time getTime();
 
-	/**
-	 * 
-	 * @param time
-	 */
-	void setTime(Time time);
+    /**
+     * Sets Time.
+     * 
+     * @param time
+     *            {@link Time}
+     */
+    void setTime(Time time);
 
-	/**
-	 * 
-	 * @param score
-	 */
-	void setScore(Score score) ;
-	
-	/**
-	 * 
-	 * @param state
-	 */
-	void setGameState(GameState state);
+    /**
+     * Gets Score.
+     * 
+     * @return {@link Score}
+     */
+    Score getScore();
 
-	/**
-	 * 
-	 * @param state
-	 * @return true
-	 */
-	boolean isGameState(GameState state);
-	
-	/**
-	 * 
-	 */
-	void initModel();
+    /**
+     * Sets Score.
+     * 
+     * @param score
+     *            {@link Score}
+     */
+    void setScore(Score score);
+
+    /**
+     * Sets the game state.
+     * 
+     * @param state
+     *            {@link GameState}
+     */
+    void setGameState(GameState state);
+
+    /**
+     * Indicates if current game state is equals state.
+     * 
+     * @param state
+     *            {@link GameState}
+     * @return true if current game state is equals state
+     */
+    boolean isGameState(GameState state);
+
+    /**
+     * Initializes the model components.
+     */
+    void initModel();
 }

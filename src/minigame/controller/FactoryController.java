@@ -5,26 +5,29 @@ import minigame.view.FactoryView;
 
 /**
  * 
- * @author maric
+ * @author marica
  *
  */
 public interface FactoryController {
 
-	/**
-	 * 
-	 * @return FactoryComponent
-	 */
-	FactoryView getFactoryView();
+    /**
+     * Gets Factory View.
+     * 
+     * @return FactoryView instance
+     */
+    FactoryView getFactoryView();
 
-	/**
-	 * 
-	 * @return Factory ControllerMiniGame
-	 */
-	ControllerMiniGame getControllerMiniGame();
+    /**
+     * Gets ControllerMiniGame.
+     * 
+     * @return Factory ControllerMiniGame
+     */
+    ControllerMiniGame getControllerMiniGame();
 
-	/**
-	 * 
-	 * @return music
-	 */
-	Music getMusic();
+    /**
+     * Gets Music instance.
+     * 
+     * @return the Music instance
+     */
+    Music getMusic();
 }

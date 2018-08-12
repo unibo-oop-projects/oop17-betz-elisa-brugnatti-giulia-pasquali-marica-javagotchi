@@ -2,38 +2,47 @@ package minigame.view;
 
 /**
  * 
- * @author maric
+ * @author marica
  *
  */
 public interface View {
 
-	/**
-	 * @return MENU
-	 */
-	MenuMiniGame getMenu();
+    /**
+     * Gets main menu.
+     * 
+     * @return {@link MenuMiniGame}
+     */
+    MenuMiniGame getMainMenu();
 
-	/**
-	 * 
-	 * @return View Game
-	 */
-	ViewMiniGame getViewMiniGame();
-	
-	/**
-	 * 
-	 * @param viewMiniGame 
-	 */
-	void setViewMiniGame(ViewMiniGame viewMiniGame);
-	
-	/**
-	 * 
-	 * @param sec 
-	 */
-	void updateTimeGui(int sec);
-	
-	/**
-	 * @param textScore 
-	 */
-	void updateScoreGui(String textScore);
+    /**
+     * Gets game view.
+     * 
+     * @return {@link ViewMiniGame}
+     */
+    ViewMiniGame getViewMiniGame();
 
+    /**
+     * Sets game view.
+     * 
+     * @param viewMiniGame
+     *            new game view
+     */
+    void setViewMiniGame(ViewMiniGame viewMiniGame);
+
+    /**
+     * Update the time progress with the method {@link ViewMiniGameInterface#setTime(int)}.
+     * 
+     * @param sec
+     *            new seconds
+     */
+    void updateTimeGui(int sec);
+
+    /**
+     * Update the score text  with the method {@link ViewMiniGameInterface#setScore(String)}.
+     * 
+     * @param textScore
+     *            new score text
+     */
+    void updateScoreGui(String textScore);
 
 }

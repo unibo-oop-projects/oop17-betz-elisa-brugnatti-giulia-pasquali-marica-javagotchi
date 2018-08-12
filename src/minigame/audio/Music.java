@@ -2,27 +2,26 @@ package minigame.audio;
 
 /**
  * 
- * @author maric
+ * @author marica
  *
  */
 public interface Music {
 
-	/**
-	 * 
-	 */
-	void startAudio();
-	/**
-	 * 
-	 */
-	void stopAudio();
+    /**
+     * Activates background music in loop.
+     */
+    void startAudio();
 
-	/**
-	 * @return true if Music is running
-	 */
-	boolean isOn();
-	
-	/**
-	 * 
-	 */
-	void closeAudio();
+    /**
+     * Disables the music.
+     */
+    void stopAudio();
+
+    /**
+     * Indicates whether the music is running.
+     * 
+     * @return true if Music is running, otherwise false
+     */
+    boolean isOn();
 }
+
