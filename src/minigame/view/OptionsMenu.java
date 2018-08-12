@@ -63,7 +63,11 @@ public class OptionsMenu extends MenuDefault {
 
         minitut.addActionListener(e -> {
             Utility.log("Click Tutorial ...");
-            MiniGame.getFactoryController().getFactoryView().createMiniTutorial();
+            MiniGame.getFactoryController().getControllerMiniGame().getSavedData().loadVideoInBrowser();
+            if (MiniGame.getFactoryController().getMusic().isOn()) {
+                MiniGame.getFactoryController().getMusic().stopAudio();
+                super.getMusic().setIconMusic();
+            }
         });
 
         classification.addActionListener(e -> {

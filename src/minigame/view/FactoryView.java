@@ -3,7 +3,6 @@ package minigame.view;
 import java.util.List;
 
 import minigame.view.component.GameButton;
-import minigame.view.dialogwindows.MiniTutorial;
 
 /**
  * 
@@ -37,16 +36,10 @@ public interface FactoryView {
      * Create a game view with a list of game button.
      * 
      * @param list
-     *            {@link ViewMiniGame#getButtons()} 
+     *            {@link ViewMiniGame#getButtons()}
      * @return {@link ViewMiniGame}
      */
     ViewMiniGame createViewMiniGame(List<GameButton> list);
-
-    /**
-     * 
-     * @return {@link MiniTutorial}
-     */
-    MiniTutorial createMiniTutorial();
 
     /**
      * Create a view for classification of best score.
@@ -58,5 +51,5 @@ public interface FactoryView {
     /**
      * Create a windows dialog to indicate the game is over.
      */
-    void createViewGameOver();
+    void createDialogGameOver();
 }

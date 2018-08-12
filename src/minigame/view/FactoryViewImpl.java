@@ -11,7 +11,6 @@ import javax.swing.JOptionPane;
 import minigame.main.MiniGame;
 import minigame.utility.Utility;
 import minigame.view.component.GameButton;
-import minigame.view.dialogwindows.MiniTutorial;
 
 /**
  * 
@@ -41,19 +40,15 @@ public class FactoryViewImpl implements FactoryView {
     }
 
     @Override
-    public final MiniTutorial createMiniTutorial() {
-        return new MiniTutorial();
-    }
-
-    @Override
     public final BestView createBestView() {
         return new BestView();
     }
 
     @Override
-    public final void createViewGameOver() {
-        final String mex = MiniGame.getFactoryController().getControllerMiniGame().getModel().getScore().getStringBestScore()
-                + "\n" + MiniGame.getFactoryController().getControllerMiniGame().getModel().getScore().getStringScore();
+    public final void createDialogGameOver() {
+        final String mex = MiniGame.getFactoryController().getControllerMiniGame().getModel().getScore()
+                .getStringBestScore() + "\n"
+                + MiniGame.getFactoryController().getControllerMiniGame().getModel().getScore().getStringScore();
         final List<Object> options = new ArrayList<>();
         final JButton back = new JButton("Back");
         final JButton replay = new JButton("Replay");

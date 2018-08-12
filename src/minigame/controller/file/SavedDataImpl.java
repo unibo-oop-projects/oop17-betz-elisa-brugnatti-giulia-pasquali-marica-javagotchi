@@ -1,5 +1,6 @@
 package minigame.controller.file;
 
+import java.awt.Desktop;
 import java.io.BufferedInputStream;
 import java.io.BufferedOutputStream;
 import java.io.DataInputStream;
@@ -12,6 +13,7 @@ import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
+import java.net.URISyntaxException;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.LinkedHashMap;
@@ -28,6 +30,7 @@ import minigame.view.component.GameButton;
  */
 public class SavedDataImpl implements SavedData {
 
+    private static final String TUTORIALPATH = "/minigame/Tutorial/Tutorial.html";
     private static final String BESTSCOREPATH = System.getProperty("user.home") + System.getProperty("file.separator")
             + "BestScore.txt";
     private final String savedGameFile;
@@ -144,6 +147,15 @@ public class SavedDataImpl implements SavedData {
             });
             dstream.close();
         } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
+
+    @Override
+    public final void loadVideoInBrowser() {
+        try {
+            Desktop.getDesktop().browse(SavedDataImpl.class.getResource(TUTORIALPATH).toURI());
+        } catch (IOException | URISyntaxException e) {
             e.printStackTrace();
         }
     }

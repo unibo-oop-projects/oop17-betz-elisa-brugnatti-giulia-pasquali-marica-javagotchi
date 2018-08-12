@@ -97,7 +97,7 @@ public final class ControllerMiniGameImpl implements ControllerMiniGame {
         } else if (model.getTime().getSeconds() == Time.TIME_START) {
             model.setGameState(Model.GameState.NULL);
         } else {
-            MiniGame.getFactoryController().getFactoryView().createViewGameOver();
+            MiniGame.getFactoryController().getFactoryView().createDialogGameOver();
             model.setGameState(Model.GameState.OVER);
         }
         check();
@@ -108,7 +108,7 @@ public final class ControllerMiniGameImpl implements ControllerMiniGame {
         model.setGameState(Model.GameState.OVER);
         check();
         model.getTime().stopTimer();
-        MiniGame.getFactoryController().getFactoryView().createViewGameOver();
+        MiniGame.getFactoryController().getFactoryView().createDialogGameOver();
     }
 
     @Override
