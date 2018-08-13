@@ -31,9 +31,9 @@ public class JavagotchiImpl implements Javagotchi, Serializable {
      * @param avatar its avatar
      */
     public JavagotchiImpl(final String name, final Gender gender, final Avatar avatar) {
-        information = new InformationImpl(name, gender, avatar);
-        needs = new NeedsImpl();
-        alive = true;
+        this.information = new InformationImpl(name, gender, avatar);
+        this.needs = new NeedsImpl();
+        this.alive = true;
     }
 
     /**
@@ -41,7 +41,7 @@ public class JavagotchiImpl implements Javagotchi, Serializable {
      * @return javagotchi's information.
      */
     public Information getInformation() {
-        return information;
+        return this.information;
     }
 
     /**
@@ -57,8 +57,8 @@ public class JavagotchiImpl implements Javagotchi, Serializable {
      * 
      */
     public void feed() {
-        needs.getHunger().raise();
-        needs.getHappiness().raise();
+        this.needs.getHunger().raise();
+        this.needs.getHappiness().raise();
     }
 
     /**
@@ -66,16 +66,16 @@ public class JavagotchiImpl implements Javagotchi, Serializable {
      * but makes the Happiness drop.
      */
     public void cure() {
-        needs.getHealth().raise();
-        needs.getHappiness().reduce();
+        this.needs.getHealth().raise();
+        this.needs.getHappiness().reduce();
     }
 
     /**
      * Method to clean the javagotchi. It increases the Cleanliness and the Happiness.
      */
     public void clean() {
-        needs.getCleanliness().raise();
-        needs.getHappiness().raise();
+        this.needs.getCleanliness().raise();
+        this.needs.getHappiness().raise();
     }
 
     /**
@@ -83,8 +83,8 @@ public class JavagotchiImpl implements Javagotchi, Serializable {
      * but makes the Hunger drop
      */
     public void sleep() {
-        needs.getEnergy().raise();
-        needs.getHunger().reduce();
+        this.needs.getEnergy().raise();
+        this.needs.getHunger().reduce();
     }
 
     /**
@@ -92,8 +92,8 @@ public class JavagotchiImpl implements Javagotchi, Serializable {
      * but makes the Happiness drop.
      */
     public void scold() {
-        needs.getDiscipline().raise();
-        needs.getHappiness().reduce();
+        this.needs.getDiscipline().raise();
+        this.needs.getHappiness().reduce();
     }
 
     /**
@@ -101,11 +101,11 @@ public class JavagotchiImpl implements Javagotchi, Serializable {
      * but makes the Energy, the Cleanliness, the Discipline and the Hunger drop.
      */
     public void play() {
-        needs.getEnergy().reduce();
-        needs.getCleanliness().reduce();
-        needs.getDiscipline().reduce();
-        needs.getHunger().reduce();
-        needs.getHappiness().raise();
+        this.needs.getEnergy().reduce();
+        this.needs.getCleanliness().reduce();
+        this.needs.getDiscipline().reduce();
+        this.needs.getHunger().reduce();
+        this.needs.getHappiness().raise();
     }
 
     private void checkNeedsLevels() {
@@ -121,7 +121,7 @@ public class JavagotchiImpl implements Javagotchi, Serializable {
      * @return the value of the field 'alive'
      */
     public boolean isAlive() {
-        checkNeedsLevels();
+        this.checkNeedsLevels();
         return this.alive;
     }
 }

@@ -1,6 +1,7 @@
 package javagotchi.view.home;
 
 /**
+ * View Interface. 
  * 
  * @author elisa
  *

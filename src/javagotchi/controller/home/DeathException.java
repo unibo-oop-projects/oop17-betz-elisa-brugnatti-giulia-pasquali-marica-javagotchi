@@ -49,12 +49,11 @@ public class DeathException extends Exception {
 
             final Optional<ButtonType> result = alert.showAndWait();
             if (result.get() == menu) {
-                hc.back();
+                this.hc.back();
             } else if (result.get() == exit) {
                 this.hc.getPreviousPage().getController().writeOnFile();
                 System.exit(0);
             }
         });
     }
-
 }

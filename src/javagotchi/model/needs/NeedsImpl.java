@@ -22,12 +22,12 @@ public class NeedsImpl implements Needs, Serializable {
      * Needs constructor.
      */
     public NeedsImpl() {
-        cleanliness = new Cleanliness();
-        discipline = new Discipline();
-        energy = new Energy();
-        happiness = new Happiness();
-        health = new Health();
-        hunger = new Hunger();
+        this.cleanliness = new Cleanliness();
+        this.discipline = new Discipline();
+        this.energy = new Energy();
+        this.happiness = new Happiness();
+        this.health = new Health();
+        this.hunger = new Hunger();
     }
 
     /**
@@ -35,7 +35,7 @@ public class NeedsImpl implements Needs, Serializable {
      * @return the cleanliness.
      */
     public Cleanliness getCleanliness() {
-        return cleanliness;
+        return this.cleanliness;
     }
 
     /**
@@ -43,7 +43,7 @@ public class NeedsImpl implements Needs, Serializable {
      * @return the discipline.
      */
     public Discipline getDiscipline() {
-        return discipline;
+        return this.discipline;
     }
 
     /**
@@ -51,7 +51,7 @@ public class NeedsImpl implements Needs, Serializable {
      * @return the energy.
      */
     public Energy getEnergy() {
-        return energy;
+        return this.energy;
     }
 
     /**
@@ -59,7 +59,7 @@ public class NeedsImpl implements Needs, Serializable {
      * @return the happiness.
      */
     public Happiness getHappiness() {
-        return happiness;
+        return this.happiness;
     }
 
      /**
@@ -67,7 +67,7 @@ public class NeedsImpl implements Needs, Serializable {
      * @return the health.
      */
     public Health getHealth() {
-        return health;
+        return this.health;
     }
 
     /**
@@ -75,7 +75,7 @@ public class NeedsImpl implements Needs, Serializable {
      * @return the hunger.
      */
     public Hunger getHunger() {
-        return hunger;
+        return this.hunger;
     }
 
      /**

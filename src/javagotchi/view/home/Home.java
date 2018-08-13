@@ -26,10 +26,10 @@ public class Home implements MyView {
      * 
      */
     public final void show() {
-        //loading the fxml file
+        //load the fxml file
         this.homecontroller.setFXMLLoader(new FXMLLoader());
 
-        //starting the GUI
+        //start the GUI
         this.homecontroller.init();
         this.homecontroller.getStage().show();
     }

@@ -28,7 +28,7 @@ public class Happiness extends AbstractNeed {
 
     @Override
     protected void incLevel() {
-        this.setLevel(getLevel() + INC);
+        this.setLevel(this.getLevel() + INC);
     }
 
     /**
@@ -36,7 +36,7 @@ public class Happiness extends AbstractNeed {
      */
     @Override
     protected void decLevel() {
-        this.setLevel(getLevel() - DEC);
+        this.setLevel(this.getLevel() - DEC);
     }
 
 }

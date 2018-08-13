@@ -132,7 +132,7 @@ public class HomeController implements MyController {
      * @param loader the FXMLLoader instance
      */
     public final void setFXMLLoader(final FXMLLoader loader) {
-        loader.setLocation(getClass().getResource("/home.fxml"));
+        loader.setLocation(this.getClass().getResource("/home.fxml"));
         loader.setController(this);
         try {
             this.root = loader.load();
@@ -149,6 +149,7 @@ public class HomeController implements MyController {
         this.javagotchi.play();
         this.timers.stop();
 
+        //start the minigame
         final MainGame mg = new MainGame(this);
         SwingUtilities.invokeLater(new Runnable() {
             @Override
@@ -159,7 +160,7 @@ public class HomeController implements MyController {
 
         this.updateBars();
         try {
-            checkLiveness();
+            this.checkLiveness();
         } catch (DeathException deathExc) {
             deathExc.manage();
         }
@@ -173,7 +174,7 @@ public class HomeController implements MyController {
         this.javagotchi.cure();
         this.updateBars();
         try {
-            checkLiveness();
+            this.checkLiveness();
         } catch (DeathException deathExc) {
             deathExc.manage();
         }
@@ -187,7 +188,7 @@ public class HomeController implements MyController {
         this.javagotchi.clean();
         this.updateBars();
         try {
-            checkLiveness();
+            this.checkLiveness();
         } catch (DeathException deathExc) {
             deathExc.manage();
         }
@@ -201,7 +202,7 @@ public class HomeController implements MyController {
         this.javagotchi.sleep();
         this.updateBars();
         try {
-            checkLiveness();
+            this.checkLiveness();
         } catch (DeathException deathExc) {
             deathExc.manage();
         }
@@ -215,7 +216,7 @@ public class HomeController implements MyController {
         this.javagotchi.feed();
         this.updateBars();
         try {
-            checkLiveness();
+            this.checkLiveness();
         } catch (DeathException deathExc) {
             deathExc.manage();
         }
@@ -229,7 +230,7 @@ public class HomeController implements MyController {
         this.javagotchi.scold();
         this.updateBars();
         try {
-            checkLiveness();
+            this.checkLiveness();
         } catch (DeathException deathExc) {
             deathExc.manage();
         }
@@ -240,8 +241,8 @@ public class HomeController implements MyController {
      */
     @FXML
     public void back() {
-        stage.close();
-        timers.stop();
+        this.stage.close();
+        this.timers.stop();
         this.previousPage.getController().writeOnFile();
         this.previousPage.show();
     }
@@ -261,7 +262,7 @@ public class HomeController implements MyController {
      */
     protected final void checkLiveness() throws DeathException {
         if (!this.javagotchi.isAlive()) {
-            timers.stop();
+            this.timers.stop();
             throw new DeathException(this);
         }
     }
@@ -279,12 +280,12 @@ public class HomeController implements MyController {
      * Method to update the needs progress bars. 
      */
     protected final void updateBars() {
-        updateBar(cleanlinessBar, this.javagotchi.getNeeds().getCleanliness().getLevel());
-        updateBar(disciplineBar, this.javagotchi.getNeeds().getDiscipline().getLevel());
-        updateBar(energyBar, this.javagotchi.getNeeds().getEnergy().getLevel());
-        updateBar(happinessBar, this.javagotchi.getNeeds().getHappiness().getLevel());
-        updateBar(healthBar, this.javagotchi.getNeeds().getHealth().getLevel());
-        updateBar(hungerBar, this.javagotchi.getNeeds().getHunger().getLevel());
+        this.updateBar(this.cleanlinessBar, this.javagotchi.getNeeds().getCleanliness().getLevel());
+        this.updateBar(this.disciplineBar, this.javagotchi.getNeeds().getDiscipline().getLevel());
+        this.updateBar(this.energyBar, this.javagotchi.getNeeds().getEnergy().getLevel());
+        this.updateBar(this.happinessBar, this.javagotchi.getNeeds().getHappiness().getLevel());
+        this.updateBar(this.healthBar, this.javagotchi.getNeeds().getHealth().getLevel());
+        this.updateBar(this.hungerBar, this.javagotchi.getNeeds().getHunger().getLevel());
     }
 
     /**
@@ -300,10 +301,10 @@ public class HomeController implements MyController {
     }
 
     /**
-     * Method set the javagotchi's name on the view.
+     * Method to set the javagotchi's name on the view.
      */
     protected final void setName() {
-        nameLabel.setText(this.javagotchi.getInformation().getName().toString().toUpperCase(Locale.ROOT));
+        this.nameLabel.setText(this.javagotchi.getInformation().getName().toString().toUpperCase(Locale.ROOT));
     }
 
     private void setAvatarAppearance() {
@@ -321,7 +322,7 @@ public class HomeController implements MyController {
             defaultColour = ORANGE;
             root.setStyle(ORANGE_BACKGROUND);
         }
-        final Image avatarImage = new Image(getClass().getResource(file).toExternalForm());
+        final Image avatarImage = new Image(this.getClass().getResource(file).toExternalForm());
         this.avatarImg.setImage(avatarImage);
     }
 
@@ -332,7 +333,7 @@ public class HomeController implements MyController {
         } else if (this.javagotchi.getInformation().getGender() == Gender.MALE) {
             file = "/male.png";
         }
-        final Image genderImage = new Image(getClass().getResource(file).toExternalForm());
+        final Image genderImage = new Image(this.getClass().getResource(file).toExternalForm());
         this.genderImg.setImage(genderImage);
     }
 
@@ -357,12 +358,6 @@ public class HomeController implements MyController {
      * Method to initialize the home view.
      */
     public void init() {
-        setName();
-        setGenderImage();
-        setAvatarAppearance();
-        setButtonsGraphic();
-        updateBars();
-        updateAge();
         final Scene scene = new Scene(root);
         stage.setScene(scene);
         this.stage.setOnCloseRequest(e -> {
@@ -371,6 +366,12 @@ public class HomeController implements MyController {
             System.exit(0);
         });
         this.stage.setResizable(false);
-        timers.start();
+        this.setName();
+        this.setGenderImage();
+        this.setAvatarAppearance();
+        this.setButtonsGraphic();
+        this.updateBars();
+        this.updateAge();
+        this.timers.start();
     }
 }

@@ -33,7 +33,7 @@ public abstract class AbstractNeed implements Serializable {
      * @return The current level of the need.
      */
     public final double getLevel() {
-        return level;
+        return this.level;
     }
 
     /**
@@ -77,9 +77,9 @@ public abstract class AbstractNeed implements Serializable {
      * Method to raise the need (this is a Template Method).
      */
     public final void raise() {
-        incLevel();
+        this.incLevel();
         if (this.hasReachedTheMaximumLevel()) {
-            setLevel(MAX_LEVEL);
+            this.setLevel(MAX_LEVEL);
         } 
     }
 
@@ -87,9 +87,9 @@ public abstract class AbstractNeed implements Serializable {
      * Method to drop the need (this is a Template Method).
      */
     public final void reduce() {
-        decLevel();
+        this.decLevel();
         if (this.hasReachedTheDeathLevel()) {
-            setLevel(DEATH_LEVEL);
+            this.setLevel(DEATH_LEVEL);
         }
     }
 

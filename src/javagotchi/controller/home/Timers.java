@@ -1,6 +1,6 @@
 package javagotchi.controller.home;
 /**
- * 
+ * Timers interface. It includes methods to start and stop them.
  * @author elisa
  *
  */

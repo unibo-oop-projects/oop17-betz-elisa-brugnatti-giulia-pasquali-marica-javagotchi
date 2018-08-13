@@ -25,10 +25,10 @@ public class Tutorial implements MyView {
      * Method to show the tutorial view.
      */
     public final void show() {
-        //loading fxml file
+        //load fxml file
         this.tutorialcontroller.setFXMLLoader(new FXMLLoader());
 
-        //setting and showing the tutorial
+        //set and show the tutorial
         this.tutorialcontroller.init();
         this.tutorialcontroller.getStage().show();
     }

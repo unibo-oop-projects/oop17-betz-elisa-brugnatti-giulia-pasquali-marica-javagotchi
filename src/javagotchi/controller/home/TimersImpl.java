@@ -65,20 +65,19 @@ public class TimersImpl implements Timers {
      * Method to start the timers.
      */
     public void start() {
-        dropCleanlinessTimer.start();
-        dropEnergyTimer.start();
-        dropHungerTimer.start();
-        updateAgeTimer.start();
+        this.dropCleanlinessTimer.start();
+        this.dropEnergyTimer.start();
+        this.dropHungerTimer.start();
+        this.updateAgeTimer.start();
     }
 
     /**
      * Method to stop the timers.
      */
     public void stop() {
-        dropCleanlinessTimer.stop();
-        dropEnergyTimer.stop();
-        dropHungerTimer.stop();
-        updateAgeTimer.stop();
+        this.dropCleanlinessTimer.stop();
+        this.dropEnergyTimer.stop();
+        this.dropHungerTimer.stop();
+        this.updateAgeTimer.stop();
     }
-
 }

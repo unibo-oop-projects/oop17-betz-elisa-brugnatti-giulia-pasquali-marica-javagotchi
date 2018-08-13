@@ -3,6 +3,8 @@ package javagotchi.controller.home;
 import javafx.fxml.FXMLLoader;
 import javafx.stage.Stage;
 /**
+ * Controller interface.
+ * 
  * @author elisa
  *
  */
