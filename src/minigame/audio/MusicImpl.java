@@ -1,5 +1,6 @@
 package minigame.audio;
 
+import java.io.BufferedInputStream;
 import java.io.IOException;
 
 import javax.sound.sampled.AudioInputStream;
@@ -36,16 +37,14 @@ public final class MusicImpl implements Music {
     }
 
     private void loadAudio() {
+        try (AudioInputStream aStream = AudioSystem
+                .getAudioInputStream(new BufferedInputStream(MusicImpl.class.getResourceAsStream(PATHSOUND)))) {
 
-        try {
-            final AudioInputStream aStream = AudioSystem
-                    .getAudioInputStream(MusicImpl.class.getResourceAsStream(PATHSOUND));
             aClip = AudioSystem.getClip();
             aClip.open(aStream);
         } catch (UnsupportedAudioFileException | IOException | LineUnavailableException e) {
             e.printStackTrace();
         }
-
     }
 
     @Override
