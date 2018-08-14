@@ -63,7 +63,8 @@ public class OptionsMenu extends MenuDefault {
 
         minitut.addActionListener(e -> {
             Utility.log("Click Tutorial ...");
-            MiniGame.getFactoryController().getControllerMiniGame().getSavedData().loadVideoInBrowser();
+            this.hideWindow();
+            MiniGame.getFactoryController().getFactoryView().createMiniTutorial();
             if (MiniGame.getFactoryController().getMusic().isOn()) {
                 MiniGame.getFactoryController().getMusic().stopAudio();
                 super.getMusic().setIconMusic();

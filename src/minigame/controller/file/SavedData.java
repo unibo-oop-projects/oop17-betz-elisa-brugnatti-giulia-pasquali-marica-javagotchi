@@ -79,9 +79,4 @@ public interface SavedData {
      *            map of best scores of all the javagotchi
      */
     void writeBestScore(Map<String, Integer> bestScoreMap);
-
-    /**
-     * Loads Html document of MiniGame Tutorial in local browser.
-     */
-    void loadVideoInBrowser();
 }

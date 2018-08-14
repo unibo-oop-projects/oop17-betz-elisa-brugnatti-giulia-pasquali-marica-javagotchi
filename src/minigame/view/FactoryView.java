@@ -52,4 +52,9 @@ public interface FactoryView {
      * Create a windows dialog to indicate the game is over.
      */
     void createDialogGameOver();
+
+    /**
+     * Create a view for Minitutorial of MiniGame.
+     */
+    void createMiniTutorial();
 }

@@ -69,4 +69,9 @@ public class FactoryViewImpl implements FactoryView {
                 options.stream().findFirst().get());
     }
 
+    @Override
+    public final void createMiniTutorial() {
+        MiniTutorial.create().load();
+    }
+
 }
