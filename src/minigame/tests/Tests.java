@@ -3,16 +3,28 @@ package minigame.tests;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertTrue;
-
+import static org.hamcrest.CoreMatchers.hasItems;
+import static org.junit.Assert.assertThat;
 import java.util.Arrays;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+
 import org.apache.commons.lang3.Pair;
+import org.junit.Before;
 import org.junit.Test;
 
+import javagotchi.model.Javagotchi;
+import javagotchi.model.JavagotchiImpl;
+import javagotchi.model.information.Avatar;
+import javagotchi.model.information.Gender;
 import minigame.audio.Music;
+import minigame.controller.file.SavedData;
+import minigame.controller.file.SavedDataImpl;
 import minigame.main.MiniGame;
 import minigame.model.GameTable;
-import minigame.model.Model;
-import minigame.model.Time;
+import minigame.model.GameTableImpl;
+import minigame.view.ViewMiniGame;
 
 /**
  * 
@@ -21,7 +33,23 @@ import minigame.model.Time;
  */
 public class Tests {
 
-    private static final Model CONTROLLER = MiniGame.getFactoryController().getControllerMiniGame().getModel();
+    private static SavedData save;
+    private static Map<String, Integer> bScore;
+    private static Javagotchi java;
+
+    /**
+     * Initialization.
+     */
+    @Before
+    public void initialize() {
+        java = new JavagotchiImpl("Mary", Gender.FEMALE, Avatar.FOX);
+        save = new SavedDataImpl(java.getInformation().getName());
+        bScore = new LinkedHashMap<>();
+        bScore.put("Mary", 300);
+        bScore.put("Filippo", 445);
+        bScore.put("Kira", 320);
+        MiniGame.getFactoryController().getControllerMiniGame().getModel().setGotchi(java);
+    }
 
     /**
      * Test of GameTable.
@@ -29,43 +57,18 @@ public class Tests {
     @Test
     public void testAddCoord() {
         final int numberCoord = 20;
-        final GameTable model = CONTROLLER.getGameTable();
-        for (int i = 0; i < model.getDimensionGame().left; i++) {
-            for (int j = 0; j < model.getDimensionGame().right; j++) {
-                model.add(Pair.of(i, j));
+        final GameTable gameTable = new GameTableImpl();
+        for (int i = 0; i < gameTable.getDimensionGame().left; i++) {
+            for (int j = 0; j < gameTable.getDimensionGame().right; j++) {
+                gameTable.add(Pair.of(i, j));
             }
         }
-        assertEquals("Dimension of game grid", model.getCoords().size(), numberCoord);
+        assertEquals("Dimension of game grid", gameTable.getCoords().size(), numberCoord);
         assertTrue("Coordinates of game button",
-                model.getCoords().containsAll(Arrays.asList(Pair.of(0, 0), Pair.of(0, 1), Pair.of(0, 2), Pair.of(0, 3),
-                        Pair.of(1, 0), Pair.of(1, 1), Pair.of(1, 2), Pair.of(1, 3), Pair.of(2, 0), Pair.of(2, 1),
-                        Pair.of(2, 2), Pair.of(2, 3), Pair.of(3, 0), Pair.of(3, 1), Pair.of(3, 2), Pair.of(3, 3),
-                        Pair.of(4, 0), Pair.of(4, 1), Pair.of(4, 2), Pair.of(4, 3))));
-    }
-
-    /**
-     * Test of Time.
-     */
-    @Test
-    public void testTimeThread() {
-
-        final int oneSecond = 1000;
-        final int startTime = 5;
-        final int timeAfterAdd = 12;
-        Time time = CONTROLLER.getTime();
-
-        time.start();
-        sleepThread(startTime * oneSecond);
-
-        time.addTime();
-        assertEquals("Add time", time.getSeconds(), timeAfterAdd);
-
-        time.stopTimer();
-        time = time.restart();
-        time.start();
-        sleepThread((timeAfterAdd - startTime) * oneSecond);
-
-        assertEquals("Restart time", time.getSeconds(), startTime);
+                gameTable.getCoords().containsAll(Arrays.asList(Pair.of(0, 0), Pair.of(0, 1), Pair.of(0, 2),
+                        Pair.of(0, 3), Pair.of(1, 0), Pair.of(1, 1), Pair.of(1, 2), Pair.of(1, 3), Pair.of(2, 0),
+                        Pair.of(2, 1), Pair.of(2, 2), Pair.of(2, 3), Pair.of(3, 0), Pair.of(3, 1), Pair.of(3, 2),
+                        Pair.of(3, 3), Pair.of(4, 0), Pair.of(4, 1), Pair.of(4, 2), Pair.of(4, 3))));
     }
 
     /**
@@ -73,20 +76,48 @@ public class Tests {
      */
     @Test
     public void testMusic() {
-        final int secondMusic = 5000;
+        final int secondMusic = 5;
         final Music music = MiniGame.getFactoryController().getMusic();
         music.startAudio();
         sleepThread(secondMusic);
         assertTrue("Music is active", music.isOn());
         music.stopAudio();
-        sleepThread(1);
         assertFalse("Music is deactivated", music.isOn());
     }
 
-    private void sleepThread(final int millsec) {
+    private void sleepThread(final int sec) {
         try {
-            Thread.sleep(millsec);
+            Thread.sleep(sec * 1000);
         } catch (InterruptedException e) {
         }
     }
+
+    /**
+     * Test of write and read of Best Score File.
+     */
+    @Test
+    public void testBestScore() {
+        save.writeBestScore(bScore);
+        assertEquals("All Best Score of Javagotchi ", save.readBestScore(), bScore);
+    }
+
+    /**
+     * Test of write and read of Saved Game.
+     */
+    @Test
+    public void testSaveData() {
+        final ViewMiniGame viewMini = new ViewMiniGame();
+        viewMini.repaint();
+        viewMini.repaint();
+        viewMini.repaint();
+        final Integer score = Integer.valueOf(500);
+        final Integer sec = Integer.valueOf(9);
+        final List<Object> list = Arrays.asList(score, viewMini.getButtons(), sec);
+
+        save.writeGame(score, viewMini.getButtons(), sec);
+        assertEquals("Size of saved list object ", save.readGameSaved().size(), list.size());
+
+        assertThat(save.readGameSaved(), hasItems(score, sec));
+    }
+
 }
