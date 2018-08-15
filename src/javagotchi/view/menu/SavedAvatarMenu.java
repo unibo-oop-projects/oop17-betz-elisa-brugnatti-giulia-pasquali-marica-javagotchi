@@ -35,6 +35,7 @@ import javafx.application.Platform;
 import javafx.embed.swing.JFXPanel;
 import javafx.stage.Stage;
 import javagotchi.controller.home.HomeController;
+import javagotchi.controller.home.HomeControllerImpl;
 import javagotchi.controller.menu.MenuController;
 import javagotchi.model.Javagotchi;
 import javagotchi.model.JavagotchiImpl;
@@ -127,10 +128,9 @@ public class SavedAvatarMenu<JRadioButtons> implements Menu {
 				JFXPanel fxPanel = new JFXPanel();
 		        this.frame.add(fxPanel);
 		        Platform.runLater(() -> {
-		        	final HomeController homecontroller = new HomeController(avatarChosen, this);
+		        	final HomeController homecontroller = new HomeControllerImpl(avatarChosen, this);
 		        	final Home homeview = new Home(homecontroller);
 		        	homeview.show();
-		       
 		        });
 		        SavedAvatarMenu.this.frame.setVisible(false);
 			} else if(!buttons.get(pos).isSelected()){

@@ -2,6 +2,9 @@ package javagotchi.controller.home;
 
 import javax.swing.Timer;
 
+import javafx.application.Platform;
+import javagotchi.view.home.Home;
+
 /**
  * Class that implements a group of timers. 
  * It includes methods to start and stop them.
@@ -19,45 +22,36 @@ public class TimersImpl implements Timers {
     private final Timer dropEnergyTimer;
     private final Timer dropHungerTimer;
     private final Timer updateAgeTimer;
+    private final Home homeview;
     private final HomeController homecontroller;
 
     /**
      * TimersImpl constructor.
      * @param homecontroller the home controller
+     * @param homeview  the home view that will be update
      */
-    public TimersImpl(final HomeController homecontroller) {
+    public TimersImpl(final HomeController homecontroller, final Home homeview) {
+        this.homeview = homeview;
         this.homecontroller = homecontroller;
 
-        dropCleanlinessTimer = new Timer(DROP_CLEANLINESS_DELAY, e -> { 
+        this.dropCleanlinessTimer = new Timer(DROP_CLEANLINESS_DELAY, e -> { 
             this.homecontroller.getJavagotchi().getNeeds().getCleanliness().reduce();
-            this.homecontroller.updateBars();
-            try {
-                this.homecontroller.checkLiveness();
-            } catch (DeathException deathExc) {
-                deathExc.manage();
-            }
+            this.homeview.updateBars();
         });
-        dropEnergyTimer = new Timer(DROP_ENERGY_DELAY, e -> {
+
+        this.dropEnergyTimer = new Timer(DROP_ENERGY_DELAY, e -> {
             this.homecontroller.getJavagotchi().getNeeds().getEnergy().reduce();
-            this.homecontroller.updateBars();
-            try {
-                this.homecontroller.checkLiveness();
-            } catch (DeathException deathExc) {
-                deathExc.manage();
-            }
+            this.homeview.updateBars();
         });
-        dropHungerTimer = new Timer(DROP_HUNGER_DELAY, e -> {
+
+        this.dropHungerTimer = new Timer(DROP_HUNGER_DELAY, e -> {
             this.homecontroller.getJavagotchi().getNeeds().getHunger().reduce();
-            this.homecontroller.updateBars();
-            try {
-                this.homecontroller.checkLiveness();
-            } catch (DeathException deathExc) {
-                deathExc.manage();
-            }
+            this.homeview.updateBars();
         });
-        updateAgeTimer = new Timer(UPDATE_AGE_DELAY, e -> {
+
+        this.updateAgeTimer = new Timer(UPDATE_AGE_DELAY, e -> {
             this.homecontroller.getJavagotchi().getInformation().getOlder();
-            this.homecontroller.updateAge();
+            Platform.runLater(() -> homeview.updateAge());
         });
     }
 
