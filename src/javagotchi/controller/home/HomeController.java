@@ -22,6 +22,7 @@ import javagotchi.model.needs.AbstractNeed;
 import javagotchi.view.home.Tutorial;
 import javagotchi.view.menu.SavedAvatarMenu;
 import minigame.main.MainGame;
+import minigame.main.MiniGame;
 
 /**
  * Class that implements the controller to manage the home view.
@@ -263,6 +264,7 @@ public class HomeController implements MyController {
     protected final void checkLiveness() throws DeathException {
         if (!this.javagotchi.isAlive()) {
             this.timers.stop();
+            MiniGame.getFactoryController().getControllerMiniGame().getSavedData().deleteGameSaved();
             throw new DeathException(this);
         }
     }
