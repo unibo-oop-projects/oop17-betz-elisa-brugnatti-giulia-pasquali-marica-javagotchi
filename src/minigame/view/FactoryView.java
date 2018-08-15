@@ -34,6 +34,12 @@ public interface FactoryView {
 
     /**
      * Create a game view with a list of game button.
+     * @return {@link ViewMiniGame}
+     */
+    ViewMiniGame createViewMiniGame();
+
+    /**
+     * Create a game view with a list of game button.
      * 
      * @param list
      *            {@link ViewMiniGame#getButtons()}

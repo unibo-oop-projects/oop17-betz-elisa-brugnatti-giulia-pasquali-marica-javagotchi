@@ -19,6 +19,7 @@ import minigame.utility.Utility;
 
 import minigame.view.View;
 import minigame.view.ViewImpl;
+import minigame.view.component.GameButton;
 
 /**
  * 
@@ -51,7 +52,7 @@ public final class ControllerMiniGameImpl implements ControllerMiniGame {
     @Override
     public void newGame() {
         model.initModel();
-        view.setViewMiniGame(MiniGame.getFactoryController().getFactoryView().createViewMiniGame(null));
+        view.setViewMiniGame(MiniGame.getFactoryController().getFactoryView().createViewMiniGame());
         view.getViewMiniGame().display();
         this.savedData.deleteGameSaved();
     }
@@ -140,7 +141,7 @@ public final class ControllerMiniGameImpl implements ControllerMiniGame {
     private void setGame(final List<Object> readObject) {
         model.setScore(new ScoreImpl((Integer) readObject.get(0)));
         view.setViewMiniGame(MiniGame.getFactoryController().getFactoryView()
-                .createViewMiniGame(((List<minigame.view.component.GameButton>) readObject.get(1))));
+                .createViewMiniGame(((List<GameButton>) readObject.get(1))));
         model.setTime(new TimeImpl((Integer) readObject.get(2)));
         view.getViewMiniGame().setTime(model.getTime().getSeconds());
     }

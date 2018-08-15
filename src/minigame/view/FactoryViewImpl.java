@@ -74,4 +74,9 @@ public class FactoryViewImpl implements FactoryView {
         MiniTutorial.create().load();
     }
 
+    @Override
+    public final ViewMiniGame createViewMiniGame() {
+        return new ViewMiniGame();
+    }
+
 }

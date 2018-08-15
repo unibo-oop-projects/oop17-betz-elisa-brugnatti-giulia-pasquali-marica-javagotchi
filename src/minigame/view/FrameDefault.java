@@ -79,7 +79,7 @@ public abstract class FrameDefault extends JFrame {
 
     /**
      * 
-     * @author maric
+     * @author marica
      *
      */
     protected static class BackgroundImage extends JPanel {

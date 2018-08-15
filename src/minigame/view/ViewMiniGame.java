@@ -2,7 +2,6 @@ package minigame.view;
 
 import java.awt.BorderLayout;
 import java.awt.Color;
-import java.awt.Dimension;
 import java.awt.FlowLayout;
 import java.awt.GridLayout;
 import java.awt.LayoutManager;
@@ -21,7 +20,6 @@ import org.apache.commons.lang3.Pair;
 
 import minigame.main.MiniGame;
 import minigame.model.Time;
-import minigame.utility.Utility;
 import minigame.view.component.Components;
 import minigame.view.component.GameButton;
 
@@ -35,8 +33,6 @@ public final class ViewMiniGame extends FrameDefault implements ViewMiniGameInte
     private static final long serialVersionUID = 7089303176083988074L;
     private static final int WIDTH = 850;
     private static final int HEIGHT = 850;
-    private static final double HEIGHT_GAME = 800.0 / HEIGHT;
-    private final int heightPanelGame = (int) (this.getHeight() * HEIGHT_GAME);
 
     private static final String TITLEFRAME = "MiniGame";
     private static final Pair<Integer, Integer> DIMENSIONGAME = MiniGame.getFactoryController().getControllerMiniGame()
@@ -51,37 +47,62 @@ public final class ViewMiniGame extends FrameDefault implements ViewMiniGameInte
 
     /**
      * Constructor for ViewMiniGame.
+     */
+    public ViewMiniGame() {
+        super(WIDTH, HEIGHT);
+        this.startSetting();
+        this.setGameView();
+    }
+
+    /**
+     * Constructor for ViewMiniGame.
      * 
      * @param list
-     *            {@link ViewMiniGame#buttons}. If it is null, game view is start
-     *            step, otherwise the game has just started.
+     *            {@link ViewMiniGame#buttons} is a list of previous game.
      */
     public ViewMiniGame(final List<GameButton> list) {
         super(WIDTH, HEIGHT);
-        if (isGameSalved(list)) {
-            list.sort((b1, b2) -> b1.getCoord().left - b2.getCoord().left);
-            this.buttons.addAll(list);
-        }
-        this.startSetting(list);
-    }
-
-    private boolean isGameSalved(final List<GameButton> list) {
-        return list != null;
-    }
-
-    private void startSetting(final List<GameButton> list) {
-        super.setTitle(TITLEFRAME);
-        this.setPanelState();
-        this.setPanelGame();
-        this.setEvent();
+        this.startSetting();
+        this.buttons.addAll(list);
         this.setGameView(list);
     }
 
+    private void startSetting() {
+        super.setTitle(TITLEFRAME);
+        this.setPanelState();
+        this.getContentPane().add(panelGame);
+    }
+
+    private void setGameView() {
+        for (int r = 0; r < DIMENSIONGAME.left; r++) {
+            for (int c = 0; c < DIMENSIONGAME.right; c++) {
+                final Pair<Integer, Integer> p = Pair.of(r, c);
+                final GameButton but = Components.createGameButton(Pair.of(r, c));
+                this.buttons.add(but);
+                this.panelGame.add(but);
+                MiniGame.getFactoryController().getControllerMiniGame().getModel().getGameTable().add(p);
+            }
+            if (r != DIMENSIONGAME.left - 1) {
+                this.paintRandomRow(r);
+            }
+        }
+        this.disableLastRow();
+    }
+
+    private void setGameView(final List<GameButton> list) {
+        for (int r = 0; r < DIMENSIONGAME.left; r++) {
+            for (int c = 0; c < DIMENSIONGAME.right; c++) {
+                final Pair<Integer, Integer> p = Pair.of(r, c);
+                final GameButton but = getGameButton(p);
+                this.panelGame.add(but);
+                MiniGame.getFactoryController().getControllerMiniGame().getModel().getGameTable().add(p);
+            }
+        }
+    }
+
     private void setPanelState() {
-        // Panello State
         final JPanel panelNorth = new JPanel(new GridLayout(1, 3, 5, 0));
         panelNorth.setBackground(Color.LIGHT_GRAY);
-        panelNorth.setSize(new Dimension(this.getWidth(), this.getHeight() - heightPanelGame));
         this.getContentPane().add(panelNorth, BorderLayout.NORTH);
 
         this.addInPanel(panelNorth, pauseButton, BorderLayout.WEST, new FlowLayout());
@@ -98,39 +119,12 @@ public final class ViewMiniGame extends FrameDefault implements ViewMiniGameInte
         panel.add(pane, layoutPosition);
     }
 
-    private void setPanelGame() {
-        // Panello Game
-        panelGame.setSize(new Dimension(this.getWidth(), heightPanelGame));
-        this.getContentPane().add(panelGame);
-    }
-
-    private void setGameView(final List<GameButton> list) {
-        for (int i = 0; i < DIMENSIONGAME.left; i++) {
-            for (int j = 0; j < DIMENSIONGAME.right; j++) {
-                final Pair<Integer, Integer> p = Pair.of(i, j);
-                GameButton but;
-                if (isGameSalved(list)) {
-                    but = getGameButton(p);
-                } else {
-                    but = Components.createGameButton(p);
-                    this.buttons.add(but);
-                }
-                // setTextButton(but, Pair.of(i, j));
-                this.panelGame.add(but);
-                MiniGame.getFactoryController().getControllerMiniGame().getModel().getGameTable().add(Pair.of(i, j));
-            }
-            if (!isGameSalved(list) && i != DIMENSIONGAME.left - 1) {
-                this.paintRandomRow(i);
-            }
-        }
-        if (!isGameSalved(list)) {
-            this.disableLastRow();
-        }
-    }
-
     private void disableLastRow() {
-        this.buttons.stream().filter(e -> e.getCoord().left == DIMENSIONGAME.left - 1)
-                .forEach(e -> e.setEnabled(false));
+        this.buttons.stream().filter(e -> e.getCoord().left == DIMENSIONGAME.left - 1).forEach(e -> {
+            if (e.isEnabled()) {
+                e.setEnabled(false);
+            }
+        });
     }
 
     private GameButton getGameButton(final Pair<Integer, Integer> pair) {
@@ -141,10 +135,10 @@ public final class ViewMiniGame extends FrameDefault implements ViewMiniGameInte
         return this.buttons.stream().filter(e -> e.getCoord().left == row).collect(Collectors.toList());
     }
 
-    private void paintRandomRow(final int i) {
-        this.getListGameButton(i).forEach(GameButton::reset);
-        final GameButton b = getRandomGameButton(i);
-        if (i == MiniGame.getFactoryController().getControllerMiniGame().getModel().getGameTable().getInitialRow()) {
+    private void paintRandomRow(final int row) {
+        this.getListGameButton(row).forEach(GameButton::reset);
+        final GameButton b = getRandomGameButton(row);
+        if (row == MiniGame.getFactoryController().getControllerMiniGame().getModel().getGameTable().getInitialRow()) {
             b.setTextStart();
         } else if (this.isTimeToAddTime()) {
             b.setAsButtonTime();
@@ -154,7 +148,7 @@ public final class ViewMiniGame extends FrameDefault implements ViewMiniGameInte
     }
 
     private GameButton getRandomGameButton(final int row) {
-        return getGameButton(Pair.of(row, generateRandom(DIMENSIONGAME.right, false).intValue()));
+        return getGameButton(Pair.of(row, generateRandom(DIMENSIONGAME.right).intValue()));
     }
 
     private boolean isTimeToAddTime() {
@@ -163,10 +157,9 @@ public final class ViewMiniGame extends FrameDefault implements ViewMiniGameInte
     }
 
     private static Color generateRandomColor() {
-        final int nothing = -1;
-        final float red = generateRandom(nothing, true).floatValue();
-        final float green = generateRandom(nothing, true).floatValue();
-        final float blue = generateRandom(nothing, true).floatValue();
+        final float red = generateRandom(null).floatValue();
+        final float green = generateRandom(null).floatValue();
+        final float blue = generateRandom(null).floatValue();
         Color colour = new Color(red, green, blue).brighter();
         while (colour.equals(Color.WHITE)) {
             colour = generateRandomColor();
@@ -174,18 +167,16 @@ public final class ViewMiniGame extends FrameDefault implements ViewMiniGameInte
         return colour;
     }
 
-    private static Number generateRandom(final int max, final boolean isFloatNum) {
-        return isFloatNum ? new Random().nextFloat() : new Random().nextInt(max);
+    private static Number generateRandom(final Integer max) {
+        return max == null ? new Random().nextFloat() : new Random().nextInt(max.intValue());
     }
 
     @Override
     public void repaintGameView() {
-        Utility.log("Move ...");
         this.paintRandomRow(0);
-
-        for (int i = 0; i < DIMENSIONGAME.left; i++) {
-            for (int j = 0; j < DIMENSIONGAME.right; j++) {
-                final Pair<Integer, Integer> p = Pair.of(i, j);
+        for (int r = 0; r < DIMENSIONGAME.left; r++) {
+            for (int c = 0; c < DIMENSIONGAME.right; c++) {
+                final Pair<Integer, Integer> p = Pair.of(r, c);
                 final GameButton bt = getGameButton(p);
                 // setTextButton(bt, p);
                 this.panelGame.add(bt);
@@ -225,8 +216,4 @@ public final class ViewMiniGame extends FrameDefault implements ViewMiniGameInte
     protected void setEvent() {
     }
 
-    @SuppressWarnings("unused")
-    private void setTextButton(final GameButton b, final Pair<Integer, Integer> point) {
-        b.setText(String.valueOf(point));
-    }
 }
