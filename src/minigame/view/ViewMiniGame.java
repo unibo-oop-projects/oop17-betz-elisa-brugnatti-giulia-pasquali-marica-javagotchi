@@ -63,8 +63,9 @@ public final class ViewMiniGame extends FrameDefault implements ViewMiniGameInte
     public ViewMiniGame(final List<GameButton> list) {
         super(WIDTH, HEIGHT);
         this.startSetting();
+        list.sort((x, y) -> x.getCoord().left - y.getCoord().left);
         this.buttons.addAll(list);
-        this.setGameView(list);
+        this.reSetGameView();
     }
 
     private void startSetting() {
@@ -89,7 +90,7 @@ public final class ViewMiniGame extends FrameDefault implements ViewMiniGameInte
         this.disableLastRow();
     }
 
-    private void setGameView(final List<GameButton> list) {
+    private void reSetGameView() {
         for (int r = 0; r < DIMENSIONGAME.left; r++) {
             for (int c = 0; c < DIMENSIONGAME.right; c++) {
                 final Pair<Integer, Integer> p = Pair.of(r, c);
