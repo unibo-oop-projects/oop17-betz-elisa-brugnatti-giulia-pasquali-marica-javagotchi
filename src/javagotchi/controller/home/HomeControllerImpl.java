@@ -4,11 +4,11 @@ import javax.swing.SwingUtilities;
 
 import javafx.application.Platform;
 import javafx.stage.Stage;
+import javagotchi.controller.minigame.main.MainGame;
 import javagotchi.model.Javagotchi;
 import javagotchi.view.home.Home;
 import javagotchi.view.home.Tutorial;
 import javagotchi.view.menu.SavedAvatarMenu;
-import minigame.main.MainGame;
 
 /**
  * Class that implements the controller to manage the home view.

@@ -17,7 +17,7 @@ import javax.swing.JPanel;
 import javax.swing.border.TitledBorder;
 
 import javagotchi.controller.menu.MenuController;
-import minigame.utility.Utility;
+import javagotchi.utility.Utility;
 
 public class StartMenu implements Menu {
 	private static final double MENU_PERC_WIDTH = 0.30;

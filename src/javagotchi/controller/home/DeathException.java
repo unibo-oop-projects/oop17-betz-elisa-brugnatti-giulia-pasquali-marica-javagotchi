@@ -7,7 +7,7 @@ import javafx.scene.control.Alert;
 import javafx.scene.control.ButtonType;
 import javafx.scene.control.Alert.AlertType;
 import javafx.scene.image.ImageView;
-import minigame.main.MiniGame;
+import javagotchi.controller.minigame.main.MiniGame;
 
 /**
  * Exception class : it occurs when the Javagotchi dies.
