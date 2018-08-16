@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <classpath>
 	<classpathentry kind="src" path="src"/>
-	<classpathentry excluding="javagotchi/controller/home/|javagotchi/view/home/|javagotchi/|javagotchi/view/home/" kind="src" path="res"/>
+	<classpathentry excluding="javagotchi/controller/home/|javagotchi/view/home/|javagotchi/view/home/" kind="src" path="res"/>
 	<classpathentry kind="src" path="res/javagotchi/view/home"/>
 	<classpathentry kind="con" path="org.eclipse.jdt.launching.JRE_CONTAINER">
 		<attributes>
