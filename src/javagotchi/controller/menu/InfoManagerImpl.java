@@ -32,14 +32,13 @@ public class InfoManagerImpl implements InfoManager {
 	public InfoManagerImpl() {
 		this.listJavagotchi = new ArrayList<>();  
 		this.o = null;
-		this.name = name;
+		JAVAGOTCHI_FILE = System.getProperty("user.home") + System.getProperty("file.separator") + fileName;
 	}
 
 
 	// RECUPERARE AVATAR SALVATI PRECEDENTEMENTE
 	@Override
 	public final List<?> resumeFile() {
-		JAVAGOTCHI_FILE = System.getProperty("user.home") + System.getProperty("file.separator") + name + fileName;		
 		try (ObjectInputStream objectInputStream = new ObjectInputStream(new BufferedInputStream(new FileInputStream(JAVAGOTCHI_FILE)))) {
 			System.out.println("[JavagotchiManager] information file found.");
 			while ((o = objectInputStream.readObject()) != null) {
@@ -64,7 +63,6 @@ public class InfoManagerImpl implements InfoManager {
 
 	@Override
 	public final void writeNewInfoFile() {
-		JAVAGOTCHI_FILE = System.getProperty("user.home") + System.getProperty("file.separator") + fileName;
 		try {
 			File file = new File(JAVAGOTCHI_FILE);
 			file.createNewFile();
@@ -86,7 +84,6 @@ public class InfoManagerImpl implements InfoManager {
 	@Override
 	public final void writeOnFile(final List<?> list) {
 		this.listJavagotchi = (List<Javagotchi>) list;
-		JAVAGOTCHI_FILE = System.getProperty("user.home") + System.getProperty("file.separator") + fileName;
 		try (ObjectOutputStream objectOutputStream = new ObjectOutputStream(new BufferedOutputStream(new FileOutputStream(JAVAGOTCHI_FILE)))) {
 			list.forEach(e -> {
 				try {

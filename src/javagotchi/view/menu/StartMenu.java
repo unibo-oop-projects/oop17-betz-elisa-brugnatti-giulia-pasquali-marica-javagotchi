@@ -64,6 +64,7 @@ public class StartMenu implements Menu {
 			@Override
 			public void actionPerformed(final ActionEvent e) {
 				System.out.println("resume the game...");
+				controller.resumeFile();
 	     		StartMenu.this.frame.setVisible(false);
 	     		view.getMenuManager().showSavedAvatarMenu();
 			}
