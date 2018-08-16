@@ -33,7 +33,6 @@ public class MainMenu implements Menu {
 		final JPanel panel = new JPanel();
 		final JButton selectionButton = new JButton("Saved Avatar");
 		final JButton infoButton = new JButton("Info");
-		final JButton guideButton = new JButton("Guide");
 		final JButton exitButton = new JButton("Exit");
 
 		selectionButton.addActionListener(new ActionListener() {
@@ -71,8 +70,6 @@ public class MainMenu implements Menu {
 		constraints.gridy++; // row 2
 		panel.add(infoButton, constraints);
 		constraints.gridy++; // row 3
-		panel.add(guideButton, constraints);
-		constraints.gridy++; // row 4
 		panel.add(exitButton, constraints);
 
 		this.frame.get().setResizable(false);

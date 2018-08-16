@@ -46,7 +46,7 @@ import javagotchi.model.information.Gender;
 
 public class InitMenu implements Menu {
 	private static final double NEWGAME_PERC_WIDTH = 0.6;
-	private static final double NEWGAME_PERC_HEIGHT = 0.9;//0.58;
+	private static final double NEWGAME_PERC_HEIGHT = 0.58;
 	private final Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();
 	private final View view;
 	private final MenuController controller;
@@ -133,7 +133,7 @@ public class InitMenu implements Menu {
 				InitMenu.this.controller.setUserAvatarChoices(InitMenu.this.name, InitMenu.this.selectedAvatar, InitMenu.this.selectedGender);
 				view.getMenuManager().showMainMenu();
 			} else {
-				JOptionPane.showMessageDialog(frame, "This not a name, \n if you want to create a new avatar \n you must write a name, \n please ..");
+				JOptionPane.showMessageDialog(frame, "This not a name...");
 			}
 		});
 				
@@ -166,13 +166,16 @@ public class InitMenu implements Menu {
 			avatarPanel.add(e, constraint);
 			constraint.gridx++;
 		});
-		/*imagesGenderLabel.forEach(e->{
-			avatarPanel.add(e, constraint);
-			constraint.gridy++;
-		});*/
-		constraint.gridx = 0; // column1 in order to alli
-		constraint.gridy++; // row 2
+		constraint.gridy++;
+		imagesGenderLabel.forEach(e->{
+			genderPanel.add(e, constraint);
+			constraint.gridy = constraint.gridy + 2;
+		});
+		constraint.gridx = 0; 
+		constraint.gridy=2; 
 		genderPanel.add(femaleButton, constraint);
+		
+		
 		buttons.forEach(e -> {
 			avatarPanel.add(e, constraint);
 			constraint.gridx++;

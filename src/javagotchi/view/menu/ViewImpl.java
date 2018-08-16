@@ -59,11 +59,11 @@ public class ViewImpl<JRadioButtons, Constraint> implements View {
 		imagesAvatarLabelList.add(imageFox);
 		imagesAvatarLabelList.add(imagePanda);
 		imagesAvatarLabelList.add(imageCat);
-		final String femaleURL = "res/javagotchi/controller/home/female.png";
+		final URL femaleURL = ViewImpl.class.getResource("/javagotchi/female.png");
 		final ImageIcon female = new ImageIcon(femaleURL);
 		JLabel imageFemale = new JLabel();
 		imageFemale.setIcon(female);
-		final String maleURL = "res/javagotchi/controller/home/male.png";
+		final URL maleURL = ViewImpl.class.getResource("/javagotchi/male.png");
 		final ImageIcon male = new ImageIcon(maleURL);
 		JLabel imageMale = new JLabel();
 		imageMale.setIcon(male);

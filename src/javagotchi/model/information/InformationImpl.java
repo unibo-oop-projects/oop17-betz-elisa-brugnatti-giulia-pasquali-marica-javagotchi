@@ -30,13 +30,18 @@ public class InformationImpl implements Information, Serializable {
 	 * this method set the name for the Javagotchi
 	 * @param name
 	 */
-	public void setName(String name) {
+	public void setName(final String name) {
 		this.name = name;
 	}
+
 	/**
 	 * this method return the gender of the Javagotchi
 	 * @return name
 	 */
+public void setGender(final Gender gender) {
+		this.gender = gender;
+	}
+
 	public Gender getGender() {
 		return gender;
 	}
@@ -47,10 +52,16 @@ public class InformationImpl implements Information, Serializable {
 	public Avatar getAvatar() {
 		return avatar;
 	}
+
 	/**
 	 * this method return the age of the Javagotchi
 	 * @return name
 	 */
+	public void setAvatar(final Avatar avatar) {
+		this.avatar = avatar;
+	}
+
+
 	public Integer getAge() {
 		return age;
 	}

@@ -19,6 +19,7 @@ import javagotchi.controller.menu.MenuController;
  * @author giulia
  *
  */
+
 public class StartMenu implements Menu {
 	private static final double MENU_PERC_WIDTH = 0.30;
 	private static final double MENU_PERC_HEIGHT = 0.30;

@@ -35,13 +35,14 @@ import javafx.application.Platform;
 import javafx.embed.swing.JFXPanel;
 import javafx.stage.Stage;
 import javagotchi.controller.home.HomeController;
+import javagotchi.controller.home.HomeControllerImpl;
 import javagotchi.controller.menu.MenuController;
 import javagotchi.model.Javagotchi;
 import javagotchi.model.JavagotchiImpl;
 import javagotchi.model.information.Avatar;
 import javagotchi.model.information.Gender;
 import javagotchi.model.information.Information;
-import javagotchi.view.home.HomeView;
+import javagotchi.view.home.Home;
 
 public class SavedAvatarMenu<JRadioButtons> implements Menu {
 	private static final Integer MAX_AVATAR=3;
@@ -65,6 +66,11 @@ public class SavedAvatarMenu<JRadioButtons> implements Menu {
 	 * @param controller
 	 * @param view
 	 */
+	
+	public MenuController getController() {
+		return this.controller;
+	}
+
 	public SavedAvatarMenu(final MenuController controller, final View view) {
 		this.view = view;
 		this.controller = controller;
@@ -121,21 +127,22 @@ public class SavedAvatarMenu<JRadioButtons> implements Menu {
 		buttons.stream().forEach(jb -> jb.addActionListener(ac));
 
 		playButton.addActionListener(e -> {
-			if(selection()) {
-				if (buttons.get(pos).isSelected() && listInformation.get(pos).isAlive()) {
-					this.avatarChosen = this.listInformation.get(pos);
-					System.out.println("Avatar scelto:" + this.avatarChosen.getInformation().getName());
-					JFXPanel fxPanel = new JFXPanel();
-			        this.frame.add(fxPanel);
-			        Platform.runLater(() -> {
-			        	HomeView.show(avatarChosen, this);
-			        });
-			        SavedAvatarMenu.this.frame.setVisible(false);
-				} else if (!buttons.get(pos).isSelected()){
-					JOptionPane.showMessageDialog(frame, "You haven't choose any Javagotchi");
-				} else {
-					JOptionPane.showMessageDialog(frame, "This Javagotchi is dead, \n you have to choose another one");
-				}
+
+			if (buttons.get(pos).isSelected() && listInformation.get(pos).isAlive()) {
+				this.avatarChosen = this.listInformation.get(pos);
+				System.out.println("Avatar scelto:" + this.avatarChosen.getInformation().getName());
+				JFXPanel fxPanel = new JFXPanel();
+		        this.frame.add(fxPanel);
+		        Platform.runLater(() -> {
+		        	final HomeController homecontroller = new HomeControllerImpl(avatarChosen, this);
+		        	final Home homeview = new Home(homecontroller);
+		        	homeview.show();
+		        });
+		        SavedAvatarMenu.this.frame.setVisible(false);
+			} else if(!buttons.get(pos).isSelected()){
+				JOptionPane.showMessageDialog(frame, "You haven't choose any Javagotchi");
+			}else {
+				JOptionPane.showMessageDialog(frame, "This Javagotchi is dead, \n you have to choose another one");
 			}
 		});
 

@@ -1,11 +1,6 @@
 package javagotchi.view.menu;
 
-import java.util.List;
-
-import javax.swing.JLabel;
-
 import javagotchi.controller.menu.MenuController;
-import javagotchi.model.Javagotchi;
 
 public class MenuManagerImpl implements MenuManager {
 	private final MenuController controller;
@@ -14,11 +9,12 @@ public class MenuManagerImpl implements MenuManager {
 	private InitMenu initMenu;
 	private MainMenu mainMenu;
 	private InfoMenu info;
-	private SavedAvatarMenu savedAvatarMenu;
+	private SavedAvatarMenu<?> savedAvatarMenu;
+	
 	/**
-	 * this is the constructor for this class
+	 * this is the constructor for this class.
 	 * @param controller
-	 * @param view
+	 * @param view, controller
 	 */
 	public MenuManagerImpl(final MenuController controller, final View view) {
 		this.view = view;
@@ -45,7 +41,7 @@ public class MenuManagerImpl implements MenuManager {
 
 	@Override
 	public final void showSavedAvatarMenu() {
-		this.savedAvatarMenu = new SavedAvatarMenu(controller, view);
+		this.savedAvatarMenu = new SavedAvatarMenu<Object>(controller, view);
 		this.savedAvatarMenu.show();
 	}
 
@@ -53,10 +49,5 @@ public class MenuManagerImpl implements MenuManager {
 	public final void showInfoMenu() {
 		this.info = new InfoMenu(controller, view);
 		this.info.show();
-	}
-	
-	@Override
-	public void showGuideMenu() {
-		// TODO Auto-generated method stub
 	}
 }
