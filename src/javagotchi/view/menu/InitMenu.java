@@ -76,8 +76,9 @@ public class InitMenu implements Menu {
 		
 		frame.addWindowListener(new WindowAdapter() {
 			public void windowClosing(WindowEvent e) {
-				int n = JOptionPane.showConfirmDialog(frame, "Do you really want to quit without saving ?",
-						" Closing application ..", JOptionPane.YES_NO_OPTION);
+				 Object[] options = {"Yes", "No"};
+				int n = JOptionPane.showOptionDialog(frame, "Do you really want to quit without saving ?",
+						" Closing application ..", JOptionPane.YES_NO_OPTION, JOptionPane.QUESTION_MESSAGE, null, options,options[0]);
 				if (n == JOptionPane.YES_OPTION) {
 					System.exit(0);
 				}

@@ -29,7 +29,7 @@ public class MainMenu implements Menu {
 		System.out.println("Creating MainMenu..."); // log for testing
 		this.frame = Optional.of(new JFrame("Menu"));
 		this.frame.get().setSize((int) (screenSize.getWidth() * MENU_PERC_WIDTH), (int) (screenSize.getHeight() * MENU_PERC_HEIGHT));
-		this.frame.get().setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+		this.frame.get().setDefaultCloseOperation(JFrame.DO_NOTHING_ON_CLOSE);
 		final JPanel panel = new JPanel();
 		final JButton selectionButton = new JButton("Saved Avatar");
 		final JButton infoButton = new JButton("Info");

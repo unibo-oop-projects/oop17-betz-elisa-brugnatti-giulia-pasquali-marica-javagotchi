@@ -45,6 +45,9 @@ import javagotchi.model.information.Information;
 import javagotchi.view.home.Home;
 
 public class SavedAvatarMenu<JRadioButtons> implements Menu {
+	private static final String NO_JAVAGOTCHI_SELECTED = "You haven't choose any Javagotchi";
+	private static final String JAVAGOTCHI_DEAD = "This Javagotchi is dead, \n you have to choose another one";
+	private static final String OUT_OF_SPACE ="You have run out of space, \nif you want do create a new Javagotchi, \nyou must delete one";
 	private static final Integer MAX_AVATAR=3;
 	private static final double PERC_WIDTH = 0.6;
 	private static final double PERC_HEIGHT = 0.49;
@@ -81,7 +84,7 @@ public class SavedAvatarMenu<JRadioButtons> implements Menu {
 		this.frame = new JFrame("Tamagotchi  -  Saved Avatar");
 		this.frame.setSize((int) (screenSize.getWidth() * PERC_WIDTH), (int) (screenSize.getHeight() * PERC_HEIGHT));
 
-		this.frame.setDefaultCloseOperation(WindowConstants.EXIT_ON_CLOSE);
+		this.frame.setDefaultCloseOperation(WindowConstants.DO_NOTHING_ON_CLOSE);
 		final JPanel mainPanel = new JPanel();
 		this.avatarPanel = new JPanel(); // cat, fox, panda
 		final JButton playButton = new JButton("PLAY");
@@ -140,9 +143,9 @@ public class SavedAvatarMenu<JRadioButtons> implements Menu {
 		        });
 		        SavedAvatarMenu.this.frame.setVisible(false);
 			} else if(!buttons.get(pos).isSelected()){
-				JOptionPane.showMessageDialog(frame, "You haven't choose any Javagotchi");
+				JOptionPane.showMessageDialog(frame, NO_JAVAGOTCHI_SELECTED);
 			}else {
-				JOptionPane.showMessageDialog(frame, "This Javagotchi is dead, \n you have to choose another one");
+				JOptionPane.showMessageDialog(frame, JAVAGOTCHI_DEAD);
 			}
 		});
 
@@ -155,7 +158,7 @@ public class SavedAvatarMenu<JRadioButtons> implements Menu {
 			@Override
 			public void actionPerformed(final ActionEvent e) {
 				if (listInformation.size() == MAX_AVATAR) {
-					JOptionPane.showMessageDialog(frame, "There is no more space, \nif you want do create a new Javagotchi, \nyou have to delete one");
+					JOptionPane.showMessageDialog(frame, OUT_OF_SPACE);
 				} else {
 					SavedAvatarMenu.this.frame.setVisible(false);
 					System.out.println("Selcting NEW avatar...");
@@ -166,8 +169,8 @@ public class SavedAvatarMenu<JRadioButtons> implements Menu {
 		
 		deleteButton.addActionListener(e -> {
 			if(selection()) {
-				int n = JOptionPane.showConfirmDialog(frame, "Are you sure?", "Question",
-						JOptionPane.YES_NO_OPTION);
+				Object[] options = {"Yes", "No"};
+				int n = JOptionPane.showOptionDialog(frame, "Are you sure?", null , JOptionPane.YES_NO_OPTION, JOptionPane.QUESTION_MESSAGE, null, options, options[0]);
 				if (n == JOptionPane.YES_OPTION) {
 					buttons.forEach(j -> {
 						if (j.isSelected()) {
@@ -179,6 +182,8 @@ public class SavedAvatarMenu<JRadioButtons> implements Menu {
 						}
 					});
 				} 
+			}else {
+				JOptionPane.showMessageDialog(frame, NO_JAVAGOTCHI_SELECTED);
 			}
 		});
 

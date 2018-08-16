@@ -42,7 +42,7 @@ public class InfoManagerImpl implements InfoManager {
 		try (ObjectInputStream objectInputStream = new ObjectInputStream(new BufferedInputStream(new FileInputStream(JAVAGOTCHI_FILE)))) {
 			System.out.println("[JavagotchiManager] information file found.");
 			while ((o = objectInputStream.readObject()) != null) {
-				this.listJavagotchi.add((Javagotchi) o);				
+				this.listJavagotchi.add((Javagotchi) o);
 				o = null;
 			}
 		} catch (FileNotFoundException e2) {
