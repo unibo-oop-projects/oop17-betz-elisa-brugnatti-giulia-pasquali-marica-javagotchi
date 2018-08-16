@@ -1,4 +1,4 @@
-package javagotchi.view.minigame;
+package javagotchi.view.minigame.optionframe;
 
 import java.awt.BorderLayout;
 import java.awt.FlowLayout;
@@ -16,13 +16,14 @@ import javax.swing.table.DefaultTableCellRenderer;
 
 import javagotchi.controller.minigame.main.MiniGame;
 import javagotchi.utility.Utility;
+import javagotchi.view.minigame.AbstractFrameDefault;
 
 /**
  * 
  * @author marica
  *
  */
-public class BestView extends FrameDefault {
+public class BestView extends AbstractFrameDefault {
 
     private static final long serialVersionUID = 4129537195224209315L;
     private static final int WIDTH = 650;
