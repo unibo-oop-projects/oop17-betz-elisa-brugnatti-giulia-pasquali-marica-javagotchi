@@ -2,36 +2,37 @@ package javagotchi.view.minigame;
 
 import javax.swing.SwingUtilities;
 
-import javagotchi.controller.minigame.main.MiniGame;
+import javagotchi.view.minigame.mainview.MiniGameView;
+import javagotchi.view.minigame.menu.MenuMiniGame;
 
 /**
  * 
  * @author marica
  *
  */
-public class ViewImpl implements View {
+public class MiniViewImpl implements MiniView {
 
     /**
      * Constructor for ViewImpl.
      */
     private MenuMiniGame menu;
-    private ViewMiniGame actualGame;
+    private MiniGameView actualGame;
 
     @Override
     public final MenuMiniGame getMainMenu() {
         if (menu == null) {
-            menu = MiniGame.getFactoryController().getFactoryView().createMenu();
+            menu = FactoryView.createMenu();
         }
         return menu;
     }
 
     @Override
-    public final ViewMiniGame getViewMiniGame() {
+    public final MiniGameView getViewMiniGame() {
         return actualGame;
     }
 
     @Override
-    public final void setViewMiniGame(final ViewMiniGame viewMiniGame) {
+    public final void setViewMiniGame(final MiniGameView viewMiniGame) {
         actualGame = viewMiniGame;
     }
 

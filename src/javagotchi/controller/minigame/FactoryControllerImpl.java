@@ -2,8 +2,6 @@ package javagotchi.controller.minigame;
 
 import javagotchi.controller.minigame.audio.Music;
 import javagotchi.controller.minigame.audio.MusicImpl;
-import javagotchi.view.minigame.FactoryView;
-import javagotchi.view.minigame.FactoryViewImpl;
 
 /**
  * 
@@ -11,11 +9,6 @@ import javagotchi.view.minigame.FactoryViewImpl;
  *
  */
 public class FactoryControllerImpl implements FactoryController {
-
-    @Override
-    public final FactoryView getFactoryView() {
-        return new FactoryViewImpl();
-    }
 
     @Override
     public final ControllerMiniGame getControllerMiniGame() {

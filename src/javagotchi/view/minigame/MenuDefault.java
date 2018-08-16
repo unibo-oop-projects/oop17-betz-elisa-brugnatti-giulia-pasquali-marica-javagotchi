@@ -18,7 +18,7 @@ import javagotchi.view.minigame.component.MusicButton;
  * @author marica
  *
  */
-public abstract class MenuDefault extends FrameDefault {
+public abstract class MenuDefault extends AbstractFrameDefault {
 
     private static final long serialVersionUID = 514423340787686491L;
     private static final int WIDTH = 800;
@@ -53,14 +53,14 @@ public abstract class MenuDefault extends FrameDefault {
     }
 
     /**
-     * Gets a instance of {@link FrameDefault.BackgroundImage}.
+     * Gets a instance of {@link AbstractFrameDefault.BackgroundImage}.
      * 
      * @param path
      *            path of image
-     * @return {@link FrameDefault.BackgroundImage}.
+     * @return {@link AbstractFrameDefault.BackgroundImage}.
      */
     protected JPanel getImagePanel(final String path) {
-        final JPanel panelImage = new FrameDefault.BackgroundImage(path, this);
+        final JPanel panelImage = new AbstractFrameDefault.BackgroundImage(path, this);
         this.add(panelImage, BorderLayout.CENTER);
         return panelImage;
     }
