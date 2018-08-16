@@ -35,13 +35,15 @@ import javafx.application.Platform;
 import javafx.embed.swing.JFXPanel;
 import javafx.stage.Stage;
 import javagotchi.controller.home.HomeController;
+import javagotchi.controller.home.HomeControllerImpl;
 import javagotchi.controller.menu.MenuController;
 import javagotchi.model.Javagotchi;
 import javagotchi.model.JavagotchiImpl;
 import javagotchi.model.information.Avatar;
 import javagotchi.model.information.Gender;
 import javagotchi.model.information.Information;
-import javagotchi.view.home.HomeView;
+import javagotchi.view.home.GameArea;
+import javagotchi.view.home.Home;
 
 public class SavedAvatarMenu<JRadioButtons> implements Menu {
 	private static final Integer MAX_AVATAR=3;
@@ -128,7 +130,9 @@ public class SavedAvatarMenu<JRadioButtons> implements Menu {
 					JFXPanel fxPanel = new JFXPanel();
 			        this.frame.add(fxPanel);
 			        Platform.runLater(() -> {
-			        	HomeView.show(avatarChosen, this);
+			        	final HomeController homecontroller = new HomeControllerImpl(avatarChosen, this);
+			        	final GameArea gameArea = new GameArea(new Home(homecontroller));
+			        	gameArea.showArea();
 			        });
 			        SavedAvatarMenu.this.frame.setVisible(false);
 				} else if (!buttons.get(pos).isSelected()){
@@ -179,6 +183,11 @@ public class SavedAvatarMenu<JRadioButtons> implements Menu {
 		this.frame.getContentPane().add(mainPanel);
 		this.frame.setLocationRelativeTo(null);
 	}
+	
+	public MenuController getController() {
+		return this.controller;
+	}
+
 
 	private void setAvatarPanel() {
 		constraint.gridy = 0;

@@ -8,7 +8,7 @@ import javafx.fxml.FXMLLoader;
  * @author elisa
  *
  */
-public interface MyView {
+public interface GameView {
 
     /** 
      * Method to set the FXML Loader.

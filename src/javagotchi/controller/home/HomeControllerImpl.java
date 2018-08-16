@@ -6,6 +6,7 @@ import javafx.application.Platform;
 import javafx.stage.Stage;
 import javagotchi.controller.minigame.main.MainGame;
 import javagotchi.model.Javagotchi;
+import javagotchi.view.home.GameArea;
 import javagotchi.view.home.Home;
 import javagotchi.view.home.Tutorial;
 import javagotchi.view.menu.SavedAvatarMenu;
@@ -94,8 +95,8 @@ public class HomeControllerImpl implements HomeController {
      * Method to call when the action "show tutorial" is performed on the home view.
      */
     public void tutorialHandler() {
-        final Tutorial tutorial = new Tutorial(this.timers);
-        Platform.runLater(() -> tutorial.show());
+        final GameArea gameArea = new GameArea(new Tutorial(this.timers));
+        Platform.runLater(() -> gameArea.showArea());
     }
 
 

@@ -6,8 +6,8 @@ public class InformationImpl implements Information, Serializable {
 	private static final long serialVersionUID = 6317661835084379622L;
 	private String name;
 	private int age;
-	private Gender gender;
-	private Avatar avatar;
+	private final Gender gender;
+	private final Avatar avatar;
 	
 	/**
      * Constructor; it sets the initial field of the Javagotchi.
@@ -30,7 +30,7 @@ public class InformationImpl implements Information, Serializable {
 	 * this method set the name for the Javagotchi
 	 * @param name
 	 */
-	public void setName(String name) {
+	public void setName(final String name) {
 		this.name = name;
 	}
 	/**
