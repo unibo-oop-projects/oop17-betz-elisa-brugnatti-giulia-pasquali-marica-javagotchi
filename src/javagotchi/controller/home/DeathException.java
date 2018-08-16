@@ -51,14 +51,13 @@ public class DeathException extends Exception {
             final Optional<ButtonType> result = alert.showAndWait();
             if (result.get() == menu) {
                 this.hc.getTimers().stop();
-                //MiniGame.getFactoryController().getControllerMiniGame().getSavedData().deleteGameSaved();
                 this.hc.getPreviousPage().getController().writeOnFile();
                 this.hc.getPreviousPage().show();
             } else if (result.get() == exit) {
                 this.hc.getPreviousPage().getController().writeOnFile();
-                //MiniGame.getFactoryController().getControllerMiniGame().getSavedData().deleteGameSaved();
                 System.exit(0);
             }
+            MiniGame.getFactoryController().getControllerMiniGame().getSavedData().deleteGameSaved();
         });
     }
 }
