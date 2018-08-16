@@ -21,18 +21,23 @@ import javagotchi.model.Javagotchi;
  */
 public class InfoManagerImpl implements InfoManager {
 	private String JAVAGOTCHI_FILE;
-	private static String fileName = "InfoTamagotchi.dat";
+	private String fileName = "InfoTamagotchi.dat";
 	private String name;
 	private List<Javagotchi> listJavagotchi;
 	private Object o; 
 
 	/**
 	 * it the constructor with argument for this class
+	 * @param string 
 	 */
 	public InfoManagerImpl() {
 		this.listJavagotchi = new ArrayList<>();  
 		this.o = null;
 		JAVAGOTCHI_FILE = System.getProperty("user.home") + System.getProperty("file.separator") + fileName;
+	}
+	
+	public InfoManagerImpl(String name) {
+		this.fileName = name+fileName;
 	}
 
 

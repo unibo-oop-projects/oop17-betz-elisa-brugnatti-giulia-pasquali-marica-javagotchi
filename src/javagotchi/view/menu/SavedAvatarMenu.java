@@ -170,7 +170,8 @@ public class SavedAvatarMenu<JRadioButtons> implements Menu {
 		deleteButton.addActionListener(e -> {
 			if(selection()) {
 				Object[] options = {"Yes", "No"};
-				int n = JOptionPane.showOptionDialog(frame, "Are you sure?", null , JOptionPane.YES_NO_OPTION, JOptionPane.QUESTION_MESSAGE, null, options, options[0]);
+				int n = JOptionPane.showOptionDialog(frame, "Are you sure?","Question", JOptionPane.YES_NO_OPTION,
+                        JOptionPane.QUESTION_MESSAGE, null, options, options[0]);
 				if (n == JOptionPane.YES_OPTION) {
 					buttons.forEach(j -> {
 						if (j.isSelected()) {

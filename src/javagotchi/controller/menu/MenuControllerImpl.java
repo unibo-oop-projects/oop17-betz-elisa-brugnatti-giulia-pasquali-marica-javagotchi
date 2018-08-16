@@ -104,7 +104,7 @@ public class MenuControllerImpl implements MenuController {
 	public boolean checkName(final String name) {
 		String firstName = "";
 		firstName = name;
-		return ((firstName.equals("")  ? false : true) && firstName.chars().allMatch(Character::isLetter));
+		return ((firstName.equals("")  ? false : true) && firstName.chars().allMatch(Character::isLetter)) && this.listJavagotchi.stream().noneMatch(e -> e.getInformation().getName().equals(name));
 	}
 	
 	@Override

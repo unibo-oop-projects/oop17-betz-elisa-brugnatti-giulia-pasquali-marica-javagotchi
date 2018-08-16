@@ -134,7 +134,7 @@ public class InitMenu implements Menu {
 				InitMenu.this.controller.setUserAvatarChoices(InitMenu.this.name, InitMenu.this.selectedAvatar, InitMenu.this.selectedGender);
 				view.getMenuManager().showMainMenu();
 			} else {
-				JOptionPane.showMessageDialog(frame, "This not a name...");
+				JOptionPane.showMessageDialog(frame, "This name is not valid...");
 			}
 		});
 				
