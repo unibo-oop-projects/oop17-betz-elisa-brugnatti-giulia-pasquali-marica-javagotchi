@@ -14,21 +14,25 @@ import javagotchi.model.needs.NeedsImpl;
  *
  */
 public class JavagotchiImpl implements Javagotchi, Serializable {
-	/**
-	 * 
-	 */
 	private static final long serialVersionUID = -3415353151607677561L;
 	private final Information information;
 	private final Needs needs;
 	private boolean alive;
-	
-	public JavagotchiImpl(String name, Gender gender, Avatar avatar) {
+	/**
+	 * 
+	 * @param name
+	 * @param gender
+	 * @param avatar
+	 */
+	public JavagotchiImpl(final String name, final Gender gender, final Avatar avatar) {
 		information = new InformationImpl(name, gender, avatar);
 		needs = new NeedsImpl();
 		alive = true;
 	}
 
-
+	/**
+	 * 
+	 */
 	public Information getInformation() {
 		return information;
 	}
@@ -36,12 +40,6 @@ public class JavagotchiImpl implements Javagotchi, Serializable {
 	public Needs getNeeds() {
 		return this.needs;
 	}
-
-	/*public void setInfo(final String name, final Gender gender, final Avatar avatar) {
-		this.information.setName(name);
-		this.information.setGender(gender);
-		this.information.setAvatar(avatar);
-	}*/
 
 	/**
 	 * Method to feed the javagotchi. It increases the Hunger and the Happiness 

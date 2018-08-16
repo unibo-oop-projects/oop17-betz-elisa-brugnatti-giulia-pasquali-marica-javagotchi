@@ -3,23 +3,15 @@ package javagotchi.controller.menu;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.util.ArrayList;
-import java.util.Collection;
-import java.util.Collections;
-import java.util.LinkedList;
 import java.util.List;
-import java.util.stream.Collectors;
 import java.util.stream.IntStream;
-import java.util.stream.Stream;
 
 import javagotchi.model.Javagotchi;
 import javagotchi.model.JavagotchiImpl;
 import javagotchi.model.information.Avatar;
 import javagotchi.model.information.Gender;
-import javagotchi.model.information.Information;
 import javagotchi.view.menu.MenuManager;
-import javagotchi.view.menu.MenuManagerImpl;
 import javagotchi.view.menu.View;
-import javagotchi.view.menu.ViewImpl;
 
 public class MenuControllerImpl implements MenuController {
 	private static final MenuControllerImpl SINGLETON = new MenuControllerImpl();
@@ -42,7 +34,6 @@ public class MenuControllerImpl implements MenuController {
     @Override
 	public final void setUserAvatarChoices(final String name, final Avatar avatar, final Gender gender) {
 		model = new JavagotchiImpl(name, gender, avatar);
-		view.startTimer(avatar);
 		this.addAvatarToList(model);
 		this.model.getInformation().getOlder();
 	}
@@ -95,9 +86,7 @@ public class MenuControllerImpl implements MenuController {
 
 	@Override
 	public final void resumeFile() {
-		this.listJavagotchi = this.infoManager.resumeFile();
-		this.listJavagotchi.stream().forEach(l -> this.avatarUnavailable.add(l.getInformation().getAvatar().toString()));
-		//this.listJavagotchi.stream().forEach(l -> this.view.startTimer(l.getInformation().getAvatar()));
+		this.listJavagotchi = (List<Javagotchi>) this.infoManager.resumeFile();
 	}
 	
 	private final ActionListener getOlder = new ActionListener() {
@@ -126,5 +115,4 @@ public class MenuControllerImpl implements MenuController {
 	public final List<String> getListAvatarUnavailable() {
 		return this.avatarUnavailable;
 	}
-
 }

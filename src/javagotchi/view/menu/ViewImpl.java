@@ -1,30 +1,23 @@
 package javagotchi.view.menu;
 
 import java.awt.Dimension;
-import java.awt.Image;
 import java.awt.Toolkit;
-import java.awt.image.BufferedImage;
-import java.awt.image.BufferedImageOp;
-import java.io.IOException;
 import java.net.URL;
 import java.util.ArrayList;
 import java.util.List;
-
-import javax.imageio.ImageIO;
 import javax.swing.ImageIcon;
-import javax.swing.JDialog;
-import javax.swing.JFrame;
 import javax.swing.JLabel;
-import javax.swing.JOptionPane;
-import javax.swing.JPanel;
 import javax.swing.Timer;
-
 import javagotchi.controller.menu.MenuController;
-import javagotchi.controller.menu.MenuControllerImpl;
 import javagotchi.model.Javagotchi;
-import javagotchi.model.JavagotchiImpl;
 import javagotchi.model.information.Avatar;
-
+/**
+ * 
+ * @author giulia
+ *
+ * @param <JRadioButtons>
+ * @param <Constraint>
+ */
 public class ViewImpl<JRadioButtons, Constraint> implements View {
 	private final Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();
 	private static final double WIDTH_PERC = 0.5;
@@ -40,7 +33,10 @@ public class ViewImpl<JRadioButtons, Constraint> implements View {
 	private List<JLabel> imagesGenderLabelList = new ArrayList<JLabel>();
 	private List<String> avatarNameList = new ArrayList<>();
 	private List<Javagotchi> informationList = new ArrayList<>();
-	
+	/**
+	 * 
+	 * @param controller
+	 */
 	public ViewImpl(final MenuController controller) {
 		this.controller =  controller;
 		menu = new MenuManagerImpl(controller, this);
@@ -48,14 +44,12 @@ public class ViewImpl<JRadioButtons, Constraint> implements View {
 		foxTimer = new Timer(DELAY, controller.getGetOlder());
 		catTimer = new Timer(DELAY, controller.getGetOlder());
 		pandaTimer = new Timer(DELAY, controller.getGetOlder());
-		
-		final String catURL = "res/javagotchi/cat.gif";
+		final URL catURL = ViewImpl.class.getResource("/javagotchi/cat.gif");
+		final URL pandaURL = ViewImpl.class.getResource("/javagotchi/panda.gif");
+		final URL foxURL = ViewImpl.class.getResource("/javagotchi/fox.gif");
 		final ImageIcon cat = new ImageIcon(catURL);
-		final String pandaURL = "res/javagotchi/panda.gif";
 		final ImageIcon panda = new ImageIcon(pandaURL);
-		final String foxURL = "res/javagotchi/fox.gif";
 		final ImageIcon fox = new ImageIcon(foxURL);
-		
 		JLabel imageFox = new JLabel();
 		imageFox.setIcon(fox);
 		JLabel imagePanda = new JLabel();
@@ -65,18 +59,16 @@ public class ViewImpl<JRadioButtons, Constraint> implements View {
 		imagesAvatarLabelList.add(imageFox);
 		imagesAvatarLabelList.add(imagePanda);
 		imagesAvatarLabelList.add(imageCat);
-		
-		final String femaleURL = "src/javagotchi/view/home/female.gif";
-		final ImageIcon female = new ImageIcon(catURL);
+		final String femaleURL = "res/javagotchi/controller/home/female.png";
+		final ImageIcon female = new ImageIcon(femaleURL);
 		JLabel imageFemale = new JLabel();
-		
-		final String maleURL = "src/javagotchi/view/home/male.gif";
-		final ImageIcon male = new ImageIcon(catURL);
+		imageFemale.setIcon(female);
+		final String maleURL = "res/javagotchi/controller/home/male.png";
+		final ImageIcon male = new ImageIcon(maleURL);
 		JLabel imageMale = new JLabel();
-		
+		imageMale.setIcon(male);
 		imagesGenderLabelList.add(imageMale);
 		imagesGenderLabelList.add(imageFemale);
-		
 		avatarNameList.add(Avatar.FOX.toString());
 		avatarNameList.add(Avatar.PANDA.toString());
 		avatarNameList.add(Avatar.CAT.toString());
@@ -89,7 +81,7 @@ public class ViewImpl<JRadioButtons, Constraint> implements View {
 	
 	@Override
 	public final List<JLabel> getImagesGenderList() {
-		return this.imagesAvatarLabelList;
+		return this.imagesGenderLabelList;
 	}
 
 	@Override
@@ -106,6 +98,10 @@ public class ViewImpl<JRadioButtons, Constraint> implements View {
 	public final void setMenu(final MenuManager menu) {
 		this.menu = menu;
 	}
+	/**
+	 * 
+	 * @return
+	 */
 	@SuppressWarnings("rawtypes") 
 	public ViewImpl getView() {
 		return this;

@@ -34,7 +34,12 @@ public class InfoMenu implements Menu {
 	private Optional<JFrame> frame;
 	private MenuController controller;
 	private View view;
-
+	
+	/**
+	 * this is the constructor for this class
+	 * @param controller
+	 * @param view
+	 */
 	public InfoMenu(final MenuController controller, final View view) {
 		this.view = view;
 		this.controller = controller;
@@ -79,7 +84,7 @@ public class InfoMenu implements Menu {
 	}
 
 	@Override
-	public void show() {
+	public final void show() {
 		if (this.frame.isPresent()) {
 			this.frame.get().setVisible(true);
 			System.out.println("Showing StatsMenu...");
