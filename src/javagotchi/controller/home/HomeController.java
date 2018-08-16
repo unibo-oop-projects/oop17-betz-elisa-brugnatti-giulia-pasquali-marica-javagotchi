@@ -1,25 +1,71 @@
 package javagotchi.controller.home;
 
-import javafx.fxml.FXMLLoader;
-import javafx.scene.layout.Pane;
 import javafx.stage.Stage;
+import javagotchi.model.Javagotchi;
+import javagotchi.view.home.Home;
+import javagotchi.view.menu.SavedAvatarMenu;
 
+/**
+ * Controller interface.
+ * 
+ * @author elisa
+ *
+ */
 public interface HomeController {
 
-	Stage getStage();
-	
-	Pane getRoot();
-	
-	Timers getTimers();
-	
-	void setRoot(FXMLLoader loader);
-	
-	void updateBars();
-	
-	void updateAge();
-	
-	void checkLiveness();
-	
-	void init();
-	
+    /**
+     * Getter for the javagotchi.
+     * @return the home controller javagotchi.
+     */
+    Javagotchi getJavagotchi();
+
+
+    /**
+     * Getter for the previous page.
+     * @return the previous page.
+     */
+    SavedAvatarMenu<?> getPreviousPage();
+
+
+    /**
+     * Getter for the timers.
+     * @return the home controller timers.
+     */
+    Timers getTimers();
+
+
+    /**
+     * Method to initialize and start timers.
+     * @param homeview the home view that timers will update in the time
+     */
+    void startTimers(Home homeview);
+
+
+    /**
+     * Method to call when the action "play" is performed on the home view.
+     */
+    void playHandler();
+
+
+    /**
+     * Method to call when the action "go back" is performed on the home view.
+     * It takes the Stage as an argument to close it.
+     * @param stage  the stage to be closed
+     */
+    void backHandler(Stage stage);
+
+
+    /**
+     * Method to call when the action "show tutorial" is performed on the home view.
+     */
+    void tutorialHandler();
+
+
+    /**
+     * Method to check if the javagotchi is alive. 
+     * @throws DeathException if the javagotchi is dead.
+     */
+    void checkLiveness() throws DeathException;
+
+
 }

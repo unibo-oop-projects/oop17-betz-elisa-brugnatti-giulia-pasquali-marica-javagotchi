@@ -1,59 +1,65 @@
 package javagotchi.model;
 
-import javagotchi.model.information.Avatar;
-import javagotchi.model.information.Gender;
 import javagotchi.model.information.Information;
 import javagotchi.model.needs.Needs;
 
 /**
- * Javagotchi interface.
- *
+ * @author giulia, elisa
  */
 public interface Javagotchi {
 
-	Information getInformation();
-	
-	Needs getNeeds();
-	
-	//void setInfo(String name, Gender gender, Avatar avatar);
+    /**
+     * Getter for the information.
+     * @return javagotchi's information.
+     */
+    Information getInformation();
 
-	/**
-	 * Method to play with the javagotchi. It increases the Happiness but makes the
-	 * Energy, the Cleanliness, the Discipline and the Hunger drop.
-	 */
-	void play();
+    /**
+     * Getter for the needs.
+     * @return javagotchi's needs.
+     */
+    Needs getNeeds();
 
-	/**
-	 * Method to cure the javagotchi. It increases the Health but makes the
-	 * Happiness drop.
-	 */
-	void cure();
+    /**
+     * Method to feed the javagotchi. It increases the Hunger and the Happiness. 
+     * 
+     */
+    void feed();
 
-	/**
-	 * Method to clean the javagotchi. It increases the Cleanliness but makes the
-	 * Happiness drop.
-	 */
-	void clean();
+    /**
+     * Method to cure the javagotchi. It increases the Health but makes the
+     * Happiness drop.
+     */
+    void cure();
 
-	/**
-	 * Method to make the javagotchi sleep. It increases the Energy but makes the
-	 * Hunger drop.
-	 */
-	void sleep();
+    /**
+     * Method to clean the javagotchi. It increases the Cleanliness and the Happiness.
+     */
+    void clean();
 
-	/**
-	 * Method to feed the javagotchi. It increases the Hunger and the Happiness but
-	 * makes the Cleanliness drop.
-	 */
-	void feed();
+    /**
+     * Method to make the javagotchi sleep. It increases the Energy but makes the
+     * Hunger drop.
+     */
+    void sleep();
 
-	/**
-	 * Method to scold the javagotchi. It increases the Discipline but makes the
-	 * Happiness drop.
-	 */
-	void scold();
-	
-	boolean isAlive();
+    /**
+     * Method to scold the javagotchi. It increases the Discipline 
+     * but makes the Happiness drop.
+     */
+    void scold();
+
+    /**
+     * Method to play with the javagotchi. It increases the Happiness but makes the
+     * Energy, the Cleanliness, the Discipline and the Hunger drop.
+     */
+    void play();
+
+    /**
+     * Method to check if the javagotchi is alive.
+     * @return the value of the field 'alive'
+     */
+    boolean isAlive();
 
 }
 
