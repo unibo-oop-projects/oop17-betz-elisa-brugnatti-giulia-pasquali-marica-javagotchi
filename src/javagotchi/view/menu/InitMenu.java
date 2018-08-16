@@ -46,7 +46,7 @@ import javagotchi.model.information.Gender;
 
 public class InitMenu implements Menu {
 	private static final double NEWGAME_PERC_WIDTH = 0.6;
-	private static final double NEWGAME_PERC_HEIGHT = 0.58;
+	private static final double NEWGAME_PERC_HEIGHT = 0.9;//0.58;
 	private final Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();
 	private final View view;
 	private final MenuController controller;
@@ -61,8 +61,9 @@ public class InitMenu implements Menu {
 		System.out.println("Creating Init menu...");
 		this.controller = controller;
 		this.view = view;
-		this.listAvatarUnavailable = this.controller.getListUnavatarAvailable();
+		this.listAvatarUnavailable = this.controller.getListAvatarUnavailable();
 		List<JLabel> imagesLabel = view.getImagesAvatarList();
+		List<JLabel> imagesGenderLabel = view.getImagesGenderList();
 		JTextField textField;
 		Iterator<String> avatarNameList = view.getListAvatarName().iterator();
 		
@@ -125,7 +126,7 @@ public class InitMenu implements Menu {
 		};
 
 		// save button
-		saveButton.addActionListener(e-> {
+		saveButton.addActionListener(e -> {
 			if (controller.checkName(textField.getText())) {
 				name = textField.getText();
 				InitMenu.this.frame.setVisible(false);
@@ -165,7 +166,10 @@ public class InitMenu implements Menu {
 			avatarPanel.add(e, constraint);
 			constraint.gridx++;
 		});
-
+		/*imagesGenderLabel.forEach(e->{
+			avatarPanel.add(e, constraint);
+			constraint.gridy++;
+		});*/
 		constraint.gridx = 0; // column1 in order to alli
 		constraint.gridy++; // row 2
 		genderPanel.add(femaleButton, constraint);

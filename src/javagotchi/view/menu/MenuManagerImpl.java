@@ -15,7 +15,11 @@ public class MenuManagerImpl implements MenuManager {
 	private MainMenu mainMenu;
 	private InfoMenu info;
 	private SavedAvatarMenu savedAvatarMenu;
-
+	/**
+	 * this is the constructor for this class
+	 * @param controller
+	 * @param view
+	 */
 	public MenuManagerImpl(final MenuController controller, final View view) {
 		this.view = view;
 		this.controller = controller;
@@ -24,29 +28,29 @@ public class MenuManagerImpl implements MenuManager {
 	}
 
 	@Override
-	public void showStartMenu() {
+	public final void showStartMenu() {
 		this.startMenu.show();
 	}
 
 	@Override
-	public void showInitMenu() {
+	public final void showInitMenu() {
 		this.initMenu = new InitMenu(controller, view);
 		this.initMenu.show();
 	}
 
 	@Override
-	public void showMainMenu() {
+	public final void showMainMenu() {
 		this.mainMenu.show();
 	}
 
 	@Override
-	public void showSavedAvatarMenu() {
+	public final void showSavedAvatarMenu() {
 		this.savedAvatarMenu = new SavedAvatarMenu(controller, view);
 		this.savedAvatarMenu.show();
 	}
 
 	@Override
-	public void showInfoMenu() {
+	public final void showInfoMenu() {
 		this.info = new InfoMenu(controller, view);
 		this.info.show();
 	}

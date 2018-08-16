@@ -1,15 +1,12 @@
 package javagotchi.view.menu;
 
-import java.awt.BorderLayout;
 import java.awt.Dimension;
 import java.awt.GridBagConstraints;
 import java.awt.GridBagLayout;
-import java.awt.Image;
 import java.awt.Insets;
 import java.awt.Toolkit;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
-import java.util.Optional;
 
 import javax.swing.JButton;
 import javax.swing.JFrame;
@@ -17,21 +14,29 @@ import javax.swing.JPanel;
 import javax.swing.border.TitledBorder;
 
 import javagotchi.controller.menu.MenuController;
-import javagotchi.utility.Utility;
-
+/**
+ * 
+ * @author giulia
+ *
+ */
 public class StartMenu implements Menu {
 	private static final double MENU_PERC_WIDTH = 0.30;
 	private static final double MENU_PERC_HEIGHT = 0.30;
 	private final Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();
-	private Optional<JFrame> frame;
+	private JFrame frame;
 	private View view;
-
-	public StartMenu(MenuController controller, View view) {
+	private final MenuController controller;
+	/**
+	 * this is the constructor for this class
+	 * @param controller
+	 * @param view
+	 */
+	public StartMenu(final MenuController controller, View view) {
 		System.out.println("Creating StartMenu...");
-		this.frame = Optional.of(new JFrame("Tamagotchi"));
-		this.frame.get().setSize((int) (screenSize.getWidth() * MENU_PERC_WIDTH), (int) (screenSize.getHeight() * MENU_PERC_HEIGHT));
-		this.frame.get().setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-
+		this.frame = new JFrame("Tamagotchi");
+		this.frame.setSize((int) (screenSize.getWidth() * MENU_PERC_WIDTH), (int) (screenSize.getHeight() * MENU_PERC_HEIGHT));
+		this.frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+		this.controller = controller;
 		final JPanel panel = new JPanel();
 		
 		final JButton startButton = new JButton("NEW GAME ");
@@ -41,7 +46,7 @@ public class StartMenu implements Menu {
 		startButton.addActionListener(new ActionListener() {
 			@Override
 			public void actionPerformed(final ActionEvent e) {
-				StartMenu.this.frame.get().setVisible(false);
+				StartMenu.this.frame.setVisible(false);
 				view.getMenuManager().showInitMenu();
 				controller.getInfoManager().writeNewInfoFile();
 			}
@@ -59,9 +64,9 @@ public class StartMenu implements Menu {
 			@Override
 			public void actionPerformed(final ActionEvent e) {
 				System.out.println("resume the game...");
-				StartMenu.this.frame.get().setVisible(false);
 				controller.resumeFile();
-				view.getMenuManager().showSavedAvatarMenu();
+	     		StartMenu.this.frame.setVisible(false);
+	     		view.getMenuManager().showSavedAvatarMenu();
 			}
 		});
 
@@ -84,17 +89,15 @@ public class StartMenu implements Menu {
 		constraints.fill = GridBagConstraints.NONE;
 		panel.add(exitButton, constraints);
 
-		this.frame.get().setResizable(false);
-		this.frame.get().getContentPane().add(panel);
-		this.frame.get().setLocationRelativeTo(null);
+		this.frame.setResizable(false);
+		this.frame.getContentPane().add(panel);
+		this.frame.setLocationRelativeTo(null);
 	}
 
 	@Override
-	public void show() {
-		if (this.frame.isPresent()) {
-			this.frame.get().setVisible(true);
-			System.out.println("Showing StartMenu...");
-			return;
-		}
+	public final void show() {
+		this.frame.setVisible(true);
+		System.out.println("Showing StartMenu...");
+		return;
 	}
 }
