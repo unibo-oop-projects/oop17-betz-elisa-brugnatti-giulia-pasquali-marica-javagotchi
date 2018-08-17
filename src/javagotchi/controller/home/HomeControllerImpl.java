@@ -4,7 +4,8 @@ import javax.swing.SwingUtilities;
 
 import javafx.application.Platform;
 import javafx.stage.Stage;
-import javagotchi.controller.minigame.main.MainGame;
+import javagotchi.controller.minigame.main.MiniGame;
+import javagotchi.controller.minigame.main.MiniGameImpl;
 import javagotchi.model.Javagotchi;
 import javagotchi.view.home.GameArea;
 import javagotchi.view.home.Home;
@@ -73,8 +74,8 @@ public class HomeControllerImpl implements HomeController {
     public void playHandler() {
         this.javagotchi.play();
         this.timers.stop();
-        final MainGame mg = new MainGame(this);
-        SwingUtilities.invokeLater(() -> mg.start());
+        final MiniGame mg = new MiniGameImpl(this);
+        SwingUtilities.invokeLater(() -> new Thread(mg).start());
     }
 
 
