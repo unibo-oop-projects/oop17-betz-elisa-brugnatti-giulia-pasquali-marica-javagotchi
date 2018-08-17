@@ -2,7 +2,6 @@ package javagotchi.controller.menu;
 
 import java.util.List;
 
-import javagotchi.model.Javagotchi;
 
 /**
  * This interface models a manager to save a list of Javagotchi objects on a file in the home directory of the user.

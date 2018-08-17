@@ -2,10 +2,7 @@ package javagotchi.view.menu;
 
 import java.awt.BorderLayout;
 import java.awt.Dimension;
-import java.awt.GridLayout;
 import java.awt.Toolkit;
-import java.awt.event.ActionEvent;
-import java.awt.event.ActionListener;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
@@ -15,25 +12,22 @@ import javax.swing.JFrame;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.JTable;
-import javax.swing.WindowConstants;
 import javax.swing.border.TitledBorder;
 
 import javagotchi.controller.menu.MenuController;
-import javagotchi.controller.menu.InfoManager;
-import javagotchi.controller.menu.InfoManagerImpl;
 import javagotchi.model.Javagotchi;
-import javagotchi.model.information.Avatar;
-import javagotchi.model.information.Information;
-
+/**
+ * 
+ * @author giulia
+ *
+ */
 public class InfoMenu implements Menu {
 	private static final double MENU_PERC_WIDTH = 0.32;
 	private static final double MENU_PERC_HEIGHT = 0.30;
-	private static final int TABLES_NUM = 1;
 
 	private final Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();
-	private Optional<JFrame> frame;
-	private MenuController controller;
-	private View view;
+	private final Optional<JFrame> frame;
+	private final View view;
 	
 	/**
 	 * this is the constructor for this class
@@ -42,31 +36,30 @@ public class InfoMenu implements Menu {
 	 */
 	public InfoMenu(final MenuController controller, final View view) {
 		this.view = view;
-		this.controller = controller;
-		JPanel mainPanel = new JPanel();
-		JPanel controlPanel = new JPanel();
+		final JPanel mainPanel = new JPanel();
+		final JPanel controlPanel = new JPanel();
 
 		final JButton backButton = new JButton("BACK");
 		controlPanel.add(backButton);
 
 		List<Javagotchi> infoList = new ArrayList<>();
-		infoList = this.controller.getListJavagotchi();
+		infoList = controller.getListJavagotchi();
 		System.out.println("Creating InfoMenu...");
 		this.frame = Optional.of(new JFrame("Tamagotchi - Information"));
 		this.frame.get().setSize((int) (screenSize.getWidth() * MENU_PERC_WIDTH),
 				(int) (screenSize.getHeight() * MENU_PERC_HEIGHT));
 		this.frame.get().setDefaultCloseOperation(JFrame.DO_NOTHING_ON_CLOSE);
 
-		List<InfoTableLine> lines = new ArrayList<>();
+		final List<InfoTableLine> lines = new ArrayList<>();
 		infoList.forEach(e -> {
 			lines.add(new InfoTableLine(e.getInformation().getName(), e.getInformation().getAvatar().toString(),
 					e.getInformation().getGender().toString(), e.getInformation().getAge(), e.isAlive()));
 		});
 		
-		InfoTableModel tableModel = new InfoTableModel(lines, controller);
-		JTable valuesTable = new JTable(tableModel);
+		final InfoTableModel tableModel = new InfoTableModel(lines, controller);
+		final JTable valuesTable = new JTable(tableModel);
 
-		JScrollPane scrc1 = new JScrollPane(valuesTable);
+		final JScrollPane scrc1 = new JScrollPane(valuesTable);
 		scrc1.setBorder(new TitledBorder("Tamagotchi - Information"));
 		mainPanel.add(scrc1);
 

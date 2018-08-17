@@ -24,20 +24,17 @@ public class StartMenu implements Menu {
 	private static final double MENU_PERC_WIDTH = 0.30;
 	private static final double MENU_PERC_HEIGHT = 0.30;
 	private final Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();
-	private JFrame frame;
-	private View view;
-	private final MenuController controller;
+	private final JFrame frame;
 	/**
 	 * this is the constructor for this class
 	 * @param controller
 	 * @param view
 	 */
-	public StartMenu(final MenuController controller, View view) {
+	public StartMenu(final MenuController controller, final View view) {
 		System.out.println("Creating StartMenu...");
 		this.frame = new JFrame("Tamagotchi");
 		this.frame.setSize((int) (screenSize.getWidth() * MENU_PERC_WIDTH), (int) (screenSize.getHeight() * MENU_PERC_HEIGHT));
 		this.frame.setDefaultCloseOperation(JFrame.DO_NOTHING_ON_CLOSE);
-		this.controller = controller;
 		final JPanel panel = new JPanel();
 		
 		final JButton startButton = new JButton("NEW GAME ");
@@ -99,6 +96,5 @@ public class StartMenu implements Menu {
 	public final void show() {
 		this.frame.setVisible(true);
 		System.out.println("Showing StartMenu...");
-		return;
 	}
 }

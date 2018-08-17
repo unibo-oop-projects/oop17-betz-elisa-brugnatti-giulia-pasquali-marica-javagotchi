@@ -2,33 +2,20 @@ package javagotchi.view.menu;
 
 import java.awt.BorderLayout;
 import java.awt.Color;
-import java.awt.Component;
 import java.awt.Dimension;
-import java.awt.Font;
 import java.awt.GridBagConstraints;
 import java.awt.GridBagLayout;
 import java.awt.Insets;
 import java.awt.Toolkit;
-import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.awt.event.WindowAdapter;
 import java.awt.event.WindowEvent;
-import java.net.URL;
-import java.text.NumberFormat;
-import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
-import java.util.Optional;
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
 import java.util.stream.Collectors;
 import java.util.stream.IntStream;
-
 import javax.swing.ButtonGroup;
-import javax.swing.ImageIcon;
 import javax.swing.JButton;
-import javax.swing.JDialog;
-import javax.swing.JFormattedTextField;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JOptionPane;
@@ -42,32 +29,37 @@ import javax.swing.text.BadLocationException;
 import javax.swing.text.PlainDocument;
 
 import javagotchi.controller.menu.MenuController;
-import javagotchi.model.Javagotchi;
 import javagotchi.model.information.Avatar;
 import javagotchi.model.information.Gender;
-
+/**
+ * 
+ * @author giulia
+ *
+ */
 public class InitMenu implements Menu {
 	private static final double NEWGAME_PERC_WIDTH = 0.6;
 	private static final double NEWGAME_PERC_HEIGHT = 0.58;
 	private final Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();
-	private final View view;
 	private final MenuController controller;
-	private JFrame frame;
+	private final JFrame frame;
 	private Gender selectedGender;
 	private Avatar selectedAvatar;
 	private final List<JRadioButton> buttons;
 	private String name;
-	private List<String> listAvatarUnavailable;	
-
+	private final List<String> listAvatarUnavailable;	
+	/**
+	 * This is the constructor for this class
+	 * @param controller
+	 * @param view
+	 */
 	public InitMenu(final MenuController controller, final View view) {
 		System.out.println("Creating Init menu...");
 		this.controller = controller;
-		this.view = view;
 		this.listAvatarUnavailable = this.controller.getListAvatarUnavailable();
-		List<JLabel> imagesLabel = view.getImagesAvatarList();
-		List<JLabel> imagesGenderLabel = view.getImagesGenderList();
+		final List<JLabel> imagesLabel = view.getImagesAvatarList();
+		final List<JLabel> imagesGenderLabel = view.getImagesGenderList();
 		JTextField textField;
-		Iterator<String> avatarNameList = view.getListAvatarName().iterator();
+		final Iterator<String> avatarNameList = view.getListAvatarName().iterator();
 		
 		textField = new JTextField(30);
 		
@@ -77,9 +69,9 @@ public class InitMenu implements Menu {
 		this.frame.setDefaultCloseOperation(WindowConstants.DO_NOTHING_ON_CLOSE);
 		
 		frame.addWindowListener(new WindowAdapter() {
-			public void windowClosing(WindowEvent e) {
-				 Object[] options = {"Yes", "No"};
-				int n = JOptionPane.showOptionDialog(frame, "Do you really want to quit without saving ?",
+			public void windowClosing(final WindowEvent e) {
+				final Object[] options = {"Yes", "No"};
+				final int n = JOptionPane.showOptionDialog(frame, "Do you really want to quit without saving ?",
 						" Closing application ..", JOptionPane.YES_NO_OPTION, JOptionPane.QUESTION_MESSAGE, null, options,options[0]);
 				if (n == JOptionPane.YES_OPTION) {
 					System.exit(0);
@@ -121,7 +113,7 @@ public class InitMenu implements Menu {
 		femaleButton.addActionListener(e -> InitMenu.this.selectedGender = Gender.FEMALE);
 
 		// avatar
-		ActionListener ac = e -> {
+		final ActionListener ac = e -> {
 			final JRadioButton jb = (JRadioButton) e.getSource();
 			if (jb.isSelected()) {
 				setSelection(jb);
@@ -188,7 +180,7 @@ public class InitMenu implements Menu {
 		mainPanel.add(avatarPanel, BorderLayout.CENTER);
 		mainPanel.add(namePanel, BorderLayout.NORTH);
 
-		JPanel settingPanel = new JPanel();
+		final JPanel settingPanel = new JPanel();
 		settingPanel.add(saveButton);
 		mainPanel.add(settingPanel, BorderLayout.SOUTH);
 
@@ -206,13 +198,12 @@ public class InitMenu implements Menu {
 	public final void show() {
 		this.frame.setVisible(true);
 		System.out.println("Showing New Game menu...");
-		return;
 	}
 
 	class JTextFieldLimit extends PlainDocument { // limita il numero di carattere che è possibile inserire nel
 													// textField del nome dell'avatar
 		private static final long serialVersionUID = 1L;
-		private int limit;
+		private final int limit;
 
 		JTextFieldLimit(final int limit) {
 			super();
@@ -225,7 +216,7 @@ public class InitMenu implements Menu {
 			}
 		}
 	}
-	private void setSelection(JRadioButton jb) {
+	private void setSelection(final JRadioButton jb) {
 		if (jb.getText().equals(Avatar.PANDA.toString())) {
 			this.selectedAvatar = Avatar.PANDA;
 		} else if (jb.getText().equals(Avatar.CAT.toString())) {

@@ -14,18 +14,20 @@ import javax.swing.JFrame;
 import javax.swing.JPanel;
 import javax.swing.border.TitledBorder;
 
-import javagotchi.controller.menu.MenuController;
 
 public class MainMenu implements Menu {
 
 	private static final double MENU_PERC_WIDTH = 0.30;
 	private static final double MENU_PERC_HEIGHT = 0.30;
 	private final Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();
-	private Optional<JFrame> frame;
-	private View view;
+	private final Optional<JFrame> frame;
 
-	public MainMenu(final MenuController controller, final View view) {
-		this.view = view;
+	/**
+	 * This is the constructor for this class
+	 * @param controller
+	 * @param view
+	 */
+	public MainMenu(final View view) {
 		System.out.println("Creating MainMenu..."); // log for testing
 		this.frame = Optional.of(new JFrame("Menu"));
 		this.frame.get().setSize((int) (screenSize.getWidth() * MENU_PERC_WIDTH), (int) (screenSize.getHeight() * MENU_PERC_HEIGHT));

@@ -24,7 +24,7 @@ final class JVApplication {
             @Override
             public void run() {
                 final MenuController controller = MenuControllerImpl.getControllerImpl();
-                final View view = new ViewImpl<Object, Object>(controller);
+                final View view = new ViewImpl(controller);
                 controller.registerView(view);
                 view.getMenuManager().showStartMenu();
                 System.out.println("Starting Tamagotchi application...");

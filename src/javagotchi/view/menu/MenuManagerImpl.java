@@ -5,11 +5,11 @@ import javagotchi.controller.menu.MenuController;
 public class MenuManagerImpl implements MenuManager {
 	private final MenuController controller;
 	private final View view;
-	private StartMenu startMenu;
+	private final StartMenu startMenu;
+	private final MainMenu mainMenu;
 	private InitMenu initMenu;
-	private MainMenu mainMenu;
 	private InfoMenu info;
-	private SavedAvatarMenu<?> savedAvatarMenu;
+	private SavedAvatarMenu savedAvatarMenu;
 	
 	/**
 	 * this is the constructor for this class.
@@ -20,7 +20,7 @@ public class MenuManagerImpl implements MenuManager {
 		this.view = view;
 		this.controller = controller;
 		this.startMenu = new StartMenu(this.controller, view);
-		this.mainMenu = new MainMenu(this.controller, view);
+		this.mainMenu = new MainMenu(this.view);
 	}
 
 	@Override
@@ -41,7 +41,7 @@ public class MenuManagerImpl implements MenuManager {
 
 	@Override
 	public final void showSavedAvatarMenu() {
-		this.savedAvatarMenu = new SavedAvatarMenu<Object>(controller, view);
+		this.savedAvatarMenu = new SavedAvatarMenu(controller, view);
 		this.savedAvatarMenu.show();
 	}
 
