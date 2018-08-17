@@ -27,15 +27,17 @@ public class InfoManagerImpl implements InfoManager {
 
 	/**
 	 * it the constructor with argument for this class
-	 * @param string 
 	 */
 	public InfoManagerImpl() {
 		this.list = new ArrayList<>();  
 		this.o = null;
 		JAVAGOTCHI_FILE = System.getProperty("user.home") + System.getProperty("file.separator") + fileName;
 	}
-	
-	public InfoManagerImpl(String name) {
+	/**
+	 * this is the constructor with argument for this class
+	 * @param name
+	 */
+	public InfoManagerImpl(final String name) {
 		JAVAGOTCHI_FILE = System.getProperty("user.home") + System.getProperty("file.separator") + name + fileName;
 	}
 

@@ -20,7 +20,7 @@ import javagotchi.view.menu.SavedAvatarMenu;
 public class HomeControllerImpl implements HomeController {
 
     private final Javagotchi javagotchi;
-    private final SavedAvatarMenu<?> previousPage;
+    private final SavedAvatarMenu previousPage;
     private Timers timers;
 
     /**
@@ -29,7 +29,7 @@ public class HomeControllerImpl implements HomeController {
      * @param javagotchi the javagotchi chosen to play
      * @param previousPage the previous menu page
      */
-    public HomeControllerImpl(final Javagotchi javagotchi, final SavedAvatarMenu<?> previousPage) {
+    public HomeControllerImpl(final Javagotchi javagotchi, final SavedAvatarMenu previousPage) {
         this.javagotchi = javagotchi;
         this.previousPage = previousPage;
     }
@@ -46,7 +46,7 @@ public class HomeControllerImpl implements HomeController {
      * Getter for the previous page.
      * @return the previous page.
      */
-    public final SavedAvatarMenu<?> getPreviousPage() {
+    public final SavedAvatarMenu getPreviousPage() {
         return this.previousPage;
     }
 
