@@ -12,7 +12,10 @@ import javagotchi.model.information.Avatar;
 import javagotchi.model.information.Gender;
 import javagotchi.view.menu.MenuManager;
 import javagotchi.view.menu.View;
-
+/**
+ * This class implements the controller to manage the menu view and the saving function .
+ * @author giulia
+ */
 public class MenuControllerImpl implements MenuController {
 	private static final MenuControllerImpl SINGLETON = new MenuControllerImpl();
 	private Javagotchi model;
@@ -84,10 +87,11 @@ public class MenuControllerImpl implements MenuController {
    	 this.getInfoManager().writeOnFile(listJavagotchi);
     }
 
+	@SuppressWarnings("unchecked")
 	@Override
 	public final void resumeFile() {
 		this.listJavagotchi = (List<Javagotchi>) this.infoManager.resumeFile();
-		this.listJavagotchi.stream().forEach(e->avatarUnavailable.add(e.getInformation().getAvatar().toString()));
+		this.listJavagotchi.stream().forEach(e-> avatarUnavailable.add(e.getInformation().getAvatar().toString()));
 	}
 	
 	private final ActionListener getOlder = new ActionListener() {
@@ -96,6 +100,7 @@ public class MenuControllerImpl implements MenuController {
 			listJavagotchi.stream().forEach(e -> e.getInformation().getOlder());
 		}	
 	};
+	
 	/**
 	 * this method check if the naame's textfield is empty, or if it contains anything but not letters
 	 * @param name , is the string to check
@@ -115,5 +120,10 @@ public class MenuControllerImpl implements MenuController {
 	@Override
 	public final List<String> getListAvatarUnavailable() {
 		return this.avatarUnavailable;
+	}
+
+	@Override
+	public MenuController getMenuController() {
+		return this;
 	}
 }

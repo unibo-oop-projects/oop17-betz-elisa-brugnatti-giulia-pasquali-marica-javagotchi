@@ -35,4 +35,10 @@ public interface View {
 	 * @return
 	 */
 	List<JLabel> getImagesGenderList();
+	
+	/**
+	 * getter for this view
+	 * @return
+	 */
+	View getView();
 }

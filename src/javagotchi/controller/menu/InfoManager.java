@@ -10,15 +10,16 @@ import javagotchi.model.Javagotchi;
  *  If the user choose to resume the file, but it doesn't exist, or it is corrupted it creates a new file.
  */
 public interface InfoManager {
+	
 	/**
      * Writes the list of Javagotchi passed as argument to user home directory.
-     * @param javagotchiList to write on the file
+     * @param list to write on the file
      */
 	void writeOnFile(List<?> list);
 	
 	 /**
      * This method simply returns the list of the Javagotchi saved.
-     * @return the list of Javagotchi
+     * @return the list saved on the file
      * */
 	List<?> resumeFile();
 	

@@ -7,7 +7,6 @@ import javagotchi.model.information.Information;
 import javagotchi.model.information.InformationImpl;
 import javagotchi.model.needs.Needs;
 import javagotchi.model.needs.NeedsImpl;
-
 /**
  * Class that implements the Javagotchi interface. It manages the liveness,
  * information and needs of a pet.
@@ -16,10 +15,13 @@ import javagotchi.model.needs.NeedsImpl;
  *
  */
 public class JavagotchiImpl implements Javagotchi, Serializable {
-	private static final long serialVersionUID = -3415353151607677561L;
-	private final Information information;
-	private final Needs needs;
-	private boolean alive;
+    /**
+     * 
+     */
+    private static final long serialVersionUID = -3415353151607677561L;
+    private final Information information;
+    private final Needs needs;
+    private boolean alive;
 
     /**
      * Javagotchi constructor.
@@ -40,7 +42,6 @@ public class JavagotchiImpl implements Javagotchi, Serializable {
     public Information getInformation() {
         return this.information;
     }
-
 
     /**
      * Getter for the needs.
@@ -123,4 +124,3 @@ public class JavagotchiImpl implements Javagotchi, Serializable {
         return this.alive;
     }
 }
-
