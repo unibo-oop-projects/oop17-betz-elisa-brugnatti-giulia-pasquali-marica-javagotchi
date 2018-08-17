@@ -4,6 +4,7 @@ import java.awt.BorderLayout;
 import java.awt.Color;
 import java.awt.Component;
 import java.awt.Dimension;
+import java.awt.Font;
 import java.awt.GridBagConstraints;
 import java.awt.GridBagLayout;
 import java.awt.Insets;
@@ -26,6 +27,7 @@ import java.util.stream.IntStream;
 import javax.swing.ButtonGroup;
 import javax.swing.ImageIcon;
 import javax.swing.JButton;
+import javax.swing.JDialog;
 import javax.swing.JFormattedTextField;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
@@ -134,7 +136,7 @@ public class InitMenu implements Menu {
 				InitMenu.this.controller.setUserAvatarChoices(InitMenu.this.name, InitMenu.this.selectedAvatar, InitMenu.this.selectedGender);
 				view.getMenuManager().showMainMenu();
 			} else {
-				JOptionPane.showMessageDialog(frame, "This name is not valid...");
+				JOptionPane.showMessageDialog(frame, "This name is not valid...", "Error", JOptionPane.ERROR_MESSAGE);	
 			}
 		});
 				

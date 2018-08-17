@@ -143,9 +143,9 @@ public class SavedAvatarMenu<JRadioButtons> implements Menu {
 		        });
 		        SavedAvatarMenu.this.frame.setVisible(false);
 			} else if(!buttons.get(pos).isSelected()){
-				JOptionPane.showMessageDialog(frame, NO_JAVAGOTCHI_SELECTED);
+				JOptionPane.showMessageDialog(frame, NO_JAVAGOTCHI_SELECTED, "Error", JOptionPane.ERROR_MESSAGE);
 			}else {
-				JOptionPane.showMessageDialog(frame, JAVAGOTCHI_DEAD);
+				JOptionPane.showMessageDialog(frame, JAVAGOTCHI_DEAD, "Error", JOptionPane.ERROR_MESSAGE);
 			}
 		});
 
@@ -184,7 +184,7 @@ public class SavedAvatarMenu<JRadioButtons> implements Menu {
 					});
 				} 
 			}else {
-				JOptionPane.showMessageDialog(frame, NO_JAVAGOTCHI_SELECTED);
+				JOptionPane.showMessageDialog(frame, NO_JAVAGOTCHI_SELECTED, "Error", JOptionPane.ERROR_MESSAGE);
 			}
 		});
 
