@@ -83,9 +83,4 @@ public interface MenuController {
 	 * @param infoManager
 	 */
 	void setInfoManager(InfoManager infoManager);
-	/**
-	 * getter for this controller
-	 * @return
-	 */
-	MenuController getMenuController();
 }

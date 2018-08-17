@@ -4,20 +4,20 @@ import java.util.List;
 
 
 /**
- * This interface models a manager to save a list of Javagotchi objects on a file in the home directory of the user.
+ * This interface models a manager to save a list of objects on a file in the home directory of the user.
  *  It waits the user choice in order to decide if it must look for an existing file, or create a new one.
  *  If the user choose to resume the file, but it doesn't exist, or it is corrupted it creates a new file.
  */
 public interface InfoManager {
 	
 	/**
-     * Writes the list of Javagotchi passed as argument to user home directory.
+     * Writes the list passed as argument to user home directory.
      * @param list to write on the file
      */
 	void writeOnFile(List<?> list);
 	
 	 /**
-     * This method simply returns the list of the Javagotchi saved.
+     * This method simply returns the list saved on the file.
      * @return the list saved on the file
      * */
 	List<?> resumeFile();

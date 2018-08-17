@@ -3,7 +3,11 @@ package javagotchi.view.menu;
 import java.util.List;
 
 import javax.swing.JLabel;
-
+/**
+ * 
+ * @author giulia
+ *
+ */
 public interface View {
 	/**
 	 * this method set the object MenuManager

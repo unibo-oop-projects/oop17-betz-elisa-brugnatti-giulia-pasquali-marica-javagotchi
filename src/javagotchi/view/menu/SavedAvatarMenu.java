@@ -51,7 +51,7 @@ public class SavedAvatarMenu implements Menu {
 	private final GridBagConstraints constraint;
 	private String avatarToDelete;
 	private final List<Javagotchi> listInformation;
-	private final int pos;
+	private int pos;
 	 
 	/**this is the constructor for this class.
 	 * 
@@ -128,7 +128,7 @@ public class SavedAvatarMenu implements Menu {
 			    SavedAvatarMenu.this.frame.setVisible(false);
 			} else if(!buttons.get(pos).isSelected()){
 				JOptionPane.showMessageDialog(frame, NO_JAVAGOTCHI_SELECTED, "Error", JOptionPane.ERROR_MESSAGE);
-			}else {
+			} else {
 				JOptionPane.showMessageDialog(frame, JAVAGOTCHI_DEAD, "Error", JOptionPane.ERROR_MESSAGE);
 			}
 		});
@@ -152,7 +152,7 @@ public class SavedAvatarMenu implements Menu {
 		});
 		
 		deleteButton.addActionListener(e -> {
-			if(selection()) {
+			if (selection()) {
 				final Object[] options = {"Yes", "No"};
 				final int n = JOptionPane.showOptionDialog(frame, "Are you sure?","Question", JOptionPane.YES_NO_OPTION,
                         JOptionPane.QUESTION_MESSAGE, null, options, options[0]);
@@ -167,7 +167,7 @@ public class SavedAvatarMenu implements Menu {
 						}
 					});
 				} 
-			}else {
+			} else {
 				JOptionPane.showMessageDialog(frame, NO_JAVAGOTCHI_SELECTED, "Error", JOptionPane.ERROR_MESSAGE);
 			}
 		});
@@ -210,7 +210,7 @@ public class SavedAvatarMenu implements Menu {
 	
 	final boolean selection() {
 		for (final JRadioButton b: buttons) {
-			if(b.isSelected()) {
+			if (b.isSelected()) {
 					return true;
 			}
 		}

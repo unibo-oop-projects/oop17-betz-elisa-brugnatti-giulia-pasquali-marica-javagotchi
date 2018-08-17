@@ -1,7 +1,11 @@
 package javagotchi.model.information;
 
 import java.io.Serializable;
-
+/**
+ * 
+ * @author giulia
+ *
+ */
 public class InformationImpl implements Information, Serializable {
 	private static final long serialVersionUID = 6317661835084379622L;
 	private String name;

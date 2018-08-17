@@ -24,7 +24,7 @@ public interface HomeController {
      * Getter for the previous page.
      * @return the previous page.
      */
-    SavedAvatarMenu<?> getPreviousPage();
+    SavedAvatarMenu getPreviousPage();
 
 
     /**
