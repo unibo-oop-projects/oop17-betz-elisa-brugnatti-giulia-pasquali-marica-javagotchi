@@ -29,11 +29,10 @@ public class MainMenu implements Menu {
 		System.out.println("Creating MainMenu..."); // log for testing
 		this.frame = Optional.of(new JFrame("Menu"));
 		this.frame.get().setSize((int) (screenSize.getWidth() * MENU_PERC_WIDTH), (int) (screenSize.getHeight() * MENU_PERC_HEIGHT));
-		this.frame.get().setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+		this.frame.get().setDefaultCloseOperation(JFrame.DO_NOTHING_ON_CLOSE);
 		final JPanel panel = new JPanel();
 		final JButton selectionButton = new JButton("Saved Avatar");
 		final JButton infoButton = new JButton("Info");
-		final JButton guideButton = new JButton("Guide");
 		final JButton exitButton = new JButton("Exit");
 
 		selectionButton.addActionListener(new ActionListener() {
@@ -71,8 +70,6 @@ public class MainMenu implements Menu {
 		constraints.gridy++; // row 2
 		panel.add(infoButton, constraints);
 		constraints.gridy++; // row 3
-		panel.add(guideButton, constraints);
-		constraints.gridy++; // row 4
 		panel.add(exitButton, constraints);
 
 		this.frame.get().setResizable(false);

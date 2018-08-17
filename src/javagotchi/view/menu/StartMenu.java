@@ -19,6 +19,7 @@ import javagotchi.controller.menu.MenuController;
  * @author giulia
  *
  */
+
 public class StartMenu implements Menu {
 	private static final double MENU_PERC_WIDTH = 0.30;
 	private static final double MENU_PERC_HEIGHT = 0.30;
@@ -35,7 +36,7 @@ public class StartMenu implements Menu {
 		System.out.println("Creating StartMenu...");
 		this.frame = new JFrame("Tamagotchi");
 		this.frame.setSize((int) (screenSize.getWidth() * MENU_PERC_WIDTH), (int) (screenSize.getHeight() * MENU_PERC_HEIGHT));
-		this.frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+		this.frame.setDefaultCloseOperation(JFrame.DO_NOTHING_ON_CLOSE);
 		this.controller = controller;
 		final JPanel panel = new JPanel();
 		

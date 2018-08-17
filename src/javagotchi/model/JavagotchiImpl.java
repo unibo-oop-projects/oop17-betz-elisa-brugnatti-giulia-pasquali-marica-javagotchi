@@ -7,7 +7,6 @@ import javagotchi.model.information.Information;
 import javagotchi.model.information.InformationImpl;
 import javagotchi.model.needs.Needs;
 import javagotchi.model.needs.NeedsImpl;
-
 /**
  * Class that implements the Javagotchi interface. It manages the liveness,
  * information and needs of a pet.
@@ -125,4 +124,3 @@ public class JavagotchiImpl implements Javagotchi, Serializable {
         return this.alive;
     }
 }
-

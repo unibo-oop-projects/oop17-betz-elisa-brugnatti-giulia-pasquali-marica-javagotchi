@@ -19,7 +19,7 @@ public interface MenuController {
 
 	
 	/**
-	 * aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+	 * This method save this view
 	 * @param v
 	 */
 	void registerView(View v);
@@ -83,5 +83,9 @@ public interface MenuController {
 	 * @param infoManager
 	 */
 	void setInfoManager(InfoManager infoManager);
-
+	/**
+	 * getter for this controller
+	 * @return
+	 */
+	MenuController getMenuController();
 }

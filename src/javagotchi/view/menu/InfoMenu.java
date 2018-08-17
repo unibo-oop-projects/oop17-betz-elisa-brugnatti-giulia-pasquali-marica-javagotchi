@@ -55,7 +55,7 @@ public class InfoMenu implements Menu {
 		this.frame = Optional.of(new JFrame("Tamagotchi - Information"));
 		this.frame.get().setSize((int) (screenSize.getWidth() * MENU_PERC_WIDTH),
 				(int) (screenSize.getHeight() * MENU_PERC_HEIGHT));
-		this.frame.get().setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+		this.frame.get().setDefaultCloseOperation(JFrame.DO_NOTHING_ON_CLOSE);
 
 		List<InfoTableLine> lines = new ArrayList<>();
 		infoList.forEach(e -> {

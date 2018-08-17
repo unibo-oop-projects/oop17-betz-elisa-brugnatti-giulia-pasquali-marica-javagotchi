@@ -4,6 +4,7 @@ import java.awt.BorderLayout;
 import java.awt.Color;
 import java.awt.Component;
 import java.awt.Dimension;
+import java.awt.Font;
 import java.awt.GridBagConstraints;
 import java.awt.GridBagLayout;
 import java.awt.Insets;
@@ -26,6 +27,7 @@ import java.util.stream.IntStream;
 import javax.swing.ButtonGroup;
 import javax.swing.ImageIcon;
 import javax.swing.JButton;
+import javax.swing.JDialog;
 import javax.swing.JFormattedTextField;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
@@ -46,7 +48,7 @@ import javagotchi.model.information.Gender;
 
 public class InitMenu implements Menu {
 	private static final double NEWGAME_PERC_WIDTH = 0.6;
-	private static final double NEWGAME_PERC_HEIGHT = 0.9;//0.58;
+	private static final double NEWGAME_PERC_HEIGHT = 0.58;
 	private final Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();
 	private final View view;
 	private final MenuController controller;
@@ -76,8 +78,9 @@ public class InitMenu implements Menu {
 		
 		frame.addWindowListener(new WindowAdapter() {
 			public void windowClosing(WindowEvent e) {
-				int n = JOptionPane.showConfirmDialog(frame, "Do you really want to quit without saving ?",
-						" Closing application ..", JOptionPane.YES_NO_OPTION);
+				 Object[] options = {"Yes", "No"};
+				int n = JOptionPane.showOptionDialog(frame, "Do you really want to quit without saving ?",
+						" Closing application ..", JOptionPane.YES_NO_OPTION, JOptionPane.QUESTION_MESSAGE, null, options,options[0]);
 				if (n == JOptionPane.YES_OPTION) {
 					System.exit(0);
 				}
@@ -133,7 +136,7 @@ public class InitMenu implements Menu {
 				InitMenu.this.controller.setUserAvatarChoices(InitMenu.this.name, InitMenu.this.selectedAvatar, InitMenu.this.selectedGender);
 				view.getMenuManager().showMainMenu();
 			} else {
-				JOptionPane.showMessageDialog(frame, "This not a name, \n if you want to create a new avatar \n you must write a name, \n please ..");
+				JOptionPane.showMessageDialog(frame, "This name is not valid...", "Error", JOptionPane.ERROR_MESSAGE);	
 			}
 		});
 				
@@ -166,13 +169,16 @@ public class InitMenu implements Menu {
 			avatarPanel.add(e, constraint);
 			constraint.gridx++;
 		});
-		/*imagesGenderLabel.forEach(e->{
-			avatarPanel.add(e, constraint);
-			constraint.gridy++;
-		});*/
-		constraint.gridx = 0; // column1 in order to alli
-		constraint.gridy++; // row 2
+		constraint.gridy++;
+		imagesGenderLabel.forEach(e->{
+			genderPanel.add(e, constraint);
+			constraint.gridy = constraint.gridy + 2;
+		});
+		constraint.gridx = 0; 
+		constraint.gridy=2; 
 		genderPanel.add(femaleButton, constraint);
+		
+		
 		buttons.forEach(e -> {
 			avatarPanel.add(e, constraint);
 			constraint.gridx++;

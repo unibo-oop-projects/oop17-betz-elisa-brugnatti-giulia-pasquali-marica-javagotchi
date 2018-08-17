@@ -21,18 +21,23 @@ import javagotchi.model.Javagotchi;
  */
 public class InfoManagerImpl implements InfoManager {
 	private String JAVAGOTCHI_FILE;
-	private static String fileName = "InfoTamagotchi.dat";
+	private String fileName = "InfoTamagotchi.dat";
 	private String name;
-	private List<Javagotchi> listJavagotchi;
+	private List<Javagotchi> list;
 	private Object o; 
 
 	/**
 	 * it the constructor with argument for this class
+	 * @param string 
 	 */
 	public InfoManagerImpl() {
-		this.listJavagotchi = new ArrayList<>();  
+		this.list = new ArrayList<>();  
 		this.o = null;
 		JAVAGOTCHI_FILE = System.getProperty("user.home") + System.getProperty("file.separator") + fileName;
+	}
+	
+	public InfoManagerImpl(String name) {
+		this.fileName = name+fileName;
 	}
 
 
@@ -42,7 +47,7 @@ public class InfoManagerImpl implements InfoManager {
 		try (ObjectInputStream objectInputStream = new ObjectInputStream(new BufferedInputStream(new FileInputStream(JAVAGOTCHI_FILE)))) {
 			System.out.println("[JavagotchiManager] information file found.");
 			while ((o = objectInputStream.readObject()) != null) {
-				this.listJavagotchi.add((Javagotchi) o);				
+				this.list.add((Javagotchi) o);
 				o = null;
 			}
 		} catch (FileNotFoundException e2) {
@@ -58,7 +63,7 @@ public class InfoManagerImpl implements InfoManager {
 		} catch (IOException e) {
 			e.printStackTrace();
 		}
-		return this.listJavagotchi;
+		return this.list;
 	}
 
 	@Override
@@ -79,15 +84,16 @@ public class InfoManagerImpl implements InfoManager {
     }
 
 	/**
-	 * @param javagotchiList the list to write on the file
+	 * @param list to write on the file
 	 */
+	@SuppressWarnings("unchecked")
 	@Override
 	public final void writeOnFile(final List<?> list) {
-		this.listJavagotchi = (List<Javagotchi>) list;
+		this.list = (List<Javagotchi>) list;
 		try (ObjectOutputStream objectOutputStream = new ObjectOutputStream(new BufferedOutputStream(new FileOutputStream(JAVAGOTCHI_FILE)))) {
 			list.forEach(e -> {
 				try {
-					objectOutputStream.writeObject(listJavagotchi.get(this.listJavagotchi.indexOf(e)));
+					objectOutputStream.writeObject(list.get(this.list.indexOf(e)));
 				} catch (FileNotFoundException e1) {
 		            e1.printStackTrace();
 		        } catch (IOException e2) {
