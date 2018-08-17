@@ -20,9 +20,8 @@ import javagotchi.model.Javagotchi;
  * It can also read the previous Javagotchi's object list object from the eventually existing file.
  */
 public class InfoManagerImpl implements InfoManager {
-	private String JAVAGOTCHI_FILE;
+	private final String JAVAGOTCHI_FILE;
 	private String fileName = "InfoTamagotchi.dat";
-	private String name;
 	private List<Javagotchi> list;
 	private Object o; 
 
@@ -37,7 +36,7 @@ public class InfoManagerImpl implements InfoManager {
 	}
 	
 	public InfoManagerImpl(String name) {
-		this.fileName = name+fileName;
+		JAVAGOTCHI_FILE = System.getProperty("user.home") + System.getProperty("file.separator") + name + fileName;
 	}
 
 
@@ -69,7 +68,7 @@ public class InfoManagerImpl implements InfoManager {
 	@Override
 	public final void writeNewInfoFile() {
 		try {
-			File file = new File(JAVAGOTCHI_FILE);
+			final File file = new File(JAVAGOTCHI_FILE);
 			file.createNewFile();
 			System.out.println("[JavagotchiManager] Created new Information file in " + JAVAGOTCHI_FILE);
 		} catch (IOException e2) {
@@ -78,7 +77,7 @@ public class InfoManagerImpl implements InfoManager {
 	}
 	
 	private void deleteOldInfoFile() {
-        File file = new File(JAVAGOTCHI_FILE);
+        final File file = new File(JAVAGOTCHI_FILE);
         file.delete();
         System.out.println("[StatsManager] Old stats file deleted.");
     }

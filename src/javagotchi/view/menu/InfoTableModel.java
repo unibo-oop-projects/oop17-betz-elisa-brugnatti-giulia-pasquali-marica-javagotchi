@@ -1,6 +1,5 @@
 package javagotchi.view.menu;
 
-import java.util.ArrayList;
 import java.util.List;
 
 import javax.swing.table.AbstractTableModel;
@@ -11,10 +10,11 @@ public class InfoTableModel extends AbstractTableModel {
 
 	private static final long serialVersionUID = 434851830275214191L;
 	private static final int COLUMNS_NUM = 5;
-	private List<InfoTableLine> values = new ArrayList<>();
-	private MenuController controller;
+	private final List<InfoTableLine> values;
+	private final MenuController controller;
 
-	public InfoTableModel(final List<InfoTableLine> list, MenuController controller) {
+	public InfoTableModel(final List<InfoTableLine> list, final MenuController controller) {
+		super();
 		this.controller = controller;
 		this.values = list;
 	}
@@ -32,7 +32,7 @@ public class InfoTableModel extends AbstractTableModel {
 	@Override
 	public Object getValueAt(final int rowIndex, final int columnIndex) {
 
-		InfoTableLine s = this.values.get(rowIndex);
+		final InfoTableLine s = this.values.get(rowIndex);
 		switch (columnIndex) {
 		case 0:
 			return s.getName().toUpperCase();
@@ -44,6 +44,8 @@ public class InfoTableModel extends AbstractTableModel {
 			return s.getAge();
 		case 4:
 			return s.getAlive();
+		default:
+			;
 		}
 		return 0;
 	}
@@ -62,7 +64,10 @@ public class InfoTableModel extends AbstractTableModel {
 			return "Age";
 		case 4: 
 			return "Alive";
+		default:
+			;
 		}
+
 		return "";
 	}
 
@@ -80,6 +85,8 @@ public class InfoTableModel extends AbstractTableModel {
 			return Integer.class;
 		case 4:
 			return String.class;
+		default:
+			;
 		}
 		return Object.class;
 	}

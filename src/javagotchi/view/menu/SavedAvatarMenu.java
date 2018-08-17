@@ -4,90 +4,36 @@ import java.awt.BorderLayout;
 import java.awt.Dimension;
 import java.awt.GridBagConstraints;
 import java.awt.GridBagLayout;
-import java.awt.Image;
 import java.awt.Insets;
 import java.awt.Toolkit;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
-import java.awt.event.WindowAdapter;
-import java.awt.event.WindowEvent;
-import java.awt.event.WindowListener;
-import java.util.ArrayList;
 import java.util.List;
-import java.util.Optional;
 import java.util.stream.Collectors;
 import java.util.stream.IntStream;
 
 import javax.swing.ButtonGroup;
 import javax.swing.JButton;
-import javax.swing.JDialog;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JRadioButton;
-import javax.swing.JTextField;
-import javax.swing.SwingUtilities;
 import javax.swing.WindowConstants;
 import javax.swing.border.TitledBorder;
 
 import javafx.application.Platform;
-import javafx.stage.Stage;
 import javagotchi.controller.home.HomeController;
 import javagotchi.controller.home.HomeControllerImpl;
 import javagotchi.controller.menu.MenuController;
 import javagotchi.model.Javagotchi;
-import javagotchi.model.JavagotchiImpl;
 import javagotchi.model.information.Avatar;
-import javagotchi.model.information.Gender;
-import javagotchi.model.information.Information;
 import javagotchi.view.home.GameArea;
 import javagotchi.view.home.Home;
-import java.awt.Dimension;
-import java.awt.GridBagConstraints;
-import java.awt.GridBagLayout;
-import java.awt.Image;
-import java.awt.Insets;
-import java.awt.Toolkit;
-import java.awt.event.ActionEvent;
-import java.awt.event.ActionListener;
-import java.awt.event.WindowAdapter;
-import java.awt.event.WindowEvent;
-import java.awt.event.WindowListener;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Optional;
-import java.util.stream.Collectors;
-import java.util.stream.IntStream;
 
-import javax.swing.ButtonGroup;
-import javax.swing.JButton;
-import javax.swing.JDialog;
-import javax.swing.JFrame;
-import javax.swing.JLabel;
-import javax.swing.JOptionPane;
-import javax.swing.JPanel;
-import javax.swing.JRadioButton;
-import javax.swing.JTextField;
-import javax.swing.SwingUtilities;
-import javax.swing.WindowConstants;
-import javax.swing.border.TitledBorder;
-
-import javafx.application.Platform;
 import javafx.embed.swing.JFXPanel;
-import javafx.stage.Stage;
-import javagotchi.controller.home.HomeController;
-import javagotchi.controller.home.HomeControllerImpl;
-import javagotchi.controller.menu.MenuController;
-import javagotchi.model.Javagotchi;
-import javagotchi.model.JavagotchiImpl;
-import javagotchi.model.information.Avatar;
-import javagotchi.model.information.Gender;
-import javagotchi.model.information.Information;
-import javagotchi.view.home.GameArea;
-import javagotchi.view.home.Home;
 
-public class SavedAvatarMenu<JRadioButtons> implements Menu {
+public class SavedAvatarMenu implements Menu {
 	private static final String NO_JAVAGOTCHI_SELECTED = "You haven't choose any Javagotchi";
 	private static final String JAVAGOTCHI_DEAD = "This Javagotchi is dead, \n you have to choose another one";
 	private static final String OUT_OF_SPACE = "You have run out of space, \nif you want do create a new Javagotchi, \nyou must delete one";
@@ -95,17 +41,17 @@ public class SavedAvatarMenu<JRadioButtons> implements Menu {
 	private static final double PERC_WIDTH = 0.6;
 	private static final double PERC_HEIGHT = 0.49;
 	private final Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();
-	private JFrame frame;
-	private MenuController controller;
-	private View view;
-	private List<JRadioButton> buttons;
+	private final JFrame frame;
+	private final MenuController controller;
+	private final View view;
+	private final List<JRadioButton> buttons;
 	private Javagotchi avatarChosen;
-	private List<JLabel> imagesLabel;
-	private JPanel avatarPanel;
+	private final List<JLabel> imagesLabel;
+	private final JPanel avatarPanel;
 	private final GridBagConstraints constraint;
 	private String avatarToDelete;
-	private List<Javagotchi> listInformation;
-	private int pos;
+	private final List<Javagotchi> listInformation;
+	private final int pos;
 	 
 	/**this is the constructor for this class.
 	 * 
@@ -154,14 +100,14 @@ public class SavedAvatarMenu<JRadioButtons> implements Menu {
 
 		mainPanel.add(avatarPanel, BorderLayout.CENTER);
 
-		JPanel settingPanel = new JPanel();
+		final JPanel settingPanel = new JPanel();
 		settingPanel.add(playButton);
 		settingPanel.add(newAvatarButton);
 		settingPanel.add(deleteButton);
 		settingPanel.add(backButton);
 		mainPanel.add(settingPanel, BorderLayout.SOUTH);
 		
-		ActionListener ac = (src) -> {
+		final ActionListener ac = (src) -> {
 			JRadioButton b = (JRadioButton) src.getSource();
 			pos = buttons.indexOf(b);
 		};
@@ -172,7 +118,7 @@ public class SavedAvatarMenu<JRadioButtons> implements Menu {
 			if (buttons.get(pos).isSelected() && listInformation.get(pos).isAlive()) {
 				this.avatarChosen = this.listInformation.get(pos);
 				System.out.println("Avatar scelto:" + this.avatarChosen.getInformation().getName());
-				JFXPanel fxPanel = new JFXPanel();
+				final JFXPanel fxPanel = new JFXPanel();
 			    this.frame.add(fxPanel);
 			    Platform.runLater(() -> {
 			    	final HomeController homecontroller = new HomeControllerImpl(avatarChosen, this);
@@ -207,13 +153,13 @@ public class SavedAvatarMenu<JRadioButtons> implements Menu {
 		
 		deleteButton.addActionListener(e -> {
 			if(selection()) {
-				Object[] options = {"Yes", "No"};
-				int n = JOptionPane.showOptionDialog(frame, "Are you sure?","Question", JOptionPane.YES_NO_OPTION,
+				final Object[] options = {"Yes", "No"};
+				final int n = JOptionPane.showOptionDialog(frame, "Are you sure?","Question", JOptionPane.YES_NO_OPTION,
                         JOptionPane.QUESTION_MESSAGE, null, options, options[0]);
 				if (n == JOptionPane.YES_OPTION) {
 					buttons.forEach(j -> {
 						if (j.isSelected()) {
-							int index = this.buttons.indexOf(j);
+							final int index = this.buttons.indexOf(j);
 							avatarToDelete = this.listInformation.get(index).getInformation().getName();
 							controller.deleteAvatar(this.avatarToDelete);
 							SavedAvatarMenu.this.frame.setVisible(false);
@@ -263,7 +209,7 @@ public class SavedAvatarMenu<JRadioButtons> implements Menu {
 	}
 	
 	final boolean selection() {
-		for (JRadioButton b: buttons) {
+		for (final JRadioButton b: buttons) {
 			if(b.isSelected()) {
 					return true;
 			}

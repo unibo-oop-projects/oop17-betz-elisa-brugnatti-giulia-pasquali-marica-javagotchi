@@ -91,7 +91,7 @@ public class MenuControllerImpl implements MenuController {
 	@Override
 	public final void resumeFile() {
 		this.listJavagotchi = (List<Javagotchi>) this.infoManager.resumeFile();
-		this.listJavagotchi.stream().forEach(e-> avatarUnavailable.add(e.getInformation().getAvatar().toString()));
+		this.listJavagotchi.stream().forEach(e -> avatarUnavailable.add(e.getInformation().getAvatar().toString()));
 	}
 	
 	private final ActionListener getOlder = new ActionListener() {
@@ -120,10 +120,5 @@ public class MenuControllerImpl implements MenuController {
 	@Override
 	public final List<String> getListAvatarUnavailable() {
 		return this.avatarUnavailable;
-	}
-
-	@Override
-	public MenuController getMenuController() {
-		return this;
 	}
 }
