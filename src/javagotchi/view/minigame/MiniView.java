@@ -1,11 +1,14 @@
 package javagotchi.view.minigame;
 
+import javagotchi.view.minigame.mainview.MiniGameView;
+import javagotchi.view.minigame.menu.MenuMiniGame;
+
 /**
  * 
  * @author marica
  *
  */
-public interface View {
+public interface MiniView {
 
     /**
      * Gets main menu.
@@ -17,9 +20,9 @@ public interface View {
     /**
      * Gets game view.
      * 
-     * @return {@link ViewMiniGame}
+     * @return {@link MiniGameView}
      */
-    ViewMiniGame getViewMiniGame();
+    MiniGameView getViewMiniGame();
 
     /**
      * Sets game view.
@@ -27,10 +30,10 @@ public interface View {
      * @param viewMiniGame
      *            new game view
      */
-    void setViewMiniGame(ViewMiniGame viewMiniGame);
+    void setViewMiniGame(MiniGameView viewMiniGame);
 
     /**
-     * Update the time progress with the method {@link ViewMiniGameInterface#setTime(int)}.
+     * Update the time progress with the method {@link MiniGameView#setTime(int)}.
      * 
      * @param sec
      *            new seconds
@@ -38,7 +41,7 @@ public interface View {
     void updateTimeGui(int sec);
 
     /**
-     * Update the score text  with the method {@link ViewMiniGameInterface#setScore(String)}.
+     * Update the score text  with the method {@link MiniGameView#setScore(String)}.
      * 
      * @param textScore
      *            new score text

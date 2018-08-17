@@ -1,4 +1,4 @@
-package javagotchi.view.minigame;
+package javagotchi.view.minigame.menu;
 
 import java.awt.BorderLayout;
 import java.awt.GridBagConstraints;
@@ -8,6 +8,8 @@ import javax.swing.JPanel;
 
 import javagotchi.controller.minigame.main.MiniGame;
 import javagotchi.utility.Utility;
+import javagotchi.view.minigame.FactoryView;
+import javagotchi.view.minigame.MenuDefault;
 
 /**
  * 
@@ -64,7 +66,7 @@ public class OptionsMenu extends MenuDefault {
         minitut.addActionListener(e -> {
             Utility.log("Click Tutorial ...");
             this.hideWindow();
-            MiniGame.getFactoryController().getFactoryView().createMiniTutorial();
+            FactoryView.createMiniTutorial();
             if (MiniGame.getFactoryController().getMusic().isOn()) {
                 MiniGame.getFactoryController().getMusic().stopAudio();
                 super.getMusic().setIconMusic();
@@ -73,7 +75,7 @@ public class OptionsMenu extends MenuDefault {
 
         classification.addActionListener(e -> {
             Utility.log("Click Classification ...");
-            MiniGame.getFactoryController().getFactoryView().createBestView().display();
+            FactoryView.createBestView().display();
         });
 
         back.addActionListener(e -> {

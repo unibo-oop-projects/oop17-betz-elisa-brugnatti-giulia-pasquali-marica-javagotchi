@@ -24,7 +24,8 @@ import javagotchi.model.information.Avatar;
 import javagotchi.model.information.Gender;
 import javagotchi.model.minigame.GameTable;
 import javagotchi.model.minigame.GameTableImpl;
-import javagotchi.view.minigame.ViewMiniGame;
+import javagotchi.view.minigame.mainview.MiniGameView;
+import javagotchi.view.minigame.mainview.MiniGameViewImpl;
 
 /**
  * 
@@ -106,10 +107,10 @@ public class Tests {
      */
     @Test
     public void testSaveData() {
-        final ViewMiniGame viewMini = new ViewMiniGame();
-        viewMini.repaint();
-        viewMini.repaint();
-        viewMini.repaint();
+        final MiniGameView viewMini = new MiniGameViewImpl();
+        viewMini.repaintGameView();
+        viewMini.repaintGameView();
+        viewMini.repaintGameView();
         final Integer score = Integer.valueOf(500);
         final Integer sec = Integer.valueOf(9);
         final List<Object> list = Arrays.asList(score, viewMini.getButtons(), sec);

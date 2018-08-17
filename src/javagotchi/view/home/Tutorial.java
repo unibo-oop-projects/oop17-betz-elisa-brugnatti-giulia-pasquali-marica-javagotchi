@@ -16,7 +16,7 @@ import javagotchi.controller.home.Timers;
  * @author elisa
  *
  */
-public class Tutorial implements MyView {
+public class Tutorial implements GameView {
 
     private static final int LAST_PAGE = 6;
     private static final int FIRST_PAGE = 1;

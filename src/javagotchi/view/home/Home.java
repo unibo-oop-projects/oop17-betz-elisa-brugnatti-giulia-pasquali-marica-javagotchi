@@ -24,7 +24,7 @@ import javagotchi.model.needs.AbstractNeed;
  * @author elisa
  *
  */
-public class Home implements MyView {
+public class Home implements GameView {
 
     private static final String RED = "-fx-accent: #e42929;";
     private static final String PINK = "-fx-accent: #d367a4;";

@@ -7,7 +7,7 @@ import javagotchi.model.Javagotchi;
  * @author marica
  *
  */
-public class ModelImpl implements Model {
+public class MiniModelImpl implements MiniModel {
 
     private Javagotchi javagotchi;
     private GameTable gameTable;
@@ -18,7 +18,7 @@ public class ModelImpl implements Model {
     /**
      * Constructor for the ModelImpl.
      */
-    public ModelImpl() {
+    public MiniModelImpl() {
         initModel();
         gameState = GameState.NULL;
     }

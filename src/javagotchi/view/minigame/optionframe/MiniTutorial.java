@@ -1,4 +1,4 @@
-package javagotchi.view.minigame;
+package javagotchi.view.minigame.optionframe;
 
 import java.awt.BorderLayout;
 import java.awt.Color;
@@ -12,14 +12,15 @@ import javafx.embed.swing.JFXPanel;
 import javafx.scene.Scene;
 import javafx.scene.web.WebEngine;
 import javafx.scene.web.WebView;
-import javagotchi.controller.minigame.main.MiniGame;
+import javagotchi.view.minigame.AbstractFrameDefault;
+import javagotchi.view.minigame.FactoryView;
 
 /**
  * 
  * @author marica
  *
  */
-public final class MiniTutorial extends FrameDefault {
+public final class MiniTutorial extends AbstractFrameDefault {
 
     private static final long serialVersionUID = 3248714893644069366L;
     private static final int WIDTH = 800;
@@ -70,7 +71,7 @@ public final class MiniTutorial extends FrameDefault {
     protected void setEvent() {
         ok.addActionListener(e -> {
             this.dispose();
-            MiniGame.getFactoryController().getFactoryView().createViewOptions().display();
+            FactoryView.createViewOptions().display();
         });
     }
 }

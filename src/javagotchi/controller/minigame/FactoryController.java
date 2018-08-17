@@ -1,7 +1,6 @@
 package javagotchi.controller.minigame;
 
 import javagotchi.controller.minigame.audio.Music;
-import javagotchi.view.minigame.FactoryView;
 
 /**
  * 
@@ -9,14 +8,6 @@ import javagotchi.view.minigame.FactoryView;
  *
  */
 public interface FactoryController {
-
-    /**
-     * Gets Factory View.
-     * 
-     * @return FactoryView instance
-     */
-    FactoryView getFactoryView();
-
     /**
      * Gets ControllerMiniGame.
      * 

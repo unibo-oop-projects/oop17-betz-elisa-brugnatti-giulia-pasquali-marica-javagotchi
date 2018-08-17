@@ -1,4 +1,4 @@
-package javagotchi.view.minigame;
+package javagotchi.view.minigame.mainview;
 
 import java.awt.BorderLayout;
 import java.awt.Color;
@@ -20,6 +20,7 @@ import org.apache.commons.lang3.Pair;
 
 import javagotchi.controller.minigame.main.MiniGame;
 import javagotchi.model.minigame.Time;
+import javagotchi.view.minigame.AbstractFrameDefault;
 import javagotchi.view.minigame.component.Components;
 import javagotchi.view.minigame.component.GameButton;
 
@@ -28,7 +29,7 @@ import javagotchi.view.minigame.component.GameButton;
  * @author marica
  *
  */
-public final class ViewMiniGame extends FrameDefault implements ViewMiniGameInterface {
+public final class MiniGameViewImpl extends AbstractFrameDefault implements MiniGameView {
 
     private static final long serialVersionUID = 7089303176083988074L;
     private static final int WIDTH = 850;
@@ -48,7 +49,7 @@ public final class ViewMiniGame extends FrameDefault implements ViewMiniGameInte
     /**
      * Constructor for ViewMiniGame.
      */
-    public ViewMiniGame() {
+    public MiniGameViewImpl() {
         super(WIDTH, HEIGHT);
         this.startSetting();
         this.setGameView();
@@ -58,9 +59,9 @@ public final class ViewMiniGame extends FrameDefault implements ViewMiniGameInte
      * Constructor for ViewMiniGame.
      * 
      * @param list
-     *            {@link ViewMiniGame#buttons} is a list of previous game.
+     *            {@link MiniGameViewImpl#buttons} is a list of previous game.
      */
-    public ViewMiniGame(final List<GameButton> list) {
+    public MiniGameViewImpl(final List<GameButton> list) {
         super(WIDTH, HEIGHT);
         this.startSetting();
         list.sort((x, y) -> x.getCoord().left - y.getCoord().left);

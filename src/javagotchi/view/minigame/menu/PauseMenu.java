@@ -1,4 +1,4 @@
-package javagotchi.view.minigame;
+package javagotchi.view.minigame.menu;
 
 import java.awt.BorderLayout;
 import java.awt.GridBagConstraints;
@@ -8,6 +8,7 @@ import javax.swing.JPanel;
 
 import javagotchi.controller.minigame.main.MiniGame;
 import javagotchi.utility.Utility;
+import javagotchi.view.minigame.MenuDefault;
 
 /**
  * 

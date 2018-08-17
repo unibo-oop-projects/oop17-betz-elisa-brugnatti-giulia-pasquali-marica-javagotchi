@@ -1,7 +1,8 @@
-package javagotchi.view.minigame;
+package javagotchi.view.minigame.mainview;
 
 import java.util.List;
 
+import javagotchi.view.minigame.FrameDefault;
 import javagotchi.view.minigame.component.GameButton;
 
 /**
@@ -9,7 +10,7 @@ import javagotchi.view.minigame.component.GameButton;
  * @author marica
  *
  */
-public interface ViewMiniGameInterface {
+public interface MiniGameView extends FrameDefault {
 
     /**
      * Repaints the game view.

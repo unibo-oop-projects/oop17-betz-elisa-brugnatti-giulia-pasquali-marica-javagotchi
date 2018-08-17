@@ -7,7 +7,7 @@ import javagotchi.model.Javagotchi;
  * @author marica
  *
  */
-public interface Model {
+public interface MiniModel {
 
     /**
      * 

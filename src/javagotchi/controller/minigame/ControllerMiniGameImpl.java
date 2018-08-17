@@ -9,14 +9,15 @@ import javagotchi.controller.home.HomeController;
 import javagotchi.controller.minigame.file.SavedData;
 import javagotchi.controller.minigame.file.SavedDataImpl;
 import javagotchi.controller.minigame.main.MiniGame;
-import javagotchi.model.minigame.Model;
-import javagotchi.model.minigame.ModelImpl;
+import javagotchi.model.minigame.MiniModel;
+import javagotchi.model.minigame.MiniModelImpl;
 import javagotchi.model.minigame.ScoreImpl;
 import javagotchi.model.minigame.Time;
 import javagotchi.model.minigame.TimeImpl;
 import javagotchi.utility.Utility;
-import javagotchi.view.minigame.View;
-import javagotchi.view.minigame.ViewImpl;
+import javagotchi.view.minigame.FactoryView;
+import javagotchi.view.minigame.MiniView;
+import javagotchi.view.minigame.MiniViewImpl;
 import javagotchi.view.minigame.component.GameButton;
 
 /**
@@ -26,8 +27,8 @@ import javagotchi.view.minigame.component.GameButton;
  */
 public final class ControllerMiniGameImpl implements ControllerMiniGame {
 
-    private final View view = new ViewImpl();
-    private final Model model = new ModelImpl();
+    private final MiniView view = new MiniViewImpl();
+    private final MiniModel model = new MiniModelImpl();
     private SavedData savedData;
     private HomeController hc;
 
@@ -50,14 +51,14 @@ public final class ControllerMiniGameImpl implements ControllerMiniGame {
     @Override
     public void newGame() {
         model.initModel();
-        view.setViewMiniGame(MiniGame.getFactoryController().getFactoryView().createViewMiniGame());
+        view.setViewMiniGame(FactoryView.createViewMiniGame());
         view.getViewMiniGame().display();
         this.savedData.deleteGameSaved();
     }
 
     @Override
     public void startGame() {
-        model.setGameState(Model.GameState.START);
+        model.setGameState(MiniModel.GameState.START);
         model.getTime().start();
         check();
     }
@@ -78,11 +79,11 @@ public final class ControllerMiniGameImpl implements ControllerMiniGame {
     @Override
     public void pauseGame() {
         view.getViewMiniGame().reActive(false);
-        if (model.isGameState(Model.GameState.START)) {
+        if (model.isGameState(MiniModel.GameState.START)) {
             model.getTime().stopTimer();
         }
-        model.setGameState(Model.GameState.PAUSE);
-        MiniGame.getFactoryController().getFactoryView().createViewPause().display();
+        model.setGameState(MiniModel.GameState.PAUSE);
+        FactoryView.createViewPause().display();
         check();
     }
 
@@ -92,27 +93,27 @@ public final class ControllerMiniGameImpl implements ControllerMiniGame {
         if (model.getTime().isTimeGame()) {
             model.setTime(model.getTime().restart());
             model.getTime().start();
-            model.setGameState(Model.GameState.START);
+            model.setGameState(MiniModel.GameState.START);
         } else if (model.getTime().getSeconds() == Time.TIME_START) {
-            model.setGameState(Model.GameState.NULL);
+            model.setGameState(MiniModel.GameState.NULL);
         } else {
-            MiniGame.getFactoryController().getFactoryView().createDialogGameOver();
-            model.setGameState(Model.GameState.OVER);
+            FactoryView.createDialogGameOver();
+            model.setGameState(MiniModel.GameState.OVER);
         }
         check();
     }
 
     @Override
     public void endGame() {
-        model.setGameState(Model.GameState.OVER);
+        model.setGameState(MiniModel.GameState.OVER);
         check();
         model.getTime().stopTimer();
-        MiniGame.getFactoryController().getFactoryView().createDialogGameOver();
+        FactoryView.createDialogGameOver();
     }
 
     @Override
     public void resetGame() {
-        view.getViewMiniGame().dispose();
+        view.getViewMiniGame().disposeWindow();
         this.newGame();
     }
 
@@ -120,7 +121,7 @@ public final class ControllerMiniGameImpl implements ControllerMiniGame {
     public void saveGame() {
         this.savedData.writeGame(model.getScore().getCurrentScore(), view.getViewMiniGame().getButtons(),
                 model.getTime().getSeconds());
-        view.getViewMiniGame().dispose();
+        view.getViewMiniGame().disposeWindow();
         view.getMainMenu().setEnableContinueGame(true);
         view.getMainMenu().display();
     }
@@ -131,15 +132,14 @@ public final class ControllerMiniGameImpl implements ControllerMiniGame {
         view.getViewMiniGame().reActive(true);
         view.getViewMiniGame().display();
         model.getTime().start();
-        model.setGameState(Model.GameState.START);
+        model.setGameState(MiniModel.GameState.START);
         check();
     }
 
     @SuppressWarnings("unchecked")
     private void setGame(final List<Object> readObject) {
         model.setScore(new ScoreImpl((Integer) readObject.get(0)));
-        view.setViewMiniGame(MiniGame.getFactoryController().getFactoryView()
-                .createViewMiniGame(((List<GameButton>) readObject.get(1))));
+        view.setViewMiniGame(FactoryView.createViewMiniGame(((List<GameButton>) readObject.get(1))));
         model.setTime(new TimeImpl((Integer) readObject.get(2)));
         view.getViewMiniGame().setTime(model.getTime().getSeconds());
     }
@@ -147,11 +147,11 @@ public final class ControllerMiniGameImpl implements ControllerMiniGame {
     @Override
     public void backToMenu() {
         check();
-        if (model.isGameState(Model.GameState.OVER)) {
+        if (model.isGameState(MiniModel.GameState.OVER)) {
             this.savedData.deleteGameSaved();
             view.getMainMenu().setEnableContinueGame(false);
         }
-        view.getViewMiniGame().dispose();
+        view.getViewMiniGame().disposeWindow();
         view.getMainMenu().display();
     }
 
@@ -162,12 +162,12 @@ public final class ControllerMiniGameImpl implements ControllerMiniGame {
     }
 
     @Override
-    public Model getModel() {
+    public MiniModel getModel() {
         return model;
     }
 
     @Override
-    public View getView() {
+    public MiniView getView() {
         return view;
     }
 
