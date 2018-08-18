@@ -16,6 +16,8 @@ import javax.swing.JPanel;
 
 import org.apache.commons.lang3.math.Fraction;
 
+import javafx.application.Platform;
+import javagotchi.controller.minigame.main.MiniGame;
 import javagotchi.utility.Utility;
 
 /**
@@ -51,7 +53,11 @@ public abstract class AbstractFrameDefault extends JFrame implements FrameDefaul
         this.addWindowListener(new WindowAdapter() {
             public void windowClosing(final WindowEvent e) {
                 if (JOptionPane.showConfirmDialog(AbstractFrameDefault.this, EXIT_MESSAGE) == JOptionPane.YES_OPTION) {
-                    System.exit(0);
+                    Platform.runLater(() -> {
+                        MiniGame.getFactoryController().getControllerMiniGame().getHomeController().getPreviousPage()
+                                .getController().writeOnFile();
+                        System.exit(0);
+                    });
                 }
             }
         });
@@ -105,9 +111,7 @@ public abstract class AbstractFrameDefault extends JFrame implements FrameDefaul
 
         @Override
         protected final void paintComponent(final Graphics g) {
-            this.setOpaque(false);
             g.drawImage(img, 0, 0, null);
-            super.paintComponent(g);
         }
 
         private static void loadImage(final JComponent comp, final Image img) {
