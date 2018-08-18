@@ -180,7 +180,7 @@ public class Home implements GameView {
         stage.setScene(scene);
         this.stage.setOnCloseRequest(e -> {
             this.homecontroller.getTimers().stop();
-            this.homecontroller.getPreviousPage().getController().writeOnFile();
+            this.homecontroller.save();
             System.exit(0);
         });
         this.stage.setResizable(false);

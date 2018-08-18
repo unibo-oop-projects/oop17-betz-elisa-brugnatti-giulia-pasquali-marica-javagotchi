@@ -37,6 +37,9 @@ public class Tests {
     private static SavedData save;
     private static Map<String, Integer> bScore;
     private static Javagotchi java;
+    private static final int A = 300;
+    private static final int B = 445;
+    private static final int C = 320;
 
     /**
      * Initialization.
@@ -46,9 +49,9 @@ public class Tests {
         java = new JavagotchiImpl("Mary", Gender.FEMALE, Avatar.FOX);
         save = new SavedDataImpl(java.getInformation().getName());
         bScore = new LinkedHashMap<>();
-        bScore.put("Mary", 300);
-        bScore.put("Filippo", 445);
-        bScore.put("Kira", 320);
+        bScore.put("Mary", A);
+        bScore.put("Filippo", B);
+        bScore.put("Kira", C);
         MiniGame.getFactoryController().getControllerMiniGame().getModel().setGotchi(java);
     }
 

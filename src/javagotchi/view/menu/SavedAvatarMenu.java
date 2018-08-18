@@ -121,7 +121,7 @@ public class SavedAvatarMenu implements Menu {
 				final JFXPanel fxPanel = new JFXPanel();
 			    this.frame.add(fxPanel);
 			    Platform.runLater(() -> {
-			    	final HomeController homecontroller = new HomeControllerImpl(avatarChosen, this);
+			    	final HomeController homecontroller = new HomeControllerImpl(avatarChosen);
 			    	final GameArea gameArea = new GameArea(new Home(homecontroller));
 			    	gameArea.showArea();
 			    });

@@ -4,13 +4,15 @@ import javax.swing.SwingUtilities;
 
 import javafx.application.Platform;
 import javafx.stage.Stage;
+import javagotchi.controller.menu.MenuController;
+import javagotchi.controller.menu.MenuControllerImpl;
 import javagotchi.controller.minigame.main.MiniGame;
 import javagotchi.controller.minigame.main.MiniGameImpl;
 import javagotchi.model.Javagotchi;
-import javagotchi.view.home.GameArea;
 import javagotchi.view.home.Home;
 import javagotchi.view.home.Tutorial;
-import javagotchi.view.menu.SavedAvatarMenu;
+import javagotchi.view.menu.View;
+import javagotchi.view.menu.ViewImpl;
 
 /**
  * Class that implements the controller to manage the home view.
@@ -20,18 +22,16 @@ import javagotchi.view.menu.SavedAvatarMenu;
 public class HomeControllerImpl implements HomeController {
 
     private final Javagotchi javagotchi;
-    private final SavedAvatarMenu previousPage;
     private Timers timers;
 
     /**
      * Constructor for the Home Controller.
      * 
      * @param javagotchi the javagotchi chosen to play
-     * @param previousPage the previous menu page
+     * 
      */
-    public HomeControllerImpl(final Javagotchi javagotchi, final SavedAvatarMenu previousPage) {
+    public HomeControllerImpl(final Javagotchi javagotchi) {
         this.javagotchi = javagotchi;
-        this.previousPage = previousPage;
     }
 
     /**
@@ -40,14 +40,6 @@ public class HomeControllerImpl implements HomeController {
      */
     public final Javagotchi getJavagotchi() {
         return this.javagotchi;
-    }
-
-    /**
-     * Getter for the previous page.
-     * @return the previous page.
-     */
-    public final SavedAvatarMenu getPreviousPage() {
-        return this.previousPage;
     }
 
     /**
@@ -67,6 +59,14 @@ public class HomeControllerImpl implements HomeController {
         this.timers.start();
     }
 
+    /**
+     * Method to save the data on file.
+     */
+    public final void save() {
+        final MenuController mc = new MenuControllerImpl();
+        mc.writeOnFile();
+    }
+
 
     /**
      * Method to call when the action "play" is performed on the home view.
@@ -74,8 +74,8 @@ public class HomeControllerImpl implements HomeController {
     public void playHandler() {
         this.javagotchi.play();
         this.timers.stop();
-        final MiniGame mg = new MiniGameImpl(this);
-        SwingUtilities.invokeLater(() -> new Thread(mg).start());
+        final MiniGame minigame = new MiniGameImpl(this);
+        SwingUtilities.invokeLater(minigame);
     }
 
 
@@ -87,8 +87,12 @@ public class HomeControllerImpl implements HomeController {
     public void backHandler(final Stage stage) {
         stage.close();
         this.timers.stop();
-        this.previousPage.getController().writeOnFile();
-        this.previousPage.show();
+        this.save();
+
+        final MenuController mc = new MenuControllerImpl();
+        final View previouspage = new ViewImpl(mc);
+        mc.resumeFile();
+        previouspage.getMenuManager().showSavedAvatarMenu();
     }
 
 
@@ -96,8 +100,8 @@ public class HomeControllerImpl implements HomeController {
      * Method to call when the action "show tutorial" is performed on the home view.
      */
     public void tutorialHandler() {
-        final GameArea gameArea = new GameArea(new Tutorial(this.timers));
-        Platform.runLater(() -> gameArea.showArea());
+        final Tutorial tutorial = new Tutorial(this.timers);
+        Platform.runLater(() -> tutorial.show());
     }
 
 
