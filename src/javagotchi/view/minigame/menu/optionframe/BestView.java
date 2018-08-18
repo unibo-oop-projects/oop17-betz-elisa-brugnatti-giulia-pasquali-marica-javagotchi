@@ -1,4 +1,4 @@
-package javagotchi.view.minigame.optionframe;
+package javagotchi.view.minigame.menu.optionframe;
 
 import java.awt.BorderLayout;
 import java.awt.FlowLayout;

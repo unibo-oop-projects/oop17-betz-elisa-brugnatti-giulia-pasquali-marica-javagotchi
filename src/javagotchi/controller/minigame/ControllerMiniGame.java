@@ -7,7 +7,6 @@ import javagotchi.view.minigame.MiniView;
 
 /**
  * @author marica
- *
  */
 public interface ControllerMiniGame {
 
@@ -94,5 +93,12 @@ public interface ControllerMiniGame {
      *            Home Controller instance
      */
     void setHomeController(HomeController hc);
+
+    /**
+     * Gets Home Controller instance.
+     * 
+     * @return Home Controller instance
+     */
+    HomeController getHomeController();
 
 }

@@ -7,7 +7,10 @@ import javafx.scene.control.Alert;
 import javafx.scene.control.ButtonType;
 import javafx.scene.control.Alert.AlertType;
 import javafx.scene.image.ImageView;
+import javagotchi.controller.menu.MenuControllerImpl;
 import javagotchi.controller.minigame.main.MiniGame;
+import javagotchi.view.menu.View;
+import javagotchi.view.menu.ViewImpl;
 
 /**
  * Exception class : it occurs when the Javagotchi dies.
@@ -51,10 +54,11 @@ public class DeathException extends Exception {
             final Optional<ButtonType> result = alert.showAndWait();
             if (result.get() == menu) {
                 this.hc.getTimers().stop();
-                this.hc.getPreviousPage().getController().writeOnFile();
-                this.hc.getPreviousPage().show();
+                this.hc.save();
+                final View previouspage = new ViewImpl(new MenuControllerImpl());
+                previouspage.getMenuManager().showSavedAvatarMenu();
             } else if (result.get() == exit) {
-                this.hc.getPreviousPage().getController().writeOnFile();
+                this.hc.save();
                 System.exit(0);
             }
             MiniGame.getFactoryController().getControllerMiniGame().getSavedData().deleteGameSaved();

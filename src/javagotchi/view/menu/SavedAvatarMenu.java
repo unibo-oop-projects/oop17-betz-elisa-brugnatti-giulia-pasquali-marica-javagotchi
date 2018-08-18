@@ -115,7 +115,6 @@ public class SavedAvatarMenu implements Menu {
             pos = buttons.indexOf(b);
         };
         buttons.stream().forEach(jb -> jb.addActionListener(ac));
-
         playButton.addActionListener(e -> {
             if (buttons.get(pos).isSelected() && listInformation.get(pos).isAlive()) {
                 this.avatarChosen = this.listInformation.get(pos);
@@ -123,12 +122,12 @@ public class SavedAvatarMenu implements Menu {
                 final JFXPanel fxPanel = new JFXPanel();
                 this.frame.add(fxPanel);
                 Platform.runLater(() -> {
-                    final HomeController homecontroller = new HomeControllerImpl(avatarChosen, this);
+                    final HomeController homecontroller = new HomeControllerImpl(avatarChosen);
                     final GameArea gameArea = new GameArea(new Home(homecontroller));
                     gameArea.showArea();
                 });
                 SavedAvatarMenu.this.frame.setVisible(false);
-            } else if (!buttons.get(pos).isSelected()){
+            } else if (!buttons.get(pos).isSelected()) {
                 JOptionPane.showMessageDialog(frame, NO_JAVAGOTCHI_SELECTED, "Error", JOptionPane.ERROR_MESSAGE);
             } else {
                 JOptionPane.showMessageDialog(frame, JAVAGOTCHI_DEAD, "Error", JOptionPane.ERROR_MESSAGE);

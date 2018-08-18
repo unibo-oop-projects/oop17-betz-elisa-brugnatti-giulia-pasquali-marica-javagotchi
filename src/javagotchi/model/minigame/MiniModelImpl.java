@@ -1,5 +1,7 @@
 package javagotchi.model.minigame;
 
+import java.util.Random;
+
 import javagotchi.model.Javagotchi;
 
 /**
@@ -10,7 +12,7 @@ import javagotchi.model.Javagotchi;
 public class MiniModelImpl implements MiniModel {
 
     private Javagotchi javagotchi;
-    private GameTable gameTable;
+    private GameGrid gameGrid;
     private Time time;
     private Score score;
     private GameState gameState;
@@ -34,8 +36,8 @@ public class MiniModelImpl implements MiniModel {
     }
 
     @Override
-    public final GameTable getGameTable() {
-        return gameTable;
+    public final GameGrid getGameGrid() {
+        return gameGrid;
     }
 
     @Override
@@ -71,16 +73,22 @@ public class MiniModelImpl implements MiniModel {
     @Override
     public final void initModel() {
         this.setScore(new ScoreImpl());
-        this.setGameTable(new GameTableImpl());
+        this.setGameGrid(new GameGridImpl());
         this.setTime(new TimeImpl());
     }
 
-    private void setGameTable(final GameTable gameTable) {
-        this.gameTable = gameTable;
+    private void setGameGrid(final GameGrid gameGrid) {
+        this.gameGrid = gameGrid;
+    }
+
+    @Override
+    public final boolean isMomentToAddTime() {
+        return new Random().nextInt(this.time.getStartTime() - 1) + 1 == this.time.getSeconds();
     }
 
     @Override
     public final String toString() {
         return "GameState: " + gameState + ", Time: " + time.getSeconds() + ", Score : " + score.getCurrentScore();
     }
+
 }

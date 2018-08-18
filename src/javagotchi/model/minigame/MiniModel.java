@@ -34,11 +34,11 @@ public interface MiniModel {
     void setGotchi(Javagotchi java);
 
     /**
-     * Gets GameTable.
+     * Gets GameGrid.
      * 
-     * @return {@link GameTable}
+     * @return {@link GameGrid}
      */
-    GameTable getGameTable();
+    GameGrid getGameGrid();
 
     /**
      * Gets Time.
@@ -91,4 +91,11 @@ public interface MiniModel {
      * Initializes the model components.
      */
     void initModel();
+
+    /**
+     * Indicates if it is the moment to add time.
+     * 
+     * @return true if it is the moment to add time
+     */
+    boolean isMomentToAddTime();
 }

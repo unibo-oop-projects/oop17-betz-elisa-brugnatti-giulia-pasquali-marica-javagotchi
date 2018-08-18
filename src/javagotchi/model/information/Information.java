@@ -11,30 +11,25 @@ public interface Information {
      * @return name
      */
     String getName();
-    
     /**
      * this method return the avatar of the Javagotchi.
      * @return avatar
      */
     Avatar getAvatar();
-    
     /**
      * this method return the gender of the Javagotchi.
-     * @return name
+     * @return gender
      */
     Gender getGender();
-    
     /**
      * this method return the age of the Javagotchi.
-     * @return name
+     * @return age
      */
-    Integer getAge();    
-    
+    Integer getAge();
     /**
      * this method make the Javagotchi get older.
      */
     void getOlder();
-    
     /**
      * this method set the name for the Javagotchi.
      * @param name **the name of the Javagotchi**

@@ -3,6 +3,7 @@ package javagotchi.view.minigame.component;
 import java.awt.Color;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.util.Comparator;
 
 import javax.swing.Icon;
 import javax.swing.JButton;
@@ -16,9 +17,12 @@ import javagotchi.utility.Utility;
  * @author marica
  *
  */
-public class GameButton extends JButton implements ActionListener {
+public class GameButton extends JButton implements ActionListener, Comparable<GameButton> {
 
     private static final long serialVersionUID = 5145531697585249604L;
+
+    private static final Pair<Integer, Integer> DIMENSIONGAME = MiniGame.getFactoryController().getControllerMiniGame()
+            .getModel().getGameGrid().getDimensionGame();
 
     private static final String START_LAB = "START!";
     private Pair<Integer, Integer> coord;
@@ -44,7 +48,7 @@ public class GameButton extends JButton implements ActionListener {
         Utility.log(this.toString());
 
         if (this.isRowOfGame()) {
-            if (this.getText() == START_LAB) {
+            if (this.isGameButtonStart()) {
                 MiniGame.getFactoryController().getControllerMiniGame().startGame();
             }
 
@@ -63,8 +67,12 @@ public class GameButton extends JButton implements ActionListener {
     }
 
     private boolean isRowOfGame() {
-        return this.coord.left == MiniGame.getFactoryController().getControllerMiniGame().getModel().getGameTable()
+        return this.coord.left == MiniGame.getFactoryController().getControllerMiniGame().getModel().getGameGrid()
                 .getInitialRow();
+    }
+
+    private boolean isGameButtonStart() {
+        return this.getText() == START_LAB;
     }
 
     /**
@@ -87,26 +95,12 @@ public class GameButton extends JButton implements ActionListener {
     }
 
     /**
-     * Sets {@link GameButton#isButtonTime}.
-     */
-    public void setAsButtonTime() {
-        isButtonTime = true;
-    }
-
-    /**
      * Sets the start button text.
      */
     public void setTextStart() {
-        this.setText(START_LAB);
-    }
-
-    /**
-     * Indicates if the pressed button is the start one.
-     * 
-     * @return true if the pressed game button is the start button
-     */
-    public boolean isGameButtonStart() {
-        return this.getText() == START_LAB;
+        if (this.getCoord().left == DIMENSIONGAME.left - 2 && !this.getBackground().equals(Color.white)) {
+            this.setText(START_LAB);
+        }
     }
 
     /**
@@ -128,6 +122,43 @@ public class GameButton extends JButton implements ActionListener {
         this.setIcon(null);
         this.setEnabled(true);
         this.isButtonTime = false;
+        if (this.isGameButtonStart()) {
+            this.setText("");
+        }
+    }
+
+    /**
+     * Disable {@link GameButton}.
+     */
+    public void disableGameButtonIfLastRow() {
+        if (this.getCoord().left == DIMENSIONGAME.left - 1 && this.isEnabled()) {
+            this.setEnabled(false);
+        }
+    }
+
+    /**
+     * Repaint {@link GameButton}.
+     */
+    public void repaintGameButton() {
+        if (MiniGame.getFactoryController().getControllerMiniGame().getModel().isMomentToAddTime()) {
+            isButtonTime = true;
+        }
+        this.setBackground(Utility.generateRandomColor());
+        this.setIcon();
+    }
+
+    /**
+     * Compares {@link GameButton} in order to the coordinates x.
+     * 
+     * @return comparator for {@link GameButton}
+     */
+    public static Comparator<? super GameButton> inOrderToRow() {
+        return (x, y) -> x.getCoord().left - y.getCoord().left;
+    }
+
+    @Override
+    public final int compareTo(final GameButton bt) {
+        return bt.getCoord().left;
     }
 
     @Override

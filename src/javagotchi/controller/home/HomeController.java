@@ -3,7 +3,6 @@ package javagotchi.controller.home;
 import javafx.stage.Stage;
 import javagotchi.model.Javagotchi;
 import javagotchi.view.home.Home;
-import javagotchi.view.menu.SavedAvatarMenu;
 
 /**
  * Controller interface.
@@ -21,13 +20,6 @@ public interface HomeController {
 
 
     /**
-     * Getter for the previous page.
-     * @return the previous page.
-     */
-    SavedAvatarMenu getPreviousPage();
-
-
-    /**
      * Getter for the timers.
      * @return the home controller timers.
      */
@@ -39,6 +31,12 @@ public interface HomeController {
      * @param homeview the home view that timers will update in the time
      */
     void startTimers(Home homeview);
+
+
+    /**
+     * Method to save the data on file.
+     */
+    void save();
 
 
     /**
