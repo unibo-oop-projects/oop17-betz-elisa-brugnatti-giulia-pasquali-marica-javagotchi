@@ -20,91 +20,89 @@ import javagotchi.model.Javagotchi;
  * It can also read the previous Javagotchi's object list object from the eventually existing file.
  */
 public class InfoManagerImpl implements InfoManager {
-	private final String JAVAGOTCHI_FILE;
-	private String fileName = "InfoTamagotchi.dat";
-	private List<Javagotchi> list;
-	private Object o; 
+    private final String javagotchiFile;
+    private static final String FILENAME = "InfoTamagotchi.dat";
+    private List<Javagotchi> list;
+    private Object o;
+    /**
+     * it the constructor with argument for this class.
+     */
+    public InfoManagerImpl() {
+        this.list = new ArrayList<>();
+        this.o = null;
+        javagotchiFile = System.getProperty("user.home") + System.getProperty("file.separator") + FILENAME;
+    }
+    /**
+     * this is the constructor with argument for this class.
+     * @param name **this is the name of the file**
+     */
+    public InfoManagerImpl(final String name) {
+        super();
+        javagotchiFile = System.getProperty("user.home") + System.getProperty("file.separator") + name + FILENAME;
+    }
 
-	/**
-	 * it the constructor with argument for this class
-	 */
-	public InfoManagerImpl() {
-		this.list = new ArrayList<>();  
-		this.o = null;
-		JAVAGOTCHI_FILE = System.getProperty("user.home") + System.getProperty("file.separator") + fileName;
-	}
-	/**
-	 * this is the constructor with argument for this class
-	 * @param name
-	 */
-	public InfoManagerImpl(final String name) {
-		JAVAGOTCHI_FILE = System.getProperty("user.home") + System.getProperty("file.separator") + name + fileName;
-	}
+    @Override
+    public final List<?> resumeFile() {
+        try (ObjectInputStream objectInputStream = new ObjectInputStream(new BufferedInputStream(new FileInputStream(javagotchiFile)))) {
+            System.out.println("[JavagotchiManager] information file found.");
+            while ((o = objectInputStream.readObject()) != null) {
+                this.list.add((Javagotchi) o);
+                o = null;
+            }
+        } catch (FileNotFoundException e2) {
+            System.out.println("[JavagotchiManager] file not found. Trying to create a new one...");
+            deleteOldInfoFile();
+            this.writeNewInfoFile();
+        } catch (ClassNotFoundException e2) {
+            System.out.println("[StatsManager] Old file found, but corrupted");
+            deleteOldInfoFile();
+            writeNewInfoFile();
+        } catch (EOFException eof) {
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+        return this.list;
+    }
 
+    @Override
+    public final void writeNewInfoFile() {
+        try {
+            final File file = new File(javagotchiFile);
+            file.createNewFile();
+            System.out.println("[JavagotchiManager] Created new Information file in " + javagotchiFile);
+        } catch (IOException e2) {
+            e2.printStackTrace();
+        }
+    }
 
-	// RECUPERARE AVATAR SALVATI PRECEDENTEMENTE
-	@Override
-	public final List<?> resumeFile() {
-		try (ObjectInputStream objectInputStream = new ObjectInputStream(new BufferedInputStream(new FileInputStream(JAVAGOTCHI_FILE)))) {
-			System.out.println("[JavagotchiManager] information file found.");
-			while ((o = objectInputStream.readObject()) != null) {
-				this.list.add((Javagotchi) o);
-				o = null;
-			}
-		} catch (FileNotFoundException e2) {
-			System.out.println("[JavagotchiManager] file not found. Trying to create a new one...");
-			deleteOldInfoFile();
-			this.writeNewInfoFile();
-		} catch (ClassNotFoundException e2) {
-			System.out.println("[StatsManager] Old file found, but corrupted");
-			deleteOldInfoFile();
-			writeNewInfoFile();
-		} catch (EOFException eof) {
-
-		} catch (IOException e) {
-			e.printStackTrace();
-		}
-		return this.list;
-	}
-
-	@Override
-	public final void writeNewInfoFile() {
-		try {
-			final File file = new File(JAVAGOTCHI_FILE);
-			file.createNewFile();
-			System.out.println("[JavagotchiManager] Created new Information file in " + JAVAGOTCHI_FILE);
-		} catch (IOException e2) {
-			e2.printStackTrace();
-		}
-	}
-	
-	private void deleteOldInfoFile() {
-        final File file = new File(JAVAGOTCHI_FILE);
+    private void deleteOldInfoFile() {
+        final File file = new File(javagotchiFile);
         file.delete();
         System.out.println("[StatsManager] Old stats file deleted.");
     }
 
-	/**
-	 * @param list to write on the file
-	 */
-	@SuppressWarnings("unchecked")
-	@Override
-	public final void writeOnFile(final List<?> list) {
-		this.list = (List<Javagotchi>) list;
-		try (ObjectOutputStream objectOutputStream = new ObjectOutputStream(new BufferedOutputStream(new FileOutputStream(JAVAGOTCHI_FILE)))) {
-			list.forEach(e -> {
-				try {
-					objectOutputStream.writeObject(list.get(this.list.indexOf(e)));
-				} catch (FileNotFoundException e1) {
-		            e1.printStackTrace();
-		        } catch (IOException e2) {
-					e2.printStackTrace();
-				}
-			});
-			objectOutputStream.close();
-			System.out.println("[JavagotchiManager] Writing Info object to " + JAVAGOTCHI_FILE);
-		} catch (IOException e1) {
-			e1.printStackTrace();
-		}
-	}
+    /**
+     * this method ask to the infoManager to write on the file the Javagotchi list in order to save it.
+     * @param list **this is the list to write on the file**
+     */
+    @SuppressWarnings("unchecked")
+    @Override
+    public final void writeOnFile(final List<?> list) {
+        this.list = (List<Javagotchi>) list;
+        try (ObjectOutputStream objectOutputStream = new ObjectOutputStream(new BufferedOutputStream(new FileOutputStream(javagotchiFile)))) {
+            list.forEach(e -> {
+                try {
+                    objectOutputStream.writeObject(list.get(this.list.indexOf(e)));
+                } catch (FileNotFoundException e1) {
+                    e1.printStackTrace();
+                } catch (IOException e2) {
+                    e2.printStackTrace();
+                }
+            });
+            objectOutputStream.close();
+            System.out.println("[JavagotchiManager] Writing Info object to " + javagotchiFile);
+        } catch (IOException e1) {
+            e1.printStackTrace();
+        }
+    }
 }
