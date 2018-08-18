@@ -8,7 +8,7 @@ import org.apache.commons.lang3.Pair;
  * @author marica
  *
  */
-public interface GameTable {
+public interface GameGrid {
 
     /**
      * Gets rows and columns of game grid.
@@ -25,19 +25,9 @@ public interface GameTable {
     List<Pair<Integer, Integer>> getCoords();
 
     /**
-     * Adds the coordinates of the game buttons in the list of coordinates.
-     * 
-     * @param coord
-     *            coordinates of game button
-     */
-    void add(Pair<Integer, Integer> coord);
-
-    /**
      * Moves coordinates in the panel game.
-     * 
-     * @return updated list of coordinates
      */
-    List<Pair<Integer, Integer>> move();
+    void move();
 
     /**
      * Gets InitialRow.

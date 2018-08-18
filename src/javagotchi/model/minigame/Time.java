@@ -8,11 +8,6 @@ package javagotchi.model.minigame;
 public interface Time extends java.io.Serializable {
 
     /**
-     * Default start second.
-     */
-    int TIME_START = 15;
-
-    /**
      * Starts the timer.
      */
     void start();
@@ -47,5 +42,20 @@ public interface Time extends java.io.Serializable {
      * Add a Bonus of 3 seconds.
      */
     void addTime();
+
+    /**
+     * Gets the start seconds of the game.
+     * 
+     * @return start seconds of the game.
+     */
+    int getStartTime();
+
+    /**
+     * 
+     * Indicates if passed second is the start time.
+     * 
+     * @return true if it is the start time.
+     */
+    boolean isStartTime();
 
 }

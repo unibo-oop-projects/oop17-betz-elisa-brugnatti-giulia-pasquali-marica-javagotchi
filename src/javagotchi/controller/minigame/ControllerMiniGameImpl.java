@@ -71,7 +71,8 @@ public final class ControllerMiniGameImpl implements ControllerMiniGame {
     }
 
     private void move() {
-        final Iterator<Pair<Integer, Integer>> it = model.getGameTable().move().iterator();
+        model.getGameGrid().move();
+        final Iterator<Pair<Integer, Integer>> it = model.getGameGrid().getCoords().iterator();
         view.getViewMiniGame().getButtons().forEach(b -> b.setCoord(it.next()));
     }
 
