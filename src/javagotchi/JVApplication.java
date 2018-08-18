@@ -4,15 +4,10 @@ import javax.swing.SwingUtilities;
 
 import javagotchi.controller.menu.MenuController;
 import javagotchi.controller.menu.MenuControllerImpl;
-import javagotchi.view.menu.View;
-import javagotchi.view.menu.ViewImpl;
-/**
- * 
- * @author giulia
- *
- */
-final class JVApplication {
+import javagotchi.view.menu.MenuView;
+import javagotchi.view.menu.MenuViewImpl;
 
+final class JVApplication {
     private JVApplication() { } 
 
     /**
@@ -24,8 +19,7 @@ final class JVApplication {
             @Override
             public void run() {
                 final MenuController controller = MenuControllerImpl.getControllerImpl();
-                final View view = new ViewImpl(controller);
-                controller.registerView(view);
+                final MenuView view = new MenuViewImpl(controller);
                 view.getMenuManager().showStartMenu();
                 System.out.println("Starting Tamagotchi application...");
             }

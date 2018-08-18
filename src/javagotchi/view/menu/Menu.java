@@ -1,5 +1,12 @@
 package javagotchi.view.menu;
-
+/**
+ * this is an interface that models a generic menu.
+ * @author giulia
+ *
+ */
 public interface Menu {
-	void show();
+    /**
+     * This is the method that shows the implemented menu.
+     */
+    void show();
 }
