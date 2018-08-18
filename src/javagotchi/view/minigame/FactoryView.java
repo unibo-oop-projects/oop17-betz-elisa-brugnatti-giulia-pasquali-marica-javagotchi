@@ -18,8 +18,8 @@ import javagotchi.view.minigame.mainview.MiniGameViewImpl;
 import javagotchi.view.minigame.menu.MenuMiniGame;
 import javagotchi.view.minigame.menu.OptionsMenu;
 import javagotchi.view.minigame.menu.PauseMenu;
-import javagotchi.view.minigame.optionframe.BestView;
-import javagotchi.view.minigame.optionframe.MiniTutorial;
+import javagotchi.view.minigame.menu.optionframe.BestView;
+import javagotchi.view.minigame.menu.optionframe.MiniTutorial;
 
 /**
  * 

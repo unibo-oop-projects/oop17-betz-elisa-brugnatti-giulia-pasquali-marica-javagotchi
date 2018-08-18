@@ -12,7 +12,6 @@ import javagotchi.controller.minigame.main.MiniGame;
 import javagotchi.model.minigame.MiniModel;
 import javagotchi.model.minigame.MiniModelImpl;
 import javagotchi.model.minigame.ScoreImpl;
-import javagotchi.model.minigame.Time;
 import javagotchi.model.minigame.TimeImpl;
 import javagotchi.utility.Utility;
 import javagotchi.view.minigame.FactoryView;
@@ -53,7 +52,7 @@ public final class ControllerMiniGameImpl implements ControllerMiniGame {
         model.initModel();
         view.setViewMiniGame(FactoryView.createViewMiniGame());
         view.getViewMiniGame().display();
-        this.savedData.deleteGameSaved();
+        this.getSavedData().deleteGameSaved();
     }
 
     @Override
@@ -72,7 +71,8 @@ public final class ControllerMiniGameImpl implements ControllerMiniGame {
     }
 
     private void move() {
-        final Iterator<Pair<Integer, Integer>> it = model.getGameTable().move().iterator();
+        model.getGameGrid().move();
+        final Iterator<Pair<Integer, Integer>> it = model.getGameGrid().getCoords().iterator();
         view.getViewMiniGame().getButtons().forEach(b -> b.setCoord(it.next()));
     }
 
@@ -94,7 +94,7 @@ public final class ControllerMiniGameImpl implements ControllerMiniGame {
             model.setTime(model.getTime().restart());
             model.getTime().start();
             model.setGameState(MiniModel.GameState.START);
-        } else if (model.getTime().getSeconds() == Time.TIME_START) {
+        } else if (model.getTime().isStartTime()) {
             model.setGameState(MiniModel.GameState.NULL);
         } else {
             FactoryView.createDialogGameOver();
@@ -119,7 +119,7 @@ public final class ControllerMiniGameImpl implements ControllerMiniGame {
 
     @Override
     public void saveGame() {
-        this.savedData.writeGame(model.getScore().getCurrentScore(), view.getViewMiniGame().getButtons(),
+        this.getSavedData().writeGame(model.getScore().getCurrentScore(), view.getViewMiniGame().getButtons(),
                 model.getTime().getSeconds());
         view.getViewMiniGame().disposeWindow();
         view.getMainMenu().setEnableContinueGame(true);
@@ -128,27 +128,28 @@ public final class ControllerMiniGameImpl implements ControllerMiniGame {
 
     @Override
     public void continueGame() {
-        this.setGame(this.savedData.readGameSaved());
-        view.getViewMiniGame().reActive(true);
-        view.getViewMiniGame().display();
-        model.getTime().start();
+        this.setSavedGame(this.savedData.readGameSaved());
         model.setGameState(MiniModel.GameState.START);
+        view.getViewMiniGame().reActive(true);
+        model.getTime().start();
+        view.getViewMiniGame().display();
         check();
     }
 
     @SuppressWarnings("unchecked")
-    private void setGame(final List<Object> readObject) {
-        model.setScore(new ScoreImpl((Integer) readObject.get(0)));
-        view.setViewMiniGame(FactoryView.createViewMiniGame(((List<GameButton>) readObject.get(1))));
-        model.setTime(new TimeImpl((Integer) readObject.get(2)));
-        view.getViewMiniGame().setTime(model.getTime().getSeconds());
+    private void setSavedGame(final List<Object> savedDataGame) { 
+        if (view.getViewMiniGame() == null) {
+            model.setScore(new ScoreImpl((Integer) savedDataGame.get(0)));
+            view.setViewMiniGame(FactoryView.createViewMiniGame(((List<GameButton>) savedDataGame.get(1))));
+        }
+        model.setTime(new TimeImpl((Integer) savedDataGame.get(2)));
     }
 
     @Override
     public void backToMenu() {
         check();
         if (model.isGameState(MiniModel.GameState.OVER)) {
-            this.savedData.deleteGameSaved();
+            this.getSavedData().deleteGameSaved();
             view.getMainMenu().setEnableContinueGame(false);
         }
         view.getViewMiniGame().disposeWindow();
@@ -182,6 +183,11 @@ public final class ControllerMiniGameImpl implements ControllerMiniGame {
     @Override
     public void setHomeController(final HomeController hc) {
         this.hc = hc;
+    }
+
+    @Override
+    public HomeController getHomeController() {
+        return this.hc;
     }
 
     private void check() {

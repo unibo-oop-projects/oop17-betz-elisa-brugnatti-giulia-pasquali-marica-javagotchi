@@ -2,6 +2,7 @@ package javagotchi.view.minigame.component;
 
 import java.awt.Color;
 import java.awt.Dimension;
+import java.util.function.Function;
 
 import javax.swing.JButton;
 import javax.swing.JProgressBar;
@@ -10,7 +11,6 @@ import javax.swing.plaf.basic.BasicProgressBarUI;
 import org.apache.commons.lang3.Pair;
 
 import javagotchi.controller.minigame.main.MiniGame;
-import javagotchi.model.minigame.Time;
 import javagotchi.utility.Utility;
 
 /**
@@ -24,14 +24,12 @@ public final class Components {
     }
 
     /**
-     * Create a game button.
+     * Create a game button with coordinate.
      * 
-     * @param coord
-     *            coordinates that identifies the game button
      * @return instance of {@link GameButton}
      */
-    public static GameButton createGameButton(final Pair<Integer, Integer> coord) {
-        return new GameButton(coord);
+    public static Function<Pair<Integer, Integer>, GameButton> createGameButton() {
+        return p -> new GameButton(p);
     }
 
     /**
@@ -69,7 +67,7 @@ public final class Components {
     public static JProgressBar createTimeProgress(final int width) {
 
         final int min = 0;
-        final int max = Time.TIME_START;
+        final int max = MiniGame.getFactoryController().getControllerMiniGame().getModel().getTime().getStartTime();
         final int height = 25;
         final JProgressBar progress = new JProgressBar();
 

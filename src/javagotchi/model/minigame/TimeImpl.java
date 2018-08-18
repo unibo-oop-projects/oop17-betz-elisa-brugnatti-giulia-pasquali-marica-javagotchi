@@ -14,8 +14,9 @@ import javagotchi.utility.Utility;
 public class TimeImpl implements Time {
 
     private static final long serialVersionUID = -4217914589505361237L;
-    private static final int INC = 3;
 
+    private static final int TIME_START = 15;
+    private static final int INC = 3;
     private int seconds;
     private final Timer timer = new Timer();
 
@@ -30,7 +31,7 @@ public class TimeImpl implements Time {
      * Constructor for ScoreImpl.
      * 
      * @param secondsStart
-     *           previous seconds
+     *            previous seconds
      */
     public TimeImpl(final Integer secondsStart) {
         seconds = secondsStart.intValue();
@@ -92,6 +93,16 @@ public class TimeImpl implements Time {
             seconds = TIME_START;
         }
         MiniGame.getFactoryController().getControllerMiniGame().getView().updateTimeGui(seconds);
+    }
+
+    @Override
+    public final int getStartTime() {
+        return TIME_START;
+    }
+
+    @Override
+    public final boolean isStartTime() {
+        return this.seconds == TIME_START;
     }
 
 }
