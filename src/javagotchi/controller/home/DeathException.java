@@ -9,8 +9,8 @@ import javafx.scene.control.Alert.AlertType;
 import javafx.scene.image.ImageView;
 import javagotchi.controller.menu.MenuControllerImpl;
 import javagotchi.controller.minigame.main.MiniGame;
-import javagotchi.view.menu.View;
-import javagotchi.view.menu.ViewImpl;
+import javagotchi.view.menu.MenuView;
+import javagotchi.view.menu.MenuViewImpl;
 
 /**
  * Exception class : it occurs when the Javagotchi dies.
@@ -55,7 +55,7 @@ public class DeathException extends Exception {
             if (result.get() == menu) {
                 this.hc.getTimers().stop();
                 this.hc.save();
-                final View previouspage = new ViewImpl(new MenuControllerImpl());
+                final MenuView previouspage = new MenuViewImpl(new MenuControllerImpl());
                 previouspage.getMenuManager().showSavedAvatarMenu();
             } else if (result.get() == exit) {
                 this.hc.save();

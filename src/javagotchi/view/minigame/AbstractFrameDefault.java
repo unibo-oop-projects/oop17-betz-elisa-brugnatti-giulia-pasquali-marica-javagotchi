@@ -54,8 +54,7 @@ public abstract class AbstractFrameDefault extends JFrame implements FrameDefaul
             public void windowClosing(final WindowEvent e) {
                 if (JOptionPane.showConfirmDialog(AbstractFrameDefault.this, EXIT_MESSAGE) == JOptionPane.YES_OPTION) {
                     Platform.runLater(() -> {
-                        MiniGame.getFactoryController().getControllerMiniGame().getHomeController().getPreviousPage()
-                                .getController().writeOnFile();
+                        MiniGame.getFactoryController().getControllerMiniGame().getHomeController().save();
                         System.exit(0);
                     });
                 }
