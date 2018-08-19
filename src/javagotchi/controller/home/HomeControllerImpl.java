@@ -11,9 +11,8 @@ import javagotchi.controller.minigame.main.MiniGameImpl;
 import javagotchi.model.Javagotchi;
 import javagotchi.view.home.Home;
 import javagotchi.view.home.Tutorial;
-import javagotchi.view.menu.View;
-import javagotchi.view.menu.ViewImpl;
-
+import javagotchi.view.menu.MenuView;
+import javagotchi.view.menu.MenuViewImpl;
 /**
  * Class that implements the controller to manage the home view.
  * @author elisa
@@ -90,7 +89,7 @@ public class HomeControllerImpl implements HomeController {
         this.save();
 
         final MenuController mc = new MenuControllerImpl();
-        final View previouspage = new ViewImpl(mc);
+        final MenuView previouspage = new MenuViewImpl(mc);
         mc.resumeFile();
         previouspage.getMenuManager().showSavedAvatarMenu();
     }
