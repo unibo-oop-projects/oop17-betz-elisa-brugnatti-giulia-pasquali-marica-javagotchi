@@ -27,7 +27,7 @@ import javagotchi.view.minigame.component.GameButton;
  * @author marica
  *
  */
-public class SavedDataImpl implements SavedData {
+public final class SavedDataImpl implements SavedData {
 
     private static final String BESTSCOREPATH = System.getProperty("user.home") + System.getProperty("file.separator")
             + "BestScore.txt";
@@ -41,7 +41,7 @@ public class SavedDataImpl implements SavedData {
     /**
      * Constructor for the SavedDataImpl.
      */
-    public SavedDataImpl() {
+    private SavedDataImpl() {
     }
 
     /**
@@ -54,29 +54,29 @@ public class SavedDataImpl implements SavedData {
     }
 
     @Override
-    public final Javagotchi getGotchi() {
+    public Javagotchi getGotchi() {
         return javagotchi;
     }
 
     @Override
-    public final void setGotchi(final Javagotchi java) {
+    public void setGotchi(final Javagotchi java) {
         javagotchi = java;
         savedGameFile = System.getProperty("user.home") + System.getProperty("file.separator") + "SaveGame"
                 + javagotchi.getInformation().getName() + ".txt";
     }
 
     @Override
-    public final String getSaveGame() {
+    public String getSaveGame() {
         return savedGameFile;
     }
 
     @Override
-    public final boolean existFileSaveGame() {
+    public boolean existFileSaveGame() {
         return existFile(savedGameFile);
     }
 
     @Override
-    public final void writeGame(final Integer score, final List<GameButton> gameButtons, final Integer sec) {
+    public void writeGame(final Integer score, final List<GameButton> gameButtons, final Integer sec) {
         try (ObjectOutputStream objectOutputStream = new ObjectOutputStream(
                 new BufferedOutputStream(new FileOutputStream(savedGameFile)))) {
             objectOutputStream.writeObject(score);
@@ -90,7 +90,7 @@ public class SavedDataImpl implements SavedData {
     }
 
     @Override
-    public final List<Object> readGameSaved() {
+    public List<Object> readGameSaved() {
         final List<Object> list = new ArrayList<>();
         boolean check = true;
         try (ObjectInputStream objectInputStream = new ObjectInputStream(
@@ -114,19 +114,19 @@ public class SavedDataImpl implements SavedData {
     }
 
     @Override
-    public final void deleteGameSaved() {
+    public void deleteGameSaved() {
         if (existFileSaveGame()) {
             createFile(savedGameFile).delete();
         }
     }
 
     @Override
-    public final String getFileBestScore() {
+    public String getFileBestScore() {
         return BESTSCOREPATH;
     }
 
     @Override
-    public final boolean existFileBestScore() {
+    public boolean existFileBestScore() {
         return existFile(BESTSCOREPATH);
     }
 
@@ -139,7 +139,7 @@ public class SavedDataImpl implements SavedData {
     }
 
     @Override
-    public final Map<String, Integer> readBestScore() {
+    public Map<String, Integer> readBestScore() {
         final Map<String, Integer> map = new LinkedHashMap<>();
         try (DataInputStream dstream = new DataInputStream(new FileInputStream(BESTSCOREPATH))) {
             while (dstream.available() > 0) {
@@ -153,7 +153,7 @@ public class SavedDataImpl implements SavedData {
     }
 
     @Override
-    public final void writeBestScore(final Map<String, Integer> bestScoreMap) {
+    public void writeBestScore(final Map<String, Integer> bestScoreMap) {
         try (DataOutputStream dstream = new DataOutputStream(new FileOutputStream(BESTSCOREPATH))) {
             bestScoreMap.entrySet().forEach(e -> {
                 try {
