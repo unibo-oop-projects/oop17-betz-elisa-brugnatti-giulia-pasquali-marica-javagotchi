@@ -62,7 +62,7 @@ public class MenuMiniGame extends MenuDefault {
     }
 
     @Override
-    protected final void setEvent() {
+    public final void setEvent() {
         NEWGAME.addActionListener(e -> {
             Utility.log("Click New Game ...");
             this.hideWindow();

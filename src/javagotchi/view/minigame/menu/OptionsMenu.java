@@ -61,7 +61,7 @@ public class OptionsMenu extends MenuDefault {
     }
 
     @Override
-    protected final void setEvent() {
+    public final void setEvent() {
 
         minitut.addActionListener(e -> {
             Utility.log("Click Tutorial ...");

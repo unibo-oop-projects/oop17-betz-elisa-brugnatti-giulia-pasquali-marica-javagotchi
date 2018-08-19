@@ -59,7 +59,7 @@ public final class MiniTutorial extends AbstractFrameDefault {
     }
 
     @Override
-    protected void setEvent() {
+    public void setEvent() {
         ok.addActionListener(e -> {
             this.dispose();
             FactoryView.createViewOptions().display();

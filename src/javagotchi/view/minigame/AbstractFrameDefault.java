@@ -37,7 +37,7 @@ public abstract class AbstractFrameDefault extends JFrame implements FrameDefaul
     private static final String EXIT_MESSAGE = "Do you really want to exit?";
 
     /**
-     * Constructor for FrameDefault.
+     * Constructor for AbstractFrameDefault.
      * 
      * @param width
      *            width of windows.
@@ -77,11 +77,6 @@ public abstract class AbstractFrameDefault extends JFrame implements FrameDefaul
     public final void disposeWindow() {
         this.dispose();
     }
-
-    /**
-     * Sets event of buttons.
-     */
-    protected abstract void setEvent();
 
     /**
      * Creates the background image.

@@ -57,7 +57,7 @@ public final class PauseMenu extends MenuDefault {
     }
 
     @Override
-    protected void setEvent() {
+    public void setEvent() {
 
         save.addActionListener(e -> {
             Utility.log("Click Save ...");

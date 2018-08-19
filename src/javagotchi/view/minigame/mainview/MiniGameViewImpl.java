@@ -157,7 +157,7 @@ public final class MiniGameViewImpl extends AbstractFrameDefault implements Mini
     }
 
     @Override
-    protected void setEvent() {
+    public void setEvent() {
     }
 
 }

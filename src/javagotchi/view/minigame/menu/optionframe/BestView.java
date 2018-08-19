@@ -67,7 +67,7 @@ public class BestView extends AbstractFrameDefault {
     }
 
     @Override
-    protected final void setEvent() {
+    public final void setEvent() {
         ok.addActionListener(e -> {
             Utility.log("Click Ok ...");
             this.dispose();

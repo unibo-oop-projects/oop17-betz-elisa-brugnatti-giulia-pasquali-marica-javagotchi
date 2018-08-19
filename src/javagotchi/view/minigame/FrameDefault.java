@@ -1,4 +1,5 @@
 package javagotchi.view.minigame;
+
 /**
  * 
  * @author maric
@@ -20,4 +21,9 @@ public interface FrameDefault {
      * {@link JFrame#dispose}.
      */
     void disposeWindow();
+
+    /**
+     * Sets event of buttons.
+     */
+    void setEvent();
 }
