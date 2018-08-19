@@ -49,13 +49,8 @@ public class GameGridImpl implements GameGrid {
     }
 
     @Override
-    public final int getInitialRow() {
-        return ROW - 2;
-    }
-
-    @Override
     public final boolean isValStart(final int rowStart) {
-        return rowStart == this.getInitialRow();
+        return rowStart == ROW - 2;
     }
 
 }

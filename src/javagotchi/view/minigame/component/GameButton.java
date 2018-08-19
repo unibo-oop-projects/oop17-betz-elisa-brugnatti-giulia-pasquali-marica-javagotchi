@@ -67,8 +67,7 @@ public class GameButton extends JButton implements ActionListener, Comparable<Ga
     }
 
     private boolean isRowOfGame() {
-        return this.coord.left == MiniGame.getFactoryController().getControllerMiniGame().getModel().getGameGrid()
-                .getInitialRow();
+        return MiniGame.getFactoryController().getControllerMiniGame().getModel().getGameGrid().isValStart(this.coord.left);
     }
 
     private boolean isGameButtonStart() {

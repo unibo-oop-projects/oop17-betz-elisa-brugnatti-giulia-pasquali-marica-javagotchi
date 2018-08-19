@@ -30,13 +30,6 @@ public interface GameGrid {
     void move();
 
     /**
-     * Gets InitialRow.
-     * 
-     * @return initial row
-     */
-    int getInitialRow();
-
-    /**
      * Indicates if the player has presses the game button in the initial row.
      * 
      * @param row
