@@ -115,9 +115,11 @@ public final class FactoryView {
 
     /**
      * Create a view for Minitutorial of MiniGame.
+     * 
+     * @return {@link Minitutorial}.
      */
-    public static void createMiniTutorial() {
-        MiniTutorial.create().load();
+    public static MiniTutorial createMiniTutorial() {
+        return new MiniTutorial();
     }
 
 }

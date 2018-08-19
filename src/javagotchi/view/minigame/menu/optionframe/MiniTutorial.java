@@ -29,13 +29,16 @@ public final class MiniTutorial extends AbstractFrameDefault {
     private final JFXPanel pane = new JFXPanel();
     private final JButton ok = new JButton("Ok");
 
-    private MiniTutorial() {
+    /**
+     * Constructor for MiniTutorial.
+     */
+    public MiniTutorial() {
         super(WIDTH, HEIGHT);
         this.setTitle("MiniTutorial");
-        this.setVisible(true);
         this.add(pane, BorderLayout.CENTER);
         this.add(getSouthPanel(), BorderLayout.SOUTH);
         setEvent();
+        load();
     }
 
     private JPanel getSouthPanel() {
@@ -45,19 +48,7 @@ public final class MiniTutorial extends AbstractFrameDefault {
         return pSouth;
     }
 
-    /**
-     * Creates new instance of {@link MiniTutorial}.
-     * 
-     * @return {@link MiniTutorial}
-     */
-    public static MiniTutorial create() {
-        return new MiniTutorial();
-    }
-
-    /**
-     * Loads the HTML Document in {@link JFXPanel}.
-     */
-    public void load() {
+    private void load() {
         Platform.runLater(() -> {
             final WebView brower = new WebView();
             final WebEngine webEngine = brower.getEngine();
