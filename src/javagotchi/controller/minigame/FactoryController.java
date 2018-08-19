@@ -1,6 +1,7 @@
 package javagotchi.controller.minigame;
 
 import javagotchi.controller.minigame.audio.Music;
+import javagotchi.controller.minigame.file.SavedData;
 
 /**
  * 
@@ -21,4 +22,11 @@ public interface FactoryController {
      * @return the Music instance
      */
     Music getMusic();
+
+    /**
+     * Gets SavedData instance.
+     * 
+     * @return SavedData instance
+     */
+    SavedData getSavedData();
 }

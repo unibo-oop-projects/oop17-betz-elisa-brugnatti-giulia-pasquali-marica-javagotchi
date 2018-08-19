@@ -1,7 +1,5 @@
 package javagotchi.model.minigame;
 
-import javagotchi.model.Javagotchi;
-
 /**
  * 
  * @author marica
@@ -17,21 +15,6 @@ public interface MiniModel {
     enum GameState {
         NULL, START, OVER, PAUSE;
     }
-
-    /**
-     * Gets Javagotchi chosen.
-     * 
-     * @return {@link javagotchi.model.Javagotchi}
-     */
-    Javagotchi getGotchi();
-
-    /**
-     * Sets the javagotchi chosen.
-     * 
-     * @param java
-     *            {@link javagotchi.model.Javagotchi}
-     */
-    void setGotchi(Javagotchi java);
 
     /**
      * Gets GameGrid.

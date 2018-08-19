@@ -3,6 +3,7 @@ package javagotchi.controller.minigame.file;
 import java.util.List;
 import java.util.Map;
 
+import javagotchi.model.Javagotchi;
 import javagotchi.view.minigame.component.GameButton;
 
 /**
@@ -11,6 +12,20 @@ import javagotchi.view.minigame.component.GameButton;
  *
  */
 public interface SavedData {
+    /**
+     * Gets Javagotchi chosen.
+     * 
+     * @return {@link javagotchi.model.Javagotchi}
+     */
+    Javagotchi getGotchi();
+
+    /**
+     * Sets the javagotchi chosen and create file for save the game.
+     * 
+     * @param java
+     *            {@link javagotchi.model.Javagotchi}
+     */
+    void setGotchi(Javagotchi java);
 
     /**
      * Gets SaveGame.

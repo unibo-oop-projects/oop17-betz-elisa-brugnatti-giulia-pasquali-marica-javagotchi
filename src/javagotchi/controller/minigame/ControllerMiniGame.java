@@ -1,7 +1,6 @@
 package javagotchi.controller.minigame;
 
 import javagotchi.controller.home.HomeController;
-import javagotchi.controller.minigame.file.SavedData;
 import javagotchi.model.minigame.MiniModel;
 import javagotchi.view.minigame.MiniView;
 
@@ -78,13 +77,6 @@ public interface ControllerMiniGame {
      * @return View istance
      */
     MiniView getView();
-
-    /**
-     * Gets SavedData instance.
-     * 
-     * @return saved data
-     */
-    SavedData getSavedData();
 
     /**
      * Sets Home Controller.

@@ -2,8 +2,6 @@ package javagotchi.model.minigame;
 
 import java.util.Random;
 
-import javagotchi.model.Javagotchi;
-
 /**
  * 
  * @author marica
@@ -11,7 +9,6 @@ import javagotchi.model.Javagotchi;
  */
 public class MiniModelImpl implements MiniModel {
 
-    private Javagotchi javagotchi;
     private GameGrid gameGrid;
     private Time time;
     private Score score;
@@ -23,16 +20,6 @@ public class MiniModelImpl implements MiniModel {
     public MiniModelImpl() {
         initModel();
         gameState = GameState.NULL;
-    }
-
-    @Override
-    public final Javagotchi getGotchi() {
-        return javagotchi;
-    }
-
-    @Override
-    public final void setGotchi(final Javagotchi java) {
-        javagotchi = java;
     }
 
     @Override

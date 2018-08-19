@@ -61,7 +61,7 @@ public class DeathException extends Exception {
                 this.hc.save();
                 System.exit(0);
             }
-            MiniGame.getFactoryController().getControllerMiniGame().getSavedData().deleteGameSaved();
+            MiniGame.getFactoryController().getSavedData().deleteGameSaved();
         });
     }
 }

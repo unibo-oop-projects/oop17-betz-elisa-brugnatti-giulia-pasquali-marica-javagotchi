@@ -194,7 +194,7 @@ public class GameButton extends JButton implements ActionListener, Comparable<Ga
         }
 
         private static String getPathAvatar() {
-            switch (MiniGame.getFactoryController().getControllerMiniGame().getModel().getGotchi().getInformation()
+            switch (MiniGame.getFactoryController().getSavedData().getGotchi().getInformation()
                     .getAvatar()) {
             case FOX:
                 pathAvatar = "/javagotchi/fox.gif";

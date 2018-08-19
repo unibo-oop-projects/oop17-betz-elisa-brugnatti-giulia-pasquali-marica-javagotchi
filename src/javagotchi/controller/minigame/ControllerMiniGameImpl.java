@@ -6,8 +6,6 @@ import java.util.List;
 import org.apache.commons.lang3.Pair;
 
 import javagotchi.controller.home.HomeController;
-import javagotchi.controller.minigame.file.SavedData;
-import javagotchi.controller.minigame.file.SavedDataImpl;
 import javagotchi.controller.minigame.main.MiniGame;
 import javagotchi.model.minigame.MiniModel;
 import javagotchi.model.minigame.MiniModelImpl;
@@ -28,7 +26,6 @@ public final class ControllerMiniGameImpl implements ControllerMiniGame {
 
     private final MiniView view = new MiniViewImpl();
     private final MiniModel model = new MiniModelImpl();
-    private SavedData savedData;
     private HomeController hc;
 
     private static class LazyController {
@@ -52,7 +49,7 @@ public final class ControllerMiniGameImpl implements ControllerMiniGame {
         model.initModel();
         view.setViewMiniGame(FactoryView.createViewMiniGame());
         view.getViewMiniGame().display();
-        this.getSavedData().deleteGameSaved();
+        MiniGame.getFactoryController().getSavedData().deleteGameSaved();
     }
 
     @Override
@@ -119,7 +116,7 @@ public final class ControllerMiniGameImpl implements ControllerMiniGame {
 
     @Override
     public void saveGame() {
-        this.getSavedData().writeGame(model.getScore().getCurrentScore(), view.getViewMiniGame().getButtons(),
+        MiniGame.getFactoryController().getSavedData().writeGame(model.getScore().getCurrentScore(), view.getViewMiniGame().getButtons(),
                 model.getTime().getSeconds());
         view.getViewMiniGame().disposeWindow();
         view.getMainMenu().setEnableContinueGame(true);
@@ -128,7 +125,7 @@ public final class ControllerMiniGameImpl implements ControllerMiniGame {
 
     @Override
     public void continueGame() {
-        this.setSavedGame(this.savedData.readGameSaved());
+        this.setSavedGame(MiniGame.getFactoryController().getSavedData().readGameSaved());
         model.setGameState(MiniModel.GameState.START);
         view.getViewMiniGame().reActive(true);
         model.getTime().start();
@@ -149,7 +146,7 @@ public final class ControllerMiniGameImpl implements ControllerMiniGame {
     public void backToMenu() {
         check();
         if (model.isGameState(MiniModel.GameState.OVER)) {
-            this.getSavedData().deleteGameSaved();
+            MiniGame.getFactoryController().getSavedData().deleteGameSaved();
             view.getMainMenu().setEnableContinueGame(false);
         }
         view.getViewMiniGame().disposeWindow();
@@ -170,14 +167,6 @@ public final class ControllerMiniGameImpl implements ControllerMiniGame {
     @Override
     public MiniView getView() {
         return view;
-    }
-
-    @Override
-    public SavedData getSavedData() {
-        if (savedData == null) {
-            savedData = new SavedDataImpl(model.getGotchi().getInformation().getName());
-        }
-        return savedData;
     }
 
     @Override

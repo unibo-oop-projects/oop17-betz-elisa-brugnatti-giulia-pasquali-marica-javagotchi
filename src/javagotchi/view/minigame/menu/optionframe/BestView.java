@@ -78,8 +78,8 @@ public class BestView extends AbstractFrameDefault {
 
         private static final long serialVersionUID = -2638359166260334698L;
 
-        private final Map<String, Integer> classification = MiniGame.getFactoryController().getControllerMiniGame()
-                .getSavedData().readBestScore();
+        private final Map<String, Integer> classification = MiniGame.getFactoryController().getSavedData()
+                .readBestScore();
 
         private static final int COLUMNS_NUM = 2;
 

@@ -19,6 +19,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
 
+import javagotchi.model.Javagotchi;
 import javagotchi.view.minigame.component.GameButton;
 
 /**
@@ -30,18 +31,38 @@ public class SavedDataImpl implements SavedData {
 
     private static final String BESTSCOREPATH = System.getProperty("user.home") + System.getProperty("file.separator")
             + "BestScore.txt";
-    private final String savedGameFile;
+    private static String savedGameFile;
+    private Javagotchi javagotchi;
+
+    private static class LazySavedData {
+        private static final SavedData SAVEDATA = new SavedDataImpl();
+    }
 
     /**
-     * 
      * Constructor for the SavedDataImpl.
-     * 
-     * @param nameAvatar
-     *            name of javagotchi chosen.
      */
-    public SavedDataImpl(final String nameAvatar) {
-        savedGameFile = System.getProperty("user.home") + System.getProperty("file.separator") + "SaveGame" + nameAvatar
-                + ".txt";
+    public SavedDataImpl() {
+    }
+
+    /**
+     * Gets SavedData instance.
+     * 
+     * @return the SavedData instance
+     */
+    public static SavedData getInstance() {
+        return LazySavedData.SAVEDATA;
+    }
+
+    @Override
+    public final Javagotchi getGotchi() {
+        return javagotchi;
+    }
+
+    @Override
+    public final void setGotchi(final Javagotchi java) {
+        javagotchi = java;
+        savedGameFile = System.getProperty("user.home") + System.getProperty("file.separator") + "SaveGame"
+                + javagotchi.getInformation().getName() + ".txt";
     }
 
     @Override
@@ -147,4 +168,5 @@ public class SavedDataImpl implements SavedData {
             e.printStackTrace();
         }
     }
+
 }

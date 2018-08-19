@@ -17,7 +17,6 @@ import org.junit.Test;
 
 import javagotchi.controller.minigame.audio.Music;
 import javagotchi.controller.minigame.file.SavedData;
-import javagotchi.controller.minigame.file.SavedDataImpl;
 import javagotchi.controller.minigame.main.MiniGame;
 import javagotchi.model.Javagotchi;
 import javagotchi.model.JavagotchiImpl;
@@ -38,10 +37,9 @@ public class Tests {
     private static final int SCOREMARY = 300;
     private static final int SCOREFILIPPO = 445;
     private static final int SCOREKIRA = 320;
-    private static SavedData save;
+    private static SavedData save = MiniGame.getFactoryController().getSavedData();
     private static Map<String, Integer> bScore;
     private static Javagotchi java;
-
 
     /**
      * Initialization.
@@ -49,12 +47,11 @@ public class Tests {
     @Before
     public void initialize() {
         java = new JavagotchiImpl("Mary", Gender.FEMALE, Avatar.FOX);
-        save = new SavedDataImpl(java.getInformation().getName());
+        save.setGotchi(java);
         bScore = new LinkedHashMap<>();
         bScore.put("Mary", SCOREMARY);
         bScore.put("Filippo", SCOREFILIPPO);
         bScore.put("Kira", SCOREKIRA);
-        MiniGame.getFactoryController().getControllerMiniGame().getModel().setGotchi(java);
     }
 
     /**

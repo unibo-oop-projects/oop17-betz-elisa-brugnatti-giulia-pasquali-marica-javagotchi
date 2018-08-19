@@ -52,20 +52,20 @@ public class ScoreImpl implements Score {
     public final int getBestScore() {
         this.readIfExistFile();
         if (this.isImprovedScore()) {
-            MiniGame.getFactoryController().getControllerMiniGame().getSavedData().writeBestScore(bestScoreMap);
+            MiniGame.getFactoryController().getSavedData().writeBestScore(bestScoreMap);
         }
-        return bestScoreMap.get(MiniGame.getFactoryController().getControllerMiniGame().getModel().getGotchi()
+        return bestScoreMap.get(MiniGame.getFactoryController().getSavedData().getGotchi()
                 .getInformation().getName());
     }
 
     private void readIfExistFile() {
-        if (MiniGame.getFactoryController().getControllerMiniGame().getSavedData().existFileBestScore()) {
-            bestScoreMap.putAll(MiniGame.getFactoryController().getControllerMiniGame().getSavedData().readBestScore());
+        if (MiniGame.getFactoryController().getSavedData().existFileBestScore()) {
+            bestScoreMap.putAll(MiniGame.getFactoryController().getSavedData().readBestScore());
         }
     }
 
     private boolean isImprovedScore() {
-        final String name = MiniGame.getFactoryController().getControllerMiniGame().getModel().getGotchi()
+        final String name = MiniGame.getFactoryController().getSavedData().getGotchi()
                 .getInformation().getName();
         final boolean isRegistered = this.bestScoreMap.containsKey(name);
         if (!isRegistered || (isRegistered && this.bestScoreMap.get(name) < currentScore)) {
