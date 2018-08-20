@@ -176,13 +176,6 @@ public class SavedAvatarMenu implements Menu {
         this.frame.getContentPane().add(mainPanel);
         this.frame.setLocationRelativeTo(null);
     }
-    /**
-     * This is a getter for the MenuController.
-     * @return menuController
-     */
-    public MenuController getController() {
-        return this.controller;
-    }
 
     private void setAvatarPanel() {
         constraint.gridy = 0;

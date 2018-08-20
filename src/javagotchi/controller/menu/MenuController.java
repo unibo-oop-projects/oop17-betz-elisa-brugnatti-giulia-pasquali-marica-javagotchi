@@ -63,4 +63,5 @@ public interface MenuController {
      * @param infoManager **this is the object infoManager saved**
      */
     void setInfoManager(InfoManager infoManager);
+    void update(Javagotchi javagotchi);
 }
