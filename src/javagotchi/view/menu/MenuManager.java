@@ -15,7 +15,7 @@ public interface MenuManager {
     /**
      *this method show the information about the Javagotchi saved.
      */
-    void showInfoMenu();
+    void showInformationMenu();
 
     /**
      * this method show the menu that allows the user initialize the Javagotchi's field.

@@ -5,7 +5,7 @@ package javagotchi.view.menu;
  * @author giulia
  *
  */
-public class InfoTableLine {
+public class InformationTableLine {
     private final String name;
     private final String avatar;
     private final String gender;
@@ -19,7 +19,7 @@ public class InfoTableLine {
      * @param age **this is the Javagotchi's age**
      * @param alive **this is the Javagotchi's alive**
      */
-    public InfoTableLine(final String name, final String avatar, final String gender, final Integer age, final Boolean alive) {
+    public InformationTableLine(final String name, final String avatar, final String gender, final Integer age, final Boolean alive) {
         super();
         this.name = name;
         this.avatar = avatar;

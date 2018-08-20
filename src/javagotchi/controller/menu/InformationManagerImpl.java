@@ -19,7 +19,7 @@ import javagotchi.model.Javagotchi;
  * This class is meant to save Javagotchi's object list on a file in the home directory of the user.
  * It can also read the previous Javagotchi's object list object from the eventually existing file.
  */
-public class InfoManagerImpl implements InfoManager {
+public class InformationManagerImpl implements InformationManager {
     private final String javagotchiFile;
     private static final String FILENAME = "InfoTamagotchi.dat";
     private List<Javagotchi> list;
@@ -27,7 +27,7 @@ public class InfoManagerImpl implements InfoManager {
     /**
      * it the constructor with argument for this class.
      */
-    public InfoManagerImpl() {
+    public InformationManagerImpl() {
         this.list = new ArrayList<>();
         this.o = null;
         javagotchiFile = System.getProperty("user.home") + System.getProperty("file.separator") + FILENAME;
@@ -36,7 +36,7 @@ public class InfoManagerImpl implements InfoManager {
      * this is the constructor with argument for this class.
      * @param name **this is the name of the file**
      */
-    public InfoManagerImpl(final String name) {
+    public InformationManagerImpl(final String name) {
         super();
         javagotchiFile = System.getProperty("user.home") + System.getProperty("file.separator") + name + FILENAME;
     }

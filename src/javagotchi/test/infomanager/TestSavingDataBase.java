@@ -1,4 +1,4 @@
-package javagotchi.test.infoManager;
+package javagotchi.test.infomanager;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertTrue;
 import java.util.List;
@@ -6,8 +6,8 @@ import org.junit.Before;
 import org.junit.Test;
 import javagotchi.controller.menu.MenuController;
 import javagotchi.controller.menu.MenuControllerImpl;
-import javagotchi.controller.menu.InfoManager;
-import javagotchi.controller.menu.InfoManagerImpl;
+import javagotchi.controller.menu.InformationManager;
+import javagotchi.controller.menu.InformationManagerImpl;
 import javagotchi.model.Javagotchi;
 import javagotchi.model.JavagotchiImpl;
 import javagotchi.model.information.Avatar;
@@ -19,7 +19,7 @@ import javagotchi.model.information.Gender;
  *
  */
 public class TestSavingDataBase {
-    private final InfoManager db = new InfoManagerImpl("prova2");
+    private final InformationManager db = new InformationManagerImpl("prova2");
     private final MenuController controller = new MenuControllerImpl();
     private List<Javagotchi> list;
     private Javagotchi jv1;

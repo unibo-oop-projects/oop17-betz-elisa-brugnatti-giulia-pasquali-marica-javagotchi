@@ -14,7 +14,7 @@ import javagotchi.model.information.Gender;
  */
 public class MenuControllerImpl implements MenuController {
    private static final MenuControllerImpl SINGLETON = new MenuControllerImpl();
-   private InfoManager infoManager;
+   private InformationManager infoManager;
    private List<String> avatarUnavailable;
    private List<Javagotchi> listJavagotchi;
    /**
@@ -23,11 +23,11 @@ public class MenuControllerImpl implements MenuController {
    public MenuControllerImpl() {
       this.listJavagotchi = new ArrayList<>();
       this.avatarUnavailable = new ArrayList<>();
-      infoManager = new InfoManagerImpl();
+      infoManager = new InformationManagerImpl();
    }
    @Override
    public final void setUserAvatarChoices(final String name, final Avatar avatar, final Gender gender) {
-	  Javagotchi model = new JavagotchiImpl(name, gender, avatar);
+      final Javagotchi model = new JavagotchiImpl(name, gender, avatar);
       this.addAvatarToList(model);
       model.getInformation().getOlder();
    }
@@ -40,11 +40,11 @@ public class MenuControllerImpl implements MenuController {
     }
 
     @Override
-   public final InfoManager getInfoManager() {
+   public final InformationManager getInfoManager() {
         return this.infoManager;
     }
     @Override
-   public final void setInfoManager(final InfoManager infoManager) {
+   public final void setInfoManager(final InformationManager infoManager) {
         this.infoManager = infoManager;
     }
 
@@ -61,8 +61,11 @@ public class MenuControllerImpl implements MenuController {
      }
     @Override
    public final void deleteAvatar(final String element) {
-       IntStream.range(0, listJavagotchi.size()).filter(i -> listJavagotchi.get(i).getInformation().getName().equalsIgnoreCase(element)).boxed().findFirst().map(i -> listJavagotchi.remove((int)i));
-       listJavagotchi.stream().forEach(e -> {avatarUnavailable.add(e.getInformation().getAvatar().toString());});
+       IntStream.range(0, listJavagotchi.size()).filter(i -> listJavagotchi.get(i).getInformation().getName().equalsIgnoreCase(element)).boxed().findFirst().map(i -> listJavagotchi.remove((int) i));
+       avatarUnavailable = new ArrayList<>();
+       listJavagotchi.stream().forEach(e -> {
+           avatarUnavailable.add(e.getInformation().getAvatar().toString());
+        });
        writeOnFile();
     }
     @Override
@@ -75,7 +78,9 @@ public class MenuControllerImpl implements MenuController {
    public final void resumeFile() {
       this.listJavagotchi = (List<Javagotchi>) this.infoManager.resumeFile();
       avatarUnavailable = new ArrayList<>();
-      this.listJavagotchi.stream().forEach(e -> avatarUnavailable.add(e.getInformation().getAvatar().toString()));
+      this.listJavagotchi.forEach(e -> {
+          avatarUnavailable.add(e.getInformation().getAvatar().toString());
+      });
    }
 
    /**
@@ -93,12 +98,8 @@ public class MenuControllerImpl implements MenuController {
    public final List<String> getListAvatarUnavailable() {
       return this.avatarUnavailable;
    }
-@Override
-public void update(Javagotchi javagotchi) {
-	this.listJavagotchi.stream().forEach(e->{
-		if(e.getInformation().getName().equalsIgnoreCase(javagotchi.getInformation().getName())) {
-			listJavagotchi.set(listJavagotchi.indexOf(e), javagotchi);
-		}
-	});
-}
+    @Override
+    public final void update(final Javagotchi javagotchi) {
+        IntStream.range(0, listJavagotchi.size()).filter(i -> listJavagotchi.get(i).getInformation().getName().equalsIgnoreCase(javagotchi.getInformation().getName())).boxed().findFirst().map(i -> listJavagotchi.set((int) i, javagotchi));
+    }
 }

@@ -48,7 +48,6 @@ public class SavedAvatarMenu implements Menu {
     private static final double PERC_HEIGHT = 0.49;
     private final Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();
     private final JFrame frame;
-    private final MenuController controller;
     private final MenuView view;
     private final List<JRadioButton> buttons;
     private Javagotchi avatarChosen;
@@ -65,9 +64,8 @@ public class SavedAvatarMenu implements Menu {
      */
     public SavedAvatarMenu(final MenuController controller, final MenuView view) {
         this.view = view;
-        this.controller = controller;
         this.imagesLabel = view.getImagesAvatarList();
-        this.listInformation = this.controller.getListJavagotchi();
+        this.listInformation = controller.getListJavagotchi();
         System.out.println("Creating SavedAvatarMenu...");
 
         this.frame = new JFrame("Tamagotchi  -  Saved Avatar");
@@ -110,6 +108,7 @@ public class SavedAvatarMenu implements Menu {
         settingPanel.add(deleteButton);
         settingPanel.add(backButton);
         mainPanel.add(settingPanel, BorderLayout.SOUTH);
+        
         final ActionListener ac = (src) -> {
             JRadioButton b = (JRadioButton) src.getSource();
             pos = buttons.indexOf(b);
@@ -159,8 +158,7 @@ public class SavedAvatarMenu implements Menu {
                 if (n == JOptionPane.YES_OPTION) {
                     buttons.forEach(j -> {
                         if (j.isSelected()) {
-                            final int index = this.buttons.indexOf(j);
-                            avatarToDelete = this.listInformation.get(index).getInformation().getName();
+                            avatarToDelete = this.listInformation.get(this.buttons.indexOf(j)).getInformation().getName();
                             controller.deleteAvatar(this.avatarToDelete);
                             SavedAvatarMenu.this.frame.setVisible(false);
                             SavedAvatarMenu.this.view.getMenuManager().showMainMenu();
@@ -181,7 +179,7 @@ public class SavedAvatarMenu implements Menu {
         constraint.gridy = 0;
         constraint.gridx = 0;
         listInformation.forEach(e -> {
-            buttons.get(listInformation.indexOf(e)).setText(listInformation.get(listInformation.indexOf(e)).getInformation().getName().toUpperCase());
+            buttons.get(listInformation.indexOf(e)).setText(listInformation.get(listInformation.indexOf(e)).getInformation().getName());
             buttons.get(listInformation.indexOf(e)).setEnabled(true);
             if (listInformation.get(listInformation.indexOf(e)).getInformation().getAvatar().toString().equals(Avatar.FOX.toString())) {
                 avatarPanel.add(this.imagesLabel.get(0), constraint);
@@ -202,7 +200,7 @@ public class SavedAvatarMenu implements Menu {
         this.frame.setVisible(true);
         System.out.println("Showing SavedAvatar menu...");
     }
-    final boolean selection() {
+    private boolean selection() {
         for (final JRadioButton b: buttons) {
             if (b.isSelected()) {
                     return true;

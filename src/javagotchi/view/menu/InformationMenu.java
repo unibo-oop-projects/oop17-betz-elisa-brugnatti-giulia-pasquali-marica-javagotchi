@@ -21,7 +21,7 @@ import javagotchi.model.Javagotchi;
  *   the information of the avatar saved.
  * @author giulia
  */
-public class InfoMenu implements Menu {
+public class InformationMenu implements Menu {
     private static final double MENU_PERC_WIDTH = 0.32;
     private static final double MENU_PERC_HEIGHT = 0.30;
 
@@ -33,7 +33,7 @@ public class InfoMenu implements Menu {
      * @param controller **this is the MenuController**
      * @param view **this is the MenuView**
      */
-    public InfoMenu(final MenuController controller, final MenuView view) {
+    public InformationMenu(final MenuController controller, final MenuView view) {
         this.view = view;
         final JPanel mainPanel = new JPanel();
         final JPanel controlPanel = new JPanel();
@@ -49,12 +49,12 @@ public class InfoMenu implements Menu {
                 (int) (screenSize.getHeight() * MENU_PERC_HEIGHT));
         this.frame.get().setDefaultCloseOperation(JFrame.DO_NOTHING_ON_CLOSE);
 
-        final List<InfoTableLine> lines = new ArrayList<>();
+        final List<InformationTableLine> lines = new ArrayList<>();
         infoList.forEach(e -> {
-            lines.add(new InfoTableLine(e.getInformation().getName(), e.getInformation().getAvatar().toString(),
+            lines.add(new InformationTableLine(e.getInformation().getName(), e.getInformation().getAvatar().toString(),
                     e.getInformation().getGender().toString(), e.getInformation().getAge(), e.isAlive()));
         });
-        final InfoTableModel tableModel = new InfoTableModel(lines, controller);
+        final InformationTableModel tableModel = new InformationTableModel(lines, controller);
         final JTable valuesTable = new JTable(tableModel);
 
         final JScrollPane scrc1 = new JScrollPane(valuesTable);
@@ -62,8 +62,8 @@ public class InfoMenu implements Menu {
         mainPanel.add(scrc1);
 
         backButton.addActionListener(e -> {
-            InfoMenu.this.frame.get().setVisible(false);
-            InfoMenu.this.view.getMenuManager().showMainMenu();
+            InformationMenu.this.frame.get().setVisible(false);
+            InformationMenu.this.view.getMenuManager().showMainMenu();
         });
 
         this.frame.get().getContentPane().add(mainPanel, BorderLayout.CENTER);

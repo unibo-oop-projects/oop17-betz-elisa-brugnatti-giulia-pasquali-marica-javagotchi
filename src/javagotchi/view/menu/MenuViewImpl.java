@@ -15,9 +15,9 @@ import javagotchi.model.information.Avatar;
  */
 public class MenuViewImpl implements MenuView {
     private MenuManager menu;
-    private List<JLabel> imagesAvatarLabelList;
-    private List<JLabel> imagesGenderLabelList;
-    private List<String> avatarNameList;
+    private final List<JLabel> imagesAvatarLabelList;
+    private final List<JLabel> imagesGenderLabelList;
+    private final List<String> avatarNameList;
     /**
      * 
      * @param controller **this is the MenuController**

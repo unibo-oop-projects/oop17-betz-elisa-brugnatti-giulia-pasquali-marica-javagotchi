@@ -1,7 +1,6 @@
 package javagotchi.view.menu;
 
 import java.awt.BorderLayout;
-import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.GridBagConstraints;
 import java.awt.GridBagLayout;
@@ -127,7 +126,7 @@ public class InitMenu implements Menu {
                 JOptionPane.showMessageDialog(frame, "This name is not valid...", "Error", JOptionPane.ERROR_MESSAGE);
             }
         });
-        buttons = IntStream.range(0, 3).mapToObj(i -> new JRadioButton()).peek(jb -> jb.setEnabled(true)).peek(avatarButtonGroup::add).peek(jb -> jb.setText(avatarNameList.next())).peek(jb-> jb.addActionListener(ac)).collect(Collectors.toList());
+        buttons = IntStream.range(0, 3).mapToObj(i -> new JRadioButton()).peek(jb -> jb.setEnabled(true)).peek(avatarButtonGroup::add).peek(jb -> jb.setText(avatarNameList.next())).peek(jb -> jb.addActionListener(ac)).collect(Collectors.toList());
         buttons.stream().sorted((x, y) -> -1).collect(Collectors.toList()).forEach(jb -> { //scorro la lista dei bottoni al contrario perchè il JButton selezionato di default sia sempre il primo disponibile a partire da sinistra
             this.listAvatarUnavailable.forEach(e -> {
                 if (e.equals(jb.getText())) {
@@ -178,8 +177,6 @@ public class InitMenu implements Menu {
         maleButton.doClick();
 
         this.selectedGender = Gender.MALE;
-        frame.getContentPane().setBackground(Color.YELLOW);
-
         this.frame.setResizable(false);
         this.frame.getContentPane().add(mainPanel);
         this.frame.setLocationRelativeTo(null);
