@@ -121,6 +121,12 @@ public final class SavedDataImpl implements SavedData {
     }
 
     @Override
+    public void deleteGameSaved(final Javagotchi java) {
+        this.setGotchi(java);
+        deleteGameSaved();
+    }
+
+    @Override
     public String getFileBestScore() {
         return BESTSCOREPATH;
     }

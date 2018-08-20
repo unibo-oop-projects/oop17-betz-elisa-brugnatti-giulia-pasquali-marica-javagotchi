@@ -14,6 +14,7 @@ import javagotchi.view.menu.MenuViewImpl;
 
 /**
  * Exception class : it occurs when the Javagotchi dies.
+ * 
  * @author elisa
  *
  */
@@ -26,7 +27,9 @@ public class DeathException extends Exception {
 
     /**
      * Exception constructor.
-     * @param hc the home controller that has caused the exception
+     * 
+     * @param hc
+     *            the home controller that has caused the exception
      */
     public DeathException(final HomeController hc) {
         super();
@@ -34,17 +37,18 @@ public class DeathException extends Exception {
     }
 
     /**
-     * Method to manage the exception. It shows a dialog 
-     * and allows to go back to the previous menu or exit the application.
+     * Method to manage the exception. It shows a dialog and allows to go back to
+     * the previous menu or exit the application.
      */
     public void manage() {
         Platform.runLater(() -> {
             final Alert alert = new Alert(AlertType.CONFIRMATION);
             alert.setHeaderText(null);
-            alert.setTitle(this.hc.getJavagotchi().getInformation().getName().toString().toUpperCase(Locale.ROOT) + " IS DEAD!");
-            alert.setContentText("\nIt seems you didn't manage to take care of " 
-                                + this.hc.getJavagotchi().getInformation().getName().toString().toUpperCase(Locale.ROOT)
-                                + ".\n\nWhat do you want to do now?\n\n");
+            alert.setTitle(this.hc.getJavagotchi().getInformation().getName().toString().toUpperCase(Locale.ROOT)
+                    + " IS DEAD!");
+            alert.setContentText("\nIt seems you didn't manage to take care of "
+                    + this.hc.getJavagotchi().getInformation().getName().toString().toUpperCase(Locale.ROOT)
+                    + ".\n\nWhat do you want to do now?\n\n");
             alert.setGraphic(new ImageView(this.getClass().getResource("/rip.png").toString()));
 
             final ButtonType exit = new ButtonType("Exit");
@@ -61,7 +65,7 @@ public class DeathException extends Exception {
                 this.hc.save();
                 System.exit(0);
             }
-            MiniGame.getFactoryController().getSavedData().deleteGameSaved();
+            MiniGame.getFactoryController().getSavedData().deleteGameSaved(this.hc.getJavagotchi());
         });
     }
 }

@@ -66,6 +66,16 @@ public interface SavedData {
     void deleteGameSaved();
 
     /**
+     * {@link SavedData#deleteGameSaved()} and set javagotchi chosen if in this
+     * round, you don't play mini game.
+     * 
+     * @param java
+     *            {@link SavedData#getGotchi()}
+     * 
+     */
+    void deleteGameSaved(Javagotchi java);
+
+    /**
      * Getter for FileBestScore.
      * 
      * @return path of best score file
@@ -94,4 +104,5 @@ public interface SavedData {
      *            map of best scores of all the javagotchi
      */
     void writeBestScore(Map<String, Integer> bestScoreMap);
+
 }
