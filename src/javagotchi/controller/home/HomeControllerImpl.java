@@ -22,6 +22,7 @@ public class HomeControllerImpl implements HomeController {
 
     private final Javagotchi javagotchi;
     private Timers timers;
+    private Stage stage;
 
     /**
      * Constructor for the Home Controller.
@@ -39,6 +40,22 @@ public class HomeControllerImpl implements HomeController {
      */
     public final Javagotchi getJavagotchi() {
         return this.javagotchi;
+    }
+
+    /**
+     * Setter for the stage. 
+     * @param stage the view's stage
+     */
+    public final void setStage(final Stage stage) {
+        this.stage = stage;
+    }
+
+    /**
+     * Getter for the stage. 
+     * @return the stage
+     */
+    public final Stage getStage() {
+        return this.stage;
     }
 
     /**
@@ -83,10 +100,10 @@ public class HomeControllerImpl implements HomeController {
     /**
      * Method to call when the action "go back" is performed on the home view.
      * It takes the Stage as an argument to close it.
-     * @param stage  the stage to be closed
+     * 
      */
-    public void backHandler(final Stage stage) {
-        stage.close();
+    public void backHandler() {
+        this.stage.close();
         this.timers.stop();
         this.save();
         final MenuController mc = new MenuControllerImpl();
@@ -117,3 +134,4 @@ public class HomeControllerImpl implements HomeController {
     }
 
 }
+

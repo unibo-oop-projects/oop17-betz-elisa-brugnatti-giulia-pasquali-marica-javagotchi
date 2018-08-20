@@ -63,6 +63,7 @@ public class DeathException extends Exception {
                 final MenuController mc = new MenuControllerImpl();
                 mc.resumeFile();
                 final MenuView previouspage = new MenuViewImpl(mc);
+                this.hc.getStage().close();
                 previouspage.getMenuManager().showSavedAvatarMenu();
             } else if (result.get() == exit) {
                 this.hc.save();
@@ -72,3 +73,4 @@ public class DeathException extends Exception {
         });
     }
 }
+

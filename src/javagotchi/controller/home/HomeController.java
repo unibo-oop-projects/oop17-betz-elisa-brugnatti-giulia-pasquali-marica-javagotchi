@@ -27,6 +27,20 @@ public interface HomeController {
 
 
     /**
+     * Setter for the stage. 
+     * @param stage the view'sstage
+     */
+    void setStage(Stage stage);
+
+
+    /**
+     * Getter for the stage. 
+     * @return the stage
+     */
+    Stage getStage();
+
+
+    /**
      * Method to initialize and start timers.
      * @param homeview the home view that timers will update in the time
      */
@@ -47,10 +61,8 @@ public interface HomeController {
 
     /**
      * Method to call when the action "go back" is performed on the home view.
-     * It takes the Stage as an argument to close it.
-     * @param stage  the stage to be closed
      */
-    void backHandler(Stage stage);
+    void backHandler();
 
 
     /**

@@ -145,7 +145,7 @@ public class Home implements GameView {
      */
     @FXML 
     protected final void back() {
-        this.homecontroller.backHandler(this.stage);
+        this.homecontroller.backHandler();
     }
 
     /**
@@ -176,6 +176,7 @@ public class Home implements GameView {
      */
     public void setStageAndScene() {
         this.stage = new Stage();
+        this.homecontroller.setStage(this.stage);
         final Scene scene = new Scene(this.root);
         stage.setScene(scene);
         this.stage.setOnCloseRequest(e -> {
@@ -315,4 +316,5 @@ public class Home implements GameView {
         this.stage.show();
     }
 }
+
 
