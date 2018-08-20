@@ -125,8 +125,9 @@ public class Tests {
 
         save.writeGame(score, viewMini.getButtons(), sec);
         assertEquals("Size of saved list object ", save.readGameSaved().size(), list.size());
-
+        assertTrue("Second element is a instance to List ", save.readGameSaved().get(1) instanceof List); 
         assertThat("Saved game contains the score and seconds of time", save.readGameSaved(), hasItems(score, sec));
+
     }
 
 }
