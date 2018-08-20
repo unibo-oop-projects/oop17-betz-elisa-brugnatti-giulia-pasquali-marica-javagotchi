@@ -33,10 +33,10 @@ public interface MiniModel {
     /**
      * Sets Time.
      * 
-     * @param time
-     *            {@link Time}
+     * @param sec
+     *            the current second
      */
-    void setTime(Time time);
+    void setTime(Integer sec);
 
     /**
      * Gets Score.
@@ -49,9 +49,9 @@ public interface MiniModel {
      * Sets Score.
      * 
      * @param score
-     *            {@link Score}
+     *            the current score
      */
-    void setScore(Score score);
+    void setScore(Integer score);
 
     /**
      * Sets the game state.

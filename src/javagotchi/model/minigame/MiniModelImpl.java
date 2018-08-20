@@ -33,8 +33,12 @@ public class MiniModelImpl implements MiniModel {
     }
 
     @Override
-    public final void setTime(final Time time) {
-        this.time = time;
+    public final void setTime(final Integer sec) {
+        if (sec == null) {
+            this.time = this.time.restart();
+        } else {
+            this.time = new TimeImpl(sec);
+        }
     }
 
     @Override
@@ -43,8 +47,8 @@ public class MiniModelImpl implements MiniModel {
     }
 
     @Override
-    public final void setScore(final Score score) {
-        this.score = score;
+    public final void setScore(final Integer score) {
+        this.score = new ScoreImpl(score);
     }
 
     @Override
@@ -59,13 +63,9 @@ public class MiniModelImpl implements MiniModel {
 
     @Override
     public final void initModel() {
-        this.setScore(new ScoreImpl());
-        this.setGameGrid(new GameGridImpl());
-        this.setTime(new TimeImpl());
-    }
-
-    private void setGameGrid(final GameGrid gameGrid) {
-        this.gameGrid = gameGrid;
+        this.score = new ScoreImpl();
+        this.gameGrid = new GameGridImpl();
+        this.time = new TimeImpl();
     }
 
     @Override

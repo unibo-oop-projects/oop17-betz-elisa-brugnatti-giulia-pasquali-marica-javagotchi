@@ -9,8 +9,6 @@ import javagotchi.controller.home.HomeController;
 import javagotchi.controller.minigame.main.MiniGame;
 import javagotchi.model.minigame.MiniModel;
 import javagotchi.model.minigame.MiniModelImpl;
-import javagotchi.model.minigame.ScoreImpl;
-import javagotchi.model.minigame.TimeImpl;
 import javagotchi.utility.Utility;
 import javagotchi.view.minigame.FactoryView;
 import javagotchi.view.minigame.MiniView;
@@ -88,7 +86,7 @@ public final class ControllerMiniGameImpl implements ControllerMiniGame {
     public void resumeGame() {
         view.getViewMiniGame().reActive(true);
         if (model.getTime().isTimeGame()) {
-            model.setTime(model.getTime().restart());
+            model.setTime(null);
             model.getTime().start();
             model.setGameState(MiniModel.GameState.START);
         } else if (model.getTime().isStartTime()) {
@@ -136,10 +134,10 @@ public final class ControllerMiniGameImpl implements ControllerMiniGame {
     @SuppressWarnings("unchecked")
     private void setSavedGame(final List<Object> savedDataGame) { 
         if (view.getViewMiniGame() == null) {
-            model.setScore(new ScoreImpl((Integer) savedDataGame.get(0)));
+            model.setScore((Integer) savedDataGame.get(0));
             view.setViewMiniGame(FactoryView.createViewMiniGame(((List<GameButton>) savedDataGame.get(1))));
         }
-        model.setTime(new TimeImpl((Integer) savedDataGame.get(2)));
+        model.setTime((Integer) savedDataGame.get(2));
     }
 
     @Override
