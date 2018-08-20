@@ -7,6 +7,7 @@ import javafx.scene.control.Alert;
 import javafx.scene.control.ButtonType;
 import javafx.scene.control.Alert.AlertType;
 import javafx.scene.image.ImageView;
+import javagotchi.controller.menu.MenuController;
 import javagotchi.controller.menu.MenuControllerImpl;
 import javagotchi.controller.minigame.main.MiniGame;
 import javagotchi.view.menu.MenuView;
@@ -59,7 +60,9 @@ public class DeathException extends Exception {
             if (result.get() == menu) {
                 this.hc.getTimers().stop();
                 this.hc.save();
-                final MenuView previouspage = new MenuViewImpl(new MenuControllerImpl());
+                final MenuController mc = new MenuControllerImpl();
+                mc.resumeFile();
+                final MenuView previouspage = new MenuViewImpl(mc);
                 previouspage.getMenuManager().showSavedAvatarMenu();
             } else if (result.get() == exit) {
                 this.hc.save();
