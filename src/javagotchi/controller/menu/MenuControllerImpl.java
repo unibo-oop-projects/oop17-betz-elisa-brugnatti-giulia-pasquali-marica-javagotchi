@@ -14,7 +14,6 @@ import javagotchi.model.information.Gender;
  */
 public class MenuControllerImpl implements MenuController {
    private static final MenuControllerImpl SINGLETON = new MenuControllerImpl();
-   private Javagotchi model;
    private InfoManager infoManager;
    private List<String> avatarUnavailable;
    private List<Javagotchi> listJavagotchi;
@@ -28,9 +27,9 @@ public class MenuControllerImpl implements MenuController {
    }
    @Override
    public final void setUserAvatarChoices(final String name, final Avatar avatar, final Gender gender) {
-      model = new JavagotchiImpl(name, gender, avatar);
+	  Javagotchi model = new JavagotchiImpl(name, gender, avatar);
       this.addAvatarToList(model);
-      this.model.getInformation().getOlder();
+      model.getInformation().getOlder();
    }
    /**
      * it returns a single instance of this class.
@@ -63,6 +62,7 @@ public class MenuControllerImpl implements MenuController {
     @Override
    public final void deleteAvatar(final String element) {
        IntStream.range(0, listJavagotchi.size()).filter(i -> listJavagotchi.get(i).getInformation().getName().equalsIgnoreCase(element)).boxed().findFirst().map(i -> listJavagotchi.remove((int)i));
+       listJavagotchi.stream().forEach(e -> {avatarUnavailable.add(e.getInformation().getAvatar().toString());});
        writeOnFile();
     }
     @Override
@@ -74,6 +74,7 @@ public class MenuControllerImpl implements MenuController {
    @Override
    public final void resumeFile() {
       this.listJavagotchi = (List<Javagotchi>) this.infoManager.resumeFile();
+      avatarUnavailable = new ArrayList<>();
       this.listJavagotchi.stream().forEach(e -> avatarUnavailable.add(e.getInformation().getAvatar().toString()));
    }
 
@@ -92,4 +93,12 @@ public class MenuControllerImpl implements MenuController {
    public final List<String> getListAvatarUnavailable() {
       return this.avatarUnavailable;
    }
+@Override
+public void update(Javagotchi javagotchi) {
+	this.listJavagotchi.stream().forEach(e->{
+		if(e.getInformation().getName().equalsIgnoreCase(javagotchi.getInformation().getName())) {
+			listJavagotchi.set(listJavagotchi.indexOf(e), javagotchi);
+		}
+	});
+}
 }

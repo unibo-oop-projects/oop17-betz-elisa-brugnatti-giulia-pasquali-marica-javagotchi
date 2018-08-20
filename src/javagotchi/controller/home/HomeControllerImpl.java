@@ -63,6 +63,8 @@ public class HomeControllerImpl implements HomeController {
      */
     public final void save() {
         final MenuController mc = new MenuControllerImpl();
+        mc.resumeFile();
+        mc.update(javagotchi);
         mc.writeOnFile();
     }
 
@@ -87,10 +89,9 @@ public class HomeControllerImpl implements HomeController {
         stage.close();
         this.timers.stop();
         this.save();
-
         final MenuController mc = new MenuControllerImpl();
-        final MenuView previouspage = new MenuViewImpl(mc);
         mc.resumeFile();
+        final MenuView previouspage = new MenuViewImpl(mc);
         previouspage.getMenuManager().showSavedAvatarMenu();
     }
 
