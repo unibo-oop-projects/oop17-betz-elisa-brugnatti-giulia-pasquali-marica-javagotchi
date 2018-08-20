@@ -62,7 +62,7 @@ public class MainMenu implements Menu {
             @Override
             public void actionPerformed(final ActionEvent e) {
                 MainMenu.this.frame.get().setVisible(false);
-                view.getMenuManager().showInfoMenu();
+                view.getMenuManager().showInformationMenu();
             }
         });
 

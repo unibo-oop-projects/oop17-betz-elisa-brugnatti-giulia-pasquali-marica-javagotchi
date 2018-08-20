@@ -50,7 +50,7 @@ public class MenuManagerImpl implements MenuManager {
     }
 
     @Override
-    public final void showInfoMenu() {
-        new InfoMenu(controller, view).show();
+    public final void showInformationMenu() {
+        new InformationMenu(controller, view).show();
     }
 }

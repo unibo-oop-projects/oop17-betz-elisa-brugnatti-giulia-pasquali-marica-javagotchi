@@ -57,11 +57,15 @@ public interface MenuController {
      * this method return the object InfoManger.
      * @return InfoManager
      */
-    InfoManager getInfoManager();
+    InformationManager getInfoManager();
     /**
      *  this method set the object InfoManger.
      * @param infoManager **this is the object infoManager saved**
      */
-    void setInfoManager(InfoManager infoManager);
+    void setInfoManager(InformationManager infoManager);
+    /**
+     *  this method override, in the list of the javagotchi saved, the Javagotchi used for playing, in order to update its levels needs.
+     * @param javagotchi **javagotchi used for playing***
+     */
     void update(Javagotchi javagotchi);
 }
