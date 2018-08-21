@@ -18,7 +18,7 @@ import javagotchi.model.information.Gender;
  * @author giulia
  *
  */
-public class TestSavingDataBase {
+public class TestSaving {
     private final InformationManager db = new InformationManagerImpl("prova2");
     private final MenuController controller = new MenuControllerImpl();
     private List<Javagotchi> list;
