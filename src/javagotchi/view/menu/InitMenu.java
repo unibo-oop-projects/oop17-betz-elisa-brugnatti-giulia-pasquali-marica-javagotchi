@@ -30,9 +30,11 @@ import javax.swing.text.PlainDocument;
 import javagotchi.controller.menu.MenuController;
 import javagotchi.model.information.Avatar;
 import javagotchi.model.information.Gender;
+
 /**
- * * This class is the implementation of the initMenu,
- *  it makes user able to initialize the javagotchi's fields.
+ * * This class is the implementation of the initMenu, it makes user able to
+ * initialize the javagotchi's fields.
+ * 
  * @author giulia
  *
  */
@@ -48,10 +50,14 @@ public class InitMenu implements Menu {
     private final List<JRadioButton> buttons;
     private String name;
     private final List<String> listAvatarUnavailable;
+
     /**
      * This is the constructor for this class.
-     * @param controller **this is the MenuController**
-     * @param view    **This is the MenuView**
+     * 
+     * @param controller
+     *            **this is the MenuController**
+     * @param view
+     *            **This is the MenuView**
      */
     public InitMenu(final MenuController controller, final MenuView view) {
         System.out.println("Creating Init menu...");
@@ -64,14 +70,16 @@ public class InitMenu implements Menu {
         textField = new JTextField(MAXLENGTH);
         textField.setDocument(new JTextFieldLimit(10));
         this.frame = new JFrame("Tamagotchi  -  InitSetting");
-        this.frame.setSize((int) (screenSize.getWidth() * NEWGAME_PERC_WIDTH), (int) (screenSize.getHeight() * NEWGAME_PERC_HEIGHT));
+        this.frame.setSize((int) (screenSize.getWidth() * NEWGAME_PERC_WIDTH),
+                (int) (screenSize.getHeight() * NEWGAME_PERC_HEIGHT));
         this.frame.setDefaultCloseOperation(WindowConstants.DO_NOTHING_ON_CLOSE);
 
         frame.addWindowListener(new WindowAdapter() {
             public void windowClosing(final WindowEvent e) {
-                final Object[] options = {"Yes", "No"};
+                final Object[] options = { "Yes", "No" };
                 final int n = JOptionPane.showOptionDialog(frame, "Do you really want to quit without saving ?",
-                        " Closing application ..", JOptionPane.YES_NO_OPTION, JOptionPane.QUESTION_MESSAGE, null, options, options[0]);
+                        " Closing application ..", JOptionPane.YES_NO_OPTION, JOptionPane.QUESTION_MESSAGE, null,
+                        options, options[0]);
                 if (n == JOptionPane.YES_OPTION) {
                     System.exit(0);
                 }
@@ -120,14 +128,23 @@ public class InitMenu implements Menu {
             if (controller.checkName(textField.getText())) {
                 name = textField.getText();
                 InitMenu.this.frame.setVisible(false);
-                InitMenu.this.controller.setUserAvatarChoices(InitMenu.this.name, InitMenu.this.selectedAvatar, InitMenu.this.selectedGender);
+                InitMenu.this.controller.setUserAvatarChoices(InitMenu.this.name, InitMenu.this.selectedAvatar,
+                        InitMenu.this.selectedGender);
                 view.getMenuManager().showMainMenu();
             } else {
                 JOptionPane.showMessageDialog(frame, "This name is not valid...", "Error", JOptionPane.ERROR_MESSAGE);
             }
         });
-        buttons = IntStream.range(0, 3).mapToObj(i -> new JRadioButton()).peek(jb -> jb.setEnabled(true)).peek(avatarButtonGroup::add).peek(jb -> jb.setText(avatarNameList.next())).peek(jb -> jb.addActionListener(ac)).collect(Collectors.toList());
-        buttons.stream().sorted((x, y) -> -1).collect(Collectors.toList()).forEach(jb -> { //scorro la lista dei bottoni al contrario perchè il JButton selezionato di default sia sempre il primo disponibile a partire da sinistra
+        buttons = IntStream.range(0, 3).mapToObj(i -> new JRadioButton()).peek(jb -> jb.setEnabled(true))
+                .peek(avatarButtonGroup::add).peek(jb -> jb.setText(avatarNameList.next()))
+                .peek(jb -> jb.addActionListener(ac)).collect(Collectors.toList());
+        buttons.stream().sorted((x, y) -> -1).collect(Collectors.toList()).forEach(jb -> { // scorro la lista dei
+                                                                                           // bottoni al contrario
+                                                                                           // perchè il JButton
+                                                                                           // selezionato di default sia
+                                                                                           // sempre il primo
+                                                                                           // disponibile a partire da
+                                                                                           // sinistra
             this.listAvatarUnavailable.forEach(e -> {
                 if (e.equals(jb.getText())) {
                     jb.setEnabled(false);
@@ -137,7 +154,7 @@ public class InitMenu implements Menu {
 
             if (jb.isEnabled()) {
                 jb.doClick();
-                setSelection(jb); 
+                setSelection(jb);
             }
         });
         namePanel.setLayout(new GridBagLayout());
@@ -158,8 +175,8 @@ public class InitMenu implements Menu {
             genderPanel.add(e, constraint);
             constraint.gridy = constraint.gridy + 2;
         });
-        constraint.gridx = 0; 
-        constraint.gridy = 2; 
+        constraint.gridx = 0;
+        constraint.gridy = 2;
         genderPanel.add(femaleButton, constraint);
 
         buttons.forEach(e -> {
@@ -189,7 +206,7 @@ public class InitMenu implements Menu {
     }
 
     class JTextFieldLimit extends PlainDocument { // limita il numero di carattere che è possibile inserire nel
-                                                    // textField del nome dell'avatar
+                                                  // textField del nome dell'avatar
         private static final long serialVersionUID = 1L;
         private final int limit;
 
@@ -197,12 +214,15 @@ public class InitMenu implements Menu {
             super();
             this.limit = limit;
         }
-        public void insertString(final int offset, final String str, final AttributeSet attr) throws BadLocationException {
+
+        public void insertString(final int offset, final String str, final AttributeSet attr)
+                throws BadLocationException {
             if ((getLength() + str.length()) <= limit) {
                 super.insertString(offset, str, attr);
             }
         }
     }
+
     private void setSelection(final JRadioButton jb) {
         if (jb.getText().equals(Avatar.PANDA.toString())) {
             this.selectedAvatar = Avatar.PANDA;

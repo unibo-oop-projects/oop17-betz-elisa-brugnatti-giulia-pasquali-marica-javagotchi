@@ -16,14 +16,16 @@ import java.util.List;
 import javagotchi.model.Javagotchi;
 
 /**
- * This class is meant to save Javagotchi's object list on a file in the home directory of the user.
- * It can also read the previous Javagotchi's object list object from the eventually existing file.
+ * This class is meant to save Javagotchi's object list on a file in the home
+ * directory of the user. It can also read the previous Javagotchi's object list
+ * object from the eventually existing file.
  */
 public class InformationManagerImpl implements InformationManager {
     private final String javagotchiFile;
     private static final String FILENAME = "InfoTamagotchi.dat";
     private List<Javagotchi> list;
     private Object o;
+
     /**
      * it the constructor with argument for this class.
      */
@@ -32,9 +34,12 @@ public class InformationManagerImpl implements InformationManager {
         this.o = null;
         javagotchiFile = System.getProperty("user.home") + System.getProperty("file.separator") + FILENAME;
     }
+
     /**
      * this is the constructor with argument for this class.
-     * @param name **this is the name of the file**
+     * 
+     * @param name
+     *            **this is the name of the file**
      */
     public InformationManagerImpl(final String name) {
         super();
@@ -43,7 +48,8 @@ public class InformationManagerImpl implements InformationManager {
 
     @Override
     public final List<?> resumeFile() {
-        try (ObjectInputStream objectInputStream = new ObjectInputStream(new BufferedInputStream(new FileInputStream(javagotchiFile)))) {
+        try (ObjectInputStream objectInputStream = new ObjectInputStream(
+                new BufferedInputStream(new FileInputStream(javagotchiFile)))) {
             System.out.println("[JavagotchiManager] information file found.");
             while ((o = objectInputStream.readObject()) != null) {
                 this.list.add((Javagotchi) o);
@@ -82,14 +88,18 @@ public class InformationManagerImpl implements InformationManager {
     }
 
     /**
-     * this method ask to the infoManager to write on the file the Javagotchi list in order to save it.
-     * @param list **this is the list to write on the file**
+     * this method ask to the infoManager to write on the file the Javagotchi list
+     * in order to save it.
+     * 
+     * @param list
+     *            **this is the list to write on the file**
      */
     @SuppressWarnings("unchecked")
     @Override
     public final void writeOnFile(final List<?> list) {
         this.list = (List<Javagotchi>) list;
-        try (ObjectOutputStream objectOutputStream = new ObjectOutputStream(new BufferedOutputStream(new FileOutputStream(javagotchiFile)))) {
+        try (ObjectOutputStream objectOutputStream = new ObjectOutputStream(
+                new BufferedOutputStream(new FileOutputStream(javagotchiFile)))) {
             list.forEach(e -> {
                 try {
                     objectOutputStream.writeObject(list.get(this.list.indexOf(e)));

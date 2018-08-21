@@ -3,10 +3,9 @@ package javagotchi.view.menu;
 import javagotchi.controller.menu.MenuController;
 
 /**
- * Implementations of the Menu Manager.
- * This class hasn't the reference of all the menus: 
- * the information menu, the saved avatar menu and the initialization menu 
- * are created every time new.
+ * Implementations of the Menu Manager. This class hasn't the reference of all
+ * the menus: the information menu, the saved avatar menu and the initialization
+ * menu are created every time new.
  * 
  * @author giulia
  *
@@ -16,11 +15,14 @@ public class MenuManagerImpl implements MenuManager {
     private final MenuView view;
     private final StartMenu startMenu;
     private final MainMenu mainMenu;
-    
+
     /**
      * this is the constructor for this class.
-     * @param controller **this the MenuController**
-     * @param view  **this the MenuView**
+     * 
+     * @param controller
+     *            **this the MenuController**
+     * @param view
+     *            **this the MenuView**
      */
     public MenuManagerImpl(final MenuController controller, final MenuView view) {
         this.view = view;

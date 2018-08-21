@@ -32,10 +32,12 @@ import javagotchi.view.home.GameArea;
 import javagotchi.view.home.Home;
 
 import javafx.embed.swing.JFXPanel;
+
 /**
- *  This class is the implementation of the savedAvatarMenu 
- *  make the user able to choose 
- *  if he wants to play, or delete an avatar already created, or creare a new avatar.
+ * This class is the implementation of the savedAvatarMenu make the user able to
+ * choose if he wants to play, or delete an avatar already created, or creare a
+ * new avatar.
+ * 
  * @author giulia
  *
  */
@@ -57,10 +59,14 @@ public class SavedAvatarMenu implements Menu {
     private String avatarToDelete;
     private final List<Javagotchi> listInformation;
     private int pos;
-    /**this is the constructor for this class.
+
+    /**
+     * this is the constructor for this class.
      * 
-     * @param controller **MenuControler**
-     * @param view    **MenuView**
+     * @param controller
+     *            **MenuControler**
+     * @param view
+     *            **MenuView**
      */
     public SavedAvatarMenu(final MenuController controller, final MenuView view) {
         this.view = view;
@@ -80,7 +86,8 @@ public class SavedAvatarMenu implements Menu {
         final JButton deleteButton = new JButton("FREE AVATAR");
 
         final ButtonGroup buttonsGroup = new ButtonGroup();
-        buttons = IntStream.range(0, 3).mapToObj(i -> new JRadioButton(" ")).peek(buttonsGroup::add).peek(jb -> jb.setEnabled(false)).collect(Collectors.toList());
+        buttons = IntStream.range(0, 3).mapToObj(i -> new JRadioButton(" ")).peek(buttonsGroup::add)
+                .peek(jb -> jb.setEnabled(false)).collect(Collectors.toList());
 
         mainPanel.setBorder(new TitledBorder("Saved Avatar"));
         mainPanel.setLayout(new BorderLayout());
@@ -89,8 +96,8 @@ public class SavedAvatarMenu implements Menu {
         avatarPanel.setLayout(new GridBagLayout());
 
         this.constraint = new GridBagConstraints();
-        constraint.gridy = 1; 
-        constraint.gridx = 0; 
+        constraint.gridy = 1;
+        constraint.gridx = 0;
         constraint.insets = new Insets(3, 3, 3, 3);
 
         constraint.fill = GridBagConstraints.HORIZONTAL;
@@ -108,7 +115,7 @@ public class SavedAvatarMenu implements Menu {
         settingPanel.add(deleteButton);
         settingPanel.add(backButton);
         mainPanel.add(settingPanel, BorderLayout.SOUTH);
-        
+
         final ActionListener ac = (src) -> {
             JRadioButton b = (JRadioButton) src.getSource();
             pos = buttons.indexOf(b);
@@ -152,19 +159,20 @@ public class SavedAvatarMenu implements Menu {
         });
         deleteButton.addActionListener(e -> {
             if (selection()) {
-                final Object[] options = {"Yes", "No"};
-                final int n = JOptionPane.showOptionDialog(frame, "Are you sure?", "Question", JOptionPane.YES_NO_OPTION,
-                        JOptionPane.QUESTION_MESSAGE, null, options, options[0]);
+                final Object[] options = { "Yes", "No" };
+                final int n = JOptionPane.showOptionDialog(frame, "Are you sure?", "Question",
+                        JOptionPane.YES_NO_OPTION, JOptionPane.QUESTION_MESSAGE, null, options, options[0]);
                 if (n == JOptionPane.YES_OPTION) {
                     buttons.forEach(j -> {
                         if (j.isSelected()) {
-                            avatarToDelete = this.listInformation.get(this.buttons.indexOf(j)).getInformation().getName();
+                            avatarToDelete = this.listInformation.get(this.buttons.indexOf(j)).getInformation()
+                                    .getName();
                             controller.deleteAvatar(this.avatarToDelete);
                             SavedAvatarMenu.this.frame.setVisible(false);
                             SavedAvatarMenu.this.view.getMenuManager().showMainMenu();
                         }
                     });
-                } 
+                }
             } else {
                 JOptionPane.showMessageDialog(frame, NO_JAVAGOTCHI_SELECTED, "Error", JOptionPane.ERROR_MESSAGE);
             }
@@ -179,12 +187,15 @@ public class SavedAvatarMenu implements Menu {
         constraint.gridy = 0;
         constraint.gridx = 0;
         listInformation.forEach(e -> {
-            buttons.get(listInformation.indexOf(e)).setText(listInformation.get(listInformation.indexOf(e)).getInformation().getName());
+            buttons.get(listInformation.indexOf(e))
+                    .setText(listInformation.get(listInformation.indexOf(e)).getInformation().getName());
             buttons.get(listInformation.indexOf(e)).setEnabled(true);
-            if (listInformation.get(listInformation.indexOf(e)).getInformation().getAvatar().toString().equals(Avatar.FOX.toString())) {
+            if (listInformation.get(listInformation.indexOf(e)).getInformation().getAvatar().toString()
+                    .equals(Avatar.FOX.toString())) {
                 avatarPanel.add(this.imagesLabel.get(0), constraint);
                 this.imagesLabel.get(0).setEnabled(true);
-            } else if (listInformation.get(listInformation.indexOf(e)).getInformation().getAvatar().toString().equals(Avatar.PANDA.toString())) {
+            } else if (listInformation.get(listInformation.indexOf(e)).getInformation().getAvatar().toString()
+                    .equals(Avatar.PANDA.toString())) {
                 avatarPanel.add(this.imagesLabel.get(1), constraint);
                 this.imagesLabel.get(1).setEnabled(true);
             } else {
@@ -194,16 +205,18 @@ public class SavedAvatarMenu implements Menu {
             constraint.gridx++;
         });
     }
+
     @Override
     public final void show() {
         this.setAvatarPanel();
         this.frame.setVisible(true);
         System.out.println("Showing SavedAvatar menu...");
     }
+
     private boolean selection() {
-        for (final JRadioButton b: buttons) {
+        for (final JRadioButton b : buttons) {
             if (b.isSelected()) {
-                    return true;
+                return true;
             }
         }
         return false;
