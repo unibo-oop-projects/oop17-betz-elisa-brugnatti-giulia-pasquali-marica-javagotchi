@@ -1,0 +1,2 @@
+src/javagotchi/controller/menu/InformationManagerImpl.java:54:	Avoid assignments in operands
+src/javagotchi/controller/menu/InformationManagerImpl.java:66:	Avoid empty catch blocks
