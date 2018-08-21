@@ -37,14 +37,11 @@ public class MenuMiniGame extends MenuDefault {
         pane.add(super.getNorthPanel(menu), BorderLayout.NORTH);
         this.addButtonsInCenterPanel(super.getContainerCenterPanel());
         pane.add(getCenterPanel(), BorderLayout.CENTER);
-        this.isGameSaved();
+        isGameSaved();
         this.setEvent();
     }
 
-    /**
-     * Activate the continue button if a game is saved.
-     */
-    public void isGameSaved() {
+    private void isGameSaved() {
         if (MiniGame.getFactoryController().getSavedData().existFileSaveGame()) {
             CONT.setEnabled(true);
         } else {
