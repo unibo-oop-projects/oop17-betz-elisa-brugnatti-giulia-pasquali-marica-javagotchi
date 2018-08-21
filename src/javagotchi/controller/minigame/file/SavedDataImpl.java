@@ -31,7 +31,7 @@ public final class SavedDataImpl implements SavedData {
 
     private static final String BESTSCOREPATH = System.getProperty("user.home") + System.getProperty("file.separator")
             + "BestScore.txt";
-    private static String savedGameFile;
+    private String savedGameFile;
     private Javagotchi javagotchi;
 
     private static class LazySavedData {

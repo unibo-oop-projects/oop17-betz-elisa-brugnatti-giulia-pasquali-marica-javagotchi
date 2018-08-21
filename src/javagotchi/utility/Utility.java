@@ -14,6 +14,8 @@ import javax.swing.ImageIcon;
  */
 public final class Utility {
 
+    private static final Random RAND = new Random();
+
     private Utility() {
     }
 
@@ -84,7 +86,7 @@ public final class Utility {
      * @return random number
      */
     public static Number generateRandom(final Integer max) {
-        return max == null ? new Random().nextFloat() : new Random().nextInt(max.intValue());
+        return max == null ? RAND.nextFloat() : RAND.nextInt(max.intValue());
     }
 
 }
