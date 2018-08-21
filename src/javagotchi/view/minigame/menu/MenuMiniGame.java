@@ -41,7 +41,10 @@ public class MenuMiniGame extends MenuDefault {
         this.setEvent();
     }
 
-    private void isGameSaved() {
+    /**
+     * Activate the continue button if a game is saved.
+     */
+    public void isGameSaved() {
         if (MiniGame.getFactoryController().getSavedData().existFileSaveGame()) {
             CONT.setEnabled(true);
         } else {

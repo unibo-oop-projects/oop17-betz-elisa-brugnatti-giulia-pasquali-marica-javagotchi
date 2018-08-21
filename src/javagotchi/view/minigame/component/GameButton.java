@@ -28,7 +28,7 @@ public class GameButton extends JButton implements ActionListener, Comparable<Ga
     private Pair<Integer, Integer> coord;
     private boolean isButtonTime;
     private static final Icon ICONTIME = GameButtonIcon.createTimeIcon();
-    private static final Icon ICONAVATAR = GameButtonIcon.createAvatarIcon();
+    private Icon iconAvatar;
 
     /**
      * Constructor for GameButton.
@@ -41,6 +41,9 @@ public class GameButton extends JButton implements ActionListener, Comparable<Ga
         this.setBackground(Color.WHITE);
         this.coord = coord;
         this.addActionListener(this);
+        if (this.getIcon() == null) {
+            iconAvatar = GameButtonIcon.createAvatarIcon();
+        }
     }
 
     @Override
@@ -67,7 +70,8 @@ public class GameButton extends JButton implements ActionListener, Comparable<Ga
     }
 
     private boolean isRowOfGame() {
-        return MiniGame.getFactoryController().getControllerMiniGame().getModel().getGameGrid().isValStart(this.coord.left);
+        return MiniGame.getFactoryController().getControllerMiniGame().getModel().getGameGrid()
+                .isValStart(this.coord.left);
     }
 
     private boolean isGameButtonStart() {
@@ -109,7 +113,7 @@ public class GameButton extends JButton implements ActionListener, Comparable<Ga
         if (this.isButtonTime) {
             this.setIcon(ICONTIME);
         } else {
-            this.setIcon(ICONAVATAR);
+            this.setIcon(iconAvatar);
         }
     }
 
@@ -194,8 +198,7 @@ public class GameButton extends JButton implements ActionListener, Comparable<Ga
         }
 
         private static String getPathAvatar() {
-            switch (MiniGame.getFactoryController().getSavedData().getGotchi().getInformation()
-                    .getAvatar()) {
+            switch (MiniGame.getFactoryController().getSavedData().getGotchi().getInformation().getAvatar()) {
             case FOX:
                 pathAvatar = "/javagotchi/fox.gif";
                 break;

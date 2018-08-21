@@ -17,7 +17,8 @@ public class MiniGameImpl implements MiniGame {
      */
     public MiniGameImpl(final HomeController hc) {
         MiniGame.getFactoryController().getSavedData().setGotchi(hc.getJavagotchi());
-        MiniGame.getFactoryController().getControllerMiniGame().setHomeController(hc); 
+        MiniGame.getFactoryController().getControllerMiniGame().setHomeController(hc);
+        MiniGame.getFactoryController().getControllerMiniGame().getView().getMainMenu().isGameSaved();
     }
 
     @Override
